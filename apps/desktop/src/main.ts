@@ -76,6 +76,15 @@ import { hasLinuxTrayHost, hasLinuxTrayItem } from './linux-tray.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
 
+// A source checkout can also be launched directly from the Windows shortcut.
+if (process.platform === 'win32' && !app.isPackaged) {
+  process.env.DSH_HOME ??= join(app.getPath('home'), '.beiliande')
+  process.env.DSH_DESKTOP_OPEN_DEVTOOLS ??= '0'
+  process.env.DSH_DESKTOP_PRIMARY_RUNTIME_DIR ??= join(app.getAppPath(), '.desktop-build', 'targets',
+    `win-${process.arch}`, 'runtime', 'primary-runtime')
+  app.setAppUserModelId('Beiliande.Desktop')
+}
+
 let appImageWork = Promise.resolve()
 let canMoveImage = (): boolean => true
 
@@ -1285,7 +1294,7 @@ async function main(): Promise<void> {
   const applicationIconPath = development ? join(app.getAppPath(), 'resources', 'icon-windows.png')
     : join(process.resourcesPath, 'icon.png')
   app.setAboutPanelOptions({
-    applicationName: 'DeepSeek Harness',
+    applicationName: 'Beiliande',
     applicationVersion: app.getVersion(),
     // The release has no separate build number; omit Electron's bundle version.
     version: '',

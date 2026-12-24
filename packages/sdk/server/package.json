@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-sdk-jsonrpc-server",
-  "description": "Stdio JSON-RPC server plugin for out-of-process DeepSeek Harness SDK clients",
+  "description": "Stdio JSON-RPC server plugin for out-of-process Beiliande SDK clients",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
     "access": "public"

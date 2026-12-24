@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-tool-present",
-  "description": "Explicit workspace file delivery declarations for the DeepSeek Harness",
+  "description": "Explicit workspace file delivery declarations for the Beiliande",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
     "access": "public"

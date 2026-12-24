@@ -82,7 +82,7 @@ describe('desktop build paths', () => {
 
   it('locates the unpacked Windows ARM64 executable and resources', () => {
     expect(unpackedDesktopPaths('out', 'win-arm64')).toEqual({
-      executable: join('out', 'win-arm64-unpacked', 'DeepSeek Harness.exe'),
+      executable: join('out', 'win-arm64-unpacked', 'Beiliande.exe'),
       resources: join('out', 'win-arm64-unpacked', 'resources'),
     })
   })
