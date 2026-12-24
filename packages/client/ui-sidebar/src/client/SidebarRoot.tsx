@@ -8,8 +8,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import clsx from 'clsx'
 import {
-  FishLogo, IconAppsAddOutlineRegular, IconNewChatOutlineMedium, IconNewChatOutlineRegular,
-  IconPanelLeftOutlineRegular, IconPinFillRegular, focusWithoutRing, isBehindModal, isDarwinDesktop, Menu, ShortcutKeys, Toast,
+  FishLogo, IconPanelLeftOutlineRegular, IconPinFillRegular, focusWithoutRing, isBehindModal, isDarwinDesktop, Menu, ShortcutKeys, Toast,
   Tooltip, useModalLayer, writeClipboard,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { InjectFace, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
@@ -115,7 +114,14 @@ function PanelMoreMenu({ wide, label, entries, onOpen, onPinnedChange, trackEntr
               trackEntryClick({ menu_name: 'more', position: 'sidebar' })
               setOpen(value => !value)
             }}>
-            <span className={css.panelGlyph} aria-hidden="true"><IconAppsAddOutlineRegular size={wide ? 16 : 18} /></span>
+            <span className={css.panelGlyph} aria-hidden="true">
+              <svg viewBox="0 0 20 20" width={wide ? 16 : 18} height={wide ? 16 : 18} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="5" cy="10" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="15" cy="10" r="1.4" fill="currentColor" stroke="none" />
+                <rect x="2.25" y="4.5" width="15.5" height="11" rx="3" />
+              </svg>
+            </span>
             {wide && <span className={clsx(css.panelTitle, css.wide)}>{label}</span>}
           </button>
         </Tooltip>
@@ -356,9 +362,10 @@ export function SidebarRoot({
                   onClick={openNewSession}
                 >
                   <span className={css.newSessionLabelMask}><span className={css.newSessionContent}>
-                    {wide
-                      ? <IconNewChatOutlineMedium size={14} />
-                      : <IconNewChatOutlineRegular size={windowsTitlebar ? 16 : 18} />}
+                    <svg viewBox="0 0 20 20" width={wide ? 16 : (windowsTitlebar ? 16 : 18)} height={wide ? 16 : (windowsTitlebar ? 16 : 18)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M10.5 3.25H5.25a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h9.5a2 2 0 0 0 2-2V9.5" />
+                      <path d="M15.4 2.85a1.55 1.55 0 0 1 2.2 2.2l-6.6 6.6-2.9.7.7-2.9 6.6-6.6z" />
+                    </svg>
                     {wide && <span className={clsx(css.newSessionLabel, css.wide)}>{t('session.new')}</span>}
                   </span></span>
                   {wide && newShortcut !== undefined && newShortcut.keys.length > 0 && <span className={css.newSessionShortcut} aria-hidden="true">

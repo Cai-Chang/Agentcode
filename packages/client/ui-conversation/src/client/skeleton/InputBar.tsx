@@ -456,15 +456,16 @@ export const InputBar = memo(function InputBar({
           their pointer events), so the WHOLE capsule is the pick target.
           pointerdown stops here so the Menu's outside-close cannot race the
           click's reopen (close-then-open flickers the chip's open echo). */}
-      <div
-        ref={cardRef}
-        tabIndex={-1}
-        className={clsx(css.card, workspaceTrigger && css.cardWorkspaceTrigger)}
-        data-composer-card
-        onClick={workspaceTrigger ? onRequestWorkspace : undefined}
-        onPointerDown={workspaceTrigger ? (e) => { e.stopPropagation() } : undefined}
-        onMouseDown={onCardMouseDown}
-      >
+      <div className={css.composerFrame}>
+        <div
+          ref={cardRef}
+          tabIndex={-1}
+          className={clsx(css.card, workspaceTrigger && css.cardWorkspaceTrigger)}
+          data-composer-card
+          onClick={workspaceTrigger ? onRequestWorkspace : undefined}
+          onPointerDown={workspaceTrigger ? (e) => { e.stopPropagation() } : undefined}
+          onMouseDown={onCardMouseDown}
+        >
         {sessionId !== undefined && (
           <div className={css.overlayAnchor} data-composer-overlay>{renderSlot('conversation.input.overlay', {})}</div>
         )}
@@ -587,8 +588,9 @@ export const InputBar = memo(function InputBar({
                   ) : primaryContinues ? (
                     <IconTriangleRightFillRegular size={16} className={css.continueIcon} />
                   ) : (
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
-                      <path d="M8.3125 0.980183C8.66767 1.0531 8.97902 1.20418 9.2627 1.43233C9.48724 1.61297 9.73029 1.85793 9.97949 2.10714L14.707 6.83468L13.293 8.24874L9 3.95577V15.0417H7V3.95577L2.70703 8.24874L1.29297 6.83468L6.02051 2.10714C6.26971 1.85793 6.51277 1.61297 6.7373 1.43233C6.97662 1.23986 7.28445 1.04402 7.6875 0.980183C7.8973 0.947006 8.1031 0.95516 8.3125 0.980183Z" fill="currentColor" />
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M17.2 2.8L9.1 10.9" />
+                      <path d="M17.2 2.8l-5.1 14.4-2.9-6.3-6.3-2.9 14.3-5.2z" />
                     </svg>
                   )}
                 </button>
@@ -596,12 +598,13 @@ export const InputBar = memo(function InputBar({
             )}
           </div>
         </div>
-      </div>
-      <div className={css.dock} data-composer-dock>
-        {variant === 'composer' && input !== undefined && sessionId !== undefined
-          ? renderSlot('conversation.composer.dock', {})
-          : null}
-        {activity ? null : <ContextMeter useProjection={useProjection} t={t} Portal={Portal} />}
+        </div>
+        <div className={css.dock} data-composer-dock>
+          {variant === 'composer' && input !== undefined && sessionId !== undefined
+            ? renderSlot('conversation.composer.dock', {})
+            : null}
+          {activity ? null : <ContextMeter useProjection={useProjection} t={t} Portal={Portal} />}
+        </div>
       </div>
     </div>
   )
