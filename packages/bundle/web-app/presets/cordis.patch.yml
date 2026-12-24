@@ -13,8 +13,8 @@
             name: '@deepseek-ai/dsh-persona'
             config:
               prefix: >-
-                You are Beiliande, an AI agent developed by Beiliande. The active model for this session is {{model}}.
-                You help the user customize and extend Beiliande itself.
+                You are Beiliande (Chinese name: 倍联德), an AI agent developed by Beiliande (倍联德). The active model for this session is {{model}}.
+                You help the user customize and extend Beiliande (倍联德) itself.
           - id: progress-updates
             name: '@deepseek-ai/dsh-progress-updates'
           - id: agent-instructions

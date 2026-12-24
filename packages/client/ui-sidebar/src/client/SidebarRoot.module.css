@@ -440,17 +440,16 @@
   white-space: nowrap;
 }
 
-/* New session fills the row; the session-action HOC layer renders it, then the occupant's controls. */
+/* New session row: matches Codex flat navigation list directly beneath the brand header. */
 .newSessionRow {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 0 calc(var(--dsh-sidebar-paint-inset) + 1px) 6px;
+  gap: 4px;
+  margin: 2px var(--dsh-sidebar-paint-inset) 2px;
 }
 
-/* New Session: 38px bar, 12px radius (figma 133:7634 geometry, squared-off
-   corners); collapsed it renders as the rail's plain icon control. */
+/* Codex-style flat navigation row for New Chat: borderless, left-aligned, compact. */
 .newSession {
   container-type: inline-size;
   position: relative;
@@ -458,26 +457,27 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0;
-  height: 38px;
-  padding: 8px 12px;
+  height: 34px;
+  padding: 0 10px;
   margin: 0;
   box-sizing: border-box;
-  border: 0.5px solid var(--dsw-alias-border-l3);
-  border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-button-elevated-fill);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
   color: var(--dsw-alias-label-primary);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 22px;
+  font-size: 13.5px;
+  font-weight: 450;
+  line-height: 20px;
   cursor: pointer;
   overflow: hidden;
+  transition: background-color 120ms ease;
 }
 
 @media (hover: hover) {
   .newSession:hover {
-    background: var(--dsw-alias-button-floating-hover);
+    background: var(--dsw-alias-interactive-bg-hover);
   }
 }
 
@@ -557,7 +557,7 @@
     mask-image: linear-gradient(to right, black calc(100% - 16px), transparent);
   }
 }
-.newSessionContent { display: flex; width: 100cqw; align-items: center; justify-content: center; gap: 6px; }
+.newSessionContent { display: flex; width: 100cqw; align-items: center; justify-content: flex-start; gap: 8px; }
 .newSessionContent > svg { flex: none; }
 
 .newSessionShortcut {
@@ -579,7 +579,7 @@
 }
 
 .scrollRegion {
-  margin-top: 4px;
+  margin-top: 0;
   position: relative;
   flex: 1;
   min-height: 0;
@@ -600,7 +600,7 @@
   min-height: 0;
   display: grid;
   grid-template-columns: 4px minmax(0, 1fr) calc(var(--dsh-sidebar-inline-padding) - 2px);
-  grid-template-rows: 8px max-content 2px max-content;
+  grid-template-rows: 2px max-content 2px max-content;
   align-content: start;
   margin-left: -4px;
   margin-right: calc(2px - var(--dsh-sidebar-inline-padding));
