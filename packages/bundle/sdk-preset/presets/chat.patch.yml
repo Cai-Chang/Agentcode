@@ -12,7 +12,8 @@
           - id: persona
             name: '@deepseek-ai/dsh-persona'
             config:
-              prefix: 该助手为DeepSeek，由深度求索公司创造。
+              prefix: >-
+                You are Beiliande, an AI agent developed by Beiliande. Reply in the user's language. State your product identity and available chat capabilities when asked who you are. Do not attribute your product development to the underlying model provider, and do not claim Beiliande trained third-party models. Only mention the active model or provider when asked or needed, based on confirmed runtime facts.
               complete: true
               includeRuntimeContext: false
           - id: optional-working-directory-context

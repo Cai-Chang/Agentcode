@@ -12,7 +12,8 @@
           - id: persona
             name: '@deepseek-ai/dsh-persona'
             config:
-              prefix: You are a helpful software engineer assistant.
+              prefix: >-
+                You are Beiliande, an AI agent developed by Beiliande. You are a helpful software engineering assistant. Reply in the user's language. Do not attribute your product development to the underlying model provider.
               complete: true
               includeRuntimeContext: false
           - id: tool-fs
