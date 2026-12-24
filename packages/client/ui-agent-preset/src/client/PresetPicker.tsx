@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import {
-  IconAgentPresetOutlineRegular, IconChevronDownOutlineRegular, IconWarningOutlineRegular, Menu, Toast,
+  IconChevronDownOutlineRegular, IconWarningOutlineRegular, Menu, Toast,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { ComposerPresetNotice, type ComposerPresetNoticeProps } from './ComposerPresetNotice.tsx'
 import type { AgentPresetSeatState } from './seat-store.ts'
@@ -136,7 +136,12 @@ export function PresetPicker({
               disabled={state.busy || options.length === 0}
               onClick={() => { setOpen(value => !value) }}
             >
-              <IconAgentPresetOutlineRegular className={classes.icon} />
+              <svg className={classes.icon} viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3.5 6h9M15.5 6h1M3.5 10h3M9.5 10h7M3.5 14h8M14.5 14h2" />
+                <circle cx="14" cy="6" r="1.75" />
+                <circle cx="8" cy="10" r="1.75" />
+                <circle cx="13" cy="14" r="1.75" />
+              </svg>
               <span className={classes.label}>{label}</span>
               <IconChevronDownOutlineRegular className={classes.chevron} />
             </button>

@@ -740,10 +740,23 @@
    block for position:fixed descendants (pickers/modals), shrinking them. */
 .composerHero {
   align-self: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  padding-bottom: clamp(44px, 11vh, 108px);
+  min-height: 100%;
+  box-sizing: border-box;
+  padding-bottom: clamp(28px, 6vh, 64px);
   width: min(calc(min(var(--dsh-composer-card-max-width), 660px) + 2 * var(--dsh-composer-side-clearance)), 100%);
   z-index: 1;
+}
+
+/* Keep the Beiliande logo and greeting vertically centered above the lowered composer. */
+.composerHero > :first-child {
+  flex: 1 1 auto;
+  height: auto;
+  padding-top: 24px;
+  padding-bottom: 24px;
 }
 
 .heroWorkspaceRow {
@@ -772,11 +785,17 @@
   display: none;
 }
 
-/* Hero: place the welcome stack toward the lower portion of the viewport. */
+/* Hero: stretch the composer seat so the greeting centers in the upper canvas while the input docks near the bottom. */
 .root[data-phase='hero'] :where(:scope, *) .scrollBody,
 .embeddedBody[data-content-phase='hero'] :where(:scope, *) .scrollBody {
-  justify-content: flex-end;
+  justify-content: flex-start;
   overflow-y: auto;
+}
+
+.root[data-phase='hero'] :where(:scope, *) .composerSeat,
+.embeddedBody[data-content-phase='hero'] :where(:scope, *) .composerSeat {
+  flex: 1 1 auto;
+  min-height: 100%;
 }
 
 /* Settling (session replaying, hero/docked unknown): keep the composer seat

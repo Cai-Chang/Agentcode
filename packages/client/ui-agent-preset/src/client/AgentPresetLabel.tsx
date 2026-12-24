@@ -7,7 +7,6 @@
 import { useEffect, useState } from 'react'
 import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { IconAgentPresetOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 // Type-only: pulls the ui-conversation SlotMap merge (the header actions).
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type { PresetDisplaySource } from '@deepseek-ai/dsh-agent-preset-registry/types'
@@ -80,7 +79,12 @@ export function AgentPresetLabel({
   }
   return (
     <span className={css.label} title={text?.description ?? t('headerHint')}>
-      <IconAgentPresetOutlineRegular size={14} className={css.icon} />
+      <svg className={css.icon} viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3.5 6h9M15.5 6h1M3.5 10h3M9.5 10h7M3.5 14h8M14.5 14h2" />
+        <circle cx="14" cy="6" r="1.75" />
+        <circle cx="8" cy="10" r="1.75" />
+        <circle cx="13" cy="14" r="1.75" />
+      </svg>
       {text?.name ?? preset}
     </span>
   )
