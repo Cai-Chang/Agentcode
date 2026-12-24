@@ -740,14 +740,9 @@
    block for position:fixed descendants (pickers/modals), shrinking them. */
 .composerHero {
   align-self: center;
-  /* figma 75:8208 drew 12 between all three rows; the workspace row now sits
-     8 above the card (its margin-top restores 12 under the hero chrome). */
   gap: 8px;
-  /* Foot inside the centered box floats the stack a bit above true center. */
-  padding-bottom: 32px;
-  /* Card cap + both clearances: the hero input card lands at exactly the same
-     width as the docked composer at every viewport. */
-  width: min(calc(var(--dsh-composer-card-max-width) + 2 * var(--dsh-composer-side-clearance)), 100%);
+  padding-bottom: clamp(44px, 11vh, 108px);
+  width: min(calc(min(var(--dsh-composer-card-max-width), 660px) + 2 * var(--dsh-composer-side-clearance)), 100%);
   z-index: 1;
 }
 
@@ -777,11 +772,10 @@
   display: none;
 }
 
-/* Hero: the composer sits inside the session scroll body; center there so
-   the tree seat matches active (sticky footer) without a Root remount. */
+/* Hero: place the welcome stack toward the lower portion of the viewport. */
 .root[data-phase='hero'] :where(:scope, *) .scrollBody,
 .embeddedBody[data-content-phase='hero'] :where(:scope, *) .scrollBody {
-  justify-content: center;
+  justify-content: flex-end;
   overflow-y: auto;
 }
 
