@@ -14,7 +14,7 @@ import type {} from '@deepseek-ai/dsh-agent-team/client'
 import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
 import type { ModelReasoningEffort } from '@deepseek-ai/dsh-api-settings-controller/types'
 import {
-  IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular,
+  IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular,
   IconDataOutlineRegular, IconWarningOutlineRegular, Input, StateDot, Tag, Toast,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
@@ -37,7 +37,6 @@ type DrilledPane = Exclude<Pane, { kind: 'root' }>
 
 const ROOT_PANE: Pane = { kind: 'root' }
 const MODEL_PANE: DrilledPane = { kind: 'model' }
-const EFFORT_PANE: DrilledPane = { kind: 'effort' }
 
 // DeepSeek's own routes accept `off` in requests, but conversations with thinking
 // disabled give poor results, so the seat offers it only as the model's default.
@@ -48,6 +47,27 @@ interface EffortChoice {
   key: string
   effort: string | undefined
   label: string
+}
+
+const ZH_EFFORT_SHORT: Record<string, string> = {
+  off: '关',
+  none: '关',
+  minimal: '极低',
+  low: '低',
+  medium: '中',
+  high: '高',
+  xhigh: '极高',
+  max: '极高',
+}
+
+function formatEffortDisplay(effortId: string | undefined, fallbackLabel: string): string {
+  if (effortId === undefined) return fallbackLabel
+  const lang = typeof document !== 'undefined' ? document.documentElement.lang : ''
+  if (lang.toLowerCase().startsWith('zh')) {
+    const mapped = ZH_EFFORT_SHORT[effortId.toLowerCase()]
+    if (mapped !== undefined) return mapped
+  }
+  return fallbackLabel
 }
 
 /**
@@ -115,13 +135,16 @@ export function ModelSelect(
   const currentChoice = choices[selectedIndex]
   const reasoning = currentChoice?.model.reasoning
   const effectiveEffort = state.current?.reasoningEffort ?? reasoning?.defaultEffort
-  const effortLabel = currentChoice === undefined
+  const rawEffortLabel = currentChoice === undefined
     ? undefined
     : reasoning === undefined
       ? state.retainedEffort
       : effectiveEffort === undefined
         ? t('effort.providerDefault')
         : reasoning.efforts.find(level => level.id === effectiveEffort)?.name ?? effectiveEffort
+  const effortLabel = rawEffortLabel === undefined
+    ? undefined
+    : formatEffortDisplay(effectiveEffort ?? state.retainedEffort, rawEffortLabel)
   const hidesOff = currentChoice !== undefined && OFF_HIDDEN_PROVIDERS.has(currentChoice.group.id)
   const effortChoices = useMemo<readonly EffortChoice[]>(() => {
     if (reasoning === undefined) return []
@@ -372,10 +395,13 @@ export function ModelSelect(
     close()
   }
 
-  const settleSelection = (result: Awaited<ReturnType<ModelSelectInjected['select']>>): void => {
+  const settleSelection = (
+    result: Awaited<ReturnType<ModelSelectInjected['select']>>,
+    closeOnSuccess = true,
+  ): void => {
     if (result === undefined) return
     if (result.ok) {
-      if (rootRef.current !== null) closeAfterSelection()
+      if (closeOnSuccess && rootRef.current !== null) closeAfterSelection()
       return
     }
     const { error } = result
@@ -388,12 +414,14 @@ export function ModelSelect(
     })
   }
 
-  const submit = (selection: ModelSelection): void => {
+  const submit = (selection: ModelSelection, closeOnSuccess = true): void => {
     lastActionRef.current = 'select'
     // Disabled option rows cannot retain focus while a selection is pending.
-    setSelectionFocus(true)
-    triggerRef.current?.focus()
-    void select(selection).then(settleSelection)
+    if (closeOnSuccess) {
+      setSelectionFocus(true)
+      triggerRef.current?.focus()
+    }
+    void select(selection).then(result => { settleSelection(result, closeOnSuccess) })
   }
 
   const choose = (selection: ModelSelection): void => {
@@ -401,13 +429,13 @@ export function ModelSelect(
       closeAfterSelection()
       return
     }
-    submit(selection)
+    submit(selection, true)
   }
 
-  const chooseEffort = (effort: string | undefined): void => {
+  const chooseEffort = (effort: string | undefined, closeOnSuccess = true): void => {
     if (state.current === null) return
     if (effectiveEffort === effort) {
-      closeAfterSelection()
+      if (closeOnSuccess) closeAfterSelection()
       return
     }
     const selection: ModelSelection = {
@@ -415,8 +443,18 @@ export function ModelSelect(
       model: state.current.model,
       ...effort === undefined ? {} : { reasoningEffort: effort },
     }
-    submit(selection)
+    submit(selection, closeOnSuccess)
   }
+
+  const activeEffortIndex = Math.max(
+    0,
+    effortChoices.findIndex(item => item.effort === effectiveEffort),
+  )
+  const effortSliderPercent = effortChoices.length <= 1
+    ? 100
+    : (activeEffortIndex / (effortChoices.length - 1)) * 100
+  const lowestEffort = effortChoices[0]
+  const defaultEffort = reasoning?.defaultEffort
 
   const waiting = currentChoice === undefined && state.status === 'loading'
   const modelLabel = waiting
@@ -510,9 +548,7 @@ export function ModelSelect(
         </span>
         {showTeam && <span className={css.teamIcon}>{renderSlot('conversation.input.model.teamIcon', { size: 14 })}</span>}
         {effortLabel !== undefined && <span className={css.triggerCaption}>{effortLabel}</span>}
-        {busy
-          ? <StateDot state="ongoing" />
-          : <IconChevronDownOutlineRegular className={clsx(css.chevron, open && css.chevronOpen)} />}
+        {busy ? <StateDot state="ongoing" /> : null}
       </button>
 
       {/* Portaled to the application document's body so the sidebar and
@@ -532,23 +568,103 @@ export function ModelSelect(
           aria-busy={state.status === 'loading' || busy}
         >
           {pane.kind === 'root' && (
-            <>
-              <button ref={itemRef()} type="button" role="menuitem" className={css.cell} onClick={() => { drill(MODEL_PANE) }}>
-                <span className={css.cellLabel}>{t('menu.model')}</span>
-                <span className={css.cellValue}>
-                  {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'menu', true)}
-                </span>
-                <IconChevronRightOutlineRegular className={css.cellChevron} />
-              </button>
-              {reasoning !== undefined && (
-                <button ref={itemRef()} type="button" role="menuitem" className={css.cell} onClick={() => { drill(EFFORT_PANE) }}>
-                  <span className={css.cellLabel}>{t('menu.effort')}</span>
-                  <span className={css.cellValue}>{effortLabel}</span>
+            <div className={css.effortCard}>
+              {effortChoices.length > 1 ? (
+                <>
+                  <div className={css.effortHeader}>
+                    <button
+                      type="button"
+                      className={clsx(css.effortHeaderBtn, activeEffortIndex === 0 && css.effortHeaderBtnActive)}
+                      disabled={busy || lowestEffort === undefined}
+                      aria-label={lowestEffort?.label ?? t('menu.effort')}
+                      title={lowestEffort?.label}
+                      onClick={() => { if (lowestEffort !== undefined) chooseEffort(lowestEffort.effort, false) }}
+                    >
+                      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M11.2 2.5L5.8 10.6h4.1l-1.1 6.9 5.4-8.1h-4.1l1.1-6.9z" />
+                      </svg>
+                    </button>
+                    <span className={css.effortTitle}>{effortLabel}</span>
+                    <button
+                      type="button"
+                      className={css.effortHeaderBtn}
+                      disabled={busy || effectiveEffort === defaultEffort}
+                      aria-label={t('effort.providerDefault')}
+                      title={t('effort.providerDefault')}
+                      onClick={() => { chooseEffort(defaultEffort, false) }}
+                    >
+                      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7L4 8.2" />
+                        <path d="M4 4.5v3.7h3.7" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button
+                    ref={itemRef()}
+                    type="button"
+                    role="menuitem"
+                    className={css.modelSwitchRow}
+                    onClick={() => { drill(MODEL_PANE) }}
+                  >
+                    <span className={css.modelSwitchName}>
+                      {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'menu', true)}
+                    </span>
+                    <IconChevronRightOutlineRegular className={css.modelSwitchChevron} />
+                  </button>
+                  <div className={css.sliderWrap}>
+                    <div className={css.sliderTrack}>
+                      <div
+                        className={css.sliderFill}
+                        style={{ width: `calc(${effortSliderPercent}% + ${(1 - effortSliderPercent / 100) * 26}px)` }}
+                      />
+                      <div className={css.sliderDots} aria-hidden="true">
+                        {effortChoices.map((level, index) => (
+                          <span
+                            key={level.key}
+                            className={clsx(
+                              css.sliderDot,
+                              index < activeEffortIndex && css.sliderDotPassed,
+                              index === activeEffortIndex && css.sliderDotCurrent,
+                            )}
+                          />
+                        ))}
+                      </div>
+                      <div
+                        className={css.sliderThumb}
+                        style={{ left: `calc(${effortSliderPercent}% - ${(effortSliderPercent / 100) * 26}px)` }}
+                        aria-hidden="true"
+                      />
+                      <input
+                        type="range"
+                        className={css.sliderInput}
+                        min={0}
+                        max={effortChoices.length - 1}
+                        step={1}
+                        value={activeEffortIndex}
+                        disabled={busy}
+                        aria-label={t('menu.effort')}
+                        aria-valuetext={effortLabel}
+                        onChange={(event) => {
+                          const next = effortChoices[Number(event.target.value)]
+                          if (next !== undefined) chooseEffort(next.effort, false)
+                        }}
+                      />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <button ref={itemRef()} type="button" role="menuitem" className={css.cell} onClick={() => { drill(MODEL_PANE) }}>
+                  <span className={css.cellLabel}>{t('menu.model')}</span>
+                  <span className={css.cellValue}>
+                    {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'menu', true)}
+                  </span>
                   <IconChevronRightOutlineRegular className={css.cellChevron} />
                 </button>
               )}
-              {renderSlot('conversation.input.model.options', { ...controls, openPane: (pane) => { drill({ kind: 'detail', pane }) } })}
-            </>
+              <div className={css.rootOptions}>
+                {renderSlot('conversation.input.model.options', { ...controls, openPane: (pane) => { drill({ kind: 'detail', pane }) } })}
+              </div>
+            </div>
           )}
 
           {pane.kind === 'model' && (
