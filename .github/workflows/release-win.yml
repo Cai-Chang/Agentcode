@@ -1,4 +1,4 @@
-name: Release Beiliande-Agent (Windows x64)
+name: Release Agentcode (Windows x64)
 
 on:
   push:
@@ -49,7 +49,7 @@ jobs:
       - name: Configure unsigned Windows packaging environment
         run: |
           @"
-          DSH_DESKTOP_APP_ID=com.beiliande.agent
+          DSH_DESKTOP_APP_ID=com.agentcode.desktop
           DSH_DESKTOP_AUTO_UPDATE_ENV=test
           DOWNLOAD_TEST_ORIGIN=https://github.com
           DOWNLOAD_TEST_RELEASE_ID=0123456789abcdef0123456789abcdef
@@ -92,24 +92,24 @@ jobs:
           }
 
           $installer = $exes[0]
-          $releaseDir = Join-Path $env:RUNNER_TEMP "beiliande-release"
+          $releaseDir = Join-Path $env:RUNNER_TEMP "agentcode-release"
           New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
-          $targetName = "Beiliande-Agent-$tag-win-x64-Setup.exe"
+          $targetName = "Agentcode-$tag-win-x64-Setup.exe"
           $targetPath = Join-Path $releaseDir $targetName
           Copy-Item -LiteralPath $installer.FullName -Destination $targetPath -Force
           Write-Host "Prepared installer: $targetPath ($([Math]::Round($installer.Length / 1MB, 2)) MB)"
 
           $notesPath = Join-Path $releaseDir "release-notes.md"
           @"
-          # Beiliande-Agent $tag
+          # Agentcode $tag
 
-          **Beiliande-Agent（倍联德智能体）$tag** Windows 桌面端正式版，基于 DeepSeek Harness 引擎深度二次开发，完整保留原有 Harness 插件、工具链、沙箱、MCP、子智能体与自动化能力。
+          **Agentcode $tag** Windows 桌面端正式版，完整支持插件扩展、代码与文件工具链、终端沙箱、MCP 连接器、子智能体协作与自动化任务。
 
           ## 核心特性
-          - **独立智能体身份**：统一为 **倍联德（Beiliande）**，覆盖标准、聊天、PTC、极简与创造等全部内置模式。
-          - **Codex 风格桌面工作台**：极浅暖灰侧栏 + 纯白主区 + 1px 利落直角分割、原创工具栏与模式图标、右侧无边框实时性能指标（`tok/s` / 缓存命中 / 上下文占比）。
+          - **多模式智能体工作台**：支持标准模式、聊天模式、PTC 模式、极简模式与创造模式。
+          - **清爽桌面布局**：暖灰侧栏 + 纯白主区 + 1px 利落直角分割，右侧实时显示无边框性能指标（`tok/s` / 缓存命中 / 上下文占比）。
           - **流畅 5 档思考强度滑块**：支持 **关闭 / 低 / 中 / 高 / 极高** 丝滑拖动切换，一键切换模型与恢复默认强度。
-          - **高效会话管理**：工作区顶部新增 **「正在运行」** 实时任务分组，会话右键支持 **归档（可恢复）** 与 **永久删除（彻底清除本地数据）**。
+          - **高效会话管理**：工作区顶部内置 **「正在运行」** 实时任务分组，会话右键支持 **归档（可恢复）** 与 **永久删除（彻底清除本地数据）**。
 
           ## Windows 安装说明
           1. 下载下方附件 **$targetName** 并双击运行安装。
@@ -119,8 +119,15 @@ jobs:
 
           $exists = gh release view $tag 2>$null
           if ($LASTEXITCODE -eq 0) {
-            gh release edit $tag --title "Beiliande-Agent $tag" --notes-file $notesPath
+            gh release edit $tag --title "Agentcode $tag" --notes-file $notesPath
+            $assets = (gh release view $tag --json assets --jq '.assets[].name') -split "`n"
+            foreach ($asset in $assets) {
+              $trimmed = $asset.Trim()
+              if ($trimmed -and $trimmed -ne $targetName) {
+                gh release delete-asset $tag $trimmed --yes 2>$null
+              }
+            }
             gh release upload $tag $targetPath --clobber
           } else {
-            gh release create $tag $targetPath --title "Beiliande-Agent $tag" --notes-file $notesPath
+            gh release create $tag $targetPath --title "Agentcode $tag" --notes-file $notesPath
           }
