@@ -439,6 +439,17 @@ export class JsonlBackendTracker {
   }
 
   /**
+   * Gracefully close and release an active in-process write handle for a Session before deletion.
+   * @param id - Session identity whose active write handle should be closed.
+   */
+  async closeWriter(id: SessionId): Promise<void> {
+    const active = this.writers.get(id)
+    if (active !== undefined && active !== null) {
+      try { await active.close() } catch { /* Best-effort close before deletion. */ }
+    }
+  }
+
+  /**
    * Drop a write claim: roll a failed write open, unmaterialized creation, or deletion reservation back.
    * @param id - the session whose claim is dropped.
    */

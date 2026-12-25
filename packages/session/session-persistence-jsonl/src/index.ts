@@ -762,6 +762,7 @@ export class JsonlSessionPersistence extends SessionPersistence {
     options?.signal?.throwIfAborted()
     await this.ensureRootEncoding()
     options?.signal?.throwIfAborted()
+    await this.tracker.closeWriter(id)
     this.tracker.claimWrite(id)
     let lease: SessionWriteLease | undefined
     try {
