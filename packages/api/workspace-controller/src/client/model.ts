@@ -13,6 +13,8 @@ import type {
   EnvironmentView,
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
+  WorkspaceDeleteSessionRequest,
+  WorkspaceDeleteSessionValue,
   WorkspaceArchiveAllSessionsRequest,
   WorkspaceArchiveAllSessionsValue,
   WorkspaceBaseline,
@@ -258,6 +260,28 @@ export class ClientWorkspaceModel implements WorkspaceFollowSink {
       // The Host drops an archived session's pin in the same durable write;
       // mirror that locally so no frame shows the row both archived and pinned.
       this.installPinned(this.pinnedSessionIds.filter(id => id !== sessionId))
+    }
+    return result
+  }
+
+  /**
+   * Permanently delete one Session on the Host and mirror removed archive/pin membership locally.
+   * @param sessionId - Session identity to permanently delete.
+   * @param options - pass `stopActivity: true` to stop running work before deletion.
+   * @returns generated Remote result.
+   */
+  async deleteSession(
+    sessionId: WorkspaceDeleteSessionRequest['sessionId'],
+    options: Pick<WorkspaceDeleteSessionRequest, 'stopActivity'> = {},
+  ): Promise<RemoteResult<WorkspaceDeleteSessionValue>> {
+    const requestSeq = ++this.archiveRequestSeq
+    const result = await this.remote.deleteSession({
+      sessionId,
+      ...(options.stopActivity === true ? { stopActivity: true } : {}),
+    })
+    if (result.ok && requestSeq === this.archiveRequestSeq) {
+      this.installArchived(result.value.archivedSessionIds)
+      this.installPinned(result.value.pinnedSessionIds)
     }
     return result
   }

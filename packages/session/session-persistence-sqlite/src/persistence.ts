@@ -248,21 +248,45 @@ export class SqliteSessionPersistence extends SessionPersistence {
   async flush(): Promise<void> { await this.sqlite.flush() }
 
   /**
-   * Report that this backend cannot delete a Session.
-   * @returns `delete: false`.
+   * Report that this backend supports permanent Session deletion.
+   * @returns `delete: true`.
    */
   capabilities(): SessionPersistenceCapabilities {
-    return { delete: false }
+    return { delete: true }
   }
 
   /**
-   * Refuse deletion: shared fork Segments make a single Session's rows undeletable here.
-   * @param id - the Session the caller asked to reserve.
-   * @returns never; always rejects.
-   * @throws {HarnessError} with `SESSION_DELETE_UNSUPPORTED`.
+   * Reserve and commit permanent deletion of one Session from routing markers, SQLite sessions table, and legacy JSONL.
+   * @param id - the Session the caller asked to delete.
+   * @returns deletion reservation that deletes the Session when committed.
    */
-  reserveDeletion(id: SessionId): Promise<SessionDeletionReservation> {
-    return Promise.reject(new HarnessError(`Session "${id}" cannot be deleted: SQLite Session persistence does not support deletion`, 'SESSION_DELETE_UNSUPPORTED'))
+  async reserveDeletion(id: SessionId): Promise<SessionDeletionReservation> {
+    await this.start()
+    const markerFile = this.markerPath(id)
+    const self = this
+    let settled = false
+    const reservation: SessionDeletionReservation = {
+      async delete(): Promise<void> {
+        if (settled) return
+        settled = true
+        self.publishedRoutes.delete(id)
+        await rm(markerFile, { force: true })
+        await self.sqlite.deleteSession(id)
+        if (self.jsonl.reserveDeletion !== undefined && await self.jsonl.hasStoredJsonl(id)) {
+          try {
+            const legacy = await self.jsonl.reserveDeletion(id)
+            await legacy.delete()
+          } catch { /* Legacy JSONL file may already be absent. */ }
+        }
+      },
+      async release(): Promise<void> {
+        settled = true
+      },
+      async [Symbol.asyncDispose](): Promise<void> {
+        await reservation.release()
+      },
+    }
+    return reservation
   }
 
   /**

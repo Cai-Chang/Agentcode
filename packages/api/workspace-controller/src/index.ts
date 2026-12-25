@@ -17,6 +17,8 @@ import type {
   EnvironmentValue,
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
+  WorkspaceDeleteSessionRequest,
+  WorkspaceDeleteSessionValue,
   WorkspaceArchiveAllSessionsRequest,
   WorkspaceArchiveAllSessionsValue,
   WorkspaceBaseline,
@@ -196,6 +198,16 @@ export class WorkspaceController extends TypertRemoteService {
   @Remote('archiveSession')
   archiveSession(request: WorkspaceArchiveSessionRequest): Promise<WorkspaceArchiveValue> {
     return this.commands.archiveSession(request)
+  }
+
+  /**
+   * Permanently delete one Session from persistence and Workspace grouping surfaces.
+   * @param request - Session identity and whether to stop running work first.
+   * @returns the complete resulting archived and pinned sets.
+   */
+  @Remote('deleteSession')
+  deleteSession(request: WorkspaceDeleteSessionRequest): Promise<WorkspaceDeleteSessionValue> {
+    return this.commands.deleteSession(request)
   }
 
   /**

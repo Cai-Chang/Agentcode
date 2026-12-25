@@ -12,7 +12,10 @@ import type {
 
 type Actions = Omit<PinSessionInjected & ArchiveSessionInjected, 'hooks'>
   & ForkSessionInjected & RenameSessionInjected & SessionIdInjected
-  & { readonly markSession: (sessionId: SessionId, unread: boolean) => void }
+  & {
+    readonly markSession: (sessionId: SessionId, unread: boolean) => void
+    readonly requestSessionDelete: (sessionId: SessionId, displayTitle: string | undefined) => void
+  }
 
 /**
  * Register built-in actions while retaining the legacy Slot for external components.
@@ -88,15 +91,15 @@ export function registerSessionMenus(ctx: Context, actions: Actions): void {
       run: () => { (restoring ? actions.unarchiveSession : actions.archiveSession)(target.sessionId) },
     }]
   })
-  register('delete', 700, ['workspace/archiveSession'], (target) => {
-    if (archived(target) || !allowed(target, 'workspace/archiveSession')) return []
+  register('delete', 700, ['workspace/deleteSession'], (target) => {
+    if (!allowed(target, 'workspace/deleteSession')) return []
     return [{
       id: 'delete',
       label: t('menu.deleteSession'),
       icon: { key: 'workspace.delete' },
       danger: true,
       afterContent: true,
-      run: () => { actions.archiveSession(target.sessionId) },
+      run: () => { actions.requestSessionDelete(target.sessionId, target.displayTitle) },
     }]
   })
 }

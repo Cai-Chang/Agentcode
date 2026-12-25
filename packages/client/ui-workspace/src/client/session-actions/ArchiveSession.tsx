@@ -11,6 +11,7 @@ import {
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type {
   ArchiveSessionInjected, SessionArchiveConfirmInjected, SessionArchiveConfirmProps, SessionArchiveConfirmRequest,
+  SessionDeleteConfirmInjected, SessionDeleteConfirmProps, SessionDeleteConfirmRequest,
   SessionRowActionProps,
 } from '../contract/slots.ts'
 import css from '../rows/Rows.module.css'
@@ -139,4 +140,75 @@ function activityLine(entry: SessionActivity, t: SessionArchiveConfirmProps['t']
     case 'schedule': return t(`archive.confirm.schedules.${plural}`, { n, names })
     default: return t(`archive.confirm.other.${plural}`, { kind: entry.kind, n })
   }
+}
+
+/**
+ * The `shell.overlay` entry for permanently deleting one Session with confirmation.
+ * @param props - pending deletion request, settlement, delete action, and locale seat.
+ * @returns the confirmation modal, or null.
+ */
+export function SessionDeleteConfirmDialog({
+  useDeleteRequest, settleSessionDelete, confirmDeleteSession, t,
+}: SessionDeleteConfirmProps) {
+  const request = useDeleteRequest(pending => pending)
+  if (request === null) return null
+  return (
+    <DeleteConfirmForm
+      key={request.sessionId}
+      request={request}
+      confirmDeleteSession={confirmDeleteSession}
+      onSettle={settleSessionDelete}
+      t={t}
+    />
+  )
+}
+
+function DeleteConfirmForm({ request, confirmDeleteSession, onSettle, t }: {
+  request: SessionDeleteConfirmRequest
+  confirmDeleteSession: SessionDeleteConfirmInjected['confirmDeleteSession']
+  onSettle: () => void
+  t: SessionDeleteConfirmProps['t']
+}) {
+  const [deleting, setDeleting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const close = useCallback((): void => {
+    if (deleting) return
+    onSettle()
+  }, [deleting, onSettle])
+  const confirm = useCallback((): void => {
+    setDeleting(true)
+    setError(null)
+    confirmDeleteSession(request.sessionId).then(() => {
+      setDeleting(false)
+      onSettle()
+    }).catch((reason: unknown) => {
+      setDeleting(false)
+      setError(reason instanceof Error ? reason.message : String(reason))
+    })
+  }, [confirmDeleteSession, onSettle, request.sessionId])
+  return (
+    <Modal
+      open
+      onClose={close}
+      closeLabel={t('close')}
+      title={t('deleteSession.confirm.title')}
+      description={t('deleteSession.confirm.desc', { title: request.displayTitle })}
+      footer={(
+        <>
+          <Button variant="outline" disabled={deleting} onClick={close}>{t('cancel')}</Button>
+          <Button
+            variant="outline"
+            className={browserCss.deleteAction}
+            disabled={deleting}
+            onClick={confirm}
+          >
+            {t('deleteSession.confirm.action')}
+          </Button>
+        </>
+      )}
+    >
+      {deleting && <div className={browserCss.deleteStatus} role="status">{t('deleteSession.confirm.pending')}</div>}
+      {error !== null && <div className={browserCss.renameError} role="alert">{error}</div>}
+    </Modal>
+  )
 }

@@ -193,6 +193,12 @@ declare module '@deepseek-ai/cordis' {
      * @mode parallel
      */
     'workspace/session-unarchiving'(request: SessionActivityRequest): Promise<void> | void
+    /**
+     * Dispatched after a Session is permanently deleted from persistence and workspace state.
+     * @param request - permanently deleted Session identity.
+     * @mode parallel
+     */
+    'workspace/session-deleted'(request: SessionActivityRequest): Promise<void> | void
   }
 }
 
@@ -497,6 +503,44 @@ export class WorkspaceRegistry extends Service {
       })
       if (options.stopActivity === true) await this.stopSessionActivity(sessionId)
       await this.admitArchiveFollowUp(sessionId)
+    })
+  }
+
+  /**
+   * Permanently delete one Session from persistence and remove it from archived and pinned sets.
+   * Refused with `WorkspaceActiveSessionError` while active unless `stopActivity: true` is passed.
+   * @param sessionId - Session identity to permanently delete.
+   * @param options - pass `stopActivity: true` to cancel active work before deleting.
+   */
+  deleteSession(sessionId: SessionId, options: ArchiveSessionOptions = {}): Promise<void> {
+    return this.enqueueOperation(async () => {
+      if (options.stopActivity !== true) {
+        const activity = await this.ctx.waterfall(
+          'workspace/session-activity', { sessionId }, () => Promise.resolve([]),
+        )
+        if (activity.length > 0) throw new WorkspaceActiveSessionError(sessionId, activity)
+      } else {
+        await this.stopSessionActivity(sessionId)
+      }
+      const state = this.requireState()
+      const nextArchived = state.archivedSessionIds.filter(id => id !== sessionId)
+      const nextPinned = state.pinnedSessionIds.filter(id => id !== sessionId)
+      if (nextArchived.length !== state.archivedSessionIds.length || nextPinned.length !== state.pinnedSessionIds.length) {
+        await this.setState({
+          ...state,
+          archivedSessionIds: nextArchived,
+          pinnedSessionIds: nextPinned,
+        })
+      }
+      if (this.ctx.sessionPersistence.capabilities().delete) {
+        const reservation = await this.ctx.sessionPersistence.reserveDeletion(sessionId)
+        try {
+          await reservation.delete()
+        } finally {
+          await reservation.release()
+        }
+      }
+      await this.ctx.parallel('workspace/session-deleted', { sessionId })
     })
   }
 

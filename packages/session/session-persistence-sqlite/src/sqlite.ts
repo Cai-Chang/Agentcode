@@ -1471,6 +1471,24 @@ export class SqliteStore {
     if (failures.length > 0) throw new AggregateError(failures, 'SQLite flush failed')
   }
 
+  /**
+   * Permanently remove one Session row from the SQLite sessions table without disturbing shared fork segments.
+   * @param id - Session identity to delete.
+   */
+  async deleteSession(id: SessionId): Promise<void> {
+    this.check()
+    this.pendingCreates.delete(id)
+    const writer = this.writers.get(id)
+    if (writer !== undefined) {
+      try { await writer.close() } catch { /* Best-effort close before removing row. */ }
+    }
+    if (!await this.exists()) return
+    const db = await this.database()
+    this.transaction(db, () => {
+      db.prepare('DELETE FROM sessions WHERE session_id = ?').run(id)
+    })
+  }
+
   /** Drain admitted handles before closing the database connection. */
   close(): Promise<void> {
     return this.closing ??= (async () => {

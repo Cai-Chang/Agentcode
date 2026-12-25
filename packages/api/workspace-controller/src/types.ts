@@ -191,6 +191,19 @@ export interface WorkspaceArchiveValue {
   readonly archivedSessionIds: readonly SessionId[]
 }
 
+/** Session requested for permanent deletion from persistence and Workspace surfaces. */
+export interface WorkspaceDeleteSessionRequest {
+  readonly sessionId: SessionId
+  /** Stop the Session's running work before deleting instead of refusing as active. */
+  readonly stopActivity?: boolean
+}
+
+/** Complete archived and pinned sets after permanently deleting one Session. */
+export interface WorkspaceDeleteSessionValue {
+  readonly archivedSessionIds: readonly SessionId[]
+  readonly pinnedSessionIds: readonly SessionId[]
+}
+
 /** Workspace whose unarchived Sessions are requested for archival. */
 export interface WorkspaceArchiveAllSessionsRequest {
   readonly workspaceId: WorkspaceId
