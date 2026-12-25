@@ -9,6 +9,75 @@
   box-sizing: border-box;
 }
 
+.runningSection {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 8px;
+  padding: 6px 4px 8px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+
+.runningHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.runningPulse {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--dsw-alias-state-business-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-business-primary) 20%, transparent);
+  animation: running-dot-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes running-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.runningTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.runningCount {
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);
+  color: var(--dsw-alias-state-business-primary);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.runningList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 /* The expanded section is at most one shell viewport tall: once the shell has
    scrolled the navigation away, the toolbar sits at the top and the list below
    it scrolls on its own. A section that fits leaves the shell nothing to scroll.

@@ -669,9 +669,52 @@ function SessionTree({
     )
   }
 
+  const runningSessions = useMemo(() => {
+    const seen = new Set<SessionId>()
+    const active: SessionNode[] = []
+    for (const group of groups) {
+      for (const session of group.sessions) {
+        if (session.blank || seen.has(session.id)) continue
+        if (session.running || session.runningSubagentCount > 0) {
+          seen.add(session.id)
+          active.push(session)
+        }
+      }
+    }
+    return active
+  }, [groups])
+
   const groupRows = rootGroups.map(group => renderGroup(group, 0))
   return (
     <HoverCardGroup className={clsx(css.treeBody, css.wide)}>
+      {runningSessions.length > 0 && (
+        <div className={css.runningSection} aria-label={t('running.title')}>
+          <div className={css.runningHeader}>
+            <span className={css.runningPulse} aria-hidden="true" />
+            <span className={css.runningTitle}>{t('running.title')}</span>
+            <span className={css.runningCount}>{runningSessions.length}</span>
+          </div>
+          <div className={css.runningList}>
+            {runningSessions.map(node => (
+              <SessionNodeItem
+                key={`running:${node.id}`}
+                node={node}
+                currentId={current}
+                now={now}
+                onOpen={open}
+                onRenameRequest={onSessionRenameRequest}
+                renderSlot={renderSlot}
+                renderFactorySlot={renderFactorySlot}
+                useContextMenu={useContextMenu}
+                useContextMenuOpener={useContextMenuOpener}
+                home={home}
+                useSessionAccess={useSessionAccess}
+                t={t}
+              />
+            ))}
+          </div>
+        </div>
+      )}
       {workspaceDropAtListStart && <span className={css.listTopDropIndicator} aria-hidden="true" />}
       <AnimatedRows
         className={clsx(css.list, workspaceDropAtListStart && css.listTopDropActive)}
@@ -737,9 +780,41 @@ function FlatList({
     const nextOrder = sessionDragOrder(sessionIds, rows, activeDrag, over)
     if (nextOrder !== undefined) setSessionOrder(FLAT_SESSION_ORDER_KEY, nextOrder)
   }
+  const runningRows = useMemo(
+    () => rows.filter(node => !node.blank && (node.running || node.runningSubagentCount > 0)),
+    [rows],
+  )
   const now = Date.now()
   return (
     <HoverCardGroup className={clsx(css.treeBody, css.wide)}>
+      {runningRows.length > 0 && (
+        <div className={css.runningSection} aria-label={t('running.title')}>
+          <div className={css.runningHeader}>
+            <span className={css.runningPulse} aria-hidden="true" />
+            <span className={css.runningTitle}>{t('running.title')}</span>
+            <span className={css.runningCount}>{runningRows.length}</span>
+          </div>
+          <div className={css.runningList}>
+            {runningRows.map(node => (
+              <SessionNodeItem
+                key={`running:${node.id}`}
+                node={node}
+                currentId={currentId}
+                now={now}
+                onOpen={open}
+                onRenameRequest={onSessionRenameRequest}
+                renderSlot={renderSlot}
+                renderFactorySlot={renderFactorySlot}
+                useContextMenu={useContextMenu}
+                useContextMenuOpener={useContextMenuOpener}
+                home={home}
+                useSessionAccess={useSessionAccess}
+                t={t}
+              />
+            ))}
+          </div>
+        </div>
+      )}
       <AnimatedRows
         className={clsx(css.list, css.flatList)}
         role="tree"
