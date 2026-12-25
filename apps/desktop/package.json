@@ -2,7 +2,7 @@
   "name": "@deepseek-ai/dsh-desktop",
   "productName": "Beiliande",
   "description": "Beiliande-Agent desktop application powered by DeepSeek Harness",
-  "version": "1.0.0",
+  "version": "0.4.0-alpha.1",
   "private": true,
   "license": "MIT",
   "author": {
