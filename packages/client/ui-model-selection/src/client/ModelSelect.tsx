@@ -49,23 +49,19 @@ interface EffortChoice {
   label: string
 }
 
-const EFFORT_SLOTS = [
-  { key: 'off', zh: '关闭', en: 'Off', matchIds: ['off', 'none'] },
-  { key: 'low', zh: '低', en: 'Low', matchIds: ['low', 'minimal'] },
-  { key: 'medium', zh: '中', en: 'Medium', matchIds: ['medium', 'mid', 'normal', 'default'] },
-  { key: 'high', zh: '高', en: 'High', matchIds: ['high'] },
-  { key: 'xhigh', zh: '极高', en: 'Max', matchIds: ['xhigh', 'max', 'very_high', 'ultra'] },
-] as const
-
 const ZH_EFFORT_SHORT: Record<string, string> = {
   off: '关闭',
   none: '关闭',
   minimal: '低',
   low: '低',
   medium: '中',
+  mid: '中',
+  normal: '中',
   high: '高',
   xhigh: '极高',
   max: '极高',
+  very_high: '极高',
+  ultra: '极高',
 }
 
 function isZhLocale(): boolean {
@@ -80,33 +76,6 @@ function formatEffortDisplay(effortId: string | undefined, fallbackLabel: string
     if (mapped !== undefined) return mapped
   }
   return fallbackLabel
-}
-
-function effortIdToSlotIndex(effortId: string | undefined): number {
-  if (effortId === undefined) return 2
-  const lower = effortId.toLowerCase()
-  const idx = EFFORT_SLOTS.findIndex(slot => (slot.matchIds as readonly string[]).includes(lower))
-  return idx >= 0 ? idx : 2
-}
-
-function resolveEffortForSlot(slotIndex: number, choices: readonly EffortChoice[]): EffortChoice | undefined {
-  if (choices.length === 0) return undefined
-  const targetSlot = EFFORT_SLOTS[slotIndex]
-  if (targetSlot !== undefined) {
-    const exact = choices.find(c => c.effort !== undefined && (targetSlot.matchIds as readonly string[]).includes(c.effort.toLowerCase()))
-    if (exact !== undefined) return exact
-  }
-  // Pick the supported choice whose semantic slot is closest to the user's chosen slot.
-  let best = choices[0]
-  let bestDist = Infinity
-  for (const choice of choices) {
-    const dist = Math.abs(effortIdToSlotIndex(choice.effort) - slotIndex)
-    if (dist < bestDist) {
-      bestDist = dist
-      best = choice
-    }
-  }
-  return best
 }
 
 /**
@@ -138,8 +107,8 @@ export function ModelSelect(
   // action was a load.
   const lastActionRef = useRef<'load' | 'select'>('load')
   const [toast, setToast] = useState<{ seq: number; text: string } | null>(null)
-  const [sliderDrag, setSliderDrag] = useState<{ percent: number; slotIndex: number } | null>(null)
-  const [selectedSlotOverride, setSelectedSlotOverride] = useState<number | null>(null)
+  const [sliderDrag, setSliderDrag] = useState<{ percent: number; index: number } | null>(null)
+  const [pendingEffortIndex, setPendingEffortIndex] = useState<number | null>(null)
   const sliderTrackRef = useRef<HTMLDivElement | null>(null)
   const draggingEffortRef = useRef(false)
   const toastSeq = useRef(0)
@@ -207,6 +176,10 @@ export function ModelSelect(
   }, [reasoning, hidesOff, t])
   const { pending } = state
   const busy = pending !== null
+
+  useEffect(() => {
+    setPendingEffortIndex(null)
+  }, [effectiveEffort, state.current?.provider, state.current?.model])
 
   const reload = (): void => {
     lastActionRef.current = 'load'
@@ -449,6 +422,7 @@ export function ModelSelect(
       if (closeOnSuccess && rootRef.current !== null) closeAfterSelection()
       return
     }
+    setPendingEffortIndex(null)
     const { error } = result
     toastSeq.current += 1
     setToast({
@@ -470,7 +444,7 @@ export function ModelSelect(
   }
 
   const choose = (selection: ModelSelection): void => {
-    setSelectedSlotOverride(null)
+    setPendingEffortIndex(null)
     if (state.current?.provider === selection.provider && state.current.model === selection.model) {
       closeAfterSelection()
       return
@@ -492,31 +466,39 @@ export function ModelSelect(
     submit(selection, closeOnSuccess)
   }
 
-  const zhMode = isZhLocale()
-  const baseSlotIndex = effortIdToSlotIndex(effectiveEffort)
-  const displaySlotIndex = sliderDrag?.slotIndex ?? selectedSlotOverride ?? baseSlotIndex
+  const hasEffortSlider = effortChoices.length > 1
+  const maxEffortIndex = Math.max(1, effortChoices.length - 1)
+  const rawEffortIndex = effortChoices.findIndex(choice => choice.effort === effectiveEffort)
+  const currentEffortIndex = rawEffortIndex >= 0 ? rawEffortIndex : 0
+  const displayEffortIndex = Math.min(
+    maxEffortIndex,
+    Math.max(0, sliderDrag?.index ?? pendingEffortIndex ?? currentEffortIndex),
+  )
   const effortSliderPercent = sliderDrag !== null
     ? sliderDrag.percent
-    : (displaySlotIndex / (EFFORT_SLOTS.length - 1)) * 100
-  const displayEffortText = EFFORT_SLOTS[displaySlotIndex]?.[zhMode ? 'zh' : 'en'] ?? effortLabel ?? ''
+    : (displayEffortIndex / maxEffortIndex) * 100
+  const displayEffortChoice = effortChoices[displayEffortIndex]
+  const displayEffortText = displayEffortChoice !== undefined
+    ? formatEffortDisplay(displayEffortChoice.effort, displayEffortChoice.label)
+    : (effortLabel ?? '')
   const defaultEffort = reasoning?.defaultEffort
 
-  const commitSlotIndex = (slotIndex: number): void => {
-    setSelectedSlotOverride(slotIndex)
-    const resolved = resolveEffortForSlot(slotIndex, effortChoices)
-    if (resolved !== undefined) {
-      chooseEffort(resolved.effort, false)
-    }
+  const commitEffortIndex = (index: number): void => {
+    const clamped = Math.min(effortChoices.length - 1, Math.max(0, index))
+    const target = effortChoices[clamped]
+    if (target === undefined) return
+    setPendingEffortIndex(clamped)
+    chooseEffort(target.effort, false)
   }
 
-  const pointerToSlider = (clientX: number): { percent: number; slotIndex: number } => {
+  const pointerToSlider = (clientX: number): { percent: number; index: number } => {
     const rect = sliderTrackRef.current?.getBoundingClientRect()
-    if (rect === undefined || rect.width <= 0) return { percent: effortSliderPercent, slotIndex: displaySlotIndex }
+    if (rect === undefined || rect.width <= 0) return { percent: effortSliderPercent, index: displayEffortIndex }
     const pad = 13
     const usable = Math.max(1, rect.width - pad * 2)
     const ratio = Math.min(1, Math.max(0, (clientX - rect.left - pad) / usable))
-    const slotIndex = Math.round(ratio * (EFFORT_SLOTS.length - 1))
-    return { percent: ratio * 100, slotIndex }
+    const index = Math.round(ratio * maxEffortIndex)
+    return { percent: ratio * 100, index }
   }
 
   const onSliderPointerDown = (event: ReactPointerEvent<HTMLDivElement>): void => {
@@ -540,7 +522,7 @@ export function ModelSelect(
     }
     const finalState = pointerToSlider(event.clientX)
     setSliderDrag(null)
-    commitSlotIndex(finalState.slotIndex)
+    commitEffortIndex(finalState.index)
     window.setTimeout(() => { draggingEffortRef.current = false }, 0)
   }
 
@@ -635,7 +617,7 @@ export function ModelSelect(
           {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'trigger', true)}
         </span>
         {showTeam && <span className={css.teamIcon}>{renderSlot('conversation.input.model.teamIcon', { size: 14 })}</span>}
-        {effortLabel !== undefined && <span className={css.triggerCaption}>{effortChoices.length > 0 ? displayEffortText : effortLabel}</span>}
+        {effortLabel !== undefined && <span className={css.triggerCaption}>{hasEffortSlider ? displayEffortText : effortLabel}</span>}
         {busy ? <StateDot state="ongoing" /> : null}
       </button>
 
@@ -657,15 +639,15 @@ export function ModelSelect(
         >
           {pane.kind === 'root' && (
             <div className={css.effortCard}>
-              {effortChoices.length > 0 ? (
+              {hasEffortSlider ? (
                 <>
                   <div className={css.effortHeader}>
                     <button
                       type="button"
-                      className={clsx(css.effortHeaderBtn, displaySlotIndex === 0 && css.effortHeaderBtnActive)}
-                      aria-label={EFFORT_SLOTS[0][zhMode ? 'zh' : 'en']}
-                      title={EFFORT_SLOTS[0][zhMode ? 'zh' : 'en']}
-                      onClick={() => { commitSlotIndex(0) }}
+                      className={clsx(css.effortHeaderBtn, displayEffortIndex === 0 && css.effortHeaderBtnActive)}
+                      aria-label={formatEffortDisplay(effortChoices[0]?.effort, effortChoices[0]?.label ?? '')}
+                      title={formatEffortDisplay(effortChoices[0]?.effort, effortChoices[0]?.label ?? '')}
+                      onClick={() => { commitEffortIndex(0) }}
                     >
                       <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M11.2 2.5L5.8 10.6h4.1l-1.1 6.9 5.4-8.1h-4.1l1.1-6.9z" />
@@ -678,7 +660,7 @@ export function ModelSelect(
                       aria-label={t('effort.providerDefault')}
                       title={t('effort.providerDefault')}
                       onClick={() => {
-                        setSelectedSlotOverride(null)
+                        setPendingEffortIndex(null)
                         chooseEffort(defaultEffort, false)
                       }}
                     >
@@ -707,8 +689,8 @@ export function ModelSelect(
                       tabIndex={0}
                       aria-label={t('menu.effort')}
                       aria-valuemin={0}
-                      aria-valuemax={EFFORT_SLOTS.length - 1}
-                      aria-valuenow={displaySlotIndex}
+                      aria-valuemax={maxEffortIndex}
+                      aria-valuenow={displayEffortIndex}
                       aria-valuetext={displayEffortText}
                       data-dragging={sliderDrag !== null ? '' : undefined}
                       className={css.sliderTrack}
@@ -719,10 +701,10 @@ export function ModelSelect(
                       onKeyDown={(event) => {
                         if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
                           event.preventDefault()
-                          commitSlotIndex(Math.max(0, displaySlotIndex - 1))
+                          commitEffortIndex(Math.max(0, displayEffortIndex - 1))
                         } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
                           event.preventDefault()
-                          commitSlotIndex(Math.min(EFFORT_SLOTS.length - 1, displaySlotIndex + 1))
+                          commitEffortIndex(Math.min(maxEffortIndex, displayEffortIndex + 1))
                         }
                       }}
                     >
@@ -731,13 +713,13 @@ export function ModelSelect(
                         style={{ width: `calc(${effortSliderPercent}% + ${(1 - effortSliderPercent / 100) * 28}px)` }}
                       />
                       <div className={css.sliderDots} aria-hidden="true">
-                        {EFFORT_SLOTS.map((slot, index) => (
+                        {effortChoices.map((choice, index) => (
                           <span
-                            key={slot.key}
+                            key={choice.key}
                             className={clsx(
                               css.sliderDot,
-                              index < displaySlotIndex && css.sliderDotPassed,
-                              index === displaySlotIndex && css.sliderDotCurrent,
+                              index < displayEffortIndex && css.sliderDotPassed,
+                              index === displayEffortIndex && css.sliderDotCurrent,
                             )}
                           />
                         ))}
@@ -749,14 +731,14 @@ export function ModelSelect(
                       />
                     </div>
                     <div className={css.sliderLabels}>
-                      {EFFORT_SLOTS.map((slot, index) => (
+                      {effortChoices.map((choice, index) => (
                         <button
-                          key={slot.key}
+                          key={choice.key}
                           type="button"
-                          className={clsx(css.sliderLabelBtn, index === displaySlotIndex && css.sliderLabelBtnActive)}
-                          onClick={() => { commitSlotIndex(index) }}
+                          className={clsx(css.sliderLabelBtn, index === displayEffortIndex && css.sliderLabelBtnActive)}
+                          onClick={() => { commitEffortIndex(index) }}
                         >
-                          {slot[zhMode ? 'zh' : 'en']}
+                          {formatEffortDisplay(choice.effort, choice.label)}
                         </button>
                       ))}
                     </div>
