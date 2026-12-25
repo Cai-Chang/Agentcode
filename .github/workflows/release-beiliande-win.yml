@@ -79,11 +79,16 @@ jobs:
           $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { '${{ inputs.tag }}' }
           if (-not $tag) { $tag = 'v1.0' }
 
-          $exes = Get-ChildItem -Path "apps/desktop/.desktop-build/targets/win-x64/artifacts" -Recurse -Filter "*.exe" |
+          $artifactDir = "apps/desktop/.desktop-build/targets/win-x64/unsigned-artifacts"
+          $exes = Get-ChildItem -Path $artifactDir -File -Filter "*.exe" -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -notlike "*uninstaller*" } |
             Sort-Object Length -Descending
           if (-not $exes -or $exes.Count -eq 0) {
-            throw "No Windows .exe installer artifact was found under apps/desktop/.desktop-build/targets/win-x64/artifacts"
+            $exes = Get-ChildItem -Path "apps/desktop/.desktop-build/targets/win-x64" -Recurse -File -Filter "*Setup*.exe" -ErrorAction SilentlyContinue |
+              Sort-Object Length -Descending
+          }
+          if (-not $exes -or $exes.Count -eq 0) {
+            throw "No Windows .exe installer artifact was found under $artifactDir"
           }
 
           $installer = $exes[0]
