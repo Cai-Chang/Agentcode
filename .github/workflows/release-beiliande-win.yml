@@ -38,6 +38,11 @@ jobs:
           node-version: '24.22.3'
           cache: 'pnpm'
 
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -54,11 +59,18 @@ jobs:
           DSH_DESKTOP_WINDOWS_COMPRESSION_LEVEL=3
           "@ | Set-Content -Path "apps/desktop/.env.windows" -Encoding UTF8
 
-      - name: Build workspace artifacts
-        run: pnpm run build:artifacts
-
       - name: Package Windows x64 .exe installer (unsigned)
         run: pnpm run package:desktop:win:x64:unsigned
+
+      - name: Dump packaging failure details
+        if: failure()
+        run: |
+          $latest = Get-ChildItem "apps/desktop/.desktop-build/packaging-runs" -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if ($latest) {
+            Write-Host "=== Packaging run: $($latest.FullName) ==="
+            $events = Join-Path $latest.FullName "events.jsonl"
+            if (Test-Path $events) { Get-Content $events -Tail 40 }
+          }
 
       - name: Collect .exe installer and publish GitHub Release
         env:
