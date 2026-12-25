@@ -18,6 +18,7 @@ import type {
 } from './contract/slots.ts'
 import { FIXED_PANEL_ID } from './panel-pins.ts'
 import { createScrollHandoff } from './scroll-handoff.ts'
+import { EnterpriseAccountFooter } from './EnterpriseAccountFooter.tsx'
 import css from './SidebarRoot.module.css'
 
 /** Wide-content unmount delay; matches the 150ms wide-content fade-out. */
@@ -433,6 +434,12 @@ export function SidebarRoot({
       {/* Footer actions stack above Settings in both sidebar widths. */}
       <div className={css.footArea}>
         <div className={css.footerActions}>
+          <EnterpriseAccountFooter
+            wide={wide}
+            selectPanel={selectPanel}
+            openSettings={() => { window.dispatchEvent(new CustomEvent('beiliande:open-settings')) }}
+            t={t}
+          />
           {renderSlot('sidebar.footer.action', { wide })}
         </div>
         <div className={css.settingsArea}>

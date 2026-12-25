@@ -15,6 +15,9 @@ import { createPanelPins } from './panel-pins.ts'
 import { HeaderLeadingControls } from './HeaderLeadingControls.tsx'
 import { SidebarRoot } from './SidebarRoot.tsx'
 import { PanelIcon, PanelTrailing } from './PanelIcon.tsx'
+import { KnowledgeBasePanel } from './KnowledgeBasePanel.tsx'
+import { KnowledgeBasePanelIcon } from './KnowledgeBasePanelIcon.tsx'
+import { EnterpriseLoginOverlay } from './EnterpriseLoginOverlay.tsx'
 import { en, ja, es, fr, de, ru, pt, zh, type SidebarKey } from './locales.ts'
 
 export type {
@@ -24,6 +27,7 @@ export type {
   SidebarSettingsOwnerProps, SectionScroller, SidebarSectionHookContext, SidebarSectionInjected, UseSectionScroller,
 } from './contract/slots.ts'
 export type { SidebarKey } from './locales.ts'
+export { EnterpriseAccountFooter, type EnterpriseAccountFooterProps } from './EnterpriseAccountFooter.tsx'
 
 /** The section occupant receives the scroller hook from each render's hookContext. */
 const SIDEBAR_SECTION_INJECT: SidebarSectionInjected = {
@@ -119,5 +123,28 @@ export function apply(ctx: ClientContext): void {
     locale: NS,
     inject: injectProps,
   }, HeaderLeadingControls))
+
+  // Register the native Enterprise Knowledge Base panel in the left sidebar and main pane.
+  const t = ctx.locale.bind(NS)
+  const KB_PANEL_ID = 'knowledge-base' as MainPanelId
+  ctx.slots.inject('main', () => ctx.slots.register({
+    name: 'main',
+    key: KB_PANEL_ID,
+    locale: NS,
+  }, KnowledgeBasePanel))
+  ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+    name: 'sidebar.panellist',
+    id: KB_PANEL_ID,
+    order: 2,
+    label: () => t('kb.panel'),
+    locale: NS,
+  }, KnowledgeBasePanelIcon))
+  // Mount the full-screen enterprise login gate in root `shell.overlay` so
+  // collapsing the sidebar or resizing the window can never bypass authentication.
+  ctx.slots.inject('shell.overlay', () => ctx.slots.register({
+    name: 'shell.overlay',
+    id: 'enterprise-login-gate',
+    locale: NS,
+  }, EnterpriseLoginOverlay))
   syncPanels()
 }

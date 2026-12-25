@@ -271,6 +271,12 @@ export function apply(ctx: ClientContext): void {
         },
       })
 
+      const openFromEnterpriseMenu = (): void => { shellInstance.actions.open() }
+      window.addEventListener('beiliande:open-settings', openFromEnterpriseMenu)
+
+      const disposeLauncher = ctx.slots.inject('settings.launcher', () =>
+        ctx.slots.register({ name: 'settings.launcher', locale: NS }, () => null))
+
       const disposeSlot = ctx.slots.register({
         name: 'sidebar.settings',
         locale: NS,
@@ -287,7 +293,12 @@ export function apply(ctx: ClientContext): void {
         },
         inject: shellInjected,
       }, SettingsRoot)
-      return () => { disposeCommand(); disposeSlot() }
+      return () => {
+        window.removeEventListener('beiliande:open-settings', openFromEnterpriseMenu)
+        disposeLauncher()
+        disposeCommand()
+        disposeSlot()
+      }
     }))
 
   ctx.slots.inject('settings.trigger', () =>
