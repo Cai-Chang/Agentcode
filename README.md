@@ -1,73 +1,85 @@
-# Beiliande
+# Agentcode
 
 English | [中文](README.zh.md)
 
-Beiliande is a local fork of [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/tree/e018ed8b99eca2bef24dcd5299146e4e9ab002c4) by DeepSeek AI. It retains the upstream MIT license and `dsh` CLI.
+**Agentcode** is a local-first, plugin-based **Enterprise AI Agent Desktop Workspace** with built-in multi-user authentication, department-scoped bilingual RAG knowledge bases, and full local execution capabilities (code & file editing, terminal sandbox, Office document workflows, MCP connectors, subagent collaboration, and scheduled automation).
 
-It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
+## Key Features
 
-Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+- **Enterprise Multi-User Authentication & Access Gate**
+  - Full-screen startup enterprise login portal (mounted at the root overlay layer) with a discreet server endpoint selector for any internal deployment.
+  - Unified bottom-left enterprise account & settings menu with self-service password change, account switching, and automatic real-time session sync to chat RAG tools.
+- **Department-Scoped Bilingual RAG Knowledge Base**
+  - Native **Knowledge Base & Enterprise Admin Console** inside the desktop sidebar.
+  - **Organization & Permission Matrix**: Department CRUD, employee management with search/filter/pagination and password reset, department-inherited permissions, and searchable per-user allow/deny rules designed for hundreds to thousands of users.
+  - **Approval & Governance**: Cross-department time-limited access requests, admin approval/revocation, document upload conflict detection, per-document version upgrades, SHA-256 deduplicated version snapshots, one-click rollback, and full audit logs.
+  - **Zero-Dependency Enterprise Hub (`services/enterprise-hub`)**: Single-process Node.js + SQLite hub with multi-format document parsing (`.docx`, `.pptx`, `.xlsx`, `.pdf`, `.md`, `.txt`, `.csv`) and optional **BAAI/bge-m3** (1024-dim) bilingual ZH/EN hybrid vector + lexical search.
+- **Full Desktop Agent Harness**
+  - Multiple agent presets (Standard, Chat, PTC, Minimal, Cordis) with an adaptive reasoning-effort slider that dynamically matches each model's supported effort levels.
+  - Running-tasks grouping, session archiving & permanent deletion, right-side live telemetry (`tok/s`, cache hit rate, context usage), MCP server support, and private/local LLM support (OpenAI / Anthropic / Gemini compatible endpoints).
 
-## Developer preview
+## Architecture
 
-DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
+```mermaid
+flowchart TB
+  subgraph Client["Desktop Client (Windows x64)"]
+    UI["Electron + React UI<br/>Startup Login Gate · Knowledge Base · Admin Console · Chat"]
+    Host["Local Agent Runtime<br/>Files · Sandbox Shell · Office · MCP · Subagents"]
+    MCP["Local MCP Bridge<br/>Auto-synced session token -> RAG Search"]
+    UI <--> Host
+    UI -- "Session sync" --> MCP
+    Host <--> MCP
+  end
 
-Review the [safety notice](SAFETY.md) before running the project.
+  subgraph Hub["Internal Server (services/enterprise-hub)"]
+    API["Enterprise Hub (:8787)<br/>Auth · RBAC · Approvals · Snapshots · Rollback"]
+    Embed["Bilingual Embedding (:8001)<br/>BAAI/bge-m3 (1024-dim ZH/EN)"]
+    DB[("SQLite / pgvector<br/>Departments · Users · KBs · Chunks · Audit Logs")]
+    API <--> DB
+    API <--> Embed
+  end
 
-## Run
-
-### Run the upstream release from `npm`
-
-Install `Node.js`, then run:
-
-```sh
-npx @deepseek-ai/dsh web
+  UI -- "Bearer JWT" --> API
+  MCP -- "Authorized RAG" --> API
 ```
 
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
+## Quick Start
 
-### Run from source
+### 1. Install Desktop App (Windows x64)
 
-To run from a repository checkout:
+1. Download the latest `Agentcode-v*-win-x64-Setup.exe` from [Releases](https://github.com/Cai-Chang/Agentcode/releases).
+2. Run the installer (if Windows SmartScreen prompts for an unsigned build, click **More info → Run anyway**).
+3. Sign in with your enterprise account (click the top-right gear icon on the login screen if you need to point to a custom internal Hub URL).
+4. Configure your local or cloud model API key under **Settings → Models**.
+
+### 2. Deploy Enterprise Hub & Bilingual Embedding Server
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
+# 1. Start the bilingual Embedding server (port 8001, BAAI/bge-m3)
+python3 services/enterprise-hub/embedding-server.py
+
+# 2. Start Enterprise Hub (port 8787, requires Node.js >= 22.5)
+HUB_PORT=8787 \
+HUB_JWT_SECRET="replace-with-strong-random-secret" \
+EMBEDDING_BASE_URL="http://127.0.0.1:8001/v1" \
+EMBEDDING_MODEL="BAAI/bge-m3" \
+node services/enterprise-hub/server.mjs
+```
+
+Run the built-in security & workflow integration tests:
+
+```sh
+node services/enterprise-hub/test.mjs
+```
+
+### 3. Build & Run from Source
+
+```sh
+git clone https://github.com/Cai-Chang/Agentcode.git
+cd Agentcode
 pnpm install
 pnpm run build
-pnpm dsh web
-```
-
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
-
-## Community and support
-
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Development
-
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
-
-`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
-
-For agents, follow [AGENTS.md](AGENTS.md).
-
-## Citation
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
+pnpm run dev:desktop
 ```
 
 ## License

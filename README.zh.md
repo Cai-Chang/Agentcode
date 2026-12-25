@@ -1,96 +1,89 @@
-# Beiliande
+# Agentcode
 
 [English](README.md) | 中文
 
-Beiliande 基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/tree/e018ed8b99eca2bef24dcd5299146e4e9ab002c4) 二次开发，保留原项目的 MIT 许可证及 `dsh` 命令。双击桌面上的 Beiliande 即可启动。
+**Agentcode** 是一款本地优先、全插件化架构的 **企业级 AI 智能体桌面工作台**，内置多用户统一认证、部门级中英双语 RAG 知识库与完整本地执行能力（代码与文件读写、终端沙箱、Office 文档制作、MCP 连接器、子智能体协作与定时自动化任务）。
 
-它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
+## 核心特性
 
-文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+- **企业账号统一认证与启动门禁**
+  - 打开客户端即进入无框全屏企业登录门户（挂接根级覆盖层，无法通过缩放或折叠侧边栏绕过），右上角提供低调的服务器地址配置图标，便于对接任意公司内网服务。
+  - 左下角合并为唯一企业账号与设置入口，支持员工自助修改密码、切换账号与退出登录；登录态实时自动同步给对话内的 RAG 检索工具，全局只需登录一次。
+- **原生部门级中英双语 RAG 知识库与管理台**
+  - 左侧栏内置原生 **「知识库」** 面板，普通员工可检索已授权知识库并发起跨部门限时访问申请，管理员自动解锁完整可视化管理后台。
+  - **组织与权限矩阵（适配千人规模）**：支持部门增删改与启停、员工新建/角色与多部门分配/搜索分页/重置密码/删除；知识库权限按部门勾选授权并自动统计继承人数，跨部门额外允许与显式禁止均支持账号实时检索添加。
+  - **全生命周期治理**：支持 `.docx` / `.pptx` / `.xlsx` / `.pdf` / `.md` / `.txt` / `.csv` 多格式上传解析、上传自动冲突检测、单文档版本升级、SHA-256 防重复版本快照、历史快照搜索与一键回滚，以及全量审计日志。
+  - **零依赖企业中心服务（`services/enterprise-hub`）**：单进程 Node.js + SQLite 即可启动，搭配 `BAAI/bge-m3`（1024 维）开启「词法 + 向量」双路混合检索，支持中英文及跨语种精准召回。
+- **完整桌面智能体工作台**
+  - 支持标准模式、聊天模式、PTC 模式、极简模式与创造模式，内置自适应思考强度滑块（按模型实际档位动态适配 2～5 档）。
+  - 工作区顶部内置「正在运行」实时分组，支持会话归档与永久删除、右侧无边框实时性能指标（`tok/s` / 缓存命中 / 上下文占比），以及内网私有模型或任意 OpenAI / Anthropic / Gemini 兼容 API 接入。
 
-## 开发者预览
+## 系统架构
 
-DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
+```mermaid
+flowchart TB
+  subgraph Client["员工电脑：Agentcode 桌面端（Windows x64）"]
+    UI["Electron + React 前端<br/>全屏登录门禁 · 知识库与管理台 · 对话工作台"]
+    Host["本地智能体引擎<br/>文件读写 · 终端沙箱 · Office · MCP · 子智能体"]
+    MCP["本地 MCP 桥接<br/>自动同步登录态 -> 权限隔离 RAG 检索"]
+    UI <--> Host
+    UI -- "登录态同步" --> MCP
+    Host <--> MCP
+  end
 
-运行本项目前，请阅读[安全说明](SAFETY.zh.md)。
+  subgraph Hub["公司内网服务器（services/enterprise-hub）"]
+    API["Enterprise Hub (:8787)<br/>鉴权 · 部门权限 · 审批 · 快照与一键回滚"]
+    Embed["双语向量服务 (:8001)<br/>BAAI/bge-m3（1024 维中英双语）"]
+    DB[("SQLite / pgvector<br/>部门 · 员工 · 知识库 · 切片与向量 · 审计日志")]
+    API <--> DB
+    API <--> Embed
+  end
 
-<a id="run"></a>
-
-## 运行
-
-### 通过 `npm` 运行上游原版
-
-安装 `Node.js`，然后运行：
-
-```sh
-npx @deepseek-ai/dsh web
+  UI -- "Bearer JWT" --> API
+  MCP -- "受控 RAG 检索" --> API
 ```
 
-该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
+## 快速开始
 
-<a id="run-from-source"></a>
+### 1. 下载安装 Windows 桌面端
 
-### 从源码运行
+1. 前往 [Releases](https://github.com/Cai-Chang/Agentcode/releases) 下载最新 `Agentcode-v*-win-x64-Setup.exe`。
+2. 双击安装（无商业签名版本若遇 Windows SmartScreen 提示，点击 **「更多信息」→「仍要运行」** 即可；覆盖升级不会丢失原有历史会话与本地配置）。
+3. 使用公司分配的企业账号登录（如需连接自定义内网服务地址，点登录页右上角 `⚙` 图标修改保存）。
+4. 在左下角 **「设置 → 模型」** 中配置内网大模型地址或云端 API Key 即可开始使用。
 
-如需从仓库源码运行：
+### 2. 部署内网 Enterprise Hub 与双语向量服务
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
+# 1. 启动中英双语 Embedding 服务（端口 8001，BAAI/bge-m3）
+python3 services/enterprise-hub/embedding-server.py
+
+# 2. 启动 Enterprise Hub 中心服务（端口 8787，需 Node.js >= 22.5）
+HUB_PORT=8787 \
+HUB_JWT_SECRET="请替换为强随机密钥" \
+EMBEDDING_BASE_URL="http://127.0.0.1:8001/v1" \
+EMBEDDING_MODEL="BAAI/bge-m3" \
+node services/enterprise-hub/server.mjs
+```
+
+运行内置安全与审批工作流集成测试：
+
+```sh
+node services/enterprise-hub/test.mjs
+```
+
+### 3. 从源码构建运行
+
+```sh
+git clone https://github.com/Cai-Chang/Agentcode.git
+cd Agentcode
 pnpm install
 pnpm run build
-pnpm dsh web
+pnpm run dev:desktop
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
-
-## 社区与支持
-
-- 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。
-- 为你的插件仓库添加 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于被发现。
-- 欢迎加入 DeepSeek Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">入群问卷</th>
-      <th align="center">微信公众号</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://trtgsjkv6r.feishu.cn/share/base/form/shrcnIt5twSVdLGD52KJBckGCgg"><img src="https://cdn.deepseek.com/harness/readme/community-wecom-survey.png" alt="DeepSeek Harness 入群问卷二维码" width="180" height="180"></a></td>
-      <td align="center"><img src="https://cdn.deepseek.com/harness/readme/community-wechat-official-account.png" alt="DeepSeek Harness 团队微信公众号二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
-
-## 参与贡献
-
-参见 [CONTRIBUTING.md](CONTRIBUTING.zh.md)。
-
-## 开发
-
-请先阅读[开发指南](docs/development.zh.md)与[架构文档](docs/architecture.zh.md)。
-
-`pnpm run dev:web` 会在一个终端里完成构建、启动，并在源码修改时重建 client bundle；`make help` 列出 Web 与 Desktop 对应的 Make target。完整表格见开发指南的「应用命令」一节。
-
-面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
-
-## 引用
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
-
-## 许可证
+## 开源协议
 
 [MIT](LICENSE)
 
-第三方依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+第三方依赖及其许可协议详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
