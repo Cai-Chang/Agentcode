@@ -16,11 +16,13 @@ const AUTH_CHANGE_EVENT = 'beiliande:enterprise-auth-change'
 
 type OwnerMap = Record<string, string>
 
+const EMPTY_OWNERS: OwnerMap = {}
+
 let cachedActiveUserId = readActiveUserId()
 const userListeners = new Set<() => void>()
 const ownerListeners = new Set<() => void>()
-let cachedOwnersRaw: string | null = null
-let cachedOwners: OwnerMap = readOwners()
+let cachedOwnersRaw: string | null | undefined = undefined
+let cachedOwners: OwnerMap = EMPTY_OWNERS
 
 function readActiveUserId(): string {
   if (typeof localStorage === 'undefined') return ''
@@ -28,11 +30,14 @@ function readActiveUserId(): string {
 }
 
 function readOwners(): OwnerMap {
-  if (typeof localStorage === 'undefined') return {}
+  if (typeof localStorage === 'undefined') return EMPTY_OWNERS
   const raw = localStorage.getItem(SESSION_OWNERS_KEY)
-  if (raw === cachedOwnersRaw && raw !== null) return cachedOwners
+  if (raw === cachedOwnersRaw) return cachedOwners
   cachedOwnersRaw = raw
-  if (!raw) return {}
+  if (!raw) {
+    cachedOwners = EMPTY_OWNERS
+    return cachedOwners
+  }
   try {
     const parsed = JSON.parse(raw) as unknown
     if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
@@ -40,7 +45,8 @@ function readOwners(): OwnerMap {
       return cachedOwners
     }
   } catch { /* ignore malformed storage */ }
-  return {}
+  cachedOwners = EMPTY_OWNERS
+  return cachedOwners
 }
 
 function writeOwners(next: OwnerMap): void {
@@ -98,7 +104,7 @@ function useSessionOwners(): OwnerMap {
       return () => { ownerListeners.delete(listener) }
     },
     () => readOwners(),
-    () => ({}),
+    () => EMPTY_OWNERS,
   )
 }
 
