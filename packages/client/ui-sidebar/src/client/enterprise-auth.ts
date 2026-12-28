@@ -7,8 +7,20 @@ import { useSyncExternalStore } from 'react'
 
 const HUB_URL_KEY = 'beiliande.enterpriseHub.url'
 const HUB_TOKEN_KEY = 'beiliande.enterpriseHub.token'
+const ACTIVE_USER_KEY = 'beiliande.enterpriseHub.activeUserId'
+const AUTH_CHANGE_EVENT = 'beiliande:enterprise-auth-change'
 const DEFAULT_HUB_URL = 'http://192.168.210.11:8787'
 const MCP_SYNC_URL = 'http://127.0.0.1:18787/session'
+
+function notifyActiveUserChanged(user: EnterpriseUser | null): void {
+  const userId = user?.id ?? ''
+  if (typeof localStorage !== 'undefined') {
+    localStorage.setItem(ACTIVE_USER_KEY, userId)
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(AUTH_CHANGE_EVENT, { detail: { userId } }))
+  }
+}
 
 function syncSessionToLocalMcp(hubUrl: string, token: string, user: EnterpriseUser | null): void {
   void fetch(MCP_SYNC_URL, {
@@ -87,15 +99,18 @@ export async function enterpriseApi<T>(
 export async function refreshEnterpriseSession(): Promise<void> {
   if (!state.token) {
     setState({ user: null, booted: true })
+    notifyActiveUserChanged(null)
     return
   }
   try {
     const res = await enterpriseApi<{ user: EnterpriseUser }>('/api/auth/me')
     setState({ user: res.user, booted: true })
+    notifyActiveUserChanged(res.user)
     syncSessionToLocalMcp(state.hubUrl, state.token, res.user)
   } catch {
     if (typeof localStorage !== 'undefined') localStorage.removeItem(HUB_TOKEN_KEY)
     setState({ token: '', user: null, booted: true })
+    notifyActiveUserChanged(null)
     syncSessionToLocalMcp(state.hubUrl, '', null)
   }
 }
@@ -110,6 +125,7 @@ export async function loginEnterprise(username: string, password: string, nextHu
   }, '', url)
   if (typeof localStorage !== 'undefined') localStorage.setItem(HUB_TOKEN_KEY, res.token)
   setState({ hubUrl: url, token: res.token, user: res.user, loginModalOpen: false, booted: true })
+  notifyActiveUserChanged(res.user)
   syncSessionToLocalMcp(url, res.token, res.user)
   return res.user
 }
@@ -134,6 +150,7 @@ export async function logoutEnterprise(): Promise<void> {
   }
   if (typeof localStorage !== 'undefined') localStorage.removeItem(HUB_TOKEN_KEY)
   setState({ token: '', user: null })
+  notifyActiveUserChanged(null)
   syncSessionToLocalMcp(state.hubUrl, '', null)
 }
 

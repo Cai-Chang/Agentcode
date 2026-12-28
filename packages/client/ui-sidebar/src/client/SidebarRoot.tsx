@@ -19,6 +19,7 @@ import type {
 import { FIXED_PANEL_ID } from './panel-pins.ts'
 import { createScrollHandoff } from './scroll-handoff.ts'
 import { EnterpriseAccountFooter } from './EnterpriseAccountFooter.tsx'
+import { useEnterpriseAuth } from './enterprise-auth.ts'
 import css from './SidebarRoot.module.css'
 
 /** Wide-content unmount delay; matches the 150ms wide-content fade-out. */
@@ -250,6 +251,17 @@ export function SidebarRoot({
   }
 
   const darwinDesktop = isDarwinDesktop()
+  // When switching between enterprise accounts on the same machine (or signing out),
+  // reset the main view to a clean New Session so the previous user's chat never stays open.
+  const enterpriseUserId = useEnterpriseAuth().user?.id ?? ''
+  const prevEnterpriseUserIdRef = useRef<string | null>(null)
+  useEffect(() => {
+    const prev = prevEnterpriseUserIdRef.current
+    prevEnterpriseUserIdRef.current = enterpriseUserId
+    if (prev !== null && prev !== enterpriseUserId && (prev !== '' || enterpriseUserId !== '')) {
+      startSession()
+    }
+  }, [enterpriseUserId, startSession])
   // Rail resting state is the whale mark; hovering swaps in the panel icon
   // (the expand affordance, figma sidebar-hover flow). Expanded it is a plain
   // panel icon.
