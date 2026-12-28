@@ -3,8 +3,8 @@
  * entries so future defaults reach untouched settings.
  * @see [Search](../../README.md#search)
  */
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { SnapshotStore } from '@bld/bld-client-store'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
 import {
   changedSearchPreferences, defaultSearchPreferences, readSearchPreferences, type WorkspaceSearchPreferences,
 } from './search-rules.ts'

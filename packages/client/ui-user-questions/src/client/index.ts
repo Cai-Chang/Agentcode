@@ -3,21 +3,21 @@
  * pending request and use the same answer channel.
  * @see [The plan-review card](../../README.md#the-plan-review-card)
  */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { InboxWireState } from '@deepseek-ai/dsh-agent/types'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ComposerChainProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { PendingInteractionPublisher } from '@deepseek-ai/dsh-client-ui-session/client'
-import type { TypertClientEventListener } from '@deepseek-ai/dsh-typert-protocol'
-import type { AskUserQuestionItem, PendingUserQuestion, QuestionTimeoutId, UserQuestionProjectionView } from '@deepseek-ai/dsh-user-questions/types'
+import type { Context as ClientContext } from '@bld/cordis'
+import type { InboxWireState } from '@bld/bld-agent/types'
+import type {} from '@bld/bld-api-remotes/client'
+import type { SessionId } from '@bld/bld-session/types'
+import type {} from '@bld/bld-client-ui-chat/client'
+import type { ComposerChainProps } from '@bld/bld-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type { PendingInteractionPublisher } from '@bld/bld-client-ui-session/client'
+import type { TypertClientEventListener } from '@bld/bld-typert-protocol'
+import type { AskUserQuestionItem, PendingUserQuestion, QuestionTimeoutId, UserQuestionProjectionView } from '@bld/bld-user-questions/types'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { UserQuestionPanels, UserQuestionRecord } from '@deepseek-ai/dsh-client-ui-tool/client'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type {} from '@bld/bld-client-locale/client'
+import type { UserQuestionPanels, UserQuestionRecord } from '@bld/bld-client-ui-tool/client'
+import type { ToolCallId } from '@bld/bld-llm'
+import { brandString } from '@bld/bld-brand'
 import { createWaterfallRequest, PendingQuestion, type QuestionRpcChannel } from './contract/slots.ts'
 import { createQuestionDraftStore } from './draft-store.ts'
 import { QuestionComposer } from './QuestionComposer.tsx'
@@ -30,7 +30,7 @@ export type {
 } from './contract/slots.ts'
 export type { QuestionKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** The question composer's copy. */
     question: QuestionKey

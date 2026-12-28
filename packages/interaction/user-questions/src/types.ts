@@ -1,11 +1,11 @@
-/** Client-safe question, answer, and event types. @module @deepseek-ai/dsh-user-questions/types */
+/** Client-safe question, answer, and event types. @module @bld/bld-user-questions/types */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import type { Agent } from '@deepseek-ai/dsh-agent/types'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type {} from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-session-projection/types'
+import type { Branded } from '@bld/bld-brand'
+import type { Scoped } from '@bld/bld-scope'
+import type { Agent } from '@bld/bld-agent/types'
+import type { ToolCallId } from '@bld/bld-llm/types'
+import type {} from '@bld/bld-session/types'
+import type {} from '@bld/bld-session-projection/types'
 
 /** One selectable answer offered to the user. */
 export interface AskUserQuestionOption {
@@ -122,7 +122,7 @@ export interface UserQuestionProjectionView {
   readonly settled: readonly SettledUserQuestion[]
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     /**
      * Late reply to a continued `ask_user_question` call, steered into the
@@ -136,7 +136,7 @@ declare module '@deepseek-ai/dsh-llm' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@bld/bld-session-projection/types' {
   interface SessionProjectionMap {
     /** Timed questions that remain answerable in this Session, and the ones a late reply settled. */
     userQuestions: UserQuestionProjectionView
@@ -167,12 +167,12 @@ export type AskUserQuestionRequestEvent = {
   timeout: { readonly id: QuestionTimeoutId }
 })
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Events {
     /**
      * Ask composed answerers for structured user input. Return an answer to
      * claim the request or call `next()` to delegate. Scope-filtered dispatch
-     * (`@deepseek-ai/dsh-scope`): agent-scoped listeners receive only that agent.
+     * (`@bld/bld-scope`): agent-scoped listeners receive only that agent.
      * @param request - pending user-question request.
      * @mode waterfall
      */

@@ -10,8 +10,8 @@ import clsx from 'clsx'
 import {
   FishLogo, IconPanelLeftOutlineRegular, IconPinFillRegular, focusWithoutRing, isBehindModal, isDarwinDesktop, Menu, ShortcutKeys, Toast,
   Tooltip, useModalLayer, writeClipboard,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 import type {
   SidebarPanelActionsOwnerProps, SidebarPanelMetadata, SidebarRootComponentProps, SidebarRootInjected, SidebarSectionHookContext,
   SidebarSectionOwnerProps,

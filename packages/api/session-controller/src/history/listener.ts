@@ -1,10 +1,10 @@
 /** Passive per-Session streams; subscriptions never acquire Session observations. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { Deque } from '@deepseek-ai/dsh-deque'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@bld/cordis'
+import { Deque } from '@bld/bld-deque'
+import { SessionLogOffset } from '@bld/bld-session'
+import type { Session, SessionEvent, SessionId } from '@bld/bld-session'
+import { RemoteError } from '@bld/bld-typert-protocol'
 import { entryFor } from '../history.ts'
 import type { SessionProjectionChange, SessionEventEntry } from '../types.ts'
 

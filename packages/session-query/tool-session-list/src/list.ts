@@ -1,12 +1,12 @@
 /** Header-only selection and cached metadata for the read-only listing tools. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-session-title'
-import { ToolArgsError } from '@deepseek-ai/dsh-tools'
-import { WorkspaceId } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@bld/cordis'
+import type { SessionHeader, SessionId } from '@bld/bld-session'
+import type {} from '@bld/bld-session-projection'
+import type {} from '@bld/bld-session-query'
+import type {} from '@bld/bld-session-title'
+import { ToolArgsError } from '@bld/bld-tools'
+import { WorkspaceId } from '@bld/bld-workspace'
 
 /** Optional model pagination arguments. */
 export interface PageInput {

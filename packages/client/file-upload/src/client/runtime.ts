@@ -1,13 +1,13 @@
 /** Background browser upload implementation for Blob and byte-stream bodies. */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { ImageMediaType } from '@deepseek-ai/dsh-attachment/types'
-import { bytesToBase64 } from '@deepseek-ai/dsh-util-crypto'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult, TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
+import { Service, type Context } from '@bld/cordis'
+import type { ImageMediaType } from '@bld/bld-attachment/types'
+import { bytesToBase64 } from '@bld/bld-util-crypto'
+import { RemoteError } from '@bld/bld-typert-protocol'
+import type { RemoteResult, TypertClientRemote } from '@bld/bld-typert-protocol'
 // Merges the generated `fileUploads` namespace into the Remote face.
-import type {} from '@deepseek-ai/dsh-client-file-upload/remote'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type {} from '@bld/bld-client-file-upload/remote'
+import type { SessionId } from '@bld/bld-session/types'
 import { FILE_UPLOAD_ROUTE } from '../protocol.ts'
 import type { ClientFileUploadHooks, FileUploadFetch, FileUploadValue, ImageUploadValue } from '../types.ts'
 import type { FileUploadBody, FileUploadService } from './contract.ts'

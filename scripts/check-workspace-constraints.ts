@@ -41,31 +41,31 @@ const workspaceGlobs = [
   { dir: 'apps', depth: 1 },
 ] as const
 const vendoredPackages = new Set([
-  '@deepseek-ai/cordis-plugin-im-core',
-  '@deepseek-ai/cordis-plugin-im-adapter-lark',
-  '@deepseek-ai/cordis-plugin-im-adapter-qq',
-  '@deepseek-ai/cordis-plugin-im-adapter-telegram',
-  '@deepseek-ai/cordis-plugin-im-markdown',
-  '@deepseek-ai/satori-element',
-  '@deepseek-ai/cordis-element',
-  '@deepseek-ai/cordis-plugin-http',
-  '@deepseek-ai/cordis-fetch-file',
-  '@deepseek-ai/cordis',
-  '@deepseek-ai/cosmokit',
-  '@deepseek-ai/schemastery',
-  '@deepseek-ai/cordis-plugin-loader',
-  '@deepseek-ai/cordis-plugin-include',
-  '@deepseek-ai/cordis-plugin-group',
-  '@deepseek-ai/cordis-plugin-timer',
-  '@deepseek-ai/cordis-plugin-hmr',
-  '@deepseek-ai/cordis-plugin-logger-console',
+  '@bld/cordis-plugin-im-core',
+  '@bld/cordis-plugin-im-adapter-lark',
+  '@bld/cordis-plugin-im-adapter-qq',
+  '@bld/cordis-plugin-im-adapter-telegram',
+  '@bld/cordis-plugin-im-markdown',
+  '@bld/satori-element',
+  '@bld/cordis-element',
+  '@bld/cordis-plugin-http',
+  '@bld/cordis-fetch-file',
+  '@bld/cordis',
+  '@bld/cosmokit',
+  '@bld/schemastery',
+  '@bld/cordis-plugin-loader',
+  '@bld/cordis-plugin-include',
+  '@bld/cordis-plugin-group',
+  '@bld/cordis-plugin-timer',
+  '@bld/cordis-plugin-hmr',
+  '@bld/cordis-plugin-logger-console',
 ])
 const publicNativePackages = new Set([
-  '@deepseek-ai/node-addon-system',
-  '@deepseek-ai/node-addon-system-darwin-arm64',
-  '@deepseek-ai/node-addon-system-darwin-x64',
-  '@deepseek-ai/node-addon-system-linux-arm64',
-  '@deepseek-ai/node-addon-system-linux-x64',
+  '@bld/node-addon-system',
+  '@bld/node-addon-system-darwin-arm64',
+  '@bld/node-addon-system-darwin-x64',
+  '@bld/node-addon-system-linux-arm64',
+  '@bld/node-addon-system-linux-x64',
 ])
 /** Public source home recorded in maintained package manifests. */
 const publishedRepositoryUrl = 'git+https://github.com/deepseek-ai/deepseek-harness.git'
@@ -89,13 +89,13 @@ const localArtifactDirs = new Set(['node_modules'])
 const appPackageFiles: Readonly<Record<string, readonly string[]>> = {
   // Only a complete build stages `docs`; every other reader of this directory
   // sees whatever the checkout holds.
-  '@deepseek-ai/dsh': ['lib/*.js', 'lib/*.js.map', 'lib/types/*.d.ts', 'lib/types/*.d.ts.map', 'docs', 'src'],
-  '@deepseek-ai/dsh-desktop-host': [
+  '@bld/bld': ['lib/*.js', 'lib/*.js.map', 'lib/types/*.d.ts', 'lib/types/*.d.ts.map', 'docs', 'src'],
+  '@bld/bld-desktop-host': [
     'lib/index.js', 'lib/cli.js', 'cordis.patch.yml',
   ],
   // The worker-preview surface (dist/preview.html and dist/preview/) backs
   // opt-in experimental packages and is not published.
-  '@deepseek-ai/dsh-web-frontend': ['dist', '!dist/preview.html', '!dist/preview', 'src'],
+  '@bld/bld-web-frontend': ['dist', '!dist/preview.html', '!dist/preview', 'src'],
 }
 
 /** The subset of package.json fields this constraint check cares about. */
@@ -196,94 +196,94 @@ export function readWorkspaceManifests(repositoryRoot: string): WorkspaceManifes
 
 /** Independently mountable Loader entries and their module filenames. */
 const loaderRows = new Map([
-  ['@deepseek-ai/dsh-auxiliary-model', { subpath: 'slot', entry: 'slot' }],
-  ['@deepseek-ai/dsh-llm-pi-ai', { subpath: 'provider', entry: 'provider-row' }],
-  ['@deepseek-ai/dsh-mcp-manager', { subpath: 'server', entry: 'server-row' }],
+  ['@bld/bld-auxiliary-model', { subpath: 'slot', entry: 'slot' }],
+  ['@bld/bld-llm-pi-ai', { subpath: 'provider', entry: 'provider-row' }],
+  ['@bld/bld-mcp-manager', { subpath: 'server', entry: 'server-row' }],
 ])
 
 const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   // Tools entry points share error classes and invocation stages through runtime chunks.
-  '@deepseek-ai/dsh-tools': ['lib/pipeline.js', 'lib/shared-*.js'],
+  '@bld/bld-tools': ['lib/pipeline.js', 'lib/shared-*.js'],
   // The embedded OAR implementation retains its upstream license.
-  '@deepseek-ai/dsh-experimental-subagent-oar': ['LICENSE-OAR'],
+  '@bld/bld-experimental-subagent-oar': ['LICENSE-OAR'],
   // CUA publishes its client API and attributed native source for local macOS builds, and the rules its skill loads.
-  '@deepseek-ai/dsh-cua': ['lib/remote-types.js', 'lib/api.js', 'lib/bridge.js', 'lib/native-client.js', 'lib/protocol.js', 'lib/config.js', 'lib/native-schema.js', 'lib/native-build.js', 'lib/guidance.js', 'lib/runtime-group.js', 'assets'],
-  '@deepseek-ai/dsh-cua-macos': ['native/bin', 'cua-helper.json', 'native/Package.swift', 'native/Info.plist', 'native/DSHComputerUse.icns', 'native/build_app.py', 'native/Sources', 'native/tests/swift', 'native/tests/test_swift.py', 'native/LICENSE.cua-driver', 'native/LICENSE.computer-use-icon', 'native/upstream.json', 'native/README.md', 'native/README.zh.md', 'native/protocol.schema.json'],
-  '@deepseek-ai/dsh-cua-windows': ['native/bin'],
-  '@deepseek-ai/dsh-app-cast': ['native/macos', 'native/windows', 'native/build.mjs', 'native/bin/win32-*/dsh-app-cast-helper*'],
+  '@bld/bld-cua': ['lib/remote-types.js', 'lib/api.js', 'lib/bridge.js', 'lib/native-client.js', 'lib/protocol.js', 'lib/config.js', 'lib/native-schema.js', 'lib/native-build.js', 'lib/guidance.js', 'lib/runtime-group.js', 'assets'],
+  '@bld/bld-cua-macos': ['native/bin', 'cua-helper.json', 'native/Package.swift', 'native/Info.plist', 'native/DSHComputerUse.icns', 'native/build_app.py', 'native/Sources', 'native/tests/swift', 'native/tests/test_swift.py', 'native/LICENSE.cua-driver', 'native/LICENSE.computer-use-icon', 'native/upstream.json', 'native/README.md', 'native/README.zh.md', 'native/protocol.schema.json'],
+  '@bld/bld-cua-windows': ['native/bin'],
+  '@bld/bld-app-cast': ['native/macos', 'native/windows', 'native/build.mjs', 'native/bin/win32-*/dsh-app-cast-helper*'],
   // The animator builds from these sources; SwiftPM reads the test target that Package.swift names.
-  '@deepseek-ai/dsh-cua-animations': ['native/macos', 'native/windows', 'native/window-border', 'native/Package.swift', 'native/tests/swift', 'native/build.mjs'],
-  '@deepseek-ai/dsh-webhook-github': ['examples/github-review/cordis.yml', 'examples/github-review/github-ready-review-rule.mjs'],
+  '@bld/bld-cua-animations': ['native/macos', 'native/windows', 'native/window-border', 'native/Package.swift', 'native/tests/swift', 'native/build.mjs'],
+  '@bld/bld-webhook-github': ['examples/github-review/cordis.yml', 'examples/github-review/github-ready-review-rule.mjs'],
   // Liveshare publishes its built Relay gateway entry and the shared runtime
   // chunk that entry imports. Its `./types` export is a type-only module, so
   // the emitted tree contributes that one runtime file; the declarations still
   // ship as the whole tree.
-  '@deepseek-ai/dsh-experimental-liveshare': [
+  '@bld/bld-experimental-liveshare': [
     'lib/owner-gateway/cli.js',
     'lib/retry-backoff-*.js',
   ],
   // Owned Worker bundles import this public bootstrap before their business entry.
-  '@deepseek-ai/dsh-app-boot': ['lib/worker/profile-resolution-bootstrap.js'],
-  '@deepseek-ai/dsh-client-ui-code-viewer': ['lib/client.*.js'],
-  '@deepseek-ai/dsh-client-ui-primitives': ['lib/client.*.js'],
+  '@bld/bld-app-boot': ['lib/worker/profile-resolution-bootstrap.js'],
+  '@bld/bld-client-ui-code-viewer': ['lib/client.*.js'],
+  '@bld/bld-client-ui-primitives': ['lib/client.*.js'],
   // The providing row publishes one chunk file per module id its entry registration provides.
-  '@deepseek-ai/dsh-client-ui-react': ['lib/client.*.js'],
-  '@deepseek-ai/dsh-client-ui-sidebar-documentpreview': ['lib/client.*.js'],
-  '@deepseek-ai/dsh-client-ui-sidebar-terminal': ['lib/client.*.js'],
-  '@deepseek-ai/dsh-client-web': ['lib/**/*.css', 'lib/apply-injections.js'],
-  '@deepseek-ai/dsh-client-ui-theme': ['lib/styles'],
+  '@bld/bld-client-ui-react': ['lib/client.*.js'],
+  '@bld/bld-client-ui-sidebar-documentpreview': ['lib/client.*.js'],
+  '@bld/bld-client-ui-sidebar-terminal': ['lib/client.*.js'],
+  '@bld/bld-client-web': ['lib/**/*.css', 'lib/apply-injections.js'],
+  '@bld/bld-client-ui-theme': ['lib/styles'],
   // Authentication providers import these Host helpers independently of the mounted directory.
-  '@deepseek-ai/dsh-device-hub': ['lib/identity.js'],
+  '@bld/bld-device-hub': ['lib/identity.js'],
   // The physical-key protocol is a public entry usable without the browser service.
-  '@deepseek-ai/dsh-client-shortcuts': ['lib/protocol.js'],
+  '@bld/bld-client-shortcuts': ['lib/protocol.js'],
   // The Feishu entry skill travels with the package; the guides it indexes stay in lark-cli.
-  '@deepseek-ai/dsh-feishu': ['skills'],
+  '@bld/bld-feishu': ['skills'],
   // The WeCom plugin ships its entry skill; the upstream guides it indexes are downloaded at load.
-  '@deepseek-ai/dsh-wecom': ['skills'],
+  '@bld/bld-wecom': ['skills'],
   // The Tencent Meeting plugin ships its entry skill; the upstream guide it indexes is downloaded at load.
-  '@deepseek-ai/dsh-tencent-meeting': ['skills'],
+  '@bld/bld-tencent-meeting': ['skills'],
   // The DingTalk entry skill travels with the package; the plugin copies it beside the downloaded guides.
-  '@deepseek-ai/dsh-dingtalk': ['skills'],
-  '@deepseek-ai/dsh-experimental-speech-to-text-sensevoice': ['runtime/assets.json'],
+  '@bld/bld-dingtalk': ['skills'],
+  '@bld/bld-experimental-speech-to-text-sensevoice': ['runtime/assets.json'],
   // Node profile configuration and process bootstraps have separate bundles.
-  '@deepseek-ai/dsh-ptc-runtime-node': ['lib/configuration.js', 'lib/process.js', 'lib/persistent-process.js'],
+  '@bld/bld-ptc-runtime-node': ['lib/configuration.js', 'lib/process.js', 'lib/persistent-process.js'],
   // The Inspector owns a Worker, a mirrored frontend, and its agent skill outside package export paths.
-  '@deepseek-ai/dsh-experimental-inspector': ['lib/client.*.js', 'lib/worker.js', 'lib/devtools/**', 'skills'],
+  '@bld/bld-experimental-inspector': ['lib/client.*.js', 'lib/worker.js', 'lib/devtools/**', 'skills'],
   // Creator's composition guidance travels with the declaration package.
-  '@deepseek-ai/dsh-agent-preset': ['skills'],
+  '@bld/bld-agent-preset': ['skills'],
   // Personalized pages ship the location guidance used by their Creator.
-  '@deepseek-ai/dsh-creation-recommendations': ['references/*.md', 'skills/*.md'],
+  '@bld/bld-creation-recommendations': ['references/*.md', 'skills/*.md'],
   // Official-plugin recommendations ship the skill text their provider loads.
-  '@deepseek-ai/dsh-plugin-recommendations': ['skills/*.md'],
+  '@bld/bld-plugin-recommendations': ['skills/*.md'],
   // The SQLite Session provider path-loads its compactor and reads packaged SQL at run time.
-  '@deepseek-ai/dsh-session-persistence-sqlite': ['lib/worker.cjs', 'resources/sql/**/*.sql'],
+  '@bld/bld-session-persistence-sqlite': ['lib/worker.cjs', 'resources/sql/**/*.sql'],
   // The Web Host mounts the default-off settings owner independently of the
   // delegation-tool instances.
-  '@deepseek-ai/dsh-tool-subagent': ['lib/model-selection-settings.js'],
+  '@bld/bld-tool-subagent': ['lib/model-selection-settings.js'],
   // The JSONL backend resolves its private verification Worker relative to
   // import.meta.url; it is shipped without a public package subpath.
-  '@deepseek-ai/dsh-session-persistence-jsonl': ['lib/worker.cjs'],
+  '@bld/bld-session-persistence-jsonl': ['lib/worker.cjs'],
   // The plugin market parses fetched indexes in a private Worker resolved
   // relative to import.meta.url; it is shipped without a public package subpath.
-  '@deepseek-ai/dsh-plugin-market': ['lib/worker.cjs'],
+  '@bld/bld-plugin-market': ['lib/worker.cjs'],
   // The argv-prefix runner entry ships beside the lib as its own bundle;
   // sandbox-local resolves it through the package's ./runner export. tsdown
   // also shares its generated FFI code through a hashed runtime chunk.
-  '@deepseek-ai/dsh-sandbox-windows-acl': ['lib/runner.js', 'lib/types-*.js', 'assets'],
-  '@deepseek-ai/dsh-skill-badge': ['assets'],
-  '@deepseek-ai/dsh-skill-office': ['assets'],
-  '@deepseek-ai/dsh-subprocess': ['lib/control.js'],
+  '@bld/bld-sandbox-windows-acl': ['lib/runner.js', 'lib/types-*.js', 'assets'],
+  '@bld/bld-skill-badge': ['assets'],
+  '@bld/bld-skill-office': ['assets'],
+  '@bld/bld-subprocess': ['lib/control.js'],
   // The execution host daemon is copied alone to another machine as its own bundle.
-  '@deepseek-ai/dsh-exec-host': ['lib/daemon.js'],
+  '@bld/bld-exec-host': ['lib/daemon.js'],
   // SSH launches a private helper and shares wire definitions and TLS setup
   // between that helper and the connection owner.
-  '@deepseek-ai/dsh-ssh': [
+  '@bld/bld-ssh': [
     'lib/helper.js', 'lib/protocol.js', 'lib/schemas.js',
     'lib/protocol-*.js', 'lib/schemas-*.js', 'lib/stream-security-*.js',
   ],
   // Ordinary native containment ships a path-loaded runner and its shared
   // runner chunk beside the existing node-pty permission repair.
-  '@deepseek-ai/dsh-subprocess-local': [
+  '@bld/bld-subprocess-local': [
     'lib/runner.js',
     'lib/runner-*.js',
     'lib/output.js',
@@ -292,12 +292,12 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   // tsdown shares the repository/pack code between the lib entry and the bin
   // through a hashed chunk. The committed bin.js is the link target pnpm can
   // resolve at install time, before the build produces lib/bin.js.
-  '@deepseek-ai/dsh-experimental-webworker-packer': ['bin.js', 'lib/repository-*.js'],
+  '@bld/bld-experimental-webworker-packer': ['bin.js', 'lib/repository-*.js'],
   // Startup and runtime share the advertised URL parser.
-  '@deepseek-ai/dsh-web-app': ['lib/public-url-*.js'],
+  '@bld/bld-web-app': ['lib/public-url-*.js'],
   // The headless entry and its startup row share the JSON projection code
   // through a hashed tsdown chunk; both import it by relative path.
-  '@deepseek-ai/dsh-headless': ['lib/json-stream-*.js'],
+  '@bld/bld-headless': ['lib/json-stream-*.js'],
 }
 
 function sameStringList(actual: readonly string[] | undefined, expected: readonly string[]): boolean {
@@ -469,7 +469,7 @@ export function checkExperimentalManifest(
     errors.push(`${label}: experimental package must declare a name`)
   } else if (manifest.name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX)) {
     if (!LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES.includes(dir)) {
-      errors.push(`${label}: new experimental packages must not use the ${JSON.stringify(EXPERIMENTAL_PACKAGE_NAME_PREFIX)} prefix; name it @deepseek-ai/dsh-<name> and declare it in EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS (scripts/experimental-package-policy.ts)`)
+      errors.push(`${label}: new experimental packages must not use the ${JSON.stringify(EXPERIMENTAL_PACKAGE_NAME_PREFIX)} prefix; name it @bld/bld-<name> and declare it in EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS (scripts/experimental-package-policy.ts)`)
     }
   } else if (manifest.name !== EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS[dir]) {
     errors.push(`${label}: experimental package name must be declared for this directory in EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS (scripts/experimental-package-policy.ts)`)
@@ -528,7 +528,7 @@ function isReleaseMemberDirectory(dir: string): boolean {
  */
 export function checkDshFamilyVersion(manifest: PackageManifest, expected: string | undefined): string | undefined {
   const name = manifest.name
-  if (name !== '@deepseek-ai/dsh' && name?.startsWith('@deepseek-ai/dsh-') !== true) return undefined
+  if (name !== '@bld/bld' && name?.startsWith('@bld/bld-') !== true) return undefined
   if (manifest.version !== expected) {
     return `${name}: package.json version must match root version ${expected ?? '(missing)'}`
   }
@@ -592,7 +592,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     return errors
   }
 
-  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && dir !== pluginMarketGeneratorDirectory && dir !== desktopPublisherDirectory && manifest.name?.startsWith('@deepseek-ai/')) {
+  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && dir !== pluginMarketGeneratorDirectory && dir !== desktopPublisherDirectory && manifest.name?.startsWith('@bld/')) {
     const expectedFiles = appPackageFiles[manifest.name]
     if (expectedFiles === undefined) {
       errors.push(`${label}: app package has no publication files policy`)
@@ -610,14 +610,14 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     }
   }
 
-  if (dir.startsWith('packages/') && manifest.name?.startsWith('@deepseek-ai/dsh-')) {
-    const peer = manifest.peerDependencies?.['@deepseek-ai/cordis']
-    const dev = manifest.devDependencies?.['@deepseek-ai/cordis']
+  if (dir.startsWith('packages/') && manifest.name?.startsWith('@bld/bld-')) {
+    const peer = manifest.peerDependencies?.['@bld/cordis']
+    const dev = manifest.devDependencies?.['@bld/cordis']
 
-    if (!peer) errors.push(`${label}: @deepseek-ai/cordis must be a peerDependency`)
-    if (!dev) errors.push(`${label}: @deepseek-ai/cordis must also be a devDependency`)
+    if (!peer) errors.push(`${label}: @bld/cordis must be a peerDependency`)
+    if (!dev) errors.push(`${label}: @bld/cordis must also be a devDependency`)
     if (peer && dev && peer !== dev) {
-      errors.push(`${label}: @deepseek-ai/cordis peer (${peer}) and dev (${dev}) ranges must match`)
+      errors.push(`${label}: @bld/cordis peer (${peer}) and dev (${dev}) ranges must match`)
     }
     if (manifest.type !== 'module') {
       errors.push(`${label}: package.json must set "type": "module"`)
@@ -638,7 +638,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     if (rootEntry?.default !== './lib/index.js') {
       errors.push(`${label}: package.json exports["."].default must be "./lib/index.js"`)
     }
-    if (manifest.name === '@deepseek-ai/dsh-tools'
+    if (manifest.name === '@bld/bld-tools'
       && !hasExportPair(manifest, './pipeline', './lib/types/pipeline.d.ts', './lib/pipeline.js')) {
       errors.push(`${label}: exports["./pipeline"] must expose lib/types/pipeline.d.ts and lib/pipeline.js`)
     }
@@ -721,7 +721,7 @@ export function checkExperimentalDependencyIsolation(
   const errors: string[] = []
   for (const { dir, manifest } of manifests) {
     if (!standardReleaseMemberDirectory.test(dir) && dir !== 'python/sdk-runtime') continue
-    const offered = manifest.name === '@deepseek-ai/dsh' ? new Set(optionalBundles) : new Set<string>()
+    const offered = manifest.name === '@bld/bld' ? new Set(optionalBundles) : new Set<string>()
     for (const section of runtimeDependencySections) {
       for (const [name, range] of Object.entries(manifest[section] ?? {})) {
         const experimental = experimentalNames.has(name) || isExperimentalPackageName(name)
@@ -755,7 +755,7 @@ export function checkWorkspaceProtocol(manifests: readonly WorkspaceManifest[]):
     for (const section of dependencySections) {
       for (const [name, range] of Object.entries(manifest[section] ?? {})) {
         if (!members.has(name)) continue
-        const expected = name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-')
+        const expected = name === '@bld/bld' || name.startsWith('@bld/bld-')
           ? 'workspace:*'
           : vendors.has(name) ? 'workspace:~' : undefined
         if (expected !== undefined ? range === expected : range.startsWith('workspace:')) continue

@@ -3,7 +3,7 @@ description: "已认证浏览器的在线状态与 Host 设备目录。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-device-hub
+# @bld/bld-device-hub
 
 [English](README.md) | 中文
 
@@ -57,11 +57,11 @@ Host 插件可以注册设备、为已有设备添加属性并查询连接状态
 Host 插件可以在 `DeviceKindMap` 中声明自己的设备类型。例如，SSH 提供方可以把通过认证的 Peer 绑定到自己签发或验证过的设备 ID。将 `ctx.deviceHub` 传给下面的函数，绑定结束时调用返回的解绑函数。
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId } from '@bld/bld-device-hub/types'
+import type { PeerScope } from '@bld/bld-typert-protocol'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceKindMap {
     ssh: true
   }
@@ -80,12 +80,12 @@ function bindSshDevice(hub: DeviceHub, peer: PeerScope, id: DeviceId, observedTl
 Host 插件可以给其他插件已登记的设备补充信息。在 `DeviceAttributeMap` 中声明字段名和对应的 JSON 值类型，再从提供该字段的插件作用域调用一次 `registerAttribute(key)`。建议用插件名前缀区分字段。重复注册同一个字段时，Hub 会报错。目录的 JSON 解码器会丢弃名称恰为 `__proto__` 的键，因此 Hub 在登记属性和写入任意层级的 JSON 对象时都会拒绝这个键名。
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId } from '@bld/bld-device-hub/types'
 
 type Author = 'custom' | 'my' | 'remote'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceAttributeMap {
     'inventory/author': Author
     'audit/lastAccessAt': string
@@ -131,9 +131,9 @@ Host 插件可以调用 `ctx.deviceHub.observeLifecycle(listener)`，获知其�
 例如，插件可以持续跟踪每个已绑定的 Peer 当前属于哪台设备。将插件作用域里的 `ctx.deviceHub` 传给下面的函数即可。
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerId } from '@deepseek-ai/dsh-typert-protocol'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId } from '@bld/bld-device-hub/types'
+import type { PeerId } from '@bld/bld-typert-protocol'
 
 function trackBindings(hub: DeviceHub) {
   const deviceByPeer = new Map<PeerId, DeviceId>()
@@ -171,8 +171,8 @@ Hub 同步调用各类订阅的监听器。如果同一次变更同时产生生�
 例如，Host 插件可以维护一份正在重连的 SSH 设备清单。只要有一条 SSH 通道正在重连，就将设备列入清单。最后一条重连中的通道恢复时，插件根据 `updated` 事件把该设备移出清单，设备记录仍保留在目录里。
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId, DeviceInfo } from '@deepseek-ai/dsh-device-hub/types'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId, DeviceInfo } from '@bld/bld-device-hub/types'
 
 function trackReconnectingSsh(hub: DeviceHub) {
   const ids = new Set<DeviceId>()
@@ -205,8 +205,8 @@ function trackReconnectingSsh(hub: DeviceHub) {
 
 ```ts
 import { on, type EventEmitter } from 'node:events'
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { PeerScope } from '@bld/bld-typert-protocol'
 
 type SshChannel = EventEmitter & {
   readonly closed: boolean

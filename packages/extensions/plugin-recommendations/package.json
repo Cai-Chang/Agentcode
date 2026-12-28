@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-plugin-recommendations",
+  "name": "@bld/bld-plugin-recommendations",
   "description": "Official plugin suggestions with explicit user activation and persistent conversation decisions",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,35 +37,35 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@bld/bld-plugin-manager": "workspace:*",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-skill": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-plugin-manager": "workspace:*",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/bld-package-manifest": "workspace:*",
+    "@bld/bld-api-remote-access": "workspace:*",
+    "@bld/bld-skill": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   },
   "dependencies": {
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-client-ui-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-official-bundles": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@bld/bld-client-ui-plugin-recommendations": "workspace:*",
+    "@bld/bld-action-cards": "workspace:*",
+    "@bld/bld-client-ui-action-cards": "workspace:*",
+    "@bld/bld-official-bundles": "workspace:*",
+    "@bld/bld-util-values": "workspace:*"
   },
   "files": [
     "icon.svg",

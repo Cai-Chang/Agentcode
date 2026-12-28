@@ -2,8 +2,8 @@
 /** Account greeting layer of the blank-home headline. */
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { AccountDetails, AccountView } from '@deepseek-ai/dsh-deepseek-account/types'
+import { makeTranslate } from '@bld/bld-client-test-runtime'
+import type { AccountDetails, AccountView } from '@bld/bld-deepseek-account/types'
 import type { AccountSnapshot } from '../src/client/AccountSection.tsx'
 import { HeroGreeting } from '../src/client/HeroGreeting.tsx'
 import { en, zh } from '../src/client/locales.ts'

@@ -1,9 +1,9 @@
 /** The forge section of a Session row's hover card: the Session's change requests, most urgent first. */
 
 import type { ReactNode } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 // Type-only: pulls the ui-workspace SlotMap merge (the Session row seats).
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type {} from '@bld/bld-client-ui-workspace/client'
 import { ChangeRequestGlyph } from './glyphs.tsx'
 import type { NS } from './locales.ts'
 import { useSessionForgeFacts, type SessionListInjected } from './session-list.ts'

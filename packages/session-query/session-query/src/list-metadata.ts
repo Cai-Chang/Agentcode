@@ -1,7 +1,7 @@
 /** Session-list metadata projection definition registered by `SessionQueryEngine`. */
 
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import type { SessionEvent } from '@bld/bld-session'
+import type { ProjectionDefinition } from '@bld/bld-session-projection'
 import { z } from 'zod'
 import type { SessionListMetadata } from './types.ts'
 

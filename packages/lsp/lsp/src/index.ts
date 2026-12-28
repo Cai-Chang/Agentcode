@@ -2,11 +2,11 @@
  * Routes LSP queries by final extension. Reserve the provider ID and all extensions atomically and release
  * them together so selection never depends on registration order.
  * @see [Understand the implementation](../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-lsp
+ * @module @bld/bld-lsp
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { Context, Service } from '@bld/cordis'
+import { HarnessError } from '@bld/bld-llm'
 import type { LspProviderId } from './brand.ts'
 import type {
   LspProvider,
@@ -29,7 +29,7 @@ export type {
   LspService,
 } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     lsp: LspService
   }

@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import GoalService from '@deepseek-ai/dsh-goal'
-import { GoalError, type GoalRef } from '@deepseek-ai/dsh-goal'
-import type { Session, SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as commandGoal from '@deepseek-ai/dsh-command-goal'
-import { createLiveSession, unsupportedModel, createInboxStub, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import AgentRegistry from '@bld/bld-agent'
+import type { Agent, AgentStatus } from '@bld/bld-agent'
+import CommandRuntime from '@bld/bld-commands'
+import GoalService from '@bld/bld-goal'
+import { GoalError, type GoalRef } from '@bld/bld-goal'
+import type { Session, SessionId, SessionEvent } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import * as commandGoal from '@bld/bld-command-goal'
+import { createLiveSession, unsupportedModel, createInboxStub, registerTestAgent } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
 
 interface Harness {
   readonly ctx: Context
@@ -94,7 +94,7 @@ function ref(goal: NonNullable<ReturnType<GoalService['get']>>): GoalRef {
   return { id: goal.id, revision: goal.revision }
 }
 
-describe('@deepseek-ai/dsh-command-goal registration', () => {
+describe('@bld/bld-command-goal registration', () => {
   it('registers one global command with Loader-safe exports and disposes it', async () => {
     const test = await harness()
     expect(commandGoal.name).toBe('command-goal')
@@ -104,7 +104,7 @@ describe('@deepseek-ai/dsh-command-goal registration', () => {
     expect(loader.unwrapExports(commandGoal)).toBe(commandGoal)
 
     expect(test.ctx.commands.list(test.agent)).toContainEqual({
-      definitionId: '@deepseek-ai/dsh-command-goal',
+      definitionId: '@bld/bld-command-goal',
       name: 'goal',
       description: 'Set or view the goal for a long-running task',
       input: { hint: '[<objective>|clear|edit <objective>|pause|resume]', attachments: true },

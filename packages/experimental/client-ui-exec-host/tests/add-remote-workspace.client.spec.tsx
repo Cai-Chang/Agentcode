@@ -4,15 +4,15 @@
  * connection, and the folder there.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { RemoteError, type RemoteFailure } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError, type RemoteFailure } from '@bld/bld-typert-protocol'
 import { afterEach, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { ICON_REGULAR_STROKE } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { RenderFactorySlot } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { DirectoryBrowserDialogProps } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/src/client/flow.ts'
-import { DirectoryBrowserDialog } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/src/client/flow.ts'
-import { en as browserEn } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/src/client/locales.ts'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { bindSnapshotSelector } from '@bld/bld-client-test-runtime'
+import { ICON_REGULAR_STROKE } from '@bld/bld-client-ui-primitives/client'
+import type { RenderFactorySlot } from '@bld/bld-client-ui-slots/client'
+import type { DirectoryBrowserDialogProps } from '@bld/bld-client-ui-directory-picker-browse/src/client/flow.ts'
+import { DirectoryBrowserDialog } from '@bld/bld-client-ui-directory-picker-browse/src/client/flow.ts'
+import { en as browserEn } from '@bld/bld-client-ui-directory-picker-browse/src/client/locales.ts'
 import {
   AddRemoteWorkspace, type AddRemoteWorkspaceFace, type AddRemoteWorkspaceProps,
 } from '../src/client/AddRemoteWorkspace.tsx'

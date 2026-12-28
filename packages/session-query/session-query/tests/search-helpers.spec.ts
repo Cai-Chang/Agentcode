@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, type ToolCallId, createMessage, createToolResultMessage } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import { Context } from '@bld/cordis'
+import { createUserMessage, type ToolCallId, createMessage, createToolResultMessage } from '@bld/bld-llm'
+import { brandString } from '@bld/bld-brand'
+import type { ContextFormed } from '@bld/bld-llm'
 import {
   SESSION_FORMAT_VERSION,
   type SessionId,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
+} from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { createLiveSession } from '@bld/bld-agent-loop-testkit'
+import type { SessionEvent, SessionHeader } from '@bld/bld-session'
 import {
   buildSessionEventRecords,
   buildSessionEventSearchDocuments,
@@ -23,10 +23,10 @@ import {
   materializeSessionEventResultFilters,
   materializeSessionResultFilters,
   type SessionQueryErrorCode,
-} from '@deepseek-ai/dsh-session-query'
+} from '@bld/bld-session-query'
 import { TestSessionQueryEngine } from './test-service.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

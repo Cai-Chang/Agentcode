@@ -2,7 +2,7 @@
 
 [English](computer-use-mcp.md) | 中文
 
-Claude Code、Cursor、VS Code 等应用可以借助 DeepSeek Harness（DSH）内置的自动电脑操作 MCP 服务器（`@deepseek-ai/dsh-cua-mcp`）获得桌面操作能力。客户端通过 `stdio` 与服务器通信，模型发起工具调用后，由 DSH 在本机执行操作并返回结果。
+Claude Code、Cursor、VS Code 等应用可以借助 DeepSeek Harness（DSH）内置的自动电脑操作 MCP 服务器（`@bld/bld-cua-mcp`）获得桌面操作能力。客户端通过 `stdio` 与服务器通信，模型发起工具调用后，由 DSH 在本机执行操作并返回结果。
 
 如果你直接在 DSH 中使用自动电脑操作，请参阅[自动电脑操作](./computer-use.zh.md)。下方第三方客户端配置仅作为互操作示例，不代表 DeepSeek 的背书或支持。
 

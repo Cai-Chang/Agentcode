@@ -3,7 +3,7 @@ description: "Route read-aloud text to a registered speech synthesis provider an
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-text-to-speech
+# @bld/bld-text-to-speech
 
 English | [中文](README.zh.md)
 

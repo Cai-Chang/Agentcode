@@ -1,21 +1,21 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { TokenUsage } from '@deepseek-ai/dsh-llm'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { ContextPressureProjection, TokenUsageProjection } from '@deepseek-ai/dsh-token-meter/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { RetryId } from '@deepseek-ai/dsh-llm-retry/types'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@bld/cordis'
+import { createMessage, createUserMessage } from '@bld/bld-llm'
+import type { TokenUsage } from '@bld/bld-llm'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionStore from '@bld/bld-session-store'
+import type { Session, SessionId, SessionSeq } from '@bld/bld-session'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import TokenMeter from '@bld/bld-token-meter'
+import type { ContextPressureProjection, TokenUsageProjection } from '@bld/bld-token-meter/client'
+import { brandString } from '@bld/bld-brand'
+import type { RetryId } from '@bld/bld-llm-retry/types'
+import type { ContextFormed } from '@bld/bld-llm'
+import type { CompactionId } from '@bld/bld-compaction/types'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@bld/bld-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@bld/bld-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

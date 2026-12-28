@@ -79,7 +79,7 @@ describe('published code viewer licenses', () => {
         factory: (resolve: (specifier: string) => unknown) => { PreviewEditor: unknown }
       }) => {
         const loaded = registration.factory((specifier) => {
-          if (specifier === '@deepseek-ai/dsh-client-ui-primitives/client') return {}
+          if (specifier === '@bld/bld-client-ui-primitives/client') return {}
           throw new Error(`Unexpected browser dependency: ${specifier}`)
         })
         expect(typeof loaded.PreviewEditor).toBe('function')

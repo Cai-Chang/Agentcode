@@ -1,6 +1,6 @@
 /** Object facade over logged native operations; its caller owns evaluator persistence. */
 import { z } from 'zod'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@bld/bld-util-values'
 import { ActionNamesResult, ActionResult, ActionSchemaResult, AppResult, AppsResult, CapabilitiesResult, HoverResult, MouseMotionRequest, MouseMoveTargets, NativeAppsResult, RELATIVE_REPLACEMENT, Request, ShowResult, StateResult, WindowsResult } from './protocol.ts'
 import type { CuaApi, CuaApp, CuaAppHandle, CuaCapabilities, CuaCoordinateOptions, CuaDispatch, CuaOperation, CuaProgramImage, CuaSurface, CuaWindow } from './types.ts'
 export type * from './types.ts'

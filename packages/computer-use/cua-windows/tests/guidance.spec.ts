@@ -1,6 +1,6 @@
 /** Windows guidance lists background-input limits and fills the shared input-notes slot. */
 import { expect, it } from 'vitest'
-import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@deepseek-ai/dsh-cua/guidance'
+import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@bld/bld-cua/guidance'
 import { GUIDANCE, PLATFORM_GUIDANCE, windowsGuidance } from '../src/guidance.ts'
 import { Config } from '../src/index.ts'
 

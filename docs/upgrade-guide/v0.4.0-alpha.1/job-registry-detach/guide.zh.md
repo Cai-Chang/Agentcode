@@ -1,6 +1,6 @@
 ---
 kind: upgrade-guide
-description: "外部 @deepseek-ai/dsh-jobs 使用方须实现 JobRegistry.detach() 并处理 JobEvent 的 'detached' 事件分支。"
+description: "外部 @bld/bld-jobs 使用方须实现 JobRegistry.detach() 并处理 JobEvent 的 'detached' 事件分支。"
 ---
 
 # 实现 `JobRegistry.detach()` 并处理 `'detached'` 事件
@@ -9,7 +9,7 @@ description: "外部 @deepseek-ai/dsh-jobs 使用方须实现 JobRegistry.detach
 
 ## 变更
 
-`@deepseek-ai/dsh-jobs` 在 `JobRegistry` 中新增了抽象方法 `detach(id: JobId, caller?: SessionId): void`，并在 `JobEvent` 联合类型中新增了 `'detached'` 事件分支。前台 shell 调用现在以 `attached: true` 注册，在调用 `detach()` 转入可见后台名册之前不会出现在 `job.list` 和 `job_list` 中。继承 `JobRegistry` 或对 `JobEvent['type']` 进行穷尽 `switch` 检查的外部插件在更新前将无法通过 TypeScript 编译。
+`@bld/bld-jobs` 在 `JobRegistry` 中新增了抽象方法 `detach(id: JobId, caller?: SessionId): void`，并在 `JobEvent` 联合类型中新增了 `'detached'` 事件分支。前台 shell 调用现在以 `attached: true` 注册，在调用 `detach()` 转入可见后台名册之前不会出现在 `job.list` 和 `job_list` 中。继承 `JobRegistry` 或对 `JobEvent['type']` 进行穷尽 `switch` 检查的外部插件在更新前将无法通过 TypeScript 编译。
 
 ## 迁移
 

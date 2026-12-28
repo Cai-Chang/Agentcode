@@ -9,7 +9,7 @@ import clsx from 'clsx'
 import {
   Button, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconEditOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
   IconPlusOutlineRegular, Modal,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@bld/bld-client-ui-primitives/client'
 import css from './DirectoryBrowser.module.css'
 
 /** One directory row: a listed child or a breadcrumb ancestor. */

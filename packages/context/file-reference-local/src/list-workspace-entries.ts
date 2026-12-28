@@ -2,12 +2,12 @@
  * Reads of one workspace tree for `@file` completion. {@link listWorkspaceEntries} is self-contained, so the same function
  * reads the Harness host through `node:fs/promises` and an execution host through `ctx.execHosts.define()`.
  *
- * @module @deepseek-ai/dsh-file-reference-local/src/list-workspace-entries
+ * @module @bld/bld-file-reference-local/src/list-workspace-entries
  */
 
 import type * as nodeFs from 'node:fs/promises'
 import type * as nodePath from 'node:path'
-import type { FileReferenceCandidate } from '@deepseek-ai/dsh-file-reference'
+import type { FileReferenceCandidate } from '@bld/bld-file-reference'
 import { z } from 'zod'
 
 /** One read of a workspace tree: a bounded traversal of the whole tree, or the entries of one directory. */

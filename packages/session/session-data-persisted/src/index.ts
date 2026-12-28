@@ -2,21 +2,21 @@
  * Resolves persistence and projection cache services per call. Validate each checkpoint by replaying its
  * suffix. Discard a failed row and rebuild that key on first read without failing the open.
  * @see [Open stored Session data](../README.md#open-stored-session-data)
- * @module @deepseek-ai/dsh-session-data-persisted
+ * @module @bld/bld-session-data-persisted
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { checkSessionLog, interruptedTurnClosers, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { CheckSessionLogResult, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import { appendInheritedSeedMarker, SESSION_DATA_CORRUPT, SessionDataService } from '@deepseek-ai/dsh-session-data'
+import { HarnessError } from '@bld/bld-error'
+import { checkSessionLog, interruptedTurnClosers, SessionLogOffset } from '@bld/bld-session'
+import type { CheckSessionLogResult, SessionHeader, SessionId } from '@bld/bld-session'
+import { appendInheritedSeedMarker, SESSION_DATA_CORRUPT, SessionDataService } from '@bld/bld-session-data'
 import type {
   ReadonlySessionData, SessionData, SessionDataCreateOptions, SessionDataReadOptions, SessionDataWriteOptions,
   SessionStateKeySelection, SessionStateSnapshot,
-} from '@deepseek-ai/dsh-session-data'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionAccess, SessionHandle, SessionHandleReadResult } from '@deepseek-ai/dsh-session-persistence'
-import type { CachedSnapshotOptions } from '@deepseek-ai/dsh-session-projection-cache'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
+} from '@bld/bld-session-data'
+import { SessionPersistenceNotFoundError } from '@bld/bld-session-persistence'
+import type { SessionAccess, SessionHandle, SessionHandleReadResult } from '@bld/bld-session-persistence'
+import type { CachedSnapshotOptions } from '@bld/bld-session-projection-cache'
+import { validateSessionLog } from '@bld/bld-session-store'
 import { ReadonlyPersistedSessionData, PersistedSessionData } from './data.ts'
 
 /**

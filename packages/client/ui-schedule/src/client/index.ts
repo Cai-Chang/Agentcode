@@ -5,21 +5,21 @@
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type {} from '@deepseek-ai/dsh-client-ui-tool/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-connection/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ScheduleId, ScheduleCatalogEntry, ScheduleDeleteResult } from '@deepseek-ai/dsh-schedule/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type {} from '@bld/bld-client-locale/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-session/client'
+import type {} from '@bld/bld-client-ui-sidebar/client'
+import type {} from '@bld/bld-client-ui-sidebar-right/client'
+import type {} from '@bld/bld-client-ui-tool/client'
+import type {} from '@bld/bld-client-ui-workspace/client'
+import type {} from '@bld/bld-api-remote-access/client'
+import type { MainPanelId } from '@bld/bld-client-ui-layout/client'
+import type { RemoteFailure, RemoteResult } from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-client-connection/client'
+import type { SessionId } from '@bld/bld-session/types'
+import type { ScheduleId, ScheduleCatalogEntry, ScheduleDeleteResult } from '@bld/bld-schedule/client'
 import { createCatalogSource, type CatalogDeleteOutcome } from './catalog-source.ts'
 import { createClearEnded } from './clear-ended.ts'
 import { createDeleteToastSource, ScheduleDeleteToast } from './DeleteToast.tsx'
@@ -43,7 +43,7 @@ import { en as managerEn, ja as managerJa, es as managerEs, fr as managerFr, de 
 const MANAGER_NS = 'schedule.manager'
 const PANEL_ID = 'schedules' as MainPanelId
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Active Schedule catalog copy. */
     'schedule.catalog': ScheduleCatalogKey

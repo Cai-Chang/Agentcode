@@ -3,7 +3,7 @@
  * and read imported bindings live across cycles, respecting local shadowing. The image records
  * LOWERING_VERSION because the worker consumes those bodies without recompiling.
  * @see [Use this package](../../README.md#use-this-package)
- * @module @deepseek-ai/dsh-experimental-webworker-runtime/src/compile/transform
+ * @module @bld/bld-experimental-webworker-runtime/src/compile/transform
  */
 import { parse, type Identifier, type Literal, type Program } from 'acorn'
 import { analyze } from 'eslint-scope'

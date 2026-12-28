@@ -3,7 +3,7 @@ description: "记录 Session 跟随的已保存环境，让它的其余目录与
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-environment
+# @bld/bld-session-environment
 
 [English](README.md) | 中文
 
@@ -28,7 +28,7 @@ kind: "package-reference"
 基于 `dsh-base` 的 profile 已经带有本插件。其他组合把它与 `agents`、`fs`、`sandboxPolicy`、`sessionProjections`、`systemPrompt` 的提供方一起挂载；它没有配置。
 
 ```yaml
-- name: '@deepseek-ai/dsh-session-environment'
+- name: '@bld/bld-session-environment'
 ```
 
 [工作区注册表](../../workspace/workspace/README.zh.md)是可选的，目录存放在它那里。挂载了它的组合里，本插件跟随它保存的环境；其他组合里，例如恢复已存 Session 的 headless 运行，Session 的日志保留这条记录，但没有其余目录。

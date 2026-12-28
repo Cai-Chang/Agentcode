@@ -1,24 +1,24 @@
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import Include from '@bld/cordis-plugin-include'
+import AgentRegistry from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
+import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@bld/bld-llm'
+import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@bld/bld-llm'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
 import * as retry from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -63,17 +63,17 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
+    ['@bld/bld-llm', LlmRuntime],
+    ['@bld/bld-session-store', SessionStore],
+    ['@bld/bld-session-data-persisted', PersistedSessionDataService],
+    ['@bld/bld-session-projection', SessionProjectionRegistry],
 
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-llm-retry', retry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
+    ['@bld/bld-system-prompt', SystemPrompt],
+    ['@bld/bld-tools', ToolRuntime],
+    ['@bld/bld-tool-registry-native', NativeToolRegistry],
+    ['@bld/bld-agent', AgentRegistry],
+    ['@bld/bld-llm-retry', retry],
+    ['@bld/bld-agent-loop', AgentLoop],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -96,16 +96,16 @@ describe('real Loader composition', () => {
   // to trip the default 5s budget on cold caches.
   it('loads provider-supplied policy and records recovery through the shipping loop', { timeout: 60_000 }, async () => {
     const loaded = await loadYaml([
-      "- name: '@deepseek-ai/dsh-llm'",
-      "- name: '@deepseek-ai/dsh-session-store'",
-      "- name: '@deepseek-ai/dsh-session-data-persisted'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-system-prompt'",
-      "- name: '@deepseek-ai/dsh-tools'",
-      "- name: '@deepseek-ai/dsh-tool-registry-native'",
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-llm-retry'",
-      "- name: '@deepseek-ai/dsh-agent-loop'",
+      "- name: '@bld/bld-llm'",
+      "- name: '@bld/bld-session-store'",
+      "- name: '@bld/bld-session-data-persisted'",
+      "- name: '@bld/bld-session-projection'",
+      "- name: '@bld/bld-system-prompt'",
+      "- name: '@bld/bld-tools'",
+      "- name: '@bld/bld-tool-registry-native'",
+      "- name: '@bld/bld-agent'",
+      "- name: '@bld/bld-llm-retry'",
+      "- name: '@bld/bld-agent-loop'",
     ])
 
     const unloaded = [...loaded.loader.entries()]

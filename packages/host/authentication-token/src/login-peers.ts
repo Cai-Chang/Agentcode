@@ -1,11 +1,11 @@
 /** Token's live browser logins, their directory bindings and accepted connections. */
 import { Socket } from 'node:net'
 import type { Duplex } from 'node:stream'
-import { FiberState, type Context } from '@deepseek-ai/cordis'
-import type { ConnectionTrustRequest, PeerScope } from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId, DeviceLogin } from '@deepseek-ai/dsh-device-hub/types'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { FiberState, type Context } from '@bld/cordis'
+import type { ConnectionTrustRequest, PeerScope } from '@bld/bld-client-connection'
+import type {} from '@bld/bld-device-hub'
+import type { DeviceId, DeviceLogin } from '@bld/bld-device-hub/types'
+import { HarnessError } from '@bld/bld-error'
 import type { BrowserSessionCredential } from './browser-auth.ts'
 
 interface Login {

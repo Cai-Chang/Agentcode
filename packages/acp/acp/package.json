@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-acp",
+  "name": "@bld/bld-acp",
   "description": "Automation-only Agent Client Protocol server for driving Beiliande agents over JSON-RPC stdio",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -33,46 +33,46 @@
   "license": "MIT",
   "dependencies": {
     "@agentclientprotocol/sdk": "1.4.0",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-mcp-client": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-mcp-client": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-persistence": "workspace:*",
+    "@bld/bld-token-meter": "workspace:*",
+    "@bld/bld-user-approval": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-token-meter": {
+    "@bld/bld-token-meter": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-mcp-client": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-loop": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-fs": "workspace:*",
+    "@bld/bld-fs-local": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-mcp-client": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-session-persistence": "workspace:*",
+    "@bld/bld-session-persistence-jsonl": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-token-meter": "workspace:*",
+    "@bld/bld-tool-testkit": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/bld-user-approval": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

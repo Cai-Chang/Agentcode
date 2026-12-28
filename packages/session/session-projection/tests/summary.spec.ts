@@ -7,19 +7,19 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { z } from 'zod'
-import { buildSessionHeader, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import type { SessionProjectionSummaryExcluded } from '@deepseek-ai/dsh-session-projection/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { buildSessionHeader, type SessionId, SessionLogOffset, SessionSeq } from '@bld/bld-session'
+import type { Session, SessionEvent } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@bld/bld-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@bld/bld-agent-loop-testkit'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import type { ProjectionDefinition } from '@bld/bld-session-projection'
+import type { SessionProjectionSummaryExcluded } from '@bld/bld-session-projection/types'
+import { brandString } from '@bld/bld-brand'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@bld/bld-session-projection/types' {
   interface SessionProjectionMap {
     'test/summary-kept': { text: string } | null
     'test/summary-excluded': SessionProjectionSummaryExcluded<number>

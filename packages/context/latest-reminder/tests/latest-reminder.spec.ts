@@ -1,18 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk, UserMessage } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as latestReminder from '@deepseek-ai/dsh-latest-reminder'
-import type { Config } from '@deepseek-ai/dsh-latest-reminder'
+import { Context } from '@bld/cordis'
+import AgentLoop from '@bld/bld-agent-loop'
+import { mountAgentLoopTestDependencies } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { createUserMessage } from '@bld/bld-llm'
+import type { GenerateOptions, StreamChunk, UserMessage } from '@bld/bld-llm'
+import type { Agent } from '@bld/bld-agent'
+import type { SessionId } from '@bld/bld-session'
+import { defineContentToolFixture } from '@bld/bld-tool-testkit'
+import * as latestReminder from '@bld/bld-latest-reminder'
+import type { Config } from '@bld/bld-latest-reminder'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'latest-reminder-test': { kind: 'latest-reminder-test' }
   }

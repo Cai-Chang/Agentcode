@@ -1,16 +1,16 @@
 /** One sidebar terminal behind the terminal registry: sends, screen reads, signals and release to the person. */
 
-import { AgentTerminalError } from '@deepseek-ai/dsh-api-terminal-controller'
-import type { AgentTerminal, TerminalScreenMark, WebTerminalInfo } from '@deepseek-ai/dsh-api-terminal-controller'
-import { TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type { SubprocessTerminalForeground } from '@deepseek-ai/dsh-subprocess'
-import { TerminalError } from '@deepseek-ai/dsh-terminal'
+import { AgentTerminalError } from '@bld/bld-api-terminal-controller'
+import type { AgentTerminal, TerminalScreenMark, WebTerminalInfo } from '@bld/bld-api-terminal-controller'
+import { TextRetainer } from '@bld/bld-output-retention'
+import type { SandboxExecutionPolicy } from '@bld/bld-sandbox'
+import type { SubprocessTerminalForeground } from '@bld/bld-subprocess'
+import { TerminalError } from '@bld/bld-terminal'
 import type {
   TerminalBackendSession, TerminalReadRequest, TerminalReadResult, TerminalSendOperation, TerminalSendRead,
   TerminalSendRequest, TerminalSendResult, TerminalSessionControl, TerminalSessionStatus, TerminalSignal, TerminalSignalResult,
   TerminalWaitReason,
-} from '@deepseek-ai/dsh-terminal'
+} from '@bld/bld-terminal'
 
 /** Refusal the model receives while the person controls an Agent terminal. */
 export const TAKEN_OVER = 'The user has taken over this terminal; read it with terminal_read or open a new terminal. You can send to it again after the user hands it back, when terminal_list shows control=agent.'

@@ -1,4 +1,4 @@
 - id: sandbox
-  name: '@deepseek-ai/dsh-sandbox-local'
+  name: '@bld/bld-sandbox-local'
 - id: skills
-  name: '@deepseek-ai/dsh-skill'
+  name: '@bld/bld-skill'

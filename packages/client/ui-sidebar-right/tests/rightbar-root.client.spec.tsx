@@ -2,7 +2,7 @@
 /** The frame width rule: its threshold, and the right column's root reporting it whichever Session views it renders. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import { SIDEBAR_DRAWER_BREAKPOINT } from '@deepseek-ai/dsh-client-ui-layout/src/client/columns.ts'
+import { SIDEBAR_DRAWER_BREAKPOINT } from '@bld/bld-client-ui-layout/src/client/columns.ts'
 import { RightbarRoot } from '../src/client/shell/RightbarRoot.tsx'
 import { isAutoFullscreen } from '../src/client/shell/SidebarRight.tsx'
 

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ScheduleId, ScheduleCatalogEntry as ScheduleCatalogEntry } from '@deepseek-ai/dsh-schedule/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-ui-renderer/src/client/bind.ts'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
+import type { ScheduleId, ScheduleCatalogEntry as ScheduleCatalogEntry } from '@bld/bld-schedule/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { bindSnapshotSelector } from '@bld/bld-client-ui-renderer/src/client/bind.ts'
 import type { CatalogSnapshot } from '../src/client/catalog-source.ts'
 import { useSessionScheduleFacts } from '../src/client/session-schedule-state.ts'
 

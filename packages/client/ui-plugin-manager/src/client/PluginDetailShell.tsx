@@ -6,8 +6,8 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
   Button, FailureNotice, IconPackageAddOutlineRegular, IconWarningOutlineRegular, PluginArtworkDefault, PluginArtworkSubagent, Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { FactoryComponentPropsOf } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@bld/bld-client-ui-primitives/client'
+import type { FactoryComponentPropsOf } from '@bld/bld-client-ui-slots/client'
 import type {} from './slot-contract.ts'
 import type { BundleDocumentImage } from './BundleDetailSection.tsx'
 import type { Translate } from './presentation.ts'

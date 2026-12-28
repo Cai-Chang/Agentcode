@@ -2,11 +2,11 @@
 # `build` directory, with the host tools that let the model select it.
 - insert:
     - id: worktree
-      name: '@deepseek-ai/dsh-experimental-worktree'
+      name: '@bld/bld-experimental-worktree'
     - id: tool-worktree
-      name: '@deepseek-ai/dsh-experimental-tool-worktree'
+      name: '@bld/bld-experimental-tool-worktree'
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@bld/bld-exec-host'
     - id: snapshot-build-environment
       name: '../subagent-execution-host/build-environment.ts'
       config:
@@ -14,7 +14,7 @@
         displayName: Build box
         cwd: !!js process.cwd() + '/build'
     - id: exec-host-policy
-      name: '@deepseek-ai/dsh-exec-host-policy'
+      name: '@bld/bld-exec-host-policy'
       config:
         style: switch
     - id: snapshot-allow-hosts

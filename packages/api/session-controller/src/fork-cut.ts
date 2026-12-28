@@ -4,10 +4,10 @@
  */
 
 // Type-only: the `agent/inbox/spliced` member of SessionEventMap.
-import type {} from '@deepseek-ai/dsh-agent'
-import type { MessageId } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type {} from '@bld/bld-agent'
+import type { MessageId } from '@bld/bld-llm'
+import type { SessionEvent, SessionId, SessionSeq } from '@bld/bld-session'
+import { assertNever } from '@bld/bld-util-values'
 
 /**
  * The cut a fork caller names. Every kind resolves over stored events only, so

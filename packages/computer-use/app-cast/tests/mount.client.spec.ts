@@ -1,22 +1,22 @@
 // @vitest-environment jsdom
 /** Mounting app casting registers the preview layer and follows the on-screen Session. */
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@bld/cordis'
 import { afterEach, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ConnectionGeneration, ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { FrameRx } from '@deepseek-ai/dsh-frame-forwarding/client'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import { RemoteMock, ok, openStream } from '@deepseek-ai/dsh-remote-mock'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { brandString } from '@bld/bld-brand'
+import type { ConnectionGeneration, ConnectionHandle } from '@bld/bld-client-connection/client'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { SlotRegistry } from '@bld/bld-client-ui-renderer/client'
+import type { FrameRx } from '@bld/bld-frame-forwarding/client'
+import type { FrameRxId } from '@bld/bld-frame-forwarding/types'
+import { RemoteMock, ok, openStream } from '@bld/bld-remote-mock'
+import type { SessionId } from '@bld/bld-session/types'
+import type { TypertRemoteContribution } from '@bld/bld-typert-protocol'
 import { FloatLayer } from '../src/client/FloatLayer.tsx'
 import { inject, mountAppCast, type CastLayerInjected } from '../src/client/mount.ts'
 import type { AppCastId, AppCastState } from '../src/types.ts'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-app-cast', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@bld/bld-app-cast', descriptors: [] }
 const first = brandString<SessionId>('first')
 const second = brandString<SessionId>('second')
 const generationOf = (id: number): ConnectionGeneration => ({ id, host: { home: '/home/user' } })

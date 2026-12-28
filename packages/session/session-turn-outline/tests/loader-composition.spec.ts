@@ -10,17 +10,17 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import Include from '@bld/cordis-plugin-include'
+import { createAssistantMessage, createUserMessage } from '@bld/bld-llm'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import * as SessionTurnOutlinePlugin from '@bld/bld-session-turn-outline'
+import { brandString } from '@bld/bld-brand'
+import { createLiveSession } from '@bld/bld-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -42,10 +42,10 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-session-turn-outline', SessionTurnOutlinePlugin],
+    ['@bld/bld-session-store', SessionStore],
+    ['@bld/bld-session-data-persisted', PersistedSessionDataService],
+    ['@bld/bld-session-projection', SessionProjectionRegistry],
+    ['@bld/bld-session-turn-outline', SessionTurnOutlinePlugin],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -65,10 +65,10 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
 describe('real Loader composition', () => {
   it('loads the shipped session-turn-outline YAML shape and serves the outline', async () => {
     const loaded = await loadYaml([
-      "- name: '@deepseek-ai/dsh-session-store'",
-      "- name: '@deepseek-ai/dsh-session-data-persisted'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-session-turn-outline'",
+      "- name: '@bld/bld-session-store'",
+      "- name: '@bld/bld-session-data-persisted'",
+      "- name: '@bld/bld-session-projection'",
+      "- name: '@bld/bld-session-turn-outline'",
     ])
 
     const unloaded = [...loaded.loader.entries()]

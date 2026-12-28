@@ -1,34 +1,34 @@
 /**
  * Service Definition for the approval capability seam, covering requests, cancellation, audit, and per-session policy. Missing
  * answerers fail closed; grants apply only to the requested action.
- * @module @deepseek-ai/dsh-user-approval
+ * @module @bld/bld-user-approval
  */
 
 import { randomUUID } from 'node:crypto'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
 import { z as zod } from 'zod'
-import { emitAgentEvent, type Agent, type AgentPauseId } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import { emitAgentEvent, type Agent, type AgentPauseId } from '@bld/bld-agent'
+import { createUserMessage, type ToolCallId } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'user-approval': { kind: 'user-approval' } & ContextFormed
   }
 }
 
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import { scopeTarget } from '@bld/bld-scope'
+import type { Session, SessionEvent } from '@bld/bld-session'
+import type { ProjectionDefinition, ProjectionHandle } from '@bld/bld-session-projection'
+import type {} from '@bld/bld-system-prompt'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     approval: ApprovalService
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface SessionEventMap {
     /**
      * The session's approval policy was switched — log-only, durable,
@@ -46,7 +46,7 @@ declare module '@deepseek-ai/dsh-session/types' {
   }
 }
 
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 import type { ApprovalRequestId } from './types.ts'
 import type { ApprovalOutcome, ApprovalRequestEvent } from './types.ts'
 

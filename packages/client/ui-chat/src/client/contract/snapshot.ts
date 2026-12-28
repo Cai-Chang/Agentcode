@@ -1,6 +1,6 @@
-import type { ConversationTimelineSnapshot } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { ConversationTimelineSnapshot } from '@bld/bld-client-ui-conversation/client'
 import type { ChatConversationViewNode, ChatNodeDataMap, ChatNodeKind } from './chat-nodes.ts'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
 import type { TurnProcessSpec } from './turn-process.ts'
 
 export type {
@@ -9,7 +9,7 @@ export type {
   ModelRetryNode, PartialAssistant, PreparingToolCall, RunningToolCall, StartedToolCall, SteeringMessageNode, TodoItem,
   ToolArgs, ToolCallBlock, ToolResultNode, TurnErrorNode, TurnMaxTokensNode, UnknownSurfaceNode,
   UserMessageNode,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@bld/bld-client-ui-conversation/client'
 
 /** Per-key observable used by one mounted Chat Node Seat. */
 export interface ChatNodeSource {
@@ -105,7 +105,7 @@ export interface ChatSnapshot {
   readonly timeline: ConversationTimelineSnapshot
 }
 
-declare module '@deepseek-ai/dsh-client-ui-conversation/client' {
+declare module '@bld/bld-client-ui-conversation/client' {
   interface ConversationViewSnapshotMap {
     chat: ChatSnapshot
   }

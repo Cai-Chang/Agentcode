@@ -1,8 +1,8 @@
 /** The custom MCP servers detail view: editing one configured server row. */
 import { useCallback, useEffect, type ReactNode } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-connector-account/client'
+import { Button } from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-connector-account/client'
 import type { CustomServersFace } from './custom-servers-store.ts'
 import { ServerDetail } from './ServerDetail.tsx'
 import { draftFromEntry, type ServerDraft } from '../server-form.ts'

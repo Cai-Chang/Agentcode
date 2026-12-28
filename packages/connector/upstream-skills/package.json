@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-upstream-skills",
+  "name": "@bld/bld-upstream-skills",
   "description": "Host Service of CLI app plugins: each plugin registers its entry skill and a pinned directory of the vendor's GitHub repository, and the Service downloads that directory into the DSH cache and lists the entry skill over it",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -35,19 +35,19 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-home-paths": "workspace:*",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "tar": "^7.5.22",
     "yaml": "^2.4.2"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-skill": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/bld-skill": "workspace:*"
   }
 }

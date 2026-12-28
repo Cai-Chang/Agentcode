@@ -8,11 +8,11 @@
  */
 
 import { useCallback, useRef, useState, type ReactNode } from 'react'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+import type {} from '@bld/bld-client-ui-plugin-manager/client'
 import {
   IconChevronDownOutlineRegular, Menu, type MenuRetry, useRetryMenu, SettingsForm, SettingsSecretField, SettingsValueField, Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 import { formLabels, type WebSearchSettingsLocaleKey } from './locales.ts'
 import styles from './WebSearchCard.module.css'
 import {

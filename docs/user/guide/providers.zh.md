@@ -237,7 +237,7 @@ Pi-ai 的 `input` 接受 `text` 和 `image`，且只作用于该模型。显式�
 ```yaml
 - insert:
     - id: llm-pi-ai-team-gateway
-      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      name: '@bld/bld-llm-pi-ai/provider'
       config:
         provider: team-gateway
         displayName: Team Gateway

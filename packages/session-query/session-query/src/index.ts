@@ -1,22 +1,22 @@
 /**
  * Service Definition for combined session-history reads, traces, filters, and full-text search.
  *
- * @module @deepseek-ai/dsh-session-query
+ * @module @bld/bld-session-query
  */
 
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
-import { Context, Service } from '@deepseek-ai/cordis'
+import { currentSessionMessageProjections } from '@bld/bld-session-format-catalog/message-projections'
+import { Context, Service } from '@bld/cordis'
 import {
   type Session,
   SessionSeq,
   snapshotSessionEvent,
   type SessionId,
   type SessionSeq as SessionSeqType,
-} from '@deepseek-ai/dsh-session'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { foldSessionTitle } from '@deepseek-ai/dsh-session-title'
-import type { SessionTitleSnapshot } from '@deepseek-ai/dsh-session-title'
+} from '@bld/bld-session'
+import { validateSessionLog } from '@bld/bld-session-store'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
+import { foldSessionTitle } from '@bld/bld-session-title'
+import type { SessionTitleSnapshot } from '@bld/bld-session-title'
 import type {
   SessionEventResultFilter,
   SessionEventSearchPage,
@@ -86,7 +86,7 @@ export {
 export { assertSessionHeadersCompatible } from './sources.ts'
 export type { SessionObservation, SessionObservationOptions } from './observation.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     sessionQuery: SessionQueryEngine
   }

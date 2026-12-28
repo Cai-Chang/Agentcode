@@ -3,7 +3,7 @@ description: "面向用户与维护者的默认 agent（智能体）驱动器说
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-agent-loop
+# @bld/bld-agent-loop
 
 [English](README.md) | 中文
 

@@ -1,17 +1,17 @@
 /** Published directory codecs carry device information from independently built plugins. */
 import { existsSync } from 'node:fs'
-import Gateway from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccess from '@deepseek-ai/dsh-api-remote-access'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DeviceId, DeviceRevokeResult } from '@deepseek-ai/dsh-device-hub/types'
-import type { InvocationDescriptor, TypertRemoteInfo } from '@deepseek-ai/dsh-typert-protocol'
-import Registry, { type TypertContribution } from '@deepseek-ai/dsh-typert-registry'
+import Gateway from '@bld/bld-api-gateway'
+import RemoteAccess from '@bld/bld-api-remote-access'
+import { brandString } from '@bld/bld-brand'
+import type { DeviceId, DeviceRevokeResult } from '@bld/bld-device-hub/types'
+import type { InvocationDescriptor, TypertRemoteInfo } from '@bld/bld-typert-protocol'
+import Registry, { type TypertContribution } from '@bld/bld-typert-registry'
 import { expect, it, vi } from 'vitest'
 import { fixture, gateway } from './host-fixture.ts'
 
 const lib = new URL('../lib/', import.meta.url)
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface PrincipalMap {
     /** Login-management test issuer subject to explicit Gateway action grants. */
     'device-login-operator': { readonly kind: 'device-login-operator' }

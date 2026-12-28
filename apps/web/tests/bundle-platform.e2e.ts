@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from 'playwright'
-import type {} from '@deepseek-ai/dsh-ptc-runtime'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
+import type {} from '@bld/bld-ptc-runtime'
+import { getDshRuntimeVersion } from '@bld/bld-app-boot'
 import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
@@ -29,7 +29,7 @@ it('disables unsupported bundles, shows the Host restriction, and refuses direct
   await writeFile(join(protectedRoot, 'package.json'), JSON.stringify({ name: protectedName, version: '1.0.0',
     engines: { dsh: '>=999.0.0' }, dsh: { bundle: { patch: './cordis.patch.yml' } },
   }))
-  await writeFile(join(protectedRoot, 'cordis.patch.yml'), '- insert:\n    - id: protected-manager-fixture\n      name: "@deepseek-ai/dsh-plugin-manager"\n      disabled: true\n')
+  await writeFile(join(protectedRoot, 'cordis.patch.yml'), '- insert:\n    - id: protected-manager-fixture\n      name: "@bld/bld-plugin-manager"\n      disabled: true\n')
   const scaffold = owned.scaffold = await launchWebScaffold({ profile: { packages: [{ dir: root }, { dir: protectedRoot }] } })
   const browser = owned.browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })

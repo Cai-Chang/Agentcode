@@ -2,16 +2,16 @@
  * Runs each child in a separate process over SDK stdio JSON-RPC. Only provider, model, reasoning and
  * maxTokens overrides are supported. Keep named exports so the Loader sees the plugin metadata.
  * @see [Process boundary](../README.md#process-boundary)
- * @module @deepseek-ai/dsh-subagent-dsh-sdk
+ * @module @bld/bld-subagent-dsh-sdk
  */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import { statSync } from 'node:fs'
 import { isAbsolute, resolve } from 'node:path'
-import z from '@deepseek-ai/schemastery'
-import type { AgentOptions } from '@deepseek-ai/dsh-agent'
-import type { SubagentCapabilities, SubagentProvider, ResolvedSubagentStartRequest } from '@deepseek-ai/dsh-subagent'
-import { assertPositiveFinite, NO_START_CAPABILITIES, assertUsableCwd } from '@deepseek-ai/dsh-subagent'
+import z from '@bld/schemastery'
+import type { AgentOptions } from '@bld/bld-agent'
+import type { SubagentCapabilities, SubagentProvider, ResolvedSubagentStartRequest } from '@bld/bld-subagent'
+import { assertPositiveFinite, NO_START_CAPABILITIES, assertUsableCwd } from '@bld/bld-subagent'
 import {
   DEFAULT_DISPOSE_EOF_GRACE_MS,
   DEFAULT_DISPOSE_GRACE_MS,

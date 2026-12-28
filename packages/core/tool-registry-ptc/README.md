@@ -3,7 +3,7 @@ description: "Program-based tool execution, generated SDKs, and nested-call limi
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-registry-ptc
+# @bld/bld-tool-registry-ptc
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ Use this root registry when models should call tools through `run_code` programs
 Add this row to a composition with `dsh-tools` mounted. The plugin installs a PTC root in the mounting scope: its only entry, `run_code`, runs programs that call every tool the scope's Agents see, and the system prompt declares those tools as a generated SDK. Agents use the nearest root, and each scope allows one; the [tools package](../tools/README.md#compose-registries) owns root selection and unavailable roots.
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-registry-ptc'
+- name: '@bld/bld-tool-registry-ptc'
   config:
     maxSubCallsPerMinute: 1024
     maxParallelSubCalls: 10
@@ -44,7 +44,7 @@ Tool calls retain their declared JSON return values. Passing an unchanged object
 
 The root plugin requires `ctx.tools`, `ctx.systemPrompt` and `ctx.ptcRuntime`. Programs that run for an Agent also need `ctx.workingDirectory`. Without the runtime, the enabled `tool-registry-ptc` entry in the base bundle [stops startup](../../boot/app-boot/README.md#startup-and-reload-failures). In a [preset](../../preset/agent-preset-registry/README.md), the row stays pending and activation fails. Retry activation after the host provides the runtime. If the runtime unloads after activation, new batches and prompt assemblies fail with `TOOL_REGISTRY_UNAVAILABLE` until it returns. The Agent cannot fall back to native calls.
 
-Shared dispatch events and the `ptc-mode` message-source declaration live in `@deepseek-ai/dsh-tool-registry-ptc/types`; Client code imports the same declarations through `@deepseek-ai/dsh-tool-registry-ptc/client`. Both entries exclude Host service declarations. Host policy extensions use `import type` from the package entry for `PtcDispatchLog` and `tools/ptc-dispatch-log` without mounting the plugin.
+Shared dispatch events and the `ptc-mode` message-source declaration live in `@bld/bld-tool-registry-ptc/types`; Client code imports the same declarations through `@bld/bld-tool-registry-ptc/client`. Both entries exclude Host service declarations. Host policy extensions use `import type` from the package entry for `PtcDispatchLog` and `tools/ptc-dispatch-log` without mounting the plugin.
 
 To offer a named program tool beside the tools an Agent calls directly, construct `new PtcToolRegistry(ctx, { name, description?, runtime?, host?, config? })`, register the tools its programs call, and include the registry with `ctx.tools.include()`. Its only entry is the program tool named `name`. Its registrations and inclusions are the bindings its programs call: programs can call only those bindings, even when the Agent can call other tools, and the bindings never enter the including scope's tools. Nested calls retain normal approvals, guards, dispatch logs, screenshots, deferred context, and turn completion. `config` accepts the same call-allowance and concurrency settings as the plugin, validated by `PtcToolRegistry.Config`. `host` is the entry's `ToolDefinition.host`; the plugin's `run_code` declares `'bound'`, and an entry whose bindings act only on this host omits it.
 

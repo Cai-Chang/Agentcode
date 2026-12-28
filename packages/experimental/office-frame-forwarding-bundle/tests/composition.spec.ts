@@ -1,6 +1,6 @@
 /** Office and Computer Use share the Desktop frame receiver. */
 import { fileURLToPath } from 'node:url'
-import { composeEntries, loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
+import { composeEntries, loadOverlayPatches } from '@bld/bld-app-boot'
 import { expect, it } from 'vitest'
 
 it('enables the shared frame receiver independently of the Computer Use switch', () => {
@@ -10,6 +10,6 @@ it('enables the shared frame receiver independently of the Computer Use switch',
     .filter(row => row.id === 'frame-forwarding')
   expect(receivers(composeEntries([web]))[0]?.inject).toEqual(['cuaEnabled'])
   const rows = composeEntries([web, office])
-  expect(receivers(rows)).toMatchObject([{ name: '@deepseek-ai/dsh-frame-forwarding', inject: [] }])
-  expect(rows).toContainEqual({ id: 'office-preview', name: '@deepseek-ai/dsh-client-ui-office-frame-forwarding' })
+  expect(receivers(rows)).toMatchObject([{ name: '@bld/bld-frame-forwarding', inject: [] }])
+  expect(rows).toContainEqual({ id: 'office-preview', name: '@bld/bld-client-ui-office-frame-forwarding' })
 })

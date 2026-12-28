@@ -1,22 +1,22 @@
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
+import { createUserMessage } from '@bld/bld-llm'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { MessageSource } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@bld/cordis'
+import AgentRegistry, { type Agent } from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import LlmRuntime from '@bld/bld-llm'
+import type { MessageSource } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'p': { kind: 'p' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed

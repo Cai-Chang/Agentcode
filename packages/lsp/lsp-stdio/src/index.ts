@@ -2,26 +2,26 @@
  * Shares one lazily started language server per provider and canonical workspace. File reads and process
  * launches must target the same host. Disposal unregisters providers and stops their servers.
  * @see [What a query does](../README.md#what-a-query-does)
- * @module @deepseek-ai/dsh-lsp-stdio
+ * @module @bld/bld-lsp-stdio
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { LspError, type LspProviderId } from '@deepseek-ai/dsh-lsp'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { LspError, type LspProviderId } from '@bld/bld-lsp'
+import { HarnessError } from '@bld/bld-error'
 import type {
   LspProvider,
   LspProviderQuery,
   LspQueryResult,
-} from '@deepseek-ai/dsh-lsp'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+} from '@bld/bld-lsp'
+import { MAX_TIMER_DELAY_MS } from '@bld/bld-timeout'
 import { abortable, abortError } from './abort.ts'
 import { canonicalizeWorkspace, readHostSource } from './host.ts'
 import type { HostWorkspace } from './host.ts'
 import { LspInstance } from './instance.ts'
 import type { ConnectionSpawner } from './connection.ts'
 import type { InstanceSpec } from './instance.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 /** Cordis plugin name for loader diagnostics. */
 export const name = 'lsp-stdio'

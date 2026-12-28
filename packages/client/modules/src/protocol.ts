@@ -7,11 +7,11 @@
  *
  * The module imports no Node built-in, no DOM global, and no runtime code of
  * either half, so the Host and Client projects both compile it.
- * @module @deepseek-ai/dsh-client-modules/src/protocol
+ * @module @bld/bld-client-modules/src/protocol
  */
 
-import type { SyncedConfigValues } from '@deepseek-ai/dsh-client-config/types'
-import type { DshClientManifest } from '@deepseek-ai/dsh-package-manifest'
+import type { SyncedConfigValues } from '@bld/bld-client-config/types'
+import type { DshClientManifest } from '@bld/bld-package-manifest'
 
 /** Unstable per-package test modes: a dedicated Script Realm, scoped stylesheets, or both. */
 export type ClientIsolation = 'script' | 'style' | 'scriptandstyle'

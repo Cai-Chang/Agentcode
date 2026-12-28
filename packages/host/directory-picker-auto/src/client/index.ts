@@ -3,17 +3,17 @@
  * available when selected. Native selection additionally requires permission to invoke
  * directoryPicker/pick.
  * @see [What the browser does with the decision](../../README.md#what-the-browser-does-with-the-decision)
- * @module @deepseek-ai/dsh-host-directory-picker-auto/client
+ * @module @bld/bld-host-directory-picker-auto/client
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type { Context as ClientContext } from '@bld/cordis'
 // Type-only: the remoteAccess service merge and its RemoteEndpoint vocabulary.
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
+import type {} from '@bld/bld-api-remote-access/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
 // Type-only: pulls the directory-flow hole declarations and the SlotFactoryMap merges of both providers.
-import type {} from '@deepseek-ai/dsh-client-ui-directory-picker-browse/client'
-import type {} from '@deepseek-ai/dsh-client-ui-directory-picker-native/client'
+import type {} from '@bld/bld-client-ui-directory-picker-browse/client'
+import type {} from '@bld/bld-client-ui-directory-picker-native/client'
 import { DIRECTORY_PICKER_BACKEND_KEY } from '../advertisement.ts'
 import { DirectoryFlow, type DirectoryFlowRouting, type DirectoryFlowSurface } from './flow.tsx'
 import { DirectoryFlowOutlet } from './outlet.tsx'

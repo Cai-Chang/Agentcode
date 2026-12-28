@@ -1,5 +1,5 @@
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
 import {
   type ToolCallId,
   LlmAdapter,
@@ -7,8 +7,8 @@ import {
   type GenerateOptions,
   type LlmResolvedModelInfo,
   type StreamChunk,
-} from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-tools'
+} from '@bld/bld-llm'
+import type {} from '@bld/bld-tools'
 
 const HIGH = brandString<ReasoningEffortId>('high')
 const OFF = brandString<ReasoningEffortId>('off')

@@ -1,6 +1,6 @@
 /** Local path and execution host reads for one retained Session. */
-import { resolveWorkingDirectory } from '@deepseek-ai/dsh-util-workspace-path'
-import type { WorkingDirectoryHost } from '@deepseek-ai/dsh-working-directory/types'
+import { resolveWorkingDirectory } from '@bld/bld-util-workspace-path'
+import type { WorkingDirectoryHost } from '@bld/bld-working-directory/types'
 import type { ISession, SessionFace } from '../contract/session.ts'
 
 /**

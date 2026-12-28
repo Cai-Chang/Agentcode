@@ -2,32 +2,32 @@
 
 import { Readable } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import { brandString } from '@bld/bld-brand'
+import AgentRegistry from '@bld/bld-agent'
 import type {
   Agent,
   AgentStartRequest,
   AssistantStreamFrame,
-} from '@deepseek-ai/dsh-agent'
-import AgentDefaultModelConfig from '@deepseek-ai/dsh-agent-default-model'
-import AgentPresets, { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import { type LlmAttemptId, type ReasoningEffortId, type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
-import type { Session, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import { SessionQueryError } from '@deepseek-ai/dsh-session-query'
-import { AgentModel, modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
+} from '@bld/bld-agent'
+import AgentDefaultModelConfig from '@bld/bld-agent-default-model'
+import AgentPresets, { agentPresetProjectionDefinition } from '@bld/bld-agent-preset-registry'
+import { type LlmAttemptId, type ReasoningEffortId, type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@bld/bld-llm'
+import { SessionLogOffset } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import SandboxPolicyService from '@bld/bld-sandbox-policy'
+import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@bld/bld-user-approval'
+import type { Session, SessionId, UserMessage } from '@bld/bld-session'
+import { SessionQueryError } from '@bld/bld-session-query'
+import { AgentModel, modelSelectionProjectionDefinition } from '@bld/bld-agent'
 import {
   MemorySessionDataService, createInboxStub, createLiveSession, provideWorkingDirectoryFixture,
   registerTestAgent,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@bld/bld-agent-loop-testkit'
 import { apply, Config } from '../src/index.ts'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
+import SubagentRuntime from '@bld/bld-subagent'
 import { internals } from '../src/runner-internals.ts'
 
 const originalInternals = { ...internals }

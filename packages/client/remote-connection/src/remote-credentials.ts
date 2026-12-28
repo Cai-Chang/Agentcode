@@ -1,11 +1,11 @@
 /** Remote's Cookie bindings and device logout decisions. */
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
-import type { Context } from '@deepseek-ai/cordis'
-import { credentialKey, type CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId, DeviceRevokeResult } from '@deepseek-ai/dsh-device-hub/types'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { Context } from '@bld/cordis'
+import { credentialKey, type CredentialRecord } from '@bld/bld-credentials'
+import type {} from '@bld/bld-device-hub'
+import type { DeviceId, DeviceRevokeResult } from '@bld/bld-device-hub/types'
+import { HarnessError } from '@bld/bld-error'
 import { z } from 'zod'
 import { REMOTE_LOGIN_ISSUER } from './remote-auth.ts'
 

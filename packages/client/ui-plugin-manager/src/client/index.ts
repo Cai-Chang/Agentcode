@@ -6,29 +6,29 @@
  * A plugin that carries its own configuration renders it on this page through
  * the slots the page declares (`slot-contract.ts`).
  */
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-theme/client'
+import type {} from '@bld/bld-client-product-analytics/client'
+import type {} from '@bld/bld-client-locale/client'
+import type {} from '@bld/bld-client-ui-theme/client'
 // Type-only: the ctx.modules Context merge.
-import type {} from '@deepseek-ai/dsh-client-modules/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type {} from '@bld/bld-client-modules/client'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { Context as ClientContext } from '@bld/cordis'
 // Type-only: the root `main` keyed slot the page registers into, declared by
 // ui-layout with the panel id brand, and the `sidebar.panellist` list the
 // entry registers into, declared by ui-sidebar.
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
+import type { MainPanelId } from '@bld/bld-client-ui-layout/client'
+import type {} from '@bld/bld-client-ui-responsive/client'
+import type {} from '@bld/bld-client-ui-sidebar/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
 // Type-only: the ctx.remoteAccess Context merge.
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
+import type {} from '@bld/bld-api-remote-access/client'
 // Type-only: the ctx.remote Context merge and the forwarded-event key face.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
+import type {} from '@bld/bld-api-remotes/client'
 import { installPluginReference } from './plugin-reference.ts'
 // Type-only: the forwarded events' own declaration (`$on`'s key face resolves
 // through the owning package's client-safe types subpath).
-import type {} from '@deepseek-ai/dsh-plugin-manager/types'
+import type {} from '@bld/bld-plugin-manager/types'
 import { BundleFeaturePreview, PluginDetailShell } from './PluginDetailShell.tsx'
 import { PluginEnableButton, PluginManagerPage } from './PluginManagerPage.tsx'
 import { PluginRefreshToast, type PluginRefreshToastFace } from './PluginRefreshToast.tsx'
@@ -43,7 +43,7 @@ import { followCompletedUpgrades, followRemovedPackages } from './removed-packag
 import { sanitizePluginBrandText } from './brand-sanitize.ts'
 import type {} from './slot-contract.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Read-only management activity, independent of the visible Plugins page. */
     pluginChanges: {
@@ -95,7 +95,7 @@ export type {
   PluginSectionSnapshot, PluginSectionToggle,
 } from './slot-contract.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Plugin manager tab copy. */
     'pluginManager': PluginManagerLocaleKey

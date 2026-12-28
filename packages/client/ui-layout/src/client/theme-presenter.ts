@@ -3,7 +3,7 @@
  * attributes, styles and metadata installed by this presenter.
  * @see [Theme presentation](../../README.md#theme-presentation)
  */
-import type { FontRole, ThemeSnapshot } from '@deepseek-ai/dsh-client-ui-theme/client'
+import type { FontRole, ThemeSnapshot } from '@bld/bld-client-ui-theme/client'
 
 /** Body attribute selecting the dark base palette in the token stylesheets. */
 export const DARK_ATTRIBUTE = 'data-ds-dark-theme'

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-hmr",
+  "name": "@bld/bld-client-hmr",
   "description": "Web client graph and rebuilt-bundle delivery over an authenticated Remote stream",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -40,12 +40,12 @@
   "dsh": {
     "client": {
       "external": [
-        "@deepseek-ai/dsh-api-gateway/client"
+        "@bld/bld-api-gateway/client"
       ],
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-api-remote-access",
-        "@deepseek-ai/dsh-client-modules"
+        "@bld/bld-api-gateway",
+        "@bld/bld-api-remote-access",
+        "@bld/bld-client-modules"
       ],
       "platform": "web",
       "immediately": true
@@ -53,20 +53,20 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-deque": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-modules": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-api-gateway": "workspace:*",
+    "@bld/bld-api-remote-access": "workspace:*",
+    "@bld/bld-client-modules": "workspace:*"
   },
   "files": [
     "locale/*.json",

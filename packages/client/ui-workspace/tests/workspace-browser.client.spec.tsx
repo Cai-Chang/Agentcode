@@ -1,20 +1,20 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@bld/bld-client-test-runtime'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { GlobalStandardProps } from '@bld/bld-client-ui-slots/client'
 import { Profiler } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { allowAllAccess, bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionListState, SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
+import { allowAllAccess, bindSnapshotSelector, makeTranslate } from '@bld/bld-client-test-runtime'
+import type { SessionListState, SessionSummary } from '@bld/bld-api-session-controller/client'
 import type {
   EnvironmentId, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionPendingInteraction } from '@deepseek-ai/dsh-client-ui-session/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
+} from '@bld/bld-api-workspace-controller/client'
+import type { SessionStatus, SessionStatusSnapshot } from '@bld/bld-client-ui-session-status/client'
+import type { SessionPendingInteraction } from '@bld/bld-client-ui-session/client'
+import type { SessionId } from '@bld/bld-session/types'
+import type { MainPanelId } from '@bld/bld-client-ui-layout/client'
+import { zh as commonZh } from '@bld/bld-client-locale/src/locales/zh.ts'
 import type {
   DirectoryFlowOwnerProps, WorkspaceActionRequest, WorkspaceBrowserProps, WorkspaceHeaderActionOwnerProps,
 } from '../src/client/contract/slots.ts'

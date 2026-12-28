@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`@deepseek-ai/dsh-app-cast` now defaults `frameRate` to `15` instead of `30`. While a CUA window preview is visible, the helper captures and forwards at most 15 frames per second on macOS and Windows alike: macOS sets the stream's minimum frame interval from this value, Windows 11 24H2 and later pace the capture session itself, and earlier Windows versions drop surplus frames in the helper loop. Moving content in every preview therefore updates at most half as often as before, in exchange for lower capture, GPU, and window-compositing cost.
+`@bld/bld-app-cast` now defaults `frameRate` to `15` instead of `30`. While a CUA window preview is visible, the helper captures and forwards at most 15 frames per second on macOS and Windows alike: macOS sets the stream's minimum frame interval from this value, Windows 11 24H2 and later pace the capture session itself, and earlier Windows versions drop surplus frames in the helper loop. Moving content in every preview therefore updates at most half as often as before, in exchange for lower capture, GPU, and window-compositing cost.
 
 Affected are profiles that compose the application casting bundle without setting `frameRate`: the bundle inserts the `app-cast` row with no `config`. A profile or deployment that already sets `frameRate` keeps its value. Model screenshots and the pixel dimensions of forwarded frames are unaffected.
 

@@ -1,4 +1,4 @@
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 
 /** Cordis plugin name for the subagent snapshot fixture. */
 export const name: 'python-snapshot-subagent-order'

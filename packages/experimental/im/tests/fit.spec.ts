@@ -3,11 +3,11 @@
  * envelope/directive/tail preservation, offline verification via `bot.render()`, and graceful fallback.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import {
   h, normalize, PlatformError, StreamLimitError, toText, type ContentDirectives, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { createTextMode, mountFakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+} from '@bld/cordis-plugin-im-core'
+import { createTextMode, mountFakeAdapter } from '@bld/cordis-plugin-im-core/src/testing.ts'
 import { applyDirectives, fitElementTree, isUnpublishedLimitError, TRUNCATION_NOTICE } from '../src/fit.ts'
 
 const contexts: Context[] = []

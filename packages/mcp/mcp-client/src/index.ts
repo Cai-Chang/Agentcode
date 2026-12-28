@@ -2,12 +2,12 @@
  * Connects one MCP server per plugin instance. Disposal disconnects it and releases both its tools and
  * server name so a replacement can reuse the same public names.
  * @see [Tool naming and coexistence](../README.md#tool-naming-and-coexistence)
- * @module @deepseek-ai/dsh-mcp-client
+ * @module @bld/bld-mcp-client
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { scopeOf } from '@deepseek-ai/dsh-scope'
+import { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { scopeOf } from '@bld/bld-scope'
 import { resolveReconnectPolicy, startConnection } from './connection.ts'
 import type { ReconnectConfig } from './connection.ts'
 import { hasOAuthWithAuthorizationHeader, StdioSchema, StreamableHttpSchema } from './config.ts'
@@ -17,7 +17,7 @@ import { registerStatusCell } from './status.ts'
 import { McpOAuthCredentials } from './oauth-credentials.ts'
 import type { McpOAuthConfig } from './oauth-options.ts'
 // Side-effect type import: declaration-merges `ctx.tools` onto Context.
-import type {} from '@deepseek-ai/dsh-tools'
+import type {} from '@bld/bld-tools'
 
 export { createMcpToolDefinition } from './tools.ts'
 export { McpLocalError, McpToolError } from './diagnostic.ts'

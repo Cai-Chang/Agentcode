@@ -8,7 +8,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`@deepseek-ai/dsh-client-ui-chat/client` removes `ChatSnapshot.legacy` and the exported `LegacyConversationSlice` type. Chat also removes `timing` from `AssistantChatData.finalNode` and `FinalAssistantChatData.finalNode`. The shared `AssistantMessageNode` type still supports timing for Trajectory.
+`@bld/bld-client-ui-chat/client` removes `ChatSnapshot.legacy` and the exported `LegacyConversationSlice` type. Chat also removes `timing` from `AssistantChatData.finalNode` and `FinalAssistantChatData.finalNode`. The shared `AssistantMessageNode` type still supports timing for Trajectory.
 
 The composer stops estimating activity from loaded messages. Both modes wait for the first closed step. Shipped Web provides `sessionStats`. Custom builds without it still show available token usage. Existing Sessions and checkpoints need no conversion.
 

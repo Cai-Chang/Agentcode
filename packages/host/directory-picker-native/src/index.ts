@@ -2,11 +2,11 @@
  * Opens a native directory chooser on the Host display. Remote operators need the browse provider. Windows
  * runs the COM dialog on a child process's main thread.
  * @see [Platform mechanics](../README.md#platform-mechanics)
- * @module @deepseek-ai/dsh-host-directory-picker-native
+ * @module @bld/bld-host-directory-picker-native
  */
 
-import { DirectoryPicker } from '@deepseek-ai/dsh-host-directory-picker'
-import type { DirectoryPickerCapability } from '@deepseek-ai/dsh-host-directory-picker'
+import { DirectoryPicker } from '@bld/bld-host-directory-picker'
+import type { DirectoryPickerCapability } from '@bld/bld-host-directory-picker'
 import { pickNativeDirectory } from './native-picker.ts'
 
 export type { DirectoryPickerInternals, DirectoryPickerRunner } from './native-picker.ts'

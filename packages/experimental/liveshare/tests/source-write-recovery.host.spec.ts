@@ -10,13 +10,13 @@
  * the reader wait and without leaving the share writable when it cannot be driven.
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
+import { Context } from '@bld/cordis'
+import { Peer } from '@bld/bld-client-connection'
+import RemoteAccessService from '@bld/bld-api-remote-access'
 import { randomUUID } from 'node:crypto'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { type SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import { MemorySessionDataService, createUnpublishedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createScope } from '@bld/bld-scope'
+import { type SessionId, SESSION_FORMAT_VERSION } from '@bld/bld-session'
+import { MemorySessionDataService, createUnpublishedSession } from '@bld/bld-agent-loop-testkit'
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -25,13 +25,13 @@ import type {
   TunnelRegistrationToken,
   TunnelRequestToken,
   TunnelWorkerEvent,
-} from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+} from '@bld/bld-experimental-liveshare-protocol'
 import type {} from '../src/index.ts'
 import { apply } from '../src/host/share-host.ts'
 import { SHARED_TOOL_PROFILES } from '../src/host/shared-tools.ts'
 import type { TunnelWorkerInput } from '../src/host/tunnel-worker.ts'
 import { shareViewerPrincipal } from '../src/host/viewer-principal.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 const worker = vi.hoisted(() => ({
   event: undefined as ((event: TunnelWorkerEvent) => void) | undefined,

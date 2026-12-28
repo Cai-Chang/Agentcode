@@ -1,7 +1,7 @@
 /**
  * Browser-safe `@[label](dsh-plugin:<package>)` mention grammar shared by the Host resolver and the Web client.
  *
- * @module @deepseek-ai/dsh-plugin-manager/grammar
+ * @module @bld/bld-plugin-manager/grammar
  */
 
 /** URI scheme reserved for plugin references. */

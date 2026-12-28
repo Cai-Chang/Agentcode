@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-llm-deepseek-account",
+  "name": "@bld/bld-llm-deepseek-account",
   "description": "DeepSeek account provider authentication and discovery",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,40 +32,40 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/cosmokit": "workspace:~",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/cosmokit": "workspace:~",
+    "@bld/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-llm-deepseek": "workspace:*",
+    "@bld/bld-launch-environment": "workspace:*",
+    "@bld/bld-deepseek-account": "workspace:*",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-deepseek-auth": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-llm-deepseek": "workspace:*",
+    "@bld/bld-launch-environment": "workspace:*",
+    "@bld/bld-deepseek-account": "workspace:*",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-llm-deepseek-api-key": "workspace:*",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-deepseek-auth": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-deepseek-account": {
+    "@bld/bld-deepseek-account": {
       "optional": true
     },
-    "@deepseek-ai/cordis-plugin-loader": {
+    "@bld/cordis-plugin-loader": {
       "optional": true
     },
-    "@deepseek-ai/dsh-agent": {
+    "@bld/bld-agent": {
       "optional": true
     }
   }

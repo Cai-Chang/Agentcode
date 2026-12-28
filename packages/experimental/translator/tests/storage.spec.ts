@@ -1,13 +1,13 @@
 /** Successful Session translations survive remounts and restarts without another provider query. */
-import { type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
+import { type SessionId, type SessionEvent } from '@bld/bld-session'
+import { pluginRecordOf } from '@bld/bld-session-store'
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import type { ServerResponse } from 'node:http'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TranslationStorage } from '../src/storage.ts'
 import type { TranslationIdentity } from '../src/types.ts'
 import { storageFixture, storageReply } from './storage-fixture.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 const cleanups: Array<() => Promise<void>> = []
 afterEach(async () => {

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { interpolate } from '@deepseek-ai/cordis-plugin-loader'
+import { parseEntryYaml, type PatchOptions } from '@bld/cordis-plugin-include'
+import { interpolate } from '@bld/cordis-plugin-loader'
 import { expect, it } from 'vitest'
 
 const patch = parseEntryYaml(readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')) as PatchOptions[]

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-testkit",
+  "name": "@bld/bld-tool-testkit",
   "description": "Tool definition and execution fixtures for tests and benchmarks",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -30,17 +30,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-tools": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

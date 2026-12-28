@@ -94,8 +94,8 @@ pnpm review 123 --fetch --publish
 
 ```sh
 pnpm exec vitest run scripts/review-workbench
-pnpm --filter @deepseek-ai/dsh-review-workbench exec playwright install chromium
-pnpm --filter @deepseek-ai/dsh-review-workbench run test:browser
+pnpm --filter @bld/bld-review-workbench exec playwright install chromium
+pnpm --filter @bld/bld-review-workbench run test:browser
 ```
 
 测试使用临时仓库和模拟的 GitHub 响应。HTML 内含 Lucide 图标的许可声明。 这个私有工作区包属于仓库工具，使用独立版本，不随 DSH 版本系列发布。

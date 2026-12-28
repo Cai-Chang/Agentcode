@@ -1,4 +1,4 @@
-import type { AccountView, SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'
+import type { AccountView, SignInAttemptId } from '@bld/bld-deepseek-account/types'
 /** Localized welcome copy and write-only credential actions. */
 
 import { installLinuxCaption } from './linux-caption.ts'

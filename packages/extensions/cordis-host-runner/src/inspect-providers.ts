@@ -1,9 +1,9 @@
 /** First-party Host inspect providers that the runner registers into its inspection registry. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import { projectToolSchema } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@bld/cordis'
+import { getDshRuntimeVersion } from '@bld/bld-app-boot'
+import { projectToolSchema } from '@bld/bld-tools'
+import type { JsonValue } from '@bld/bld-util-values'
 import { EVENT_API, queryEventApi, queryServiceApi } from './api-catalog.ts'
 import { queryLiveConfig } from './inspect-config.ts'
 import { InspectError, type HostCordisInspectProviderRegistration } from './inspect-registry.ts'

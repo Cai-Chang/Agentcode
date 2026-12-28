@@ -3,7 +3,7 @@ description: "Record the saved environment a Session follows, keep its other dir
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-environment
+# @bld/bld-session-environment
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ Record and apply the saved environment a Session follows. A Session's log names 
 A profile built on `dsh-base` already has this plugin. Another composition mounts it beside `agents`, `fs`, `sandboxPolicy`, `sessionProjections`, and `systemPrompt` providers; it has no configuration.
 
 ```yaml
-- name: '@deepseek-ai/dsh-session-environment'
+- name: '@bld/bld-session-environment'
 ```
 
 The [workspace registry](../../workspace/workspace/README.md) is optional, and it stores the directories. Where it is mounted, the plugin follows its saved environments; elsewhere, such as a headless run that resumes a stored Session, a Session keeps the record in its log and has no other directory.

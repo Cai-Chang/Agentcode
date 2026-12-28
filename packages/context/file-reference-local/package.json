@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-file-reference-local",
+  "name": "@bld/bld-file-reference-local",
   "description": "ctx.fileReferences provider with bounded fuzzy indexes over the local filesystem or the selected execution host",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,33 +32,33 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-file-reference": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-working-directory": "workspace:*",
+    "@bld/bld-error": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-exec-host": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-file-reference": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-tool-registry-native": "workspace:*",
+    "@bld/bld-tool-testkit": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-working-directory": "workspace:*",
+    "@bld/bld-fs-local": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-exec-host": "workspace:*"
   }
 }

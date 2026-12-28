@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-stats",
+  "name": "@bld/bld-session-stats",
   "description": "Whole-log conversation counts and wall times projection (sessionStats) for the Beiliande",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -41,24 +41,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "dependencies": {
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-data-persisted": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*"
   }
 }

@@ -1,5 +1,5 @@
 /** Pure transitions and status projection for live Computer Use applications shown in the Session panel. */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@bld/bld-session/types'
 import type { CuaOperationSubmitEvent } from './types.ts'
 import type { CuaApplicationId, CuaSessionApp, CuaSessionAppStatus } from './access-types.ts'
 

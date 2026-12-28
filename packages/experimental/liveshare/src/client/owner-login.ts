@@ -2,7 +2,7 @@
  * Opens the Relay sign-in page and polls the owner Host. Only the Host holds the verifier and redeems the
  * code. Keep credentials and codes out of browser state, URLs and logs.
  * @see [Sign in and manage shares](../../README.md#sign-in-and-manage-shares)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/owner-login
+ * @module @bld/bld-experimental-liveshare/src/client/owner-login
  */
 
 import { readOwnerIdentity, type OwnerIdentityStatus } from './owner-identity.ts'

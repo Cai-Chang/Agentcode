@@ -2,7 +2,7 @@
  * Exposes the ACP launcher, scripted scenarios, normalizers and snapshot suite factory. Import only inside
  * Vitest because the suite module loads the test runner.
  * @see [Writing a snapshot suite](../README.md#writing-a-snapshot-suite)
- * @module @deepseek-ai/dsh-session-snapshot
+ * @module @bld/bld-session-snapshot
  */
 
 export {

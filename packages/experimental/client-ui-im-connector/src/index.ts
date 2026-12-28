@@ -6,11 +6,11 @@
  */
 import { addAbortListener } from 'node:events'
 import { isAbsolute } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { Status } from '@deepseek-ai/cordis-plugin-im-core'
-import type { ImSourceDispatchInput } from '@deepseek-ai/dsh-im'
-import { ImConnectorError, type ImBot, type ImBotAccess, type ImBotPatch } from '@deepseek-ai/dsh-im-connector'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@bld/cordis'
+import { Status } from '@bld/cordis-plugin-im-core'
+import type { ImSourceDispatchInput } from '@bld/bld-im'
+import { ImConnectorError, type ImBot, type ImBotAccess, type ImBotPatch } from '@bld/bld-im-connector'
+import { Remote, RemoteError, TypertRemoteService } from '@bld/bld-typert-protocol'
 import type {
   ImBotAccessView, ImBotCreateRequest, ImBotId, ImBotOptions, ImBotReadinessView, ImBotStateView, ImBotStatus,
   ImBotUpdateRequest, ImBotView, ImConnectorSnapshot, ImProvisionFrame, ImProvisionStart,
@@ -19,7 +19,7 @@ import { isOpenablePage } from './links.ts'
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Remote of the IM bots page. */
     imConnectorController: ImConnectorController

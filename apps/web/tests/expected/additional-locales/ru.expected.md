@@ -13,7 +13,7 @@
     - listitem:
       - text: "Автопроверка разрешений Добавляет режим доступа «Автопроверка»: перед каждым вызовом инструмента модель сверяет вызов с вашим запросом; разрешённые вызовы выполняются сразу, а отклонённые ждут вашего одобрения."
       - code: auto-review
-      - code: "@deepseek-ai/dsh-experimental-auto-review"
+      - code: "@bld/bld-experimental-auto-review"
       - text: Выкл.
 - complementary:
   - heading "Информация о версии" [level=4]
@@ -23,4 +23,4 @@
   - definition: Встроенный
   - term: Имя пакета
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-auto-review"
+    - code: "@bld/bld-experimental-auto-review"

@@ -2,7 +2,7 @@
  * Browser-safe index-injection vocabulary shared by the Host renderer and
  * Client boot loaders.
  *
- * @module @deepseek-ai/dsh-host-webserver/types
+ * @module @bld/bld-host-webserver/types
  */
 
 /** Document region a rendered row lands in: after the opening head or body tag. */

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-llm-pi-ai",
+  "name": "@bld/bld-llm-pi-ai",
   "description": "pi-ai-backed DeepSeek adapter for the Beiliande LLM seam (design-verification twin of dsh-llm-deepseek)",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -39,46 +39,46 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-authorization": "workspace:*",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-fs": "workspace:*",
+    "@bld/bld-launch-environment": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-timeout": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "@earendil-works/pi-ai": "^1.11.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*",
-    "@deepseek-ai/dsh-llm-retry": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-authorization": "workspace:*",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-fs": "workspace:*",
+    "@bld/bld-http-proxy": "workspace:*",
+    "@bld/bld-launch-environment": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-llm-deepseek": "workspace:*",
+    "@bld/bld-llm-deepseek-api-key": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-settings": "workspace:*",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/bld-tool-testkit": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/bld-deepseek-auth": "workspace:*",
+    "@bld/bld-llm-retry": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/cordis-plugin-loader": {
+    "@bld/cordis-plugin-loader": {
       "optional": true
     }
   }

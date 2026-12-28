@@ -4,8 +4,8 @@
  * @module park-parent
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { Context } from '@bld/cordis'
+import type { SessionId } from '@bld/bld-session'
 
 /**
  * Reject every step of the stand-in parent. Each child settlement wakes its

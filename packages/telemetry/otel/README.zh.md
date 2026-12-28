@@ -3,7 +3,7 @@ description: "通过共享 Cordis OTel 服务创建独立的 OTLP 上报通道�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-otel
+# @bld/bld-otel
 
 [English](README.md) | 中文
 
@@ -23,7 +23,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-base bundle 挂载 `@deepseek-ai/dsh-otel`。独立组合必须在注入 `otel` 的调用方之前挂载它。普通埋点调用 `ctx.otel.createEventReporter(options)`，完整 Session 事件调用 `ctx.otel.createSessionLogReporter(options)`。选项显式提供 endpoint、scope、resource attributes、队列设置和诊断回调；创建通道本身没有部署默认值或自动采集策略。
+base bundle 挂载 `@bld/bld-otel`。独立组合必须在注入 `otel` 的调用方之前挂载它。普通埋点调用 `ctx.otel.createEventReporter(options)`，完整 Session 事件调用 `ctx.otel.createSessionLogReporter(options)`。选项显式提供 endpoint、scope、resource attributes、队列设置和诊断回调；创建通道本身没有部署默认值或自动采集策略。
 
 `snapshotExecutionEnvironment(session?)` 不等待地返回当前已就绪的 shell 实现、版本及 Session 沙箱事实。缓存未命中时会在后台启动有界可执行文件探测，并向沙箱提供方读取已选后端；服务缺失或尚未就绪的事实会被省略。`settleExecutionEnvironment(session?, signal?)` 启动同样的工作，并最多等待当前在途探测（包括沙箱描述）`probeTimeoutMs`；中止 `signal` 会释放等待并返回当时已就绪的事实。探测启动使用 shell 执行器声明的程序和已挂载的 subprocess 提供方；可执行文件查找或启动失败会在 `probeRetryIntervalMs` 后重试。
 
@@ -33,7 +33,7 @@ base bundle 挂载 `@deepseek-ai/dsh-otel`。独立组合必须在注入 `otel` 
 
 ```yaml
 - id: otel
-  name: '@deepseek-ai/dsh-otel'
+  name: '@bld/bld-otel'
 ```
 
 | 字段 | 默认值 | 含义 |

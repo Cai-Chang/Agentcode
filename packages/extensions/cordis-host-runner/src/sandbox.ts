@@ -2,7 +2,7 @@
  * Evaluates trusted Host plugins in fresh VM contexts. API traps guide cooperative code toward managed
  * services. Host-realm helpers make this unsuitable for isolating untrusted code.
  * @see [Trust stance](../README.md#trust-stance)
- * @module @deepseek-ai/dsh-cordis-host-runner/sandbox
+ * @module @bld/bld-cordis-host-runner/sandbox
  */
 
 import { createContext, runInContext, Script } from 'node:vm'

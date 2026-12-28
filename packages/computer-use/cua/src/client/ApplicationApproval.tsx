@@ -1,8 +1,8 @@
 /** Computer Use presentation over the existing pending-question answer channel. */
-import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ComposerChainProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { QuestionComposerProps } from '@deepseek-ai/dsh-client-ui-user-questions/client'
-import type {} from '@deepseek-ai/dsh-client-ui-approval/client'
+import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import type { ComposerChainProps } from '@bld/bld-client-ui-conversation/client'
+import type { QuestionComposerProps } from '@bld/bld-client-ui-user-questions/client'
+import type {} from '@bld/bld-client-ui-approval/client'
 
 /**
  * Select application access and system-input questions; other interactions keep their renderer.

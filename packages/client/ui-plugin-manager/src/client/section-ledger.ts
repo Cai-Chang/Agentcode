@@ -1,5 +1,5 @@
 /** Registry and aggregated observable for workspace sections contributed to the Installed Plugins sidebar. */
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
 import type { PluginSectionRegistration, PluginSectionSnapshot } from './slot-contract.ts'
 
 /** One contributed workspace section with its current snapshot. */

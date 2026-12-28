@@ -1,9 +1,9 @@
 /** Committed system sections and pending compaction recovery folded from the Session log. */
 
 import { z } from 'zod'
-import type { SystemMessage, TextBlock } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import type { SystemMessage, TextBlock } from '@bld/bld-llm'
+import type { SessionEvent } from '@bld/bld-session'
+import type { ProjectionDefinition } from '@bld/bld-session-projection'
 
 /** Effective instructions contributed by one source. */
 export interface CommittedSection {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** The connection dialog's running, failed, and action states. */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError } from '@bld/bld-typert-protocol'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ExecHostConnectDialog, type ExecHostConnectDialogProps } from '../src/client/ExecHostConnectDialog.tsx'
 import type { Opening } from '../src/client/host-connection.ts'

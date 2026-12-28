@@ -1,10 +1,10 @@
 /** Host Remote of the forge panel: checkout, code host, sign-in, and change request state per Session. */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type {} from '@bld/bld-agent'
+import type {} from '@bld/bld-api-remote-access'
+import { changeRequestKey } from '@bld/bld-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateMethod, ChangeRequestActivity, ChangeRequestDescription, ChangeRequestKey, ChangeRequestRef,
   ChangeRequestReviewer,
@@ -12,15 +12,15 @@ import type {
   ForgeFailure,
   ForgeLineComment, ForgeReadiness, ForgeRerunRequest, ForgeReviewChange, ForgeReviewData, ForgeReviewerCandidate, ForgeReviewRequest,
   ForgeReviewResult, ForgeReviewWrite, ForgeReviewWriteResult, ForgeViewedFiles, ForgeViewedRequest, MergeMethod,
-} from '@deepseek-ai/dsh-experimental-forge'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session'
-import { WorktreeError } from '@deepseek-ai/dsh-experimental-worktree'
-import type { SessionWorktree } from '@deepseek-ai/dsh-experimental-worktree/types'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-query'
-import { deadline, MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-experimental-forge'
+import type { SessionChangeRequest } from '@bld/bld-experimental-forge-session'
+import { WorktreeError } from '@bld/bld-experimental-worktree'
+import type { SessionWorktree } from '@bld/bld-experimental-worktree/types'
+import type { Session, SessionEvent, SessionId } from '@bld/bld-session'
+import type {} from '@bld/bld-session-query'
+import { deadline, MAX_TIMER_DELAY_MS } from '@bld/bld-timeout'
+import { Remote, RemoteError, TypertRemoteService } from '@bld/bld-typert-protocol'
+import { assertNever } from '@bld/bld-util-values'
 import { gitIn, inspectCheckout } from './git.ts'
 import type { Inspection } from './git.ts'
 import { LOCAL_REF_PREFIX } from './branch-name.ts'
@@ -51,7 +51,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Remote that serves the forge panel of the GUI. */
     forgePanel: ForgePanelController

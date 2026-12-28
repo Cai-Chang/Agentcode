@@ -3,7 +3,7 @@ description: "启用插件工作区的“连接器”分组，用来列出、安
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-client-ui-connectors
+# @bld/bld-client-ui-connectors
 
 [English](README.md) | 中文
 
@@ -27,7 +27,7 @@ kind: "package-bundle"
 
 自定义 MCP 编辑器与内置设置共享 960px 的最大宽度，并在工作区详情内容列中水平居中。紧凑布局保留工作区侧边留白，新建与导入弹窗沿用各自布局。
 
-打开**插件**，在**实验性插件**下启用**连接器**。也可在目标 [profile](../../boot/app-boot/README.zh.md#profiles) 的 `package.json` 中，将 `@deepseek-ai/dsh-client-ui-connectors` 加入 `dsh.profile.bundles`。之后“已安装”侧栏的“内置”与“实验性”之间会出现“连接器”分组；关闭这个 bundle 会移除该分组，并将已安装的官方连接器恢复回“已安装”分组。
+打开**插件**，在**实验性插件**下启用**连接器**。也可在目标 [profile](../../boot/app-boot/README.zh.md#profiles) 的 `package.json` 中，将 `@bld/bld-client-ui-connectors` 加入 `dsh.profile.bundles`。之后“已安装”侧栏的“内置”与“实验性”之间会出现“连接器”分组；关闭这个 bundle 会移除该分组，并将已安装的官方连接器恢复回“已安装”分组。
 
 每一行以界面语言显示连接器的品牌图标、名称和简介。点选 profile 未持有的官方连接器会在工作区打开它的详情视图，显示该连接器的图标、名称、**未安装**、简介、16:9 功能预览、**安装**，不显示版本信息区及其分隔线。**安装**使用带包加号图标的共享 primary 按钮，与详情启用控件保持相同的 36px 高度（粗指针下为 44px），点击后打开插件页的安装对话框并直接进入检查步骤，安装目标是该连接器在当前 DSH 版本的包；安装完成后，对话框提供**立即启用**。构建中没有 DSH 版本时，不显示“安装”。已安装的连接器显示一个开关，连接器已启用时开关为开，点选后在工作区打开标准包详情页。已安装的连接器无论这个 bundle 是否开启都会继续运行。
 
@@ -59,7 +59,7 @@ bundle 补丁插入本包自己的一行。Host 入口提供 `connectors` 服务
 
 浏览器入口挂载生成的 `connectors` Remote。`remote:connectors` 和 `remote:mcpManager` 都存在后，它把 `CustomServersSection` 注册到 `connectors.custom`，并在 `shell.overlay` 中独立注册 `AddServerDialog`、`ImportServersOverlay`、`StdioEnableConfirmation` 与 `CustomServersFailureToast`。`ConnectorDetail` 将 `entryId`（`server:<行 id>`）映射为 `CustomServersView` 并透传 `clearSelection`，使删除服务器后清空详情选中，同时由常驻的 `CustomServersFailureToast` 在编辑器卸载后（或未选中自定义服务器时操作侧栏开关失败时）继续提示 Host 返回的冲突或拒绝原因。`CustomServersController` 在挂载时打开 Remote 的 `watchServers` 流，并把每次修改作为一次调用发出，调用中带上这次修改所依据的列表 revision：`saveServer(draft, revision, id?)`、`removeServer(id, revision)` 或 `setServerEnabled(id, enabled, revision)`。流失败后保持关闭，直到用户点击**重试**。`AddServerDialog` 与 `ImportServersOverlay` 展示期间不选择或替换工作区条目；新建弹窗使用与已有编辑器相同的 `ServerDetail` 表单和独立控件 id，打开期间在弹窗内显示失败提示，保存后通过 `pluginNavigation.openSection()` 选中新服务器。
 
-Host 服务从 [`ctx.configEditor.configuration()`](../../boot/config-editor/README.zh.md) 读取行：模块为 `@deepseek-ai/dsh-mcp-manager/server` 的每一行，连同它是否关闭、是否在运行或为什么没有运行、是否由 profile 补丁添加，以及表单能读取时它按原样写出的配置。`watchServers` 在订阅时发送列表，并在每次 `app-boot/config-reload`、每次 `plugin-manager/changed` 以及每次经本服务做出的修改之后再次发送。列表的 revision 是一个摘要，涵盖各行的 id、配置和开关，以及哪些行由 profile 补丁添加。配置编辑器、插件管理器、凭据服务或 MCP 管理器缺失期间，服务返回 `{ available: false }`，区块不渲染任何内容。
+Host 服务从 [`ctx.configEditor.configuration()`](../../boot/config-editor/README.zh.md) 读取行：模块为 `@bld/bld-mcp-manager/server` 的每一行，连同它是否关闭、是否在运行或为什么没有运行、是否由 profile 补丁添加，以及表单能读取时它按原样写出的配置。`watchServers` 在订阅时发送列表，并在每次 `app-boot/config-reload`、每次 `plugin-manager/changed` 以及每次经本服务做出的修改之后再次发送。列表的 revision 是一个摘要，涵盖各行的 id、配置和开关，以及哪些行由 profile 补丁添加。配置编辑器、插件管理器、凭据服务或 MCP 管理器缺失期间，服务返回 `{ available: false }`，区块不渲染任何内容。
 
 Host 服务一次只执行一个修改。它对过期的 revision 返回 `connectors/conflict`，区块报告冲突后重新打开流；遇到第一个被拒绝的步骤时返回 `connectors/refused`。保存时，服务用表单自己的规则和行插件的 `Config` 校验草稿，删除被去掉的 OAuth 授权，用编辑器的 `insert()` 或 `editRow()` 写入行，保存密钥，再删除这一行不再使用的密钥。写入被拒绝时不保存任何密钥；行引用的密钥保存之后，管理器会重新连接已写入的行。删除时，服务删除授权，调用编辑器的 `remove()`，再删除服务器的密钥。开关调用 `pluginManager.setPluginEnabled`，由它把开关写入 profile 补丁；`applied` 之外的任何结果都是拒绝。已开启的服务器的授权通过 `mcpManager.signOut` 删除。对于关闭或未能启动的服务器，服务从凭据服务中删除它的 `oauth.credentialKey` 所指的记录，除非另一个服务器行指向同一条记录，或者管理器中某个服务器的名称构成了这条记录的键：连接器的服务器把授权保存在 `mcp-client/<名称>` 下。
 

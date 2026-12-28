@@ -1,13 +1,13 @@
 /** Render detection uses recorded tool names, not JSON spelling or quoted skill instructions. */
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import { createToolResultMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ImageBlock } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { Context } from '@deepseek-ai/cordis'
+import type { AttachmentId } from '@bld/bld-attachment'
+import { createToolResultMessage, createUserMessage, type ToolCallId } from '@bld/bld-llm'
+import type { ImageBlock } from '@bld/bld-llm'
+import { type SessionId } from '@bld/bld-session'
+import { Context } from '@bld/cordis'
 import { expect, it, onTestFinished } from 'vitest'
-import { MemorySessionDataService, createUnpublishedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession } from '@bld/bld-agent-loop-testkit'
 import { expectNoRenderContext, officeCalls, officeImages } from './fixtures/real-office.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 it('collects displayed images from native results, inspect output and PTC additional context', async () => {
   const ctx = new Context()

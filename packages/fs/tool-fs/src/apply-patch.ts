@@ -1,7 +1,7 @@
 /** Multi-file patch tool over the guarded patch executor. */
-import type { Context } from '@deepseek-ai/cordis'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { ESCALATION_SCHEMA_FIELDS } from '@deepseek-ai/dsh-sandbox'
+import type { Context } from '@bld/cordis'
+import { defineTool } from '@bld/bld-tools'
+import { ESCALATION_SCHEMA_FIELDS } from '@bld/bld-sandbox'
 import { executePatch } from './patch/index.ts'
 import { patchOutputSchema, patchToolValue, renderPatch, patchPresentationMeta } from './apply-patch-output.ts'
 import { presentPatchCall, presentPatchResult } from './apply-patch-presentation.ts'

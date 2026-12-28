@@ -2,15 +2,15 @@
  * Client test runtimes allow all actions by default. To exercise refusal paths, override the relevant
  * access hook or install a restrictive {@link StaticRemoteAccess}.
  * @see [Setting up a feature spec](../README.md#setting-up-a-feature-spec)
- * @module @deepseek-ai/dsh-client-test-runtime/src/access
+ * @module @bld/bld-client-test-runtime/src/access
  */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { AccessEffect, ClientRemoteAccess, RemoteEndpoint, TypertResourceKind } from '@deepseek-ai/dsh-api-remote-access/client'
-import type { GlobalStandardProps, HostObservable, SessionStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
+import { Service, type Context } from '@bld/cordis'
+import type { AccessEffect, ClientRemoteAccess, RemoteEndpoint, TypertResourceKind } from '@bld/bld-api-remote-access/client'
+import type { GlobalStandardProps, HostObservable, SessionStandardProps } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-session/client'
+import type {} from '@bld/bld-client-ui-workspace/client'
 
 /** The access Hooks every Slot component receives. */
 export type AccessStandardProps =

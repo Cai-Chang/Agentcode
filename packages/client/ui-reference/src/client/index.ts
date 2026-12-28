@@ -3,18 +3,18 @@
  * initial history before querying the Host. Render file chips only after a pick or a successful path
  * check.
  * @see [Candidate flow](../../README.md#candidate-flow)
- * @module @deepseek-ai/dsh-client-ui-reference/client
+ * @module @bld/bld-client-ui-reference/client
  */
 // Type-only: pulls the generated Remote API and ctx.remote merge through the Client assembly boundary.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
+import type {} from '@bld/bld-api-remotes/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { ISessions } from '@deepseek-ai/dsh-api-session-controller/client'
-import { relativeTime } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { UserTextNodeProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type {} from '@bld/bld-client-locale/client'
+import type {} from '@bld/bld-client-ui-sidebar-right/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type { ISessions } from '@bld/bld-api-session-controller/client'
+import { relativeTime } from '@bld/bld-client-ui-primitives/client'
+import type { UserTextNodeProps } from '@bld/bld-client-ui-conversation/client'
 import {
   FileReference, FolderReference, type FileReferenceInjected, type PathPresenceInjected,
 } from './FileReference.tsx'
@@ -23,16 +23,16 @@ import { fileReferenceRule, folderReferenceRule, mentionPath } from './user-text
 export type {} from './user-text-rules.ts'
 import type {
   ClientSessionContext, InputTriggerCrumb, InputTriggerServiceContract, InputTriggerSource,
-} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
-import { formatFileMention } from '@deepseek-ai/dsh-file-reference/grammar'
-import type { FileReferenceCandidate } from '@deepseek-ai/dsh-file-reference/types'
-import type { SessionReferenceMentionCandidate } from '@deepseek-ai/dsh-session-reference/types'
-import { abbreviateHomePath, fileAddressFor, listedWorkingDirectory, resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
+} from '@bld/bld-client-ui-input-trigger/client'
+import { formatFileMention } from '@bld/bld-file-reference/grammar'
+import type { FileReferenceCandidate } from '@bld/bld-file-reference/types'
+import type { SessionReferenceMentionCandidate } from '@bld/bld-session-reference/types'
+import { abbreviateHomePath, fileAddressFor, listedWorkingDirectory, resolveWorkspacePath } from '@bld/bld-util-workspace-path'
 import { en, ja, es, fr, de, ru, pt, NS, zh, type ReferenceKey } from './locales.ts'
 import { registerReferenceMenu } from './context-menu.ts'
 import { registerSessionDrop } from './session-drop.ts'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@bld/bld-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** File and Session candidates waiting for initial history and their RPC results. */
     referenceCandidates: unknown

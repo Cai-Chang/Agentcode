@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-skill-office",
+  "name": "@bld/bld-skill-office",
   "description": "Bundled Word, PowerPoint, and Excel workflows and Office operation guidance",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,23 +32,23 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-skill": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-ptc": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-skill": "workspace:*",
+    "@bld/bld-tool-registry-native": "workspace:*",
+    "@bld/bld-tool-registry-ptc": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/schemastery": "workspace:~",
     "yaml": "^2.4.2"
   }
 }

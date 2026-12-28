@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 /** Account operations in the shipped client composition, in Desktop and in a plain browser. */
 import { afterEach, beforeEach, expect, onTestFinished, vi } from 'vitest'
-import { ok } from '@deepseek-ai/dsh-remote-mock'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { createClientTest, type TestClient, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
+import { ok } from '@bld/bld-remote-mock'
+import { RemoteError } from '@bld/bld-typert-protocol'
+import { createClientTest, type TestClient, webApp } from '@bld/bld-client-test-runtime/src/assembly/index.ts'
 import type {
   AccountDetails, AccountUserId, AccountView, SignInAttemptId,
-} from '@deepseek-ai/dsh-deepseek-account/types'
-import type { QuotaNoticeOwnerProps } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ThemeRuntime } from '@deepseek-ai/dsh-client-ui-theme/client'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-deepseek-account/types'
+import type { QuotaNoticeOwnerProps } from '@bld/bld-client-ui-chat/client'
+import type { ThemeRuntime } from '@bld/bld-client-ui-theme/client'
+import { resolveSlotLabel } from '@bld/bld-client-ui-slots/client'
+import type { JsonValue } from '@bld/bld-util-values'
 import { Config as OnboardingConfig } from '../src/config.ts'
 import { ChatSettingsSchema as ChatConfig } from '../../ui-chat/src/chat-settings.ts'
 import { DeveloperToolsSettingsSchema as SettingsConfig } from '../../ui-settings/src/developer-tools-settings.ts'
@@ -26,7 +26,7 @@ import type { HeroGreetingInjected } from '../src/client/HeroGreeting.tsx'
 
 const it = createClientTest({ roster: webApp })
 const withoutAccountAccess = createClientTest({ roster: webApp }, { access: action => action !== 'account/watch' })
-const SELF = '@deepseek-ai/dsh-client-ui-settings-account'
+const SELF = '@bld/bld-client-ui-settings-account'
 const view: AccountView = {
   status: 'signed-out', attempt: null,
   links: { usageUrl: 'https://platform.deepseek.com/usage', topUpUrl: 'https://platform.deepseek.com/top_up' },

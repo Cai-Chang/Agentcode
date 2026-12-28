@@ -3,7 +3,7 @@ description: "New Session option that starts a Session in a Git worktree, with i
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-worktree
+# @bld/bld-client-ui-worktree
 
 English | [中文](README.zh.md)
 

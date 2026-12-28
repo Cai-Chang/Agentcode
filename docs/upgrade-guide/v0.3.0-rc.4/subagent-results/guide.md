@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`@deepseek-ai/dsh-subagent` drops `SubagentStartRequest.outputSchema`, `SubagentCapabilities.outputSchema`, `SubagentResult.structured`, and the `STRUCTURED_OUTPUT_TOOL` export. A child no longer receives a `structured_output` tool. Parent notifications carry the completion status, closing text when applicable, and any diagnostic.
+`@bld/bld-subagent` drops `SubagentStartRequest.outputSchema`, `SubagentCapabilities.outputSchema`, `SubagentResult.structured`, and the `STRUCTURED_OUTPUT_TOOL` export. A child no longer receives a `structured_output` tool. Parent notifications carry the completion status, closing text when applicable, and any diagnostic.
 
 ## Migration
 

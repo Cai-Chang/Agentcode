@@ -1,6 +1,6 @@
 /** Host-wide management of Host tasks: identities, listing, atomic edits, revision checks, notices, and manual runs. */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@bld/bld-session'
 import {
   createAfterScheduleRecord,
   createAtScheduleRecord,
@@ -9,14 +9,14 @@ import {
   createEveryScheduleRecord,
   createWeeklyScheduleRecord,
 } from '../src/domain.ts'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace'
+import type { WorkspaceId } from '@bld/bld-workspace'
 import type { ScheduleId } from '../src/types.ts'
 import { createRRuleScheduleRecord } from '../src/domain.ts'
 import { scheduleDomain, scheduleTaskSchema } from '../src/storage.ts'
 import { agentFor, boundTask, gatedScheduleBackend, harness, seededTask, seedTasks, storedSession, type HarnessAgent } from './harness.ts'
 import { MemoryMediaPool } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { registerTestAgent } from '@bld/bld-agent-loop-testkit'
 
 const active: Awaited<ReturnType<typeof harness>>[] = []
 const beforeDispose: (() => Promise<void>)[] = []

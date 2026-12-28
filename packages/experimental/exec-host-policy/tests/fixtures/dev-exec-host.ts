@@ -3,4 +3,4 @@
  * installation's dependency graph, which reaches `dsh-exec-host` and `dsh-exec-host-policy` through the Execution Host
  * bundle but not `dsh-exec-host-local`; this file imports it from this package's development dependencies.
  */
-export * from '@deepseek-ai/dsh-exec-host-local'
+export * from '@bld/bld-exec-host-local'

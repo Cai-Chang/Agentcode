@@ -10,35 +10,35 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createDetachedSession, registerScopedAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import * as LocalExecHost from '@deepseek-ai/dsh-exec-host-local'
-import * as ExecHostPolicy from '@deepseek-ai/dsh-exec-host-policy'
-import * as SshConfigExecHost from '@deepseek-ai/dsh-exec-host-ssh-config'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@bld/cordis'
+import Include, { parseEntryYaml, type PatchOptions } from '@bld/cordis-plugin-include'
+import Loader from '@bld/cordis-plugin-loader'
+import AgentRegistry, { type Agent } from '@bld/bld-agent'
+import { createDetachedSession, registerScopedAgent } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import ExecHostRegistry from '@bld/bld-exec-host'
+import * as LocalExecHost from '@bld/bld-exec-host-local'
+import * as ExecHostPolicy from '@bld/bld-exec-host-policy'
+import * as SshConfigExecHost from '@bld/bld-exec-host-ssh-config'
+import LocalFileSystem from '@bld/bld-fs-local'
+import { ToolCallId } from '@bld/bld-llm'
+import LocalSandbox from '@bld/bld-sandbox-local'
+import SandboxPolicy from '@bld/bld-sandbox-policy'
+import type { SessionId } from '@bld/bld-session'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import LocalSubprocess from '@bld/bld-subprocess-local'
+import SystemPrompt from '@bld/bld-system-prompt'
+import * as ToolFs from '@bld/bld-tool-fs'
+import * as NativeRoot from '@bld/bld-tool-registry-native'
+import ToolRuntime from '@bld/bld-tools'
+import WorkingDirectory from '@bld/bld-working-directory'
 import ExecHostOptionService from '../src/index.ts'
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url))
 const manifest = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8')) as { dsh: { bundle: { patch: string } } }
 const patches = parseEntryYaml(readFileSync(join(packageRoot, manifest.dsh.bundle.patch), 'utf8')) as PatchOptions[]
-const daemon = fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-exec-host/src/daemon-entry.ts'))
+const daemon = fileURLToPath(import.meta.resolve('@bld/bld-exec-host/src/daemon-entry.ts'))
 
 let context: Context | undefined
 let root: string | undefined
@@ -100,10 +100,10 @@ async function boot(): Promise<{ ctx: Context; local: string; remote: string; st
     tools: ToolRuntime, agent: AgentRegistry, 'tool-registry-native': NativeRoot, 'fs-local': LocalFileSystem,
     'working-directory': WorkingDirectory, subprocess: LocalSubprocess, sandbox: LocalSandbox, 'sandbox-policy': SandboxPolicy,
     'tool-fs': ToolFs, 'exec-host-local': LocalExecHost,
-    '@deepseek-ai/dsh-exec-host': ExecHostRegistry,
-    '@deepseek-ai/dsh-exec-host-ssh-config': SshConfigExecHost,
-    '@deepseek-ai/dsh-exec-host-policy': ExecHostPolicy,
-    '@deepseek-ai/dsh-client-ui-exec-host': ExecHostOptionService,
+    '@bld/bld-exec-host': ExecHostRegistry,
+    '@bld/bld-exec-host-ssh-config': SshConfigExecHost,
+    '@bld/bld-exec-host-policy': ExecHostPolicy,
+    '@bld/bld-client-ui-exec-host': ExecHostOptionService,
   })
   await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(file).href, patches: [...layer, ...operator] } })
   await ctx.loader.await()

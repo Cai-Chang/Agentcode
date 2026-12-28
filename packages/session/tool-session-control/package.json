@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-session-control",
+  "name": "@bld/bld-tool-session-control",
   "description": "Send model-authored messages to ordinary Web Sessions with acceptance receipts",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,29 +32,29 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-api-session-controller": "workspace:*",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/bld-workspace": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-api-session-controller": "workspace:*",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-tool-testkit": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-workspace": "workspace:*"
   }
 }

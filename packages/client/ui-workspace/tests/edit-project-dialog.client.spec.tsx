@@ -9,18 +9,18 @@
  */
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { EnvironmentId, EnvironmentView, WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { allowAllAccessPlugin, SlotTestRuntime, staticAccessPlugin } from '@deepseek-ai/dsh-client-test-runtime'
+import type { RemoteHostFacts } from '@bld/bld-api-remotes/client'
+import type { EnvironmentId, EnvironmentView, WorkspaceId, WorkspaceView } from '@bld/bld-api-workspace-controller/client'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import { en as commonEn } from '@bld/bld-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@bld/bld-client-locale/src/locales/zh.ts'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { HostObservable, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import { allowAllAccessPlugin, SlotTestRuntime, staticAccessPlugin } from '@bld/bld-client-test-runtime'
 import type { EditProjectDialogInjected } from '../src/client/contract/slots.ts'
 import { EditProjectDialog } from '../src/client/EditProjectDialog.tsx'
 import { en, zh } from '../src/client/locales.ts'
-import type { DirectoryResource } from '@deepseek-ai/dsh-workspace/types'
+import type { DirectoryResource } from '@bld/bld-workspace/types'
 
 /** Directory resources of the given paths, in order. */
 const dirs = (...paths: string[]): DirectoryResource[] => paths.map(path => ({ kind: 'dir', path }))

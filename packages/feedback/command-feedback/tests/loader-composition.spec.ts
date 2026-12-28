@@ -3,20 +3,20 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as CommandFeedback from '@deepseek-ai/dsh-command-feedback'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import Include from '@bld/cordis-plugin-include'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import AgentRegistry from '@bld/bld-agent'
+import type { Agent, AgentStatus } from '@bld/bld-agent'
+import CommandRuntime from '@bld/bld-commands'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import * as CommandFeedback from '@bld/bld-command-feedback'
+import { getOrCreateAnonymousUserId } from '@bld/bld-anonymous-user-id'
+import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -62,13 +62,13 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     vi.stubEnv('DSH_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-session-data-persisted'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-session-store'",
-      "- name: '@deepseek-ai/dsh-commands'",
-      "- name: '@deepseek-ai/dsh-command-feedback'",
+      "- name: '@bld/bld-session-data-persisted'",
+      "- name: '@bld/bld-session-projection'",
+      "- name: '@bld/bld-agent'",
+      "- name: '@bld/bld-session-projection'",
+      "- name: '@bld/bld-session-store'",
+      "- name: '@bld/bld-commands'",
+      "- name: '@bld/bld-command-feedback'",
       '',
     ].join('\n'))
 
@@ -77,13 +77,13 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-session-store', SessionStore],
-      ['@deepseek-ai/dsh-commands', CommandRuntime],
-      ['@deepseek-ai/dsh-command-feedback', CommandFeedback],
+      ['@bld/bld-session-data-persisted', PersistedSessionDataService],
+      ['@bld/bld-session-projection', SessionProjectionRegistry],
+      ['@bld/bld-agent', AgentRegistry],
+      ['@bld/bld-session-projection', SessionProjectionRegistry],
+      ['@bld/bld-session-store', SessionStore],
+      ['@bld/bld-commands', CommandRuntime],
+      ['@bld/bld-command-feedback', CommandFeedback],
     ])
     context.loader.internal = {
       version: 'v2',

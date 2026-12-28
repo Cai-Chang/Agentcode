@@ -10,12 +10,12 @@
  */
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { MessageId, type ContextFormed, type UserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import { defineDomain, domainTable, type Domain } from '@deepseek-ai/dsh-storage-domain'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import { MessageId, type ContextFormed, type UserMessage } from '@bld/bld-llm'
+import type { SessionHeader, SessionId } from '@bld/bld-session'
+import type {} from '@bld/bld-session-persistence'
+import { defineDomain, domainTable, type Domain } from '@bld/bld-storage-domain'
 import type {
   ImChatKey, ImConfig, ImDelivery, ImMessage, ImResetOptions, ImSessionFilter, ImSessionRecord, ImSessions,
   ImSessionSpec,
@@ -27,7 +27,7 @@ import { runKeyed, WriteQueue } from './serial.ts'
 import { isStoredMessage, isStoredRecord, storedChatKey, storedSessionId } from './state.ts'
 import { inputBytes } from './store.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     /** IM input admitted by `ctx.im.sessions.deliver`. @persistenceAttribution */
     im: { kind: 'im' } & ContextFormed

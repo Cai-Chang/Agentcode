@@ -7,8 +7,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { evaluate } from '@deepseek-ai/cordis-plugin-loader'
+import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@bld/cordis-plugin-include'
+import { evaluate } from '@bld/cordis-plugin-loader'
 
 describe('dsh-base bundle', () => {
   it('declares a parseable patch list through the dsh.bundle.patch manifest field', () => {
@@ -28,10 +28,10 @@ describe('dsh-base bundle', () => {
     )
     expect(rows.length).toBeGreaterThan(50)
     expect(rows.some(row => row.id === 'agent-loop')).toBe(true)
-    expect(rows.filter(row => row.name?.startsWith('@deepseek-ai/dsh-tool-registry-'))
+    expect(rows.filter(row => row.name?.startsWith('@bld/bld-tool-registry-'))
       .map(({ id, name, disabled = false }) => [id, name, disabled])).toEqual([
-      ['tool-registry-native', '@deepseek-ai/dsh-tool-registry-native', false],
-      ['tool-registry-ptc', '@deepseek-ai/dsh-tool-registry-ptc', true],
+      ['tool-registry-native', '@bld/bld-tool-registry-native', false],
+      ['tool-registry-ptc', '@bld/bld-tool-registry-ptc', true],
     ])
     expect(rows.find(row => row.id === 'session-telemetry-otel')?.disabled).toBeUndefined()
     expect(rows.find(row => row.id === 'session-telemetry-otel')?.config?.['mode']).toBe('FEEDBACK_ONLY')
@@ -41,17 +41,17 @@ describe('dsh-base bundle', () => {
     expect(rows.filter(row => row.id === 'subagent-codex')).toHaveLength(0)
     expect(rows.filter(row => row.id === 'subagent-claude-code')).toHaveLength(0)
     expect(rows.find(row => row.id === 'web')?.config).toEqual({ fetchProvider: 'http' })
-    expect(rows.find(row => row.id === 'web-deepseek-api')).toEqual({ id: 'web-deepseek-api', name: '@deepseek-ai/dsh-web-deepseek-api' })
+    expect(rows.find(row => row.id === 'web-deepseek-api')).toEqual({ id: 'web-deepseek-api', name: '@bld/bld-web-deepseek-api' })
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
     expect(rows.find(row => row.id === 'web-search-deepseek')).toMatchObject({
-      name: '@deepseek-ai/dsh-web-search-deepseek', config: { apiKeyEnv: 'DEEPSEEK_API_KEY' },
+      name: '@bld/bld-web-search-deepseek', config: { apiKeyEnv: 'DEEPSEEK_API_KEY' },
     })
     expect(rows.find(row => row.id === 'tool-web')?.config).toMatchObject({ fetch: true })
-    expect(manifest.dependencies).not.toHaveProperty('@deepseek-ai/dsh-subagent-codex')
-    expect(manifest.dependencies).not.toHaveProperty('@deepseek-ai/dsh-subagent-claude-code')
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-web-fetch-http')
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-web-deepseek-api')
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-web-search-deepseek')
+    expect(manifest.dependencies).not.toHaveProperty('@bld/bld-subagent-codex')
+    expect(manifest.dependencies).not.toHaveProperty('@bld/bld-subagent-claude-code')
+    expect(manifest.dependencies).toHaveProperty('@bld/bld-web-fetch-http')
+    expect(manifest.dependencies).toHaveProperty('@bld/bld-web-deepseek-api')
+    expect(manifest.dependencies).toHaveProperty('@bld/bld-web-search-deepseek')
   })
 
   it('keeps each auxiliary task preference when separate bundles override different rows', () => {
@@ -67,7 +67,7 @@ describe('dsh-base bundle', () => {
     ])
     const row = (id: string) => entries.find(entry => entry.id === id)
     expect(row('auxiliary-model')?.config).toEqual(shared)
-    const name = '@deepseek-ai/dsh-auxiliary-model/slot'
+    const name = '@bld/bld-auxiliary-model/slot'
     expect(row('auxiliary-model-session-title')).toMatchObject({ name, config: title })
     expect(row('auxiliary-model-translation')).toMatchObject({ name, config: translation })
     expect(row('auxiliary-model-timeline-report')?.name).toBe(name)

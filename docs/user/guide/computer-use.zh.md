@@ -88,7 +88,7 @@
    ```yaml
    - id: cua-windows
      config:
-       helperPath: 'C:\DSH\resources\app.asar.unpacked\dsh\node_modules\@deepseek-ai\dsh-cua-windows\native\bin\win-x64\dsh-cua-windows.exe'
+       helperPath: 'C:\DSH\resources\app.asar.unpacked\dsh\node_modules\@bld\dsh-cua-windows\native\bin\win-x64\dsh-cua-windows.exe'
    ```
 
 4. 重启 DSH。此时会直接使用 `helperPath` 指定的辅助程序，跳过本地编译。

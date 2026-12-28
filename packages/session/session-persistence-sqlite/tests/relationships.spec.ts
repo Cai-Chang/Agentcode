@@ -4,8 +4,8 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished } from 'vitest'
-import { SessionId, SessionSeq, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError } from '@deepseek-ai/dsh-session-persistence'
+import { SessionId, SessionSeq, SESSION_FORMAT_VERSION } from '@bld/bld-session'
+import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError } from '@bld/bld-session-persistence'
 import { sqliteLogs, headSegment } from './fixtures/store.ts'
 
 async function fixture() {

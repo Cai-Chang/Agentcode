@@ -6,9 +6,9 @@
 
 import type {
   ButtonCallback, ButtonEvent, CheckCallback, CheckEvent, SelectCallback, SelectEvent,
-} from '@deepseek-ai/satori-element'
-import { Context } from '@deepseek-ai/cordis'
-import { defineProperty, Time } from '@deepseek-ai/cosmokit'
+} from '@bld/satori-element'
+import { Context } from '@bld/cordis'
+import { defineProperty, Time } from '@bld/cosmokit'
 import type { Bot } from './bot.ts'
 import type { ChatRef, InboundMessage, Login, MessageRef, UserRef } from './protocol.ts'
 

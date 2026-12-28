@@ -1,32 +1,32 @@
 /** SQLite event rows keyed by Session id, projected through SessionPersistence handles. @module */
 import { LiveWriteBuffer } from './buffer.ts'
 import { createHash, randomUUID } from 'node:crypto'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
+import type { Branded } from '@bld/bld-brand'
 import type { DatabaseSync, StatementSync } from 'node:sqlite'
 import { mkdir, open, rename, stat, readdir, realpath, rm } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { setImmediate, setTimeout as delay } from 'node:timers/promises'
 import { isDeepStrictEqual } from 'node:util'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import { z } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionId as sessionIdentity } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import { HarnessError } from '@bld/bld-llm'
+import { SESSION_FORMAT_VERSION, KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionId as sessionIdentity } from '@bld/bld-session'
+import type { SessionEvent, SessionHeader, SessionId } from '@bld/bld-session'
 import {
   SESSION_FORK_INHERITED_COUNT_MISMATCH, assertContiguous, checkForkSource, materializeAppendBatch, validateStoredEvents,
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistenceCorruptionError,
   SessionPersistenceNotFoundError, SessionPersistenceRevision, SessionReadOnlyError,
-  sessionFormatVersionRefusal } from '@deepseek-ai/dsh-session-persistence'
+  sessionFormatVersionRefusal } from '@bld/bld-session-persistence'
 import type { SessionAccess, SessionHandle, SessionHandleAppendOptions, SessionHandleFlushOptions,
-  SessionHandleReadOptions, SessionPersistenceCreateOptions, SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
+  SessionHandleReadOptions, SessionPersistenceCreateOptions, SessionPersistenceSnapshot } from '@bld/bld-session-persistence'
 import { decodeHeader, decodeEvent, materializeHeader } from './codec.ts'
 import { SessionWriteLease } from './lease.ts'
 import { ensureDurableDirectoryWin32 } from './win32.ts'
-import { SessionFormatUnsupportedMigrationError } from '@deepseek-ai/dsh-session-format'
-import type { SessionFormatEvent } from '@deepseek-ai/dsh-session-format'
-import { restoreReleasedV4Artifact } from '@deepseek-ai/dsh-session-format-v3-to-v4'
+import { SessionFormatUnsupportedMigrationError } from '@bld/bld-session-format'
+import type { SessionFormatEvent } from '@bld/bld-session-format'
+import { restoreReleasedV4Artifact } from '@bld/bld-session-format-v3-to-v4'
 import { sessionDir } from './paths.ts'
 import { decodeRow, encodeRow, eventRow } from './row.ts'
 import type { EventCompression, EventRow } from './row.ts'

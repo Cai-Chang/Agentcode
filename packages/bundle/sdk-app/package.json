@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-sdk-app",
+  "name": "@bld/bld-sdk-app",
   "description": "The dsh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over dsh-base",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -39,39 +39,39 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-creation-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-office-kit": "workspace:*",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-progress-updates": "workspace:*",
-    "@deepseek-ai/dsh-sdk-jsonrpc-server": "workspace:*",
-    "@deepseek-ai/dsh-tool-document": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-action-cards": "workspace:*",
+    "@bld/bld-agent-preset": "workspace:*",
+    "@bld/bld-cmdline": "workspace:*",
+    "@bld/bld-creation-recommendations": "workspace:*",
+    "@bld/bld-office-kit": "workspace:*",
+    "@bld/bld-plugin-recommendations": "workspace:*",
+    "@bld/bld-progress-updates": "workspace:*",
+    "@bld/bld-sdk-jsonrpc-server": "workspace:*",
+    "@bld/bld-tool-document": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "commander": "^15.0.0",
-    "@deepseek-ai/dsh-skill-office": "workspace:*",
-    "@deepseek-ai/dsh-tool-workspace-dependencies": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-file-upload": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-time-context": "workspace:*",
-    "@deepseek-ai/dsh-tool-schedule": "workspace:*",
-    "@deepseek-ai/dsh-tool-ask-user": "workspace:*",
-    "@deepseek-ai/dsh-tool-present": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-file-reference-local": "workspace:*",
-    "@deepseek-ai/dsh-deliverable-file-references": "workspace:*",
-    "@deepseek-ai/dsh-cordis-host-runner": "workspace:*",
-    "@deepseek-ai/dsh-tool-cordis": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*"
+    "@bld/bld-skill-office": "workspace:*",
+    "@bld/bld-tool-workspace-dependencies": "workspace:*",
+    "@bld/bld-client-connection": "workspace:*",
+    "@bld/bld-client-file-upload": "workspace:*",
+    "@bld/bld-workspace": "workspace:*",
+    "@bld/bld-schedule": "workspace:*",
+    "@bld/bld-time-context": "workspace:*",
+    "@bld/bld-tool-schedule": "workspace:*",
+    "@bld/bld-tool-ask-user": "workspace:*",
+    "@bld/bld-tool-present": "workspace:*",
+    "@bld/bld-file-reference": "workspace:*",
+    "@bld/bld-file-reference-local": "workspace:*",
+    "@bld/bld-deliverable-file-references": "workspace:*",
+    "@bld/bld-cordis-host-runner": "workspace:*",
+    "@bld/bld-tool-cordis": "workspace:*",
+    "@bld/bld-mcp-manager": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/cordis": "workspace:~"
   }
 }

@@ -5,35 +5,35 @@
  * @see [Candidate flow](../../README.md#candidate-flow)
  */
 // Type-only: the carrier types, the forwarded Host-event face and the ctx.remote merge.
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { SkillEntry } from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
+import type {} from '@bld/bld-client-ui-sidebar-right/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type { SkillEntry } from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-api-session-controller/client'
 // Type-only: the forwarded `plugin-manager/changed` declaration.
-import type {} from '@deepseek-ai/dsh-plugin-manager/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { InputTriggerServiceContract, InputTriggerSource } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
-import { fileAddressFor } from '@deepseek-ai/dsh-util-workspace-path'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import type {} from '@bld/bld-plugin-manager/types'
+import type { SessionId } from '@bld/bld-session/types'
+import type { InputTriggerServiceContract, InputTriggerSource } from '@bld/bld-client-ui-input-trigger/client'
+import { fileAddressFor } from '@bld/bld-util-workspace-path'
+import { TextSearchIndex } from '@bld/bld-util-text-search'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
+import type {} from '@bld/bld-client-locale/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
 import { SkillRow } from './SkillRow.tsx'
 import { SkillReference, type SkillReferenceInjected } from './SkillReference.tsx'
 import { skillReferenceRule } from './user-text-rules.ts'
 export type {} from './user-text-rules.ts'
 import { en, ja, es, fr, de, ru, pt, NS, zh, type SkillKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@bld/bld-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A skill-catalog fetch waiting for initial history and its RPC result. */
     skillCatalog: unknown
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** The dedicated skill tool row's copy. */
     skill: SkillKey

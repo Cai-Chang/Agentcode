@@ -1,11 +1,11 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset, type SessionEvent, type SessionEventMap, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { createUserMessage } from '@bld/bld-llm'
+import { SessionLogOffset, type SessionEvent, type SessionEventMap, type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@bld/bld-agent-loop-testkit'
 import { inboxProjectionDefinition as projection, type InboxProjectionState } from '../src/inbox.ts'
 
 /** A fresh Memory-backed provider owned by the calling test. */

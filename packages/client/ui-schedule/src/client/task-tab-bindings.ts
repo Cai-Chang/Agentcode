@@ -4,8 +4,8 @@
  * without mutating storage. Prune only against a nonempty committed layout.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ScheduleId } from '@deepseek-ai/dsh-schedule/client'
+import type { SessionId } from '@bld/bld-session/types'
+import type { ScheduleId } from '@bld/bld-schedule/client'
 
 /** The Sidebar fields that identify one task tab page across a reload. */
 export interface TaskTabPage {

@@ -8,8 +8,8 @@ import {
   IconPlusOutlineRegular, IconSearchOutlineRegular, PluginArtworkDefault,
   PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
   Menu, Switch, Tooltip, type IconProps,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+} from '@bld/bld-client-ui-primitives/client'
+import { TextSearchIndex } from '@bld/bld-util-text-search'
 import { MINE_SIDEBAR_MAX, MINE_SIDEBAR_MIN } from './navigation-store.ts'
 import type { PluginSectionToggle } from './slot-contract.ts'
 import type { Translate } from './presentation.ts'

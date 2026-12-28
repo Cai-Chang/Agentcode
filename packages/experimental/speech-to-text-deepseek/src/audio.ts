@@ -1,7 +1,7 @@
 /** Recording checks and the multipart body of a DeepSeek speech recognition request. */
 import { randomUUID } from 'node:crypto'
-import { SpeechTranscriptionError } from '@deepseek-ai/dsh-experimental-speech-to-text'
-import { validateWave } from '@deepseek-ai/dsh-experimental-speech-to-text/wave'
+import { SpeechTranscriptionError } from '@bld/bld-experimental-speech-to-text'
+import { validateWave } from '@bld/bld-experimental-speech-to-text/wave'
 
 /**
  * Check a recording against the service limits before it is uploaded.

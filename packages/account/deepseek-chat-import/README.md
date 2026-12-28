@@ -3,7 +3,7 @@ description: "Import DeepSeek website chats from General settings, from the sign
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-deepseek-chat-import
+# @bld/bld-deepseek-chat-import
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ The [Web composition](../../bundle/web-app/README.md) mounts the plugin in every
 
 ```yaml
 - id: deepseek-chat-import
-  name: '@deepseek-ai/dsh-deepseek-chat-import'
+  name: '@bld/bld-deepseek-chat-import'
 ```
 
 The Host half injects `typert`, `connection`, `agents`, `sessionData`, `sessionPersistence`, and `workspaceRegistry`, so an import runs only with a storage backend and an Agent factory mounted, and reads `attachments` and `deepseekAccount` when they are mounted. The browser half injects `remote`, `slots`, `locale`, and `sessions`, reads `accountUi`, `accountSignIn`, and `remote:account` when they are mounted, and registers one `settings.general.group.data.item` row with order 92, which places it after the Session-log upload row in the [Data management group](../../client/ui-settings-general/README.md#the-general-section). Only the owner imports: both import routes admit only owner Peers, `limits()` refuses every other principal, and the row renders only for a Peer that may call `deepseekChatImport/limits`.

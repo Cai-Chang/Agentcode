@@ -2,7 +2,7 @@
  * Keys of the code viewer editor, without CodeMirror: the physical combinations that the keyboard service forwards to
  * a focused viewer, by focus position. Every other key keeps its browser behavior.
  */
-import type { ShortcutGesture } from '@deepseek-ai/dsh-client-shortcuts/client'
+import type { ShortcutGesture } from '@bld/bld-client-shortcuts/client'
 
 /** Modifier that Mod means on the receiving device: Command on macOS, Control elsewhere. */
 type PrimaryModifier = 'meta' | 'control'

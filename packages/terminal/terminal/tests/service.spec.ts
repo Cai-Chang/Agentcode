@@ -1,11 +1,11 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import TerminalSessionService, { TerminalBackendCleanupError, TerminalError, type TerminalSessionId } from '@deepseek-ai/dsh-terminal'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { Context } from '@bld/cordis'
+import { type SessionId } from '@bld/bld-session'
+import AgentRegistry from '@bld/bld-agent'
+import type { Agent } from '@bld/bld-agent'
+import TerminalSessionService, { TerminalBackendCleanupError, TerminalError, type TerminalSessionId } from '@bld/bld-terminal'
+import { HarnessError } from '@bld/bld-error'
 import type {
   TerminalBackend,
   TerminalBackendSession,
@@ -15,9 +15,9 @@ import type {
   TerminalSessionId as TerminalSessionIdType,
   TerminalSessionStatus,
   TerminalSignal,
-} from '@deepseek-ai/dsh-terminal'
-import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@bld/bld-terminal'
+import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
 
 const agentScopeDisposers = new WeakMap<Agent, () => Promise<void>>()
 const ptyServiceDisposers = new WeakMap<Context, () => Promise<void>>()

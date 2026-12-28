@@ -1,6 +1,6 @@
 /** Quote action bar rendered through the Chat text-interaction Slot. */
 import { useEffect, useMemo } from 'react'
-import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 import css from './QuoteSelection.module.css'
 
 /** Area-local text-selection callbacks passed to `conversation.chat.selection-actions` entries. */
@@ -13,7 +13,7 @@ export interface SelectionActionOwnerProps {
   readonly dismiss: () => void
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface SlotMap {
     /** Secondary actions rendered after Quote text inside the floating selection pill. */
     'conversation.chat.selection-actions': {

@@ -1,12 +1,12 @@
-import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, unsupportedModel, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, unsupportedModel, registerTestAgent } from '@bld/bld-agent-loop-testkit'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
 import { describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
-import { Context, Service, symbols } from '@deepseek-ai/cordis'
-import { buildSessionHeader } from '@deepseek-ai/dsh-session'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { Context, Service, symbols } from '@bld/cordis'
+import { buildSessionHeader } from '@bld/bld-session'
+import type { SessionId } from '@bld/bld-session'
+import type { SessionData } from '@bld/bld-session-data'
+import AgentRegistry, { agentEvents } from '@bld/bld-agent'
+import TypertRegistry from '@bld/bld-typert-registry'
 
 import type {
   Agent,
@@ -15,9 +15,9 @@ import type {
   AgentStatus,
   AgentStartRequest,
   CreateAgentOptions,
-} from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-agent'
+import { brandString } from '@bld/bld-brand'
+import { assertNever } from '@bld/bld-util-values'
 
 /**
  * Create writable full-function Session data through the mounted `sessionData`
@@ -107,8 +107,8 @@ describe('AgentRegistry', () => {
       parameter: 'agent',
       wire: 'agentId',
       resource: 'session',
-      hostTypeSymbol: '@deepseek-ai/dsh-agent#Agent',
-      wireTypeSymbol: '@deepseek-ai/dsh-session/types#SessionId',
+      hostTypeSymbol: '@bld/bld-agent#Agent',
+      wireTypeSymbol: '@bld/bld-session/types#SessionId',
     })
     expect(lookup?.resolve(agent.id)).toBe(agent)
     const context = ctx.typert.contexts.getHost('agent')

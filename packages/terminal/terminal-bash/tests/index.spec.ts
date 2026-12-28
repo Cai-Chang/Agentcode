@@ -1,33 +1,33 @@
 /* oxlint-disable typescript/no-unsafe-assignment -- Vitest asymmetric matchers are typed as any. */
 
 import { describe, expect, it, vi } from 'vitest'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox, registerTestAgent } from '@bld/bld-agent-loop-testkit'
 import { PassThrough } from 'node:stream'
 import { resolve } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import SandboxProvider from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService, { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TerminalSessionService, { TerminalBackendCleanupError, type TerminalSessionId } from '@deepseek-ai/dsh-terminal'
-import type { TerminalSendRequest, TerminalWaitReason } from '@deepseek-ai/dsh-terminal'
-import { BashTerminalBackend, PWSH_PROMPT_SETUP } from '@deepseek-ai/dsh-terminal-bash'
-import { ENCODING_PREAMBLE } from '@deepseek-ai/dsh-pwsh-local'
-import * as ptyLocal from '@deepseek-ai/dsh-terminal-bash'
-import type { ResolvedConfig } from '@deepseek-ai/dsh-terminal-bash/src/config.ts'
-import type { LocalPtySession } from '@deepseek-ai/dsh-terminal-bash/src/session.ts'
-import { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import AgentRegistry, { type Agent } from '@bld/bld-agent'
+import SandboxProvider from '@bld/bld-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@bld/bld-sandbox'
+import SandboxPolicyService, { setSandboxMode } from '@bld/bld-sandbox-policy'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import TerminalSessionService, { TerminalBackendCleanupError, type TerminalSessionId } from '@bld/bld-terminal'
+import type { TerminalSendRequest, TerminalWaitReason } from '@bld/bld-terminal'
+import { BashTerminalBackend, PWSH_PROMPT_SETUP } from '@bld/bld-terminal-bash'
+import { ENCODING_PREAMBLE } from '@bld/bld-pwsh-local'
+import * as ptyLocal from '@bld/bld-terminal-bash'
+import type { ResolvedConfig } from '@bld/bld-terminal-bash/src/config.ts'
+import type { LocalPtySession } from '@bld/bld-terminal-bash/src/session.ts'
+import { SubprocessRuntime } from '@bld/bld-subprocess'
 import type {
   SubprocessHandle,
   SubprocessSpawnSpec,
   SubprocessTerminalHandle,
   SubprocessTerminalSpawnSpec,
-} from '@deepseek-ai/dsh-subprocess'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@bld/bld-subprocess'
+import { brandString } from '@bld/bld-brand'
 
 class EmptySandbox extends SandboxProvider {
   async confine(_argv: readonly string[], _policy: SandboxPolicy): Promise<ConfinedArgv> {

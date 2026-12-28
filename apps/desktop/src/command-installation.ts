@@ -6,7 +6,7 @@ import { constants } from 'node:fs'
 import { access, link, lstat, mkdir, readFile, readlink, realpath, rename, stat, symlink, unlink, writeFile } from 'node:fs/promises'
 import { basename, dirname, isAbsolute, join } from 'node:path'
 import { promisify } from 'node:util'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { withFileLock, writeFileAtomic } from '@bld/bld-atomic-write'
 
 /**
  * macOS links destination to launcher, using linkHelper to preserve symlink identity.

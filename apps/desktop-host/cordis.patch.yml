@@ -1,4 +1,4 @@
 - insert:
     - id: remote-config
-      name: '@deepseek-ai/dsh-remote-config'
+      name: '@bld/bld-remote-config'
       disabled: false

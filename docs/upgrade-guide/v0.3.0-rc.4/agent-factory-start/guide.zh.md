@@ -9,7 +9,7 @@ description: "Agent 工厂须实现 start。把导入或 fork 的 Session 数据
 
 ## 变更
 
-已发布的 `@deepseek-ai/dsh-agent` 包用 `AgentFactory.start(ownerCtx, request)` 取代工厂的 `createAgent`、`createFromData` 和 `resume` 三个方法。注册表仍提供三个方法，均返回由调用方持有的 `AgentHandle`。`ctx.agents.create()` 允许省略 ID 并启动空白 Session。`ctx.agents.createFromData(data)` 接收新建、导入或 fork 得到的可写数据，并发出 `startup` 通知。只有 `ctx.agents.resume({ resumeSessionId })` 会重新打开已存储的 Session 并发出 `resume` 通知。
+已发布的 `@bld/bld-agent` 包用 `AgentFactory.start(ownerCtx, request)` 取代工厂的 `createAgent`、`createFromData` 和 `resume` 三个方法。注册表仍提供三个方法，均返回由调用方持有的 `AgentHandle`。`ctx.agents.create()` 允许省略 ID 并启动空白 Session。`ctx.agents.createFromData(data)` 接收新建、导入或 fork 得到的可写数据，并发出 `startup` 通知。只有 `ctx.agents.resume({ resumeSessionId })` 会重新打开已存储的 Session 并发出 `resume` 通知。
 
 插件若向 `create` 传入非空 `seed`、大于零的 `inheritedEventCount`、`parentSource` 或 `meta.isSeeded: true`，注册表会在调用工厂前抛出错误码为 `AGENT_INVALID_OPTIONS` 的 `HarnessError`。向 `createFromData` 传入 `mode: 'restore'` 时，注册表会尝试关闭数据，再抛出同一错误。运行时仍接受空历史、零个继承事件、`meta.isSeeded: false` 和旧选项 `mode: 'create'`。已有 Session 日志无需转换。
 

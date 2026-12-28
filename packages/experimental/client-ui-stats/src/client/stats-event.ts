@@ -2,12 +2,12 @@
 
 import type {
   ConversationLocation, ConversationNodeDefinition,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-compaction/types'
-import type {} from '@deepseek-ai/dsh-tools'
+} from '@bld/bld-client-ui-conversation/client'
+import type {} from '@bld/bld-compaction/types'
+import type {} from '@bld/bld-tools'
 
-import type {} from '@deepseek-ai/dsh-user-approval/types'
-import type { SessionEventMap } from '@deepseek-ai/dsh-session/types'
+import type {} from '@bld/bld-user-approval/types'
+import type { SessionEventMap } from '@bld/bld-session/types'
 import type { StatsEventMetrics } from './stats-contract.ts'
 
 /** Event shape a Conversation Definition receives. */

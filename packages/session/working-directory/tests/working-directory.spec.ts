@@ -2,13 +2,13 @@ import { mkdtemp, mkdir, realpath, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join, sep } from 'node:path'
 import { setImmediate } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory, { type Config as WorkingDirectoryConfig } from '@deepseek-ai/dsh-working-directory'
-import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import LocalFileSystem from '@bld/bld-fs-local'
+import WorkingDirectory, { type Config as WorkingDirectoryConfig } from '@bld/bld-working-directory'
+import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@bld/bld-agent-loop-testkit'
+import type { SessionId } from '@bld/bld-session'
+import { brandString } from '@bld/bld-brand'
 
 async function fixture(config?: (root: string) => WorkingDirectoryConfig) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-working-directory-')))

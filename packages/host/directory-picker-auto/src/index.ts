@@ -2,16 +2,16 @@
  * Chooses and mounts the directory picker backend once at boot. Advertise the same choice to every
  * rendered page so the browser invokes the mounted provider.
  * @see [How the choice is made](../README.md#how-the-choice-is-made)
- * @module @deepseek-ai/dsh-host-directory-picker-auto
+ * @module @bld/bld-host-directory-picker-auto
  */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 // Empty type imports carry the `connection`, `loader`, and `webServer` Context
 // merges for the reads below.
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-host-webserver'
-import { launchedThroughSsh, launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
+import type {} from '@bld/cordis-plugin-loader'
+import type {} from '@bld/bld-client-connection'
+import type {} from '@bld/bld-host-webserver'
+import { launchedThroughSsh, launchEnvironmentOf } from '@bld/bld-launch-environment'
 import { DIRECTORY_PICKER_BACKEND_KEY, type DirectoryPickerAdvertisement } from './advertisement.ts'
 import { canExecute, hasLinuxChooserBinary } from './probe.ts'
 import type { DirectoryPickerBackendKind } from './resolve.ts'
@@ -37,8 +37,8 @@ export const inject = ['webServer', 'connection', 'loader']
  * app composing this chooser to declare both values as dependencies.
  */
 export const BACKEND_PACKAGES: Record<DirectoryPickerBackendKind, string> = {
-  native: '@deepseek-ai/dsh-host-directory-picker-native',
-  browse: '@deepseek-ai/dsh-host-directory-picker-browse',
+  native: '@bld/bld-host-directory-picker-native',
+  browse: '@bld/bld-host-directory-picker-browse',
 }
 
 /**

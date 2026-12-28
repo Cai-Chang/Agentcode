@@ -1,6 +1,6 @@
 /** Runtime inspection and session queries from recorded text. */
 import type { ToolDetailsModel } from '../components/ToolDetails.tsx'
-import { hasSpillNotice } from '@deepseek-ai/dsh-spill-policy/notice'
+import { hasSpillNotice } from '@bld/bld-spill-policy/notice'
 import {
   detailJson, detailList, detailRecord, inspectionItems,
   type DetailItem, type DetailTranslate,

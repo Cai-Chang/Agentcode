@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-title-all-prompts-llm",
+  "name": "@bld/bld-session-title-all-prompts-llm",
   "description": "All-user-messages LLM provider plugin for Beiliande session titles",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -24,28 +24,28 @@
   "files": ["locale/*.json", "lib/index.js", "lib/types/**/*.d.ts", "lib/types/**/*.d.ts.map", "lib/**/*.js.map", "src"],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-session-title-llm": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-title": "workspace:*",
+    "@bld/bld-session-title-llm": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-auxiliary-model": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-session-title-llm": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-auxiliary-model": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-session-title": "workspace:*",
+    "@bld/bld-session-title-llm": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-agent-loop": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/cordis-plugin-im-adapter-qq",
+  "name": "@bld/cordis-plugin-im-adapter-qq",
   "description": "QQ official bot (group + C2C) Adapter for Satorijs",
   "version": "4.0.3-alpha.3",
   "type": "module",
@@ -29,19 +29,19 @@
   },
   "homepage": "https://satori.chat/",
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-markdown": "workspace:~",
-    "@deepseek-ai/cordis-plugin-http": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/satori-element": "workspace:~"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-im-markdown": "workspace:~",
+    "@bld/cordis-plugin-http": "workspace:~",
+    "@bld/cordis-plugin-im-core": "workspace:~",
+    "@bld/satori-element": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis-plugin-http": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/satori-element": "workspace:~"
+    "@bld/cordis-plugin-http": "workspace:~",
+    "@bld/cordis-plugin-im-core": "workspace:~",
+    "@bld/satori-element": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/schemastery": "workspace:~"
   },
   "publishConfig": {
     "access": "public"

@@ -1,7 +1,7 @@
 /** Package failure notices with collapsible diagnostics when more detail is available. */
 import type { ReactNode } from 'react'
-import type { ManagementError } from '@deepseek-ai/dsh-api-remotes/client'
-import { IconChevronDownOutlineRegular, IconWarningOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { ManagementError } from '@bld/bld-api-remotes/client'
+import { IconChevronDownOutlineRegular, IconWarningOutlineRegular } from '@bld/bld-client-ui-primitives/client'
 import type { PluginManagerLocaleKey } from './locales.ts'
 import { managementText, type Translate } from './presentation.ts'
 import css from './PluginManagerPage.module.css'

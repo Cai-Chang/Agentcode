@@ -3,7 +3,7 @@ import { registerHooks } from 'node:module'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
-import * as provider from '@deepseek-ai/dsh-experimental-browser-use-playwright-mcp'
+import * as provider from '@bld/bld-experimental-browser-use-playwright-mcp'
 
 export const name = 'browser-provider-fixture'
 // Awaiting ctx.plugin(provider) resolves while the provider still waits for a dependency.

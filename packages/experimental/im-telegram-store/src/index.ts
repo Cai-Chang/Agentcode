@@ -2,11 +2,11 @@
  * Persists Telegram authorization keys as credentials before use. Rebuildable cursors, peer data and
  * callback records belong in the per-account storage tables.
  * @see [Understand the implementation](../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-im-telegram-store
+ * @module @bld/bld-im-telegram-store
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
 import { createStore, PLUGIN_NAME, telegramDomain } from './store.ts'
 
 export type {

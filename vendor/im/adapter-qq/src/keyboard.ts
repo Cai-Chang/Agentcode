@@ -12,11 +12,11 @@
  * - Labels longer than 10 characters are truncated (`moved`, reason `qq-label-truncated`); disabled buttons and
  * buttons beyond 5 rows × 5 become their text fallback and are reported `dropped`.
  *
- * @module @deepseek-ai/cordis-plugin-im-adapter-qq/keyboard
+ * @module @bld/cordis-plugin-im-adapter-qq/keyboard
  */
 
-import type { ButtonPermission, Element, Theme } from '@deepseek-ai/satori-element'
-import { INTERACTION_DROPPED, type RenderContext, type RenderReport } from '@deepseek-ai/cordis-plugin-im-core'
+import type { ButtonPermission, Element, Theme } from '@bld/satori-element'
+import { INTERACTION_DROPPED, type RenderContext, type RenderReport } from '@bld/cordis-plugin-im-core'
 import type { QqKeyboard, QqKeyboardButton, QqKeyboardRow } from './api.ts'
 import type { ButtonNode, QqNode, QqTypes } from './modes/shared.ts'
 

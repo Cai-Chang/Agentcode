@@ -4,12 +4,12 @@ import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Locator, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
+import { brandString } from '@bld/bld-brand'
+import { type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage } from '@bld/bld-llm'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@bld/bld-session'
 import { openSyntheticSession } from './synthetic-session.ts'
-import { sessionFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
-import type {} from '@deepseek-ai/dsh-session-title'
+import { sessionFileAddress } from '@bld/bld-util-workspace-path'
+import type {} from '@bld/bld-session-title'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, readPersistedEvents, seedSession, watchConsole, webSnapshotMode, type WebScaffold,

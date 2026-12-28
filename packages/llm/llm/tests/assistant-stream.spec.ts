@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 import {
   AssistantStreamAccumulator,
   BlockAssembler,
@@ -17,8 +17,8 @@ import {
   lastAssistantStreamChunk,
   runFirstTokenTime,
   runFirstVisibleTime,
-} from '@deepseek-ai/dsh-llm'
-import type { AssistantStreamRecord, AssistantStreamRun, ProviderRequestId, ProviderTraceId, StreamChunk, TimedStreamChunk } from '@deepseek-ai/dsh-llm'
+} from '@bld/bld-llm'
+import type { AssistantStreamRecord, AssistantStreamRun, ProviderRequestId, ProviderTraceId, StreamChunk, TimedStreamChunk } from '@bld/bld-llm'
 
 describe('AssistantStreamAccumulator', () => {
   it('keeps delta boundaries and timestamps while compacting one attempt', () => {

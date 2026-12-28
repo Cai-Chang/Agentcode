@@ -7,9 +7,9 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent, t
 import {
   HoverCard, HoverCardGroup, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular,
   IconRightUpOutlineRegular, IconStopFillRegular, relativeTime, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ContextMenuBindings } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@bld/bld-client-ui-primitives/client'
+import type { ContextMenuBindings } from '@bld/bld-client-ui-context-menu/client'
+import type { TranslateNS } from '@bld/bld-client-ui-slots/client'
 import type { SessionPanelActivityItem, SessionPanelActivityItemStatus } from './activities.ts'
 import { ActivityStatusIcon } from './ActivityStatusIcon.tsx'
 import type { NS, SessionPanelKey } from './locales.ts'

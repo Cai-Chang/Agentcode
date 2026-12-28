@@ -7,15 +7,15 @@
  * re-renders from the next describe, pushed or refetched.
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type { Context as ClientContext } from '@bld/cordis'
 import type {
   CredentialInfo, LlmConfigurableProvider, LlmNativeAuth, LlmProviderInfo, SettingsNamespaceView,
-} from '@deepseek-ai/dsh-api-remotes/client'
-import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SettingsDescribeFace } from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-model-selection/client'
+} from '@bld/bld-api-remotes/client'
+import type { ModelCatalog } from '@bld/bld-api-settings-controller/types'
+import type { SnapshotStore } from '@bld/bld-client-store'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { SettingsDescribeFace } from '@bld/bld-client-ui-settings/client'
+import type {} from '@bld/bld-client-ui-model-selection/client'
 import type { SettingsSchemaOperations } from './schema-operations.ts'
 
 /** Row id of the pi-ai adapter, whose `providers` dict holds the pi-ai routes that the page adds and edits. */

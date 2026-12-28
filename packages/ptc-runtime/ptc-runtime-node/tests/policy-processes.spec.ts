@@ -1,13 +1,13 @@
-import { Context } from '@deepseek-ai/cordis'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import Sessions from '@deepseek-ai/dsh-session-store'
-import SandboxPolicy, { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjections from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@bld/cordis'
+import { type SessionId } from '@bld/bld-session'
+import Sessions from '@bld/bld-session-store'
+import SandboxPolicy, { setSandboxMode } from '@bld/bld-sandbox-policy'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjections from '@bld/bld-session-projection'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { PolicyProcesses } from '../src/policy-processes.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { createLiveSession } from '@bld/bld-agent-loop-testkit'
 
 async function setup() {
   const ctx = new Context()

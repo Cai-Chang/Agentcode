@@ -190,12 +190,12 @@ export async function publishRelease(familyId: string, directory: string, distTa
   })
   const root = resolve(import.meta.dirname, '../..')
   if (family.id === 'dsh') {
-    const [windows, duplicate] = order.filter(member => member.name === '@deepseek-ai/dsh-cua-windows')
+    const [windows, duplicate] = order.filter(member => member.name === '@bld/bld-cua-windows')
     if (!windows || duplicate) throw new Error('DSH publication requires exactly one Windows CUA package in publish-order.txt')
     verifyWindowsHelperTarball(windows.tarball, { commit: capture('git', ['rev-parse', 'HEAD'], { cwd: root }) })
   }
   for (const member of order) {
-    if (member.name !== '@deepseek-ai/dsh-cua-macos') continue
+    if (member.name !== '@bld/bld-cua-macos') continue
     await verifyCuaHelperTarball(member.tarball, { sourceDigest: cuaHelperSourceDigest(root) })
   }
   if (distTag !== undefined) {

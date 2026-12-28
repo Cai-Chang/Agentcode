@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { IconCloseCircleFillRegular, IconPlanOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import { IconCloseCircleFillRegular, IconPlanOutlineRegular } from '@bld/bld-client-ui-primitives/client'
 // Type-only: pulls the ui-conversation SlotMap merge (the input.plan seat and
 // its {locked} owner share).
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
 import type { PlanChipInjected } from './index.ts'
 import css from './PlanModeControl.module.css'
 

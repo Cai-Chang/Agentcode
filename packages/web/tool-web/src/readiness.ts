@@ -1,10 +1,10 @@
 /** Web tools that each Agent sees only while its model route can use them. @module */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-credentials'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-agent-preset-registry'
+import type {} from '@bld/bld-credentials'
+import { AgentToolRegistry } from '@bld/bld-tools/pipeline'
+import type { ToolDefinition } from '@bld/bld-tools'
 
 /**
  * Register a Web tool that each Agent sees only while the route of its next

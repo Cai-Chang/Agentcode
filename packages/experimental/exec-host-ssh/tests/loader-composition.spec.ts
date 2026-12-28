@@ -8,27 +8,27 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { format } from 'node:util'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import {  } from '@deepseek-ai/dsh-exec-host'
-import { daemonSourceHook } from '@deepseek-ai/dsh-exec-host-local/src/launch.ts'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
+import {  } from '@bld/bld-exec-host'
+import { daemonSourceHook } from '@bld/bld-exec-host-local/src/launch.ts'
+import { Context } from '@bld/cordis'
+import Include from '@bld/cordis-plugin-include'
+import Loader from '@bld/cordis-plugin-loader'
+import ExecHostRegistry from '@bld/bld-exec-host'
+import LocalSandbox from '@bld/bld-sandbox-local'
+import SandboxPolicyService from '@bld/bld-sandbox-policy'
+import LocalSubprocessRuntime from '@bld/bld-subprocess-local'
 import * as SshTransport from '../src/index.ts'
 import { SshHostKeyUntrustedError } from '../src/index.ts'
 import { shellQuote } from '../src/openssh.ts'
 import * as Bootstrap from '../src/bootstrap/daemon.ts'
-import type { BootstrapRelease } from '@deepseek-ai/dsh-exec-host/bootstrap-releases'
+import type { BootstrapRelease } from '@bld/bld-exec-host/bootstrap-releases'
 import { destinationPath } from './fixtures/destination-path.ts'
 import { gzipTar, integrityOf, ripgrepRelease, serve } from './fixtures/tarball.ts'
 
 /** The pinned release these tests install from; it has no build until a test adds one for this host. */
 const ripgrep = vi.hoisted(() => ({ name: 'ripgrep' as const, version: '9.9.9-test', builds: [] as BootstrapRelease<'ripgrep'>['builds'] }))
-vi.mock('@deepseek-ai/dsh-exec-host/bootstrap-releases', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@deepseek-ai/dsh-exec-host/bootstrap-releases')>()
+vi.mock('@bld/bld-exec-host/bootstrap-releases', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@bld/bld-exec-host/bootstrap-releases')>()
   return { ...actual, BOOTSTRAP_RELEASES: [actual.BOOTSTRAP_RELEASES[0], ripgrep] }
 })
 /** Make `build` the pinned release's only build, for this host's target. */
@@ -82,11 +82,11 @@ async function boot(setup: Setup = {}): Promise<{ ctx: Context; knownHosts: stri
   await writeFile(statePath, JSON.stringify({ hostname: 'box.example', port: '22', userKnownHosts, keyType: 'ssh-ed25519', keyBase64, ...setup.state }))
   if (setup.userKnownHosts !== undefined) await writeFile(userKnownHosts, setup.userKnownHosts)
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-exec-host', ExecHostRegistry],
-    ['@deepseek-ai/dsh-exec-host-ssh', SshTransport],
+    ['@bld/bld-subprocess-local', LocalSubprocessRuntime],
+    ['@bld/bld-sandbox-local', LocalSandbox],
+    ['@bld/bld-sandbox-policy', SandboxPolicyService],
+    ['@bld/bld-exec-host', ExecHostRegistry],
+    ['@bld/bld-exec-host-ssh', SshTransport],
   ])
   let ssh = [node, fake, 'ssh', statePath]
   if (setup.nativeCopy === true) {
@@ -102,8 +102,8 @@ async function boot(setup: Setup = {}): Promise<{ ctx: Context; knownHosts: stri
   }
   const lines = [...modules.keys()].flatMap(name => [
     `- name: 'cordis:${name}'`,
-    ...name === '@deepseek-ai/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
-    ...name === '@deepseek-ai/dsh-exec-host-ssh' ? ['  config:', `    ${JSON.stringify(transport)}`] : [],
+    ...name === '@bld/bld-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
+    ...name === '@bld/bld-exec-host-ssh' ? ['  config:', `    ${JSON.stringify(transport)}`] : [],
   ])
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, lines.join('\n') + '\n')

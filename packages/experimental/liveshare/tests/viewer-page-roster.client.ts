@@ -8,39 +8,39 @@
  * factory. It must be imported only after {@link prepareViewerRemoteFaces} answered the generated
  * `/remote` faces these plugins import.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/tests/viewer-page-roster
+ * @module @bld/bld-experimental-liveshare/tests/viewer-page-roster
  */
 
-import * as apiGateway from '@deepseek-ai/dsh-api-gateway/client'
-import * as apiRemoteAccess from '@deepseek-ai/dsh-api-remote-access/client'
-import * as apiRemotes from '@deepseek-ai/dsh-api-remotes/client'
-import * as apiSessionController from '@deepseek-ai/dsh-api-session-controller/client'
-import * as apiWorkspaceController from '@deepseek-ai/dsh-api-workspace-controller/client'
-import * as clientConnection from '@deepseek-ai/dsh-client-connection/client'
-import * as clientFileUpload from '@deepseek-ai/dsh-client-file-upload/client'
-import * as clientLocale from '@deepseek-ai/dsh-client-locale/client'
-import * as clientModules from '@deepseek-ai/dsh-client-modules/client'
-import * as clientResources from '@deepseek-ai/dsh-client-resources/client'
-import * as clientShortcuts from '@deepseek-ai/dsh-client-shortcuts/client'
-import * as uiAttachment from '@deepseek-ai/dsh-client-ui-attachment/client'
-import * as uiChat from '@deepseek-ai/dsh-client-ui-chat/client'
-import * as uiContextMenu from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import * as uiConversation from '@deepseek-ai/dsh-client-ui-conversation/client'
-import * as uiDeliverables from '@deepseek-ai/dsh-client-ui-deliverables/client'
-import * as uiFileDrag from '@deepseek-ai/dsh-client-ui-file-drag/client'
-import * as uiLayout from '@deepseek-ai/dsh-client-ui-layout/client'
-import * as uiRenderer from '@deepseek-ai/dsh-client-ui-renderer/client'
-import * as uiResponsive from '@deepseek-ai/dsh-client-ui-responsive/client'
-import * as uiSession from '@deepseek-ai/dsh-client-ui-session/client'
-import * as uiSessionStatus from '@deepseek-ai/dsh-client-ui-session-status/client'
-import * as uiSettings from '@deepseek-ai/dsh-client-ui-settings/client'
-import * as uiSidebar from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import * as uiSidebarRight from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import * as uiTheme from '@deepseek-ai/dsh-client-ui-theme/client'
-import * as uiTool from '@deepseek-ai/dsh-client-ui-tool/client'
-import * as uiTrajectory from '@deepseek-ai/dsh-client-ui-trajectory/client'
-import * as uiWorkspace from '@deepseek-ai/dsh-client-ui-workspace/client'
-import * as typertRegistry from '@deepseek-ai/dsh-typert-registry/client'
+import * as apiGateway from '@bld/bld-api-gateway/client'
+import * as apiRemoteAccess from '@bld/bld-api-remote-access/client'
+import * as apiRemotes from '@bld/bld-api-remotes/client'
+import * as apiSessionController from '@bld/bld-api-session-controller/client'
+import * as apiWorkspaceController from '@bld/bld-api-workspace-controller/client'
+import * as clientConnection from '@bld/bld-client-connection/client'
+import * as clientFileUpload from '@bld/bld-client-file-upload/client'
+import * as clientLocale from '@bld/bld-client-locale/client'
+import * as clientModules from '@bld/bld-client-modules/client'
+import * as clientResources from '@bld/bld-client-resources/client'
+import * as clientShortcuts from '@bld/bld-client-shortcuts/client'
+import * as uiAttachment from '@bld/bld-client-ui-attachment/client'
+import * as uiChat from '@bld/bld-client-ui-chat/client'
+import * as uiContextMenu from '@bld/bld-client-ui-context-menu/client'
+import * as uiConversation from '@bld/bld-client-ui-conversation/client'
+import * as uiDeliverables from '@bld/bld-client-ui-deliverables/client'
+import * as uiFileDrag from '@bld/bld-client-ui-file-drag/client'
+import * as uiLayout from '@bld/bld-client-ui-layout/client'
+import * as uiRenderer from '@bld/bld-client-ui-renderer/client'
+import * as uiResponsive from '@bld/bld-client-ui-responsive/client'
+import * as uiSession from '@bld/bld-client-ui-session/client'
+import * as uiSessionStatus from '@bld/bld-client-ui-session-status/client'
+import * as uiSettings from '@bld/bld-client-ui-settings/client'
+import * as uiSidebar from '@bld/bld-client-ui-sidebar/client'
+import * as uiSidebarRight from '@bld/bld-client-ui-sidebar-right/client'
+import * as uiTheme from '@bld/bld-client-ui-theme/client'
+import * as uiTool from '@bld/bld-client-ui-tool/client'
+import * as uiTrajectory from '@bld/bld-client-ui-trajectory/client'
+import * as uiWorkspace from '@bld/bld-client-ui-workspace/client'
+import * as typertRegistry from '@bld/bld-typert-registry/client'
 import * as liveshare from '../src/client/index.ts'
 
 /** One module-table row: the entry id the Loader creates, and that plugin's client exports. */
@@ -50,39 +50,39 @@ export interface ViewerPageRosterRow {
 }
 
 /** Entry id of the module-system bootstrap whose exports the facade hands to the module system. */
-export const VIEWER_PAGE_BOOTSTRAP_ID = '@deepseek-ai/dsh-client-modules'
+export const VIEWER_PAGE_BOOTSTRAP_ID = '@bld/bld-client-modules'
 
 /** The viewer page roster; Cordis composes these entries by service injection, so order is irrelevant. */
 export const VIEWER_PAGE_ROSTER: readonly ViewerPageRosterRow[] = [
-  { id: '@deepseek-ai/dsh-typert-registry', exports: typertRegistry },
-  { id: '@deepseek-ai/dsh-experimental-liveshare', exports: liveshare },
+  { id: '@bld/bld-typert-registry', exports: typertRegistry },
+  { id: '@bld/bld-experimental-liveshare', exports: liveshare },
   { id: VIEWER_PAGE_BOOTSTRAP_ID, exports: clientModules },
-  { id: '@deepseek-ai/dsh-client-connection', exports: clientConnection },
-  { id: '@deepseek-ai/dsh-api-gateway', exports: apiGateway },
-  { id: '@deepseek-ai/dsh-api-remote-access', exports: apiRemoteAccess },
-  { id: '@deepseek-ai/dsh-api-remotes', exports: apiRemotes },
-  { id: '@deepseek-ai/dsh-api-session-controller', exports: apiSessionController },
-  { id: '@deepseek-ai/dsh-api-workspace-controller', exports: apiWorkspaceController },
-  { id: '@deepseek-ai/dsh-client-file-upload', exports: clientFileUpload },
-  { id: '@deepseek-ai/dsh-client-locale', exports: clientLocale },
-  { id: '@deepseek-ai/dsh-client-resources', exports: clientResources },
-  { id: '@deepseek-ai/dsh-client-shortcuts', exports: clientShortcuts },
-  { id: '@deepseek-ai/dsh-client-ui-renderer', exports: uiRenderer },
-  { id: '@deepseek-ai/dsh-client-ui-theme', exports: uiTheme },
-  { id: '@deepseek-ai/dsh-client-ui-settings', exports: uiSettings },
-  { id: '@deepseek-ai/dsh-client-ui-layout', exports: uiLayout },
-  { id: '@deepseek-ai/dsh-client-ui-responsive', exports: uiResponsive },
-  { id: '@deepseek-ai/dsh-client-ui-session', exports: uiSession },
-  { id: '@deepseek-ai/dsh-client-ui-session-status', exports: uiSessionStatus },
-  { id: '@deepseek-ai/dsh-client-ui-sidebar', exports: uiSidebar },
-  { id: '@deepseek-ai/dsh-client-ui-conversation', exports: uiConversation },
-  { id: '@deepseek-ai/dsh-client-ui-chat', exports: uiChat },
-  { id: '@deepseek-ai/dsh-client-ui-context-menu', exports: uiContextMenu },
-  { id: '@deepseek-ai/dsh-client-ui-tool', exports: uiTool },
-  { id: '@deepseek-ai/dsh-client-ui-attachment', exports: uiAttachment },
-  { id: '@deepseek-ai/dsh-client-ui-file-drag', exports: uiFileDrag },
-  { id: '@deepseek-ai/dsh-client-ui-sidebar-right', exports: uiSidebarRight },
-  { id: '@deepseek-ai/dsh-client-ui-trajectory', exports: uiTrajectory },
-  { id: '@deepseek-ai/dsh-client-ui-deliverables', exports: uiDeliverables },
-  { id: '@deepseek-ai/dsh-client-ui-workspace', exports: uiWorkspace },
+  { id: '@bld/bld-client-connection', exports: clientConnection },
+  { id: '@bld/bld-api-gateway', exports: apiGateway },
+  { id: '@bld/bld-api-remote-access', exports: apiRemoteAccess },
+  { id: '@bld/bld-api-remotes', exports: apiRemotes },
+  { id: '@bld/bld-api-session-controller', exports: apiSessionController },
+  { id: '@bld/bld-api-workspace-controller', exports: apiWorkspaceController },
+  { id: '@bld/bld-client-file-upload', exports: clientFileUpload },
+  { id: '@bld/bld-client-locale', exports: clientLocale },
+  { id: '@bld/bld-client-resources', exports: clientResources },
+  { id: '@bld/bld-client-shortcuts', exports: clientShortcuts },
+  { id: '@bld/bld-client-ui-renderer', exports: uiRenderer },
+  { id: '@bld/bld-client-ui-theme', exports: uiTheme },
+  { id: '@bld/bld-client-ui-settings', exports: uiSettings },
+  { id: '@bld/bld-client-ui-layout', exports: uiLayout },
+  { id: '@bld/bld-client-ui-responsive', exports: uiResponsive },
+  { id: '@bld/bld-client-ui-session', exports: uiSession },
+  { id: '@bld/bld-client-ui-session-status', exports: uiSessionStatus },
+  { id: '@bld/bld-client-ui-sidebar', exports: uiSidebar },
+  { id: '@bld/bld-client-ui-conversation', exports: uiConversation },
+  { id: '@bld/bld-client-ui-chat', exports: uiChat },
+  { id: '@bld/bld-client-ui-context-menu', exports: uiContextMenu },
+  { id: '@bld/bld-client-ui-tool', exports: uiTool },
+  { id: '@bld/bld-client-ui-attachment', exports: uiAttachment },
+  { id: '@bld/bld-client-ui-file-drag', exports: uiFileDrag },
+  { id: '@bld/bld-client-ui-sidebar-right', exports: uiSidebarRight },
+  { id: '@bld/bld-client-ui-trajectory', exports: uiTrajectory },
+  { id: '@bld/bld-client-ui-deliverables', exports: uiDeliverables },
+  { id: '@bld/bld-client-ui-workspace', exports: uiWorkspace },
 ]

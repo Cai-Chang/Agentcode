@@ -35,7 +35,7 @@ vi.mock('node:timers/promises', async importOriginal => ({
 }))
 
 const CHANNEL = 'dsh-0-2-1-alpha-1'
-const windowsName = '@deepseek-ai/dsh-cua-windows'
+const windowsName = '@bld/bld-cua-windows'
 const ABSENT: CommandResult = { status: 1, stdout: '', stderr: 'npm error code E404' }
 const SUCCESS: CommandResult = { status: 0, stdout: '', stderr: '' }
 const CONFLICT: CommandResult = { status: 1, stdout: '', stderr: 'npm error code E409 Failed to save packument' }
@@ -327,7 +327,7 @@ it.each([0, 2])('rejects a DSH release with %i Windows providers before any npm 
 })
 
 it('verifies both selected helper tarballs before npm when invoked from a subdirectory', async () => {
-  const fixture = packedRelease(['1.0.0', '1.0.0'], ['@deepseek-ai/dsh-cua-macos', windowsName])
+  const fixture = packedRelease(['1.0.0', '1.0.0'], ['@bld/bld-cua-macos', windowsName])
   vi.mocked(verifyCuaHelperTarball).mockResolvedValue(undefined)
   registry()
   const root = resolve(import.meta.dirname, '../..')

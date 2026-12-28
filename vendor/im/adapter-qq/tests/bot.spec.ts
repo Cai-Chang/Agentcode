@@ -2,10 +2,10 @@
  * The adapter shell: identity, mode selection, resource scope, error classification and the REST-only transport.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Http from '@deepseek-ai/cordis-plugin-http'
-import { createThreadChat, PlatformError, ResourceRef, Satori, Status, type Target } from '@deepseek-ai/cordis-plugin-im-core'
-import QQBot, { Config, MEDIA_IMAGES_SCOPE, QqApiError, resolveBaseUrl, WsClient, type QQConfig } from '@deepseek-ai/cordis-plugin-im-adapter-qq'
+import { Context } from '@bld/cordis'
+import Http from '@bld/cordis-plugin-http'
+import { createThreadChat, PlatformError, ResourceRef, Satori, Status, type Target } from '@bld/cordis-plugin-im-core'
+import QQBot, { Config, MEDIA_IMAGES_SCOPE, QqApiError, resolveBaseUrl, WsClient, type QQConfig } from '@bld/cordis-plugin-im-adapter-qq'
 
 const contexts: Context[] = []
 

@@ -5,12 +5,12 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
 import {
   IconCheckOutlineRegular, IconCopyOutlineRegular, IconSearchOutlineRegular, StateDot, Tooltip, languageForPath,
   writeClipboard,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale } from '@bld/bld-client-ui-slots/client'
 import type { PreviewEditor } from './editor.ts'
 import type { CodeKeyAction } from './keys.ts'
 import type {} from './index.ts'

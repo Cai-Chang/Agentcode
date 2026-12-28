@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-forge-gitlab",
+  "name": "@bld/bld-forge-gitlab",
   "description": "GitLab provider for the experimental forge registry, read and written through the GitLab CLI on the host",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,9 +32,9 @@
     "directory": "packages/experimental/forge-gitlab"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "diff": "^9.0.0",
     "execa": "^10.0.1",
     "which-command": "^0.1.0",
@@ -42,30 +42,30 @@
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-experimental-forge": "workspace:*",
+    "@bld/bld-experimental-forge-session": "workspace:*",
+    "@bld/bld-subprocess": "workspace:*",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-settings": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-experimental-forge": "workspace:*",
+    "@bld/bld-experimental-forge-session": "workspace:*",
+    "@bld/bld-subprocess": "workspace:*",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-settings": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-experimental-forge-session": {
+    "@bld/bld-experimental-forge-session": {
       "optional": true
     },
-    "@deepseek-ai/cordis-plugin-loader": {
+    "@bld/cordis-plugin-loader": {
       "optional": true
     },
-    "@deepseek-ai/dsh-settings": {
+    "@bld/bld-settings": {
       "optional": true
     }
   }

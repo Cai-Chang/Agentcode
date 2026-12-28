@@ -3,18 +3,18 @@
  * scroll and element operation before its input is posted. The drawing runs in the animator, a process that this
  * plugin starts from the executable its own native build leaves in the package.
  *
- * @module @deepseek-ai/dsh-cua-animations
+ * @module @bld/bld-cua-animations
  */
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import Schema from '@deepseek-ai/schemastery'
-import type { AgentPauseId } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-cua'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-settings'
-import type {} from '@deepseek-ai/dsh-subprocess'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@bld/cordis'
+import Schema from '@bld/schemastery'
+import type { AgentPauseId } from '@bld/bld-agent'
+import type {} from '@bld/bld-cua'
+import type { SessionId } from '@bld/bld-session'
+import type {} from '@bld/bld-settings'
+import type {} from '@bld/bld-subprocess'
+import { assertNever } from '@bld/bld-util-values'
 import { Animator, animatorExecutable, type AnimatorMessage } from './animator.ts'
 import { DEFAULT_HINT_LOCALE, HINT_COPY, resolveHintLocale, type HintLocale } from './locales.ts'
 

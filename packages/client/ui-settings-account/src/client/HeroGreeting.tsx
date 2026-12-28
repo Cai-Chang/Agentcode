@@ -1,6 +1,6 @@
 /** Account layer of the blank-home headline: greets a signed-in account by the time of day in some appearances of its blank home. */
 import { useState } from 'react'
-import type { HocShare, HostObservable, InjectFace, PropsLocale, SlotMap } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HocShare, HostObservable, InjectFace, PropsLocale, SlotMap } from '@bld/bld-client-ui-slots/client'
 import type { AccountSnapshot } from './AccountSection.tsx'
 import type { AccountKey } from './locales.ts'
 import css from './HeroGreeting.module.css'

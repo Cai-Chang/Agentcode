@@ -1,8 +1,8 @@
 /** Pure terminal-card derivation from raw Tool call and result fields. @module */
-import type { TerminalBlockLabels, TerminalBlockProps } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { isAbsoluteWorkspacePath, resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
-import { hasSpillNotice } from '@deepseek-ai/dsh-spill-policy/notice'
+import type { TerminalBlockLabels, TerminalBlockProps } from '@bld/bld-client-ui-primitives/client'
+import type { TranslateNS } from '@bld/bld-client-ui-slots/client'
+import { isAbsoluteWorkspacePath, resolveWorkspacePath } from '@bld/bld-util-workspace-path'
+import { hasSpillNotice } from '@bld/bld-spill-policy/notice'
 import type { ToolCallBlock } from './tool-call-model.ts'
 import { type ParsedToolCall, parsedToolCall, singleResultText } from './raw-tool-call.ts'
 import { recordedAbsolutePath } from './recorded-path.ts'
@@ -287,7 +287,7 @@ function terminalSendCall(name: string, args: Record<string, unknown>): Terminal
 }
 
 /**
- * Parse the marker literals owned by `@deepseek-ai/dsh-shell/render` without
+ * Parse the marker literals owned by `@bld/bld-shell/render` without
  * importing that Host-only package into the Client dependency graph.
  * @param text - rendered shell result text.
  * @returns output with a trailing exit-code or signal marker extracted.

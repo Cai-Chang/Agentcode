@@ -9,16 +9,16 @@ import * as path from 'node:path'
 import { homedir, tmpdir } from 'node:os'
 import { PassThrough } from 'node:stream'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import ExecHostRegistry, {
   ExecHostError, type ExecHostContext, type ExecHostDefineOptions, type ExecHostFunction, type ExecHostHandlers,
   type ExecHostHandle, type ExecHostRunner, type ExecHostSandbox, type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import { FsError, FsTargetKey, FsVersion, type FsErrorCode, type FsTarget } from '@deepseek-ai/dsh-fs'
-import { parsePatch, type PatchHunk } from '@deepseek-ai/dsh-fs-patch'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
+} from '@bld/bld-exec-host'
+import { serveConnection } from '@bld/bld-exec-host/src/daemon.ts'
+import { LocalFileSystem } from '@bld/bld-fs-local'
+import { FsError, FsTargetKey, FsVersion, type FsErrorCode, type FsTarget } from '@bld/bld-fs'
+import { parsePatch, type PatchHunk } from '@bld/bld-fs-patch'
+import type { SandboxExecutionPolicy } from '@bld/bld-sandbox'
 import { ExecHostFiles, type ExecHostFileOperations } from '../src/index.ts'
 
 /**

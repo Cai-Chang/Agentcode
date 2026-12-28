@@ -4,10 +4,10 @@
  * The scenario names the Build box and the workspace directory its daemon runs in.
  */
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import * as ExecHostLocal from '@deepseek-ai/dsh-exec-host-local'
+import type { Context } from '@bld/cordis'
+import * as ExecHostLocal from '@bld/bld-exec-host-local'
 
-export * from '@deepseek-ai/dsh-exec-host-local'
+export * from '@bld/bld-exec-host-local'
 
 /**
  * Register the Build box from the provider. A source run adds the daemon's source entry, which the provider
@@ -21,5 +21,5 @@ export function apply(ctx: Context, config: ExecHostLocal.Config): void {
     ExecHostLocal.apply(ctx, config)
     return
   }
-  ExecHostLocal.apply(ctx, { ...config, daemon: fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-exec-host/src/daemon-entry.ts')) })
+  ExecHostLocal.apply(ctx, { ...config, daemon: fileURLToPath(import.meta.resolve('@bld/bld-exec-host/src/daemon-entry.ts')) })
 }

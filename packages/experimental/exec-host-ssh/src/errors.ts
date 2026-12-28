@@ -1,7 +1,7 @@
 /** Structured failures owned by the SSH execution-host provider. */
 
-import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@bld/bld-exec-host'
+import { HarnessError } from '@bld/bld-llm'
 
 /** Stable failure categories for SSH prerequisites, daemon installation and file copies. */
 export type SshExecHostErrorCode =

@@ -1,5 +1,5 @@
 /** Listener options are objects; a boolean third argument no longer means prepend (upstream #460). */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
 
 const event = Symbol('event-options')

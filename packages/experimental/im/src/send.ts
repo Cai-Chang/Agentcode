@@ -6,14 +6,14 @@
  */
 import { createHash, randomUUID } from 'node:crypto'
 import { z } from 'zod'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import {
   h, isElement, PartialSendError, PlatformError, splitDirectives, StreamAbortError, StreamLimitError,
   StrictRenderError, type Bot, type ChatRef, type ContentDirectives, type Element, type Fragment, type MessageHandle,
   type MessageStream, type SendOptions, type SendResult, type StreamOptions, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineDomain, domainTable, type Domain } from '@deepseek-ai/dsh-storage-domain'
+} from '@bld/cordis-plugin-im-core'
+import type { SessionId } from '@bld/bld-session'
+import { defineDomain, domainTable, type Domain } from '@bld/bld-storage-domain'
 import {
   ImChatKey, ImMessageKey, splitKey, type ImChat, type ImConfig, type ImExpandedContent, type ImMessage,
   type ImMessageStream, type ImPublishContext, type ImPublishResult, type ImSendMarkdownContext, type ImSendOptions,

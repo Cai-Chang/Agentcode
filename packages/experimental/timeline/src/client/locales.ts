@@ -1,6 +1,6 @@
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-slots/client'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     timeline: TimelineKey
   }

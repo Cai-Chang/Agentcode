@@ -1,9 +1,9 @@
 /** Desktop installation admission and task inspection for the shared Web Host. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-jobs'
-import type {} from '@deepseek-ai/dsh-client-connection'
+import type { Context } from '@bld/cordis'
+import type {} from '@bld/bld-agent'
+import type {} from '@bld/bld-jobs'
+import type {} from '@bld/bld-client-connection'
 
 /**
  * Work interrupted by stopping the Host: a generating or tool-running

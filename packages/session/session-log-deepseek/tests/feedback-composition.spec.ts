@@ -4,29 +4,29 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import MessageFeedback from '@deepseek-ai/dsh-message-feedback'
-import { recordFeedback } from '@deepseek-ai/dsh-command-feedback'
-import LlmRuntime, { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import BashSandboxExecutor from '@deepseek-ai/dsh-bash-sandbox'
-import LocalSandboxProvider from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import OTel from '@deepseek-ai/dsh-otel'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import DeepSeekLlmApiExtensions from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import { startMockLlmServer, type MockLlmServer, type MockLlmServerOptions } from '@deepseek-ai/dsh-llm-mock-server'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import Include from '@bld/cordis-plugin-include'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { createLiveSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import * as JsonlSessionPersistence from '@bld/bld-session-persistence-jsonl'
+import MessageFeedback from '@bld/bld-message-feedback'
+import { recordFeedback } from '@bld/bld-command-feedback'
+import LlmRuntime, { createAssistantMessage, createUserMessage } from '@bld/bld-llm'
+import * as LlmDeepSeek from '@bld/bld-llm-deepseek-api-key'
+import LocalSubprocessRuntime from '@bld/bld-subprocess-local'
+import BashSandboxExecutor from '@bld/bld-bash-sandbox'
+import LocalSandboxProvider from '@bld/bld-sandbox-local'
+import SandboxPolicyService from '@bld/bld-sandbox-policy'
+import OTel from '@bld/bld-otel'
+import DeepSeekAuth from '@bld/bld-deepseek-auth'
+import DeepSeekLlmApiExtensions from '@bld/bld-deepseek-llm-api-extensions'
+import { startMockLlmServer, type MockLlmServer, type MockLlmServerOptions } from '@bld/bld-llm-mock-server'
 import * as SessionLogDeepSeek from '../src/index.ts'
 import type { DeepSeekSessionLogExtension } from '../src/types.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 let root: string | undefined
 let ctx: Context | undefined
@@ -52,28 +52,28 @@ async function boot(
   server = await startMockLlmServer(mock)
   const baseURL = mockDeepSeekDomain(server.baseURL)
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlSessionPersistence],
-    ['@deepseek-ai/dsh-message-feedback', MessageFeedback],
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-    ['@deepseek-ai/dsh-llm-deepseek-api-key', LlmDeepSeek],
-    ['@deepseek-ai/dsh-deepseek-llm-api-extensions', DeepSeekLlmApiExtensions],
-    ['@deepseek-ai/dsh-session-log-deepseek', SessionLogDeepSeek],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-sandbox-local', LocalSandboxProvider],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-bash-sandbox', BashSandboxExecutor],
-    ['@deepseek-ai/dsh-otel', OTel],
+    ['@bld/bld-session-store', SessionStore],
+    ['@bld/bld-session-projection', SessionProjectionRegistry],
+    ['@bld/bld-session-persistence-jsonl', JsonlSessionPersistence],
+    ['@bld/bld-message-feedback', MessageFeedback],
+    ['@bld/bld-llm', LlmRuntime],
+    ['@bld/bld-deepseek-auth', DeepSeekAuth],
+    ['@bld/bld-llm-deepseek-api-key', LlmDeepSeek],
+    ['@bld/bld-deepseek-llm-api-extensions', DeepSeekLlmApiExtensions],
+    ['@bld/bld-session-log-deepseek', SessionLogDeepSeek],
+    ['@bld/bld-subprocess-local', LocalSubprocessRuntime],
+    ['@bld/bld-sandbox-local', LocalSandboxProvider],
+    ['@bld/bld-sandbox-policy', SandboxPolicyService],
+    ['@bld/bld-bash-sandbox', BashSandboxExecutor],
+    ['@bld/bld-otel', OTel],
   ])
   const config = join(root, 'cordis.yml')
   const configs = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-persistence-jsonl', { root: join(root, 'sessions'), compression: 'none' }],
-    ['@deepseek-ai/dsh-message-feedback', { maxNoteBytes: 1024 }],
-    ['@deepseek-ai/dsh-llm-deepseek-api-key', { baseURL }],
-    ['@deepseek-ai/dsh-session-log-deepseek', sessionLog],
-    ['@deepseek-ai/dsh-sandbox-policy', { mode: 'workspace-write', workspaceRoot: root }],
+    ['@bld/bld-session-persistence-jsonl', { root: join(root, 'sessions'), compression: 'none' }],
+    ['@bld/bld-message-feedback', { maxNoteBytes: 1024 }],
+    ['@bld/bld-llm-deepseek-api-key', { baseURL }],
+    ['@bld/bld-session-log-deepseek', sessionLog],
+    ['@bld/bld-sandbox-policy', { mode: 'workspace-write', workspaceRoot: root }],
   ])
   await writeFile(config, JSON.stringify([...modules.keys()].map((name) => {
     const entry = configs.get(name)
@@ -244,7 +244,7 @@ it('changes API log upload on the next request without replacing the plugin fibe
   const { ctx, server } = await boot({ enabled: true }, { sequence: ['success'], repeatLast: true })
   const session = await createLiveSession(ctx, { id: brandString<SessionId>('live-upload-setting') })
   session.append('user/message', createUserMessage({ content: [{ type: 'text', text: 'Hello' }], source: { kind: 'user' } }), { surfaceOp: 'append' })
-  const entry = [...ctx.loader.entries()].find(entry => entry.options.name === '@deepseek-ai/dsh-session-log-deepseek')!
+  const entry = [...ctx.loader.entries()].find(entry => entry.options.name === '@bld/bld-session-log-deepseek')!
   const fiber = entry.fiber
   const request = async () => {
     const chunks = []

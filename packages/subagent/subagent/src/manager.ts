@@ -3,23 +3,23 @@
  * One child lock orders input acceptance and closure; one activation map owns
  * capacity, runtime ownership, and resource release across all providers.
  *
- * @module @deepseek-ai/dsh-subagent/manager
+ * @module @bld/bld-subagent/manager
  */
 
 import { randomUUID } from 'node:crypto'
 import { isAbsolute, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import type {} from '@deepseek-ai/dsh-session-data'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { FiberState, type Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentHandle, AgentOptions, CreateAgentOptions, ModelSelection } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { contentHasImage, createUserMessage, errorChain } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, MessageId, MessageSource } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { Session, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionObservation, SessionQueryEngine } from '@deepseek-ai/dsh-session-query'
+import type {} from '@bld/bld-session-data'
+import type {} from '@bld/bld-working-directory'
+import { FiberState, type Context } from '@bld/cordis'
+import type { Agent, AgentHandle, AgentOptions, CreateAgentOptions, ModelSelection } from '@bld/bld-agent'
+import { brandString } from '@bld/bld-brand'
+import { contentHasImage, createUserMessage, errorChain } from '@bld/bld-llm'
+import type { ContentBlock, MessageId, MessageSource } from '@bld/bld-llm'
+import { SessionLogOffset } from '@bld/bld-session'
+import type { Session, SessionId, UserMessage } from '@bld/bld-session'
+import type { SessionPersistence } from '@bld/bld-session-persistence'
+import type { SessionObservation, SessionQueryEngine } from '@bld/bld-session-query'
 import {
   appendDelegatedPolicyOverrides, applyChildComposition, assertExecHostsInheritable, captureDelegatedPolicyOverrides,
   childSessionMeta, resolveChildAgentOptions, resolveChildDepth,
@@ -1573,7 +1573,7 @@ export class SubagentManager {
     const query = this.ctx.get('sessionQuery')
     if (query === undefined) {
       throw new SubagentError(
-        'continuable subagents require session query (load @deepseek-ai/dsh-session-query)',
+        'continuable subagents require session query (load @bld/bld-session-query)',
         'CONTINUATION_UNAVAILABLE',
       )
     }

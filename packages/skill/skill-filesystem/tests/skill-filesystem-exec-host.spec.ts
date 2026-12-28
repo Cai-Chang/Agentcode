@@ -11,7 +11,7 @@ import * as path from 'node:path'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import ExecHostRegistry, {
   ExecHostError,
   type ExecHostContext,
@@ -22,10 +22,10 @@ import ExecHostRegistry, {
   type ExecHostRunner,
   type ExecHostSandbox,
   type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import SkillRegistry, { SkillError } from '@deepseek-ai/dsh-skill'
-import { fileOperation, fileOperationError, fileOperations } from '@deepseek-ai/dsh-util-file-operations'
+} from '@bld/bld-exec-host'
+import { serveConnection } from '@bld/bld-exec-host/src/daemon.ts'
+import SkillRegistry, { SkillError } from '@bld/bld-skill'
+import { fileOperation, fileOperationError, fileOperations } from '@bld/bld-util-file-operations'
 import * as SkillFileSystem from '../src/index.ts'
 
 /** Every temp dir created by this file, removed after each test. */

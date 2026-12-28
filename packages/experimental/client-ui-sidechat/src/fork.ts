@@ -4,20 +4,20 @@
  * runs the input its source had queued, continues its standing todo list or
  * goal, or stays in its plan mode.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type {} from '@deepseek-ai/dsh-goal'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-api-session-controller'
+import type {} from '@bld/bld-goal'
 // Type-only: the `plan/mode` member of SessionEventMap.
-import type {} from '@deepseek-ai/dsh-plan-mode'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-session-title'
+import type {} from '@bld/bld-plan-mode'
+import { SessionLogOffset } from '@bld/bld-session'
+import type { SessionId } from '@bld/bld-session'
+import type { SessionObservation } from '@bld/bld-session-query'
+import type {} from '@bld/bld-session-title'
 // Type-only: the `todo/write` member of SessionEventMap.
-import type {} from '@deepseek-ai/dsh-tool-todo'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type {} from '@bld/bld-tool-todo'
+import { RemoteError } from '@bld/bld-typert-protocol'
+import type {} from '@bld/bld-workspace'
 
 /**
  * Resolve the initial title for this source's next side conversation: the bare `titlePrefix` for the first

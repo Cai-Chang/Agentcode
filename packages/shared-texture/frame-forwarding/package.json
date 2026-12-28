@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-frame-forwarding",
+  "name": "@bld/bld-frame-forwarding",
   "description": "Native frame forwarding: transferable channels whose producer processes present frames through Desktop shared textures",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -58,26 +58,26 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-shared-texture"
+        "@bld/bld-api-remotes",
+        "@bld/bld-shared-texture"
       ],
       "platform": "web"
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@bld/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-shared-texture": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-api-remotes": "workspace:*",
+    "@bld/bld-shared-texture": "workspace:*",
     "@deepseek-ai/libreoffice-kit": "0.2.5",
     "node-api-headers": "1.9.0"
   }

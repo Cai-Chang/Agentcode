@@ -2,7 +2,7 @@
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Locator, type Page } from 'playwright'
 import { afterAll, beforeAll, expect, it, onTestFailed, onTestFinished } from 'vitest'
-import { isDraggableAt } from '@deepseek-ai/dsh-client-web/src/window-drag/regions.ts'
+import { isDraggableAt } from '@bld/bld-client-web/src/window-drag/regions.ts'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { collectWindowSurface, saveFailureShot } from './support.ts'
 

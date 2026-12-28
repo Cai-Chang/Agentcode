@@ -7,24 +7,24 @@
  * `session/projections` admitted per Session through the Gateway.
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import TypertGatewayService from '@deepseek-ai/dsh-api-gateway'
-import type { RemoteAccessBinding, RemoteAccessRole } from '@deepseek-ai/dsh-api-remote-access'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { remoteMethods, type PeerId, type PeerScope, type Principal, type RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@bld/cordis'
+import type { AttachmentId } from '@bld/bld-attachment/types'
+import { brandString } from '@bld/bld-brand'
+import type { Agent } from '@bld/bld-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@bld/bld-agent-loop-testkit'
+import TypertGatewayService from '@bld/bld-api-gateway'
+import type { RemoteAccessBinding, RemoteAccessRole } from '@bld/bld-api-remote-access'
+import { createUserMessage } from '@bld/bld-llm'
+import type { SessionId } from '@bld/bld-session'
+import { remoteMethods, type PeerId, type PeerScope, type Principal, type RemoteInvocation } from '@bld/bld-typert-protocol'
+import TypertRegistry from '@bld/bld-typert-registry'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type SessionController from '../src/index.ts'
 import { ApiSessionList } from '../src/list.ts'
 import type { SessionControlFrame, SessionRequestId, SessionSearchValue } from '../src/types.ts'
 import { createSessionTestController } from './test-remote.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller shared by the access specs. */
     'test-guest': { readonly kind: 'test-guest'; readonly guest: string }

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-settings",
+  "name": "@bld/bld-client-ui-settings",
   "description": "Settings domain base plugin: shared configuration forms and the canonical settings slot-type contract",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -29,7 +29,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes"
+        "@bld/bld-api-remotes"
       ],
       "platform": "web"
     }
@@ -40,17 +40,17 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-api-remotes": "workspace:*",
+    "@bld/bld-client-store": "workspace:*",
+    "@bld/bld-client-test-runtime": "workspace:*",
+    "@bld/bld-client-ui-slots": "workspace:*",
+    "@bld/bld-settings": "workspace:*",
     "react": "^19.3.1",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@bld/bld-util-values": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -62,6 +62,6 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/schemastery": "workspace:~"
   }
 }

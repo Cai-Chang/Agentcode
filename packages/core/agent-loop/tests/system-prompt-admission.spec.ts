@@ -1,26 +1,26 @@
-import { CompactionId } from '@deepseek-ai/dsh-compaction'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { CompactionId } from '@bld/bld-compaction'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent, type ModelSelection } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createUserMessage, LlmError, type ReasoningEffortId, type GenerateOptions } from '@deepseek-ai/dsh-llm'
-import { toPiContext } from '@deepseek-ai/dsh-llm-pi-ai/src/context.ts'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { createDetachedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@bld/cordis'
+import AgentRegistry, { type Agent, type ModelSelection } from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
+import { installModelSelection } from '@bld/bld-agent'
+import { brandString } from '@bld/bld-brand'
+import LlmRuntime, { createUserMessage, LlmError, type ReasoningEffortId, type GenerateOptions } from '@bld/bld-llm'
+import { toPiContext } from '@bld/bld-llm-pi-ai/src/context.ts'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
+import { defineContentToolFixture } from '@bld/bld-tool-testkit'
+import { createDetachedSession } from '@bld/bld-agent-loop-testkit'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
-    'test-compaction': { kind: 'test-compaction' } & import('@deepseek-ai/dsh-llm').ContextFormed
+    'test-compaction': { kind: 'test-compaction' } & import('@bld/bld-llm').ContextFormed
   }
 }
 
@@ -72,8 +72,8 @@ async function send(agent: Agent, text: string) {
   await agent.whenIdle()
 }
 
-function compact(agent: Agent, start: import('@deepseek-ai/dsh-session').SessionSeq,
-  end: import('@deepseek-ai/dsh-session').SessionSeq, turn: number | null) {
+function compact(agent: Agent, start: import('@bld/bld-session').SessionSeq,
+  end: import('@bld/bld-session').SessionSeq, turn: number | null) {
   const session = agent.session
   const nodes = session.surface.nodes
   const shadowedSeqs = nodes.slice(nodes.indexOf(start), nodes.indexOf(end) + 1)

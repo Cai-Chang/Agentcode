@@ -4,12 +4,12 @@
  * @see [Use this package](../../README.md#use-this-package)
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type { Context as ClientContext } from '@bld/cordis'
 // Type-only: pulls the ctx.remote merge into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry/types'
+import type {} from '@bld/bld-api-remotes/client'
+import type { SessionSummary } from '@bld/bld-api-session-controller/client'
+import { createSnapshotStore, type SnapshotStore } from '@bld/bld-client-store'
+import type {} from '@bld/bld-agent-preset-registry/types'
 import { presetOptions, readRoster } from './settings-store.ts'
 import type { AgentPresetOption } from './settings-store.ts'
 

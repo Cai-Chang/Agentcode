@@ -1,7 +1,7 @@
 /** Shell overlay confirmation shown before enabling a local-command MCP server from the sidebar switch. */
 import { useState, type ReactNode } from 'react'
-import { RiskConfirmation } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { RiskConfirmation } from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 import type { CustomServer, CustomServersFace } from './custom-servers-store.ts'
 
 /** Overlay props: the dictionary and the custom servers face. */

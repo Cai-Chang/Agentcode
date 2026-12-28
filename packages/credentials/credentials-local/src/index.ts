@@ -3,22 +3,22 @@
  * managed file is writable. Re-read it under the writer lock before patching a key and replace the full
  * snapshot on reload.
  * @see [Where keys come from](../README.md#where-keys-come-from)
- * @module @deepseek-ai/dsh-credentials-local
+ * @module @bld/bld-credentials-local
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
 import { watch as chokidarWatch } from 'chokidar'
 import { mkdir, readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { Document, isAlias, isMap, isNode, isScalar, LineCounter, parseDocument, type YAMLError } from 'yaml'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
-import { canonicalizeWatchPath, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+import { withFileLock, writeFileAtomic } from '@bld/bld-atomic-write'
+import { canonicalizeWatchPath, resolveDshHome } from '@bld/bld-home-paths'
+import { launchEnvironmentOf } from '@bld/bld-launch-environment'
+import { errorMessage } from '@bld/bld-error'
 import {
   CredentialProvider, credentialRef, isCredentialKeySegment, isCredentialRefName, parseCredentialKey,
-} from '@deepseek-ai/dsh-credentials'
+} from '@bld/bld-credentials'
 import type {
   ApiKeyRecord,
   CredentialInfo,
@@ -28,8 +28,8 @@ import type {
   CredentialRecordInfo,
   CredentialRef,
   ResolvedCredential,
-} from '@deepseek-ai/dsh-credentials'
-import type { LaunchEnvironmentEntry } from '@deepseek-ai/dsh-launch-environment'
+} from '@bld/bld-credentials'
+import type { LaunchEnvironmentEntry } from '@bld/bld-launch-environment'
 import { invalidCredentialsDocument, type CredentialsDocumentError } from './document-recovery.ts'
 
 /** Basename of the credentials document inside the harness home. */

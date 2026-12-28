@@ -4,20 +4,20 @@
  * plugin registers them in the mounting scope, so a preset decides which
  * agents receive them. Tasks belong to the Host, not to a Session: the tools
  * read and change any task by id, and only the delivery target names a Session.
- * @module @deepseek-ai/dsh-tool-schedule
+ * @module @bld/bld-tool-schedule
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
 // Type-only: make `ctx.get('agentPresets')` resolve to the preset roster when
 // composed. A rosterless deployment records no preset for a created Session.
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { delegationDepthOf } from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-workspace'
-import type { GenericCallView, ToolRunContext } from '@deepseek-ai/dsh-tools'
+import type {} from '@bld/bld-agent-preset-registry'
+import type { ContentBlock } from '@bld/bld-llm'
+import { delegationDepthOf } from '@bld/bld-subagent'
+import type {} from '@bld/bld-system-prompt'
+import { defineTool } from '@bld/bld-tools'
+import type {} from '@bld/bld-workspace'
+import type { GenericCallView, ToolRunContext } from '@bld/bld-tools'
 import {
   DEFAULT_LIST_LIMIT,
   MAX_LIST_LIMIT,
@@ -25,13 +25,13 @@ import {
   MIN_EVERY_INTERVAL_SECONDS,
   ScheduleInputError,
   formatScheduleLocalTime,
-} from '@deepseek-ai/dsh-schedule'
-import type { ScheduleId } from '@deepseek-ai/dsh-schedule/client'
+} from '@bld/bld-schedule'
+import type { ScheduleId } from '@bld/bld-schedule/client'
 import type {
   InternalScheduleError, ScheduleEditRequest, ScheduleTargetRequest, ScheduleToolError,
   ScheduleCatalogEntry, ScheduleDeliveryReceipt, ScheduleRecord, SubagentSessionError,
-} from '@deepseek-ai/dsh-schedule'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@bld/bld-schedule'
+import { brandString } from '@bld/bld-brand'
 
 /** Plugin name registered with the Loader. */
 export const name = 'tool-schedule'

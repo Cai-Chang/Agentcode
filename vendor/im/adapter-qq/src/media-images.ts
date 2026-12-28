@@ -14,11 +14,11 @@
  * oldest materials when the 100-image quota is hit (skipping images uploaded within the last 10 s to avoid races with
  * concurrent sends) before retrying once.
  *
- * @module @deepseek-ai/cordis-plugin-im-adapter-qq/media-images
+ * @module @bld/cordis-plugin-im-adapter-qq/media-images
  */
 
 import { createHash } from 'node:crypto'
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
+import { PlatformError } from '@bld/cordis-plugin-im-core'
 import type { QqApi, QqMediaImageCompleteResponse, QqMediaImageItem, QqMediaImagePrepareResponse } from './api.ts'
 import { QqApiError } from './errors.ts'
 

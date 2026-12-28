@@ -2,7 +2,7 @@
  * Bounds item lists and UTF-8 text streams per accumulation. The truncated flag counts only omissions due
  * to retention limits. Tools report upstream failures and skipped inputs separately.
  * @see [Use this package](../README.md#use-this-package)
- * @module @deepseek-ai/dsh-output-retention
+ * @module @bld/bld-output-retention
  */
 
 /**

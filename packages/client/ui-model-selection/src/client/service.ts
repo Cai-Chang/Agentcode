@@ -3,19 +3,19 @@
  * the directory when its owning scope ends.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
-import { Service } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
-import type { ModelProviderGroup } from '@deepseek-ai/dsh-api-settings-controller/types'
-import type { SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { WeakMapWithValues } from '@deepseek-ai/dsh-util-values'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type {} from '@bld/bld-client-product-analytics/client'
+import { Service } from '@bld/cordis'
+import type { Context } from '@bld/cordis'
+import type { ModelProviderGroup } from '@bld/bld-api-settings-controller/types'
+import type { SessionBinding } from '@bld/bld-api-session-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { WeakMapWithValues } from '@bld/bld-util-values'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
 import { ModelCatalogDirectory, type ModelCatalogState } from './catalog.ts'
 import { ModelDirectory } from './directory.ts'
 import { pickerGroups } from './provider-order.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     modelDirectories: ModelDirectoryResolver
   }

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-deepseek-auth",
+  "name": "@bld/bld-deepseek-auth",
   "description": "DeepSeek request authentication (ctx.deepseekAuth): choose between the API key and the account sign-in for one DeepSeek API request and release its headers",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,22 +37,22 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-deepseek-account": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-launch-environment": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-deepseek-account": {
+    "@bld/bld-deepseek-account": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-deepseek-account": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-launch-environment": "workspace:*"
   }
 }

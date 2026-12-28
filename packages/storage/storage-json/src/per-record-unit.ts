@@ -3,14 +3,14 @@
  * incompatible record reads as absent. Failed batch deletion must restore staged documents or quarantine
  * the unit. Even an empty declared table directory suppresses legacy bootstrap.
  * @see [Observable behavior](../README.md#observable-behavior)
- * @module @deepseek-ai/dsh-storage-json/src/per-record-unit
+ * @module @bld/bld-storage-json/src/per-record-unit
  */
 
 import { mkdir, readFile, readdir, rename, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { Dirent } from 'node:fs'
-import { StorageError } from '@deepseek-ai/dsh-storage'
-import type { KvUnit, KvUnitDescriptor } from '@deepseek-ai/dsh-storage'
+import { StorageError } from '@bld/bld-storage'
+import type { KvUnit, KvUnitDescriptor } from '@bld/bld-storage'
 import { fsyncDirectory, writeAtomic } from './atomic.ts'
 import { parseRecord, serializeRecord } from './format.ts'
 import type { UnitState } from './format.ts'

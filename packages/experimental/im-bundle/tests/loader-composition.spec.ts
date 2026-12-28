@@ -13,35 +13,35 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Plugin } from '@deepseek-ai/cordis'
-import Http from '@deepseek-ai/cordis-plugin-http'
-import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
-import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
-import { FakeAdapter, createTextMode } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import ImService, { type ImMessageEvent } from '@deepseek-ai/dsh-im'
-import { ImChatKey, ImMessageKey, ImSourceId, type ImChat } from '@deepseek-ai/dsh-im/src/api.ts'
-import { Config as ImConfig } from '@deepseek-ai/dsh-im/src/config.ts'
-import { sourceDispatcherKey } from '@deepseek-ai/dsh-im/src/dispatcher.ts'
-import { sessionIdOf } from '@deepseek-ai/dsh-im/src/hosting.ts'
-import { imSessionsDomain } from '@deepseek-ai/dsh-im/src/sessions.ts'
-import { ImStore } from '@deepseek-ai/dsh-im/src/store.ts'
-import { Config as CommandsConfig } from '@deepseek-ai/dsh-im-session-commands'
-import * as SessionCommands from '@deepseek-ai/dsh-im-session-commands'
-import LlmRuntime, { LlmAdapter, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context, type Plugin } from '@bld/cordis'
+import Http from '@bld/cordis-plugin-http'
+import Include, { parseEntryYaml, type PatchOptions } from '@bld/cordis-plugin-include'
+import Loader from '@bld/cordis-plugin-loader'
+import { Satori, h } from '@bld/cordis-plugin-im-core'
+import * as Markdown from '@bld/cordis-plugin-im-markdown'
+import { FakeAdapter, createTextMode } from '@bld/cordis-plugin-im-core/src/testing.ts'
+import AgentRegistry from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
+import CommandRuntime from '@bld/bld-commands'
+import ImService, { type ImMessageEvent } from '@bld/bld-im'
+import { ImChatKey, ImMessageKey, ImSourceId, type ImChat } from '@bld/bld-im/src/api.ts'
+import { Config as ImConfig } from '@bld/bld-im/src/config.ts'
+import { sourceDispatcherKey } from '@bld/bld-im/src/dispatcher.ts'
+import { sessionIdOf } from '@bld/bld-im/src/hosting.ts'
+import { imSessionsDomain } from '@bld/bld-im/src/sessions.ts'
+import { ImStore } from '@bld/bld-im/src/store.ts'
+import { Config as CommandsConfig } from '@bld/bld-im-session-commands'
+import * as SessionCommands from '@bld/bld-im-session-commands'
+import LlmRuntime, { LlmAdapter, type GenerateOptions, type StreamChunk } from '@bld/bld-llm'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import * as JsonlSessionPersistence from '@bld/bld-session-persistence-jsonl'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import Storage from '@bld/bld-storage'
+import { DomainFacility } from '@bld/bld-storage-domain'
+import SystemPrompt from '@bld/bld-system-prompt'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
+import ToolRuntime from '@bld/bld-tools'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 
 /**
@@ -119,15 +119,15 @@ const SCHEMAS: Record<string, Schema> = {
 describe('IM bundle rows', () => {
   it('declares the IM plane: core, markdown, host, commands, the connector and its platforms', () => {
     expect(rows().map(row => [row.id, row.name])).toEqual([
-      ['im-http', '@deepseek-ai/cordis-plugin-http'],
-      ['im-core', '@deepseek-ai/cordis-plugin-im-core'],
-      ['im-markdown', '@deepseek-ai/cordis-plugin-im-markdown'],
-      ['im', '@deepseek-ai/dsh-im'],
-      ['im-session-commands', '@deepseek-ai/dsh-im-session-commands'],
-      ['im-connector', '@deepseek-ai/dsh-im-connector'],
-      ['im-connector-ui', '@deepseek-ai/dsh-client-ui-im-connector'],
-      ['im-connector-lark', '@deepseek-ai/dsh-im-connector-lark'],
-      ['im-connector-qq', '@deepseek-ai/dsh-im-connector-qq'],
+      ['im-http', '@bld/cordis-plugin-http'],
+      ['im-core', '@bld/cordis-plugin-im-core'],
+      ['im-markdown', '@bld/cordis-plugin-im-markdown'],
+      ['im', '@bld/bld-im'],
+      ['im-session-commands', '@bld/bld-im-session-commands'],
+      ['im-connector', '@bld/bld-im-connector'],
+      ['im-connector-ui', '@bld/bld-client-ui-im-connector'],
+      ['im-connector-lark', '@bld/bld-im-connector-lark'],
+      ['im-connector-qq', '@bld/bld-im-connector-qq'],
     ])
   })
 
@@ -222,22 +222,22 @@ async function boot(): Promise<Booted> {
     apply: (ctx: Context) => { applied.push(name); apply(ctx) },
   })
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/cordis-plugin-http', {
+    ['@bld/cordis-plugin-http', {
       name: 'im-http',
       apply: (child: Context, cfg: Record<string, unknown>) => {
         applied.push('im-http')
         child.plugin(Http, cfg)
       },
     }],
-    ['@deepseek-ai/cordis-plugin-im-core', Satori],
-    ['@deepseek-ai/cordis-plugin-im-markdown', Markdown],
-    ['@deepseek-ai/dsh-im', fake('im', [], (child) => { child.provide('im', im) })],
-    ['@deepseek-ai/dsh-im-session-commands', fake('im-session-commands', ['im'])],
-    ['@deepseek-ai/dsh-im-connector', fake('im-connector', ['im', 'satori'], (child) => {
+    ['@bld/cordis-plugin-im-core', Satori],
+    ['@bld/cordis-plugin-im-markdown', Markdown],
+    ['@bld/bld-im', fake('im', [], (child) => { child.provide('im', im) })],
+    ['@bld/bld-im-session-commands', fake('im-session-commands', ['im'])],
+    ['@bld/bld-im-connector', fake('im-connector', ['im', 'satori'], (child) => {
       child.provide('imConnector', connector)
     })],
-    ['@deepseek-ai/dsh-client-ui-im-connector', fake('im-connector-ui', ['imConnector', 'im'])],
-    ...['lark', 'qq'].map(id => [`@deepseek-ai/dsh-im-connector-${id}`, fake(`im-connector-${id}`, ['imConnector'], (child) => {
+    ['@bld/bld-client-ui-im-connector', fake('im-connector-ui', ['imConnector', 'im'])],
+    ...['lark', 'qq'].map(id => [`@bld/bld-im-connector-${id}`, fake(`im-connector-${id}`, ['imConnector'], (child) => {
       child.effect(() => connector.registerPlatform({ id }))
     })] as const),
   ])
@@ -401,9 +401,9 @@ describe('IM bundle Loader composition', () => {
 
     const connectorRows: string[] = []
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/cordis-plugin-http', Http],
-      ['@deepseek-ai/cordis-plugin-im-core', Satori],
-      ['@deepseek-ai/cordis-plugin-im-markdown', Markdown],
+      ['@bld/cordis-plugin-http', Http],
+      ['@bld/cordis-plugin-im-core', Satori],
+      ['@bld/cordis-plugin-im-markdown', Markdown],
       ['fixture:fake-adapter', {
         name: 'im-feishu',
         inject: ['satori'],
@@ -430,11 +430,11 @@ describe('IM bundle Loader composition', () => {
           }))
         },
       }],
-      ['@deepseek-ai/dsh-im', ImService],
-      ['@deepseek-ai/dsh-im-session-commands', SessionCommands],
+      ['@bld/bld-im', ImService],
+      ['@bld/bld-im-session-commands', SessionCommands],
       // The connector rows run no bot here; the fixture row below stands in for a bot the connector would start.
       ...['im-connector', 'client-ui-im-connector', 'im-connector-lark', 'im-connector-qq'].map(id => [
-        `@deepseek-ai/dsh-${id}`, { name: id, apply: () => { connectorRows.push(id) } },
+        `@bld/bld-${id}`, { name: id, apply: () => { connectorRows.push(id) } },
       ] as const),
     ])
     Object.defineProperty(ctx.loader, 'internal', {

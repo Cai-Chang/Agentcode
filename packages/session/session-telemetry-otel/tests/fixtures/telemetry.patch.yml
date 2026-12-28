@@ -16,7 +16,7 @@
 
 - insert:
     - id: logger-console
-      name: '@deepseek-ai/cordis-plugin-logger-console'
+      name: '@bld/cordis-plugin-logger-console'
       config:
         colors: false
         levels:

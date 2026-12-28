@@ -58,7 +58,7 @@ export type ExecHostOptionConnectProgress =
 export type ExecHostOptionUnavailableReason = 'unreachable' | 'nodeNotFound' | 'nodeUnsupported' | 'nodeBootstrapFailed' | 'sshDependencyMissing'
   | 'sshHostKeyUntrusted' | 'daemonIncompatible' | 'bootstrapFailed'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The handle names no execution host the Host has registered. */
     'execHostOption/unknown-host': { readonly handle: string }

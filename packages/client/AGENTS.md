@@ -2,7 +2,7 @@
 
 Rules for `packages/client/*` (the browser side of the dsh web GUI) plus its build entry `apps/web`. They supplement repo-wide [conventions](../../AGENTS.md#conventions) and [package rules](../AGENTS.md). Read [Web Client architecture](../../docs/subsystems/web-client.md), [Slots](../../docs/subsystems/slots.md), [Conversation](../../docs/subsystems/conversation.md), [Client component rules](../../docs/defensive-patterns/client-components.md), and [Conversation and Session rules](../../docs/defensive-patterns/conversation-and-session.md) before changing the corresponding layer.
 
-Packages here use the directory prefix `@deepseek-ai/dsh-client-<name>`.
+Packages here use the directory prefix `@bld/bld-client-<name>`.
 
 ## Slot, reactive, and component discipline
 
@@ -34,7 +34,7 @@ The `/client` entrypoint of a UI plugin package is its public browser API, not a
 
 Npm sections describe installation and development relationships; each build face decides its artifact contents independently. [`verify-package-dependencies`](../../scripts/verify-package-dependencies.ts) enforces package sections and [`verify-client-packages`](../../scripts/verify-client-packages.ts) enforces Client loading and module requests.
 
-1. **Matching Cordis peers:** every client package keeps `@deepseek-ai/cordis` in matching `peerDependencies` and `devDependencies` (including static packages).
+1. **Matching Cordis peers:** every client package keeps `@bld/cordis` in matching `peerDependencies` and `devDependencies` (including static packages).
 2. **Coverage scope:** every `packages/client/` package and any package elsewhere declaring `dsh.client` (including `packages/experimental/`) is covered. All Host entries are scanned, including non-browser entries built outside `src/client/` (Workers, child processes); a `./client` export alone does not select this policy.
 3. **Browser and type edges are `devDependencies` only:** workspace/third-party Client imports, type-only imports, module augmentations, TypeScript project references, `dsh.client.inject`, and metadata-only peers stay in `devDependencies`.
 4. **Host value imports require classified exports:** a Host-entry workspace value import belongs in `dependencies` only when listed in `safeHostDependencyExports`; shared-identity/stateful exports appear in `peerRequiredHostExports` and stay in matching `peerDependencies` and `devDependencies`.
@@ -111,7 +111,7 @@ If `test:gui` is red on untouched code, neither silently fix nor ignore it — r
 
 Reference examples: `ui-workspace` (complete), `ui-sidebar` / `ui-user-questions` (minimal). Before writing a reusable control, check the [ui-primitives catalog](ui-primitives/README.md#component-catalog). Local UI changes are exempt from Agent Notes per root [AGENTS.md](../../AGENTS.md#conventions); write an Agent Note only for durable cross-package or architectural decisions.
 
-1. **Package skeleton:** `package.json` (`@deepseek-ai/dsh-client-<name>`, exports `.`/`./client`/`./src/*`/`./package.json`, optional `./assets/*`, `dsh.client`, `files`), `tsconfig.json` (extends `tsconfig.base.client.json`), `tsdown.config.ts` (`clientBundle(import.meta.dirname, ['lib/types/index.js'])`), `src/index.ts` (empty node-half `apply`), `src/css-modules.d.ts` if using CSS Modules, and `README.md`.
+1. **Package skeleton:** `package.json` (`@bld/bld-client-<name>`, exports `.`/`./client`/`./src/*`/`./package.json`, optional `./assets/*`, `dsh.client`, `files`), `tsconfig.json` (extends `tsconfig.base.client.json`), `tsdown.config.ts` (`clientBundle(import.meta.dirname, ['lib/types/index.js'])`), `src/index.ts` (empty node-half `apply`), `src/css-modules.d.ts` if using CSS Modules, and `README.md`.
 2. **Three required registrations:** `tsconfig.client.json` `references` entry; `dsh.client` row in `packages/bundle/web-app/cordis.patch.yml`; dependency in `packages/bundle/web-app/package.json`.
 3. **`dsh.client` manifest:** `platform: 'web'` and `./client` export required; `immediately: true` only for stage-one-prefetch infrastructure; `inject` edges are informational only (activation order is Cordis service `inject`); non-baseline `external` sequences dynamic suppliers ([shared modules](#shared-modules-and-the-module-graph)).
 4. **Cross-package slots:** use `ctx.slots.inject(name, () => ctx.slots.register(...))` (return a generator yielding each registration for atomic multi-registration rollback); a bare `slots.register` into an undeclared slot throws.

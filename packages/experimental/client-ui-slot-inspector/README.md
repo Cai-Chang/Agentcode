@@ -3,7 +3,7 @@ description: "Experimental Slots tab in the Developer tools bottom panel with an
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-slot-inspector
+# @bld/bld-client-ui-slot-inspector
 
 English | [中文](README.zh.md)
 

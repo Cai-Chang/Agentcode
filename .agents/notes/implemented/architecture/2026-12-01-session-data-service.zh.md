@@ -6,7 +6,7 @@ Status: implemented
 
 ## 问题
 
-[Session Store 拆分](../../../../packages/core/session/README.zh.md)之后，`@deepseek-ai/dsh-session` 只剩定义，`Session` 与 `SessionStore` 迁入提供 `ctx.sessions` 的 `@deepseek-ai/dsh-session-store`。但这个类仍同时承担三件事：它拥有一个 Session 的持久日志与写句柄，折叠消息面，并维护请求态的两份手写增量缓存（`headerFold` 与 `contextFold`）。
+[Session Store 拆分](../../../../packages/core/session/README.zh.md)之后，`@bld/bld-session` 只剩定义，`Session` 与 `SessionStore` 迁入提供 `ctx.sessions` 的 `@bld/bld-session-store`。但这个类仍同时承担三件事：它拥有一个 Session 的持久日志与写句柄，折叠消息面，并维护请求态的两份手写增量缓存（`headerFold` 与 `contextFold`）。
 
 - **数据没有独立的存在形态。** 创建一个 Session 要在一步之内校验种子、打开存储、构造对象。恢复在同一条路径里读取已存日志、修补被中断的最后一轮并把 closers 写入磁盘。分叉从父会话的私有日志构造子种子。没有任何东西能把可写数据交给 agent 工厂，也没有哪个测试能在不启动 store 的情况下验证数据行为。
 - **存储不可替换。** 唯一的实现嵌在类里。
@@ -17,9 +17,9 @@ Status: implemented
 
 一个 Session 的数据成为一等的服务缝，Session Store 是它的第一个消费者。
 
-- **`@deepseek-ai/dsh-session-data`** 负责 `SessionDataService`（`ctx.sessionData`）、内存实现、分叉构造、状态注册与读取。它接收状态 schema，无需依赖具体投影或存储后端。
-- **`@deepseek-ai/dsh-session-data-persisted`** 在相应服务已挂载时使用 `ctx.sessionPersistence` 存储数据，使用 `ctx.sessionProjectionCache` 管理检查点。
-- **`@deepseek-ai/dsh-session-store`** 基于数据服务实现 `Session` 和 `SessionStore`，负责计算会话内容视图并注册内核状态定义。
+- **`@bld/bld-session-data`** 负责 `SessionDataService`（`ctx.sessionData`）、内存实现、分叉构造、状态注册与读取。它接收状态 schema，无需依赖具体投影或存储后端。
+- **`@bld/bld-session-data-persisted`** 在相应服务已挂载时使用 `ctx.sessionPersistence` 存储数据，使用 `ctx.sessionProjectionCache` 管理检查点。
+- **`@bld/bld-session-store`** 基于数据服务实现 `Session` 和 `SessionStore`，负责计算会话内容视图并注册内核状态定义。
 - **依赖方向。** Session Store 使用数据服务，数据服务使用会话定义。投影注册表向服务注册状态，并发布这些状态的视图。
 
 ### 会话数据对象
@@ -46,7 +46,7 @@ surface 重放从日志校验中移出：定义包里的 `checkSessionLog` 独�
 
 ### 由模块增强贡献的成员
 
-数据包通过增强 `@deepseek-ai/dsh-session` 声明 `Session.readonlyView(): ReadonlySessionData` 与 `SessionStore.prepare(data, options): Session`。Session Store 中的类实现这两个接口，`Session.fromData(data, options)` 是作用于相同数据与 mode 的类级构造入口；`SessionConstructionOptions` 携带共享的 `{ mode: 'create' | 'restore' }`。[Session Store](../../../../packages/core/session-store/README.zh.md)规定构造后的数据归属、哪些失败会释放数据以及分叉时如何选择模式。
+数据包通过增强 `@bld/bld-session` 声明 `Session.readonlyView(): ReadonlySessionData` 与 `SessionStore.prepare(data, options): Session`。Session Store 中的类实现这两个接口，`Session.fromData(data, options)` 是作用于相同数据与 mode 的类级构造入口；`SessionConstructionOptions` 携带共享的 `{ mode: 'create' | 'restore' }`。[Session Store](../../../../packages/core/session-store/README.zh.md)规定构造后的数据归属、哪些失败会释放数据以及分叉时如何选择模式。
 
 ### 请求态即定义
 

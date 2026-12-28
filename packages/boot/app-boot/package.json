@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-app-boot",
+  "name": "@bld/bld-app-boot",
   "description": "Shared boot glue for the app bins: .env loading, fail-loud Loader guards, snapshot-aware config resolution, and the Loader boot sequence",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -35,35 +35,35 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-atomic-write": "workspace:*",
-    "@deepseek-ai/dsh-official-bundles": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
+    "@bld/bld-atomic-write": "workspace:*",
+    "@bld/bld-official-bundles": "workspace:*",
+    "@bld/bld-package-manifest": "workspace:*",
     "@eslint-community/regexpp": "^4.12.2",
     "yaml": "^2.8.1",
     "ajv": "^8.20.0",
     "node-addon-require-builtin": "^0.1.10",
     "resolve.exports": "^2.0.3",
     "semver": "^7.8.5",
-    "@deepseek-ai/dsh-native-command": "workspace:*"
+    "@bld/bld-native-command": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis-plugin-group": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis-plugin-group": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-launch-environment": "workspace:*",
+    "@bld/bld-home-paths": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/cordis-plugin-group": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
+    "@bld/schemastery": "workspace:~",
+    "@bld/cordis-plugin-group": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/cordis-plugin-timer": "workspace:~",
+    "@bld/bld-launch-environment": "workspace:*",
+    "@bld/bld-home-paths": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
     "@types/semver": "^7.8.0",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   }
 }

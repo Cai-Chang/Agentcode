@@ -4,19 +4,19 @@
  * while the docking kit owns layout gestures.
  * @see [Extension seats](../../../README.md#extension-seats)
  */
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RightbarOwnerProps } from '@deepseek-ai/dsh-client-ui-layout/client'
+import type { ShortcutCatalogEntry } from '@bld/bld-client-shortcuts/client'
+import type {} from '@bld/bld-client-ui-slots/client'
+import type { RightbarOwnerProps } from '@bld/bld-client-ui-layout/client'
 // The locale plugin's own merge carries the shared `common` vocabulary that the
 // lookup chain consults after this namespace misses.
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { PaneId, TabId, TabRecord } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SlotHookFactory } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@bld/bld-client-locale/client'
+import type { PaneId, TabId, TabRecord } from '@bld/bld-client-ui-dockkit/client'
+import type { SlotHookFactory } from '@bld/bld-client-ui-slots/client'
 import type { TabHookContext } from '../tab-info.ts'
 import type { SidebarRightKey } from '../locales.ts'
 import type { SidebarRightNavigationParams, SidebarRightResourceParams, SidebarRightTabParamsFor } from './params.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Right-Sidebar chrome, docking-kit vocabulary, and guide copy. */
     sidebarRight: SidebarRightKey

@@ -5,15 +5,15 @@
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type { Context as ClientContext } from '@bld/cordis'
 // Type-only: pulls the ctx.remote merge into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { WebProviderInfo, WebProviderList as ProviderList } from '@deepseek-ai/dsh-web/types'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type {} from '@bld/bld-api-remotes/client'
+import type { WebProviderInfo, WebProviderList as ProviderList } from '@bld/bld-web/types'
+import { createSnapshotStore, type SnapshotStore } from '@bld/bld-client-store'
 import {
   SettingsFormModel, settingsNumberField, settingsTextField,
   type SettingsFieldState, type SettingsFormActions, type SettingsFormShell, type SettingsFormScope,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@bld/bld-client-ui-primitives/client'
 
 /**
  * Namespaces this page edits. Spelled here rather than imported: a client

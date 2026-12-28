@@ -9,15 +9,15 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`workspace/follow` now delivers the environment of each Workspace. `WorkspaceView` has a required `defaultEnvironmentId`, and `WorkspaceBaseline` has a required `environments` array with one `EnvironmentView` (`environmentId`, `resources`, `createdAt`, `updatedAt`) per Workspace in `items`. The stream sends two more increments, `environment` and `environmentRemoved`. The new Remote method `workspace/updateEnvironment` replaces an environment's resources; a resource is `{ kind: 'dir', path }`. The new Remote method `workspace/checkResources` reports which resources of a list are unavailable on the Host. In `@deepseek-ai/dsh-api-workspace-controller/client`, `IWorkspaces` gains `environments`, `updateEnvironment`, `unavailableDirectories`, and `checkResources`, and `WorkspaceFollowSink` gains `upsertEnvironment` and `removeEnvironment`.
+`workspace/follow` now delivers the environment of each Workspace. `WorkspaceView` has a required `defaultEnvironmentId`, and `WorkspaceBaseline` has a required `environments` array with one `EnvironmentView` (`environmentId`, `resources`, `createdAt`, `updatedAt`) per Workspace in `items`. The stream sends two more increments, `environment` and `environmentRemoved`. The new Remote method `workspace/updateEnvironment` replaces an environment's resources; a resource is `{ kind: 'dir', path }`. The new Remote method `workspace/checkResources` reports which resources of a list are unavailable on the Host. In `@bld/bld-api-workspace-controller/client`, `IWorkspaces` gains `environments`, `updateEnvironment`, `unavailableDirectories`, and `checkResources`, and `WorkspaceFollowSink` gains `upsertEnvironment` and `removeEnvironment`.
 
-`@deepseek-ai/dsh-client-ui-workspace` replaces its rename dialog with an Edit workspace dialog for a Workspace's name and folders:
+`@bld/bld-client-ui-workspace` replaces its rename dialog with an Edit workspace dialog for a Workspace's name and folders:
 
 - The dialog declares a fourth directory-flow hole, `workspace.dialogs.directoryFlow`, which its **Add folder** opens.
 - `WorkspaceBrowserInjected.renameWorkspace` is removed, and `UiWorkspace` gains `editProject(workspaceId)`.
 - The `workspace` context-menu registration `workspace.rename` is now `workspace.edit`, and its item id is `edit`. The `contextMenu.icon` key `workspace.rename` keeps its name.
 
-`@deepseek-ai/dsh-client-ui-session-panel` registers a row with the id `environment` into `conversation.session.panel.environment.row`; the row names the Workspace and opens the Edit workspace dialog.
+`@bld/bld-client-ui-session-panel` registers a row with the id `environment` into `conversation.session.panel.environment.row`; the row names the Workspace and opens the Edit workspace dialog.
 
 People who use the Web application need no action. Plugin authors are affected when they provide a directory picker, consume `workspace/follow`, implement `IWorkspaces` or `UiWorkspace`, register their own Workspace browser entry, or register a row under that id.
 

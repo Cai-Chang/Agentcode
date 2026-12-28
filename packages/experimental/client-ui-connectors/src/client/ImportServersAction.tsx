@@ -1,6 +1,6 @@
 /** Independent overlay for importing MCP servers of other coding tools. */
 import type { ReactNode } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 import type { ImportServersFace } from './import-store.ts'
 import { ImportServersDialog } from './ImportServersDialog.tsx'
 

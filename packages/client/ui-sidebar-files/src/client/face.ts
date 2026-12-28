@@ -3,19 +3,19 @@
  * search and invalidates its result. Preserve separate scroll positions for the tree and search results.
  * @see [Search](../../README.md#search)
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ClientRemote, RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { PaneId, TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SidebarRightTabNavigation } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { relativeDirectoryUnder, sessionFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type { Context } from '@bld/cordis'
+import type { ClientRemote, RemoteResult } from '@bld/bld-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@bld/bld-client-store'
+import type { PaneId, TabId } from '@bld/bld-client-ui-dockkit/client'
+import type { SidebarRightTabNavigation } from '@bld/bld-client-ui-sidebar-right/client'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { relativeDirectoryUnder, sessionFileAddress } from '@bld/bld-util-workspace-path'
 import {
   childPath, locateFile, relativeFileOf, type DirLevel, type FilesSearchResult, type FilesStoreInstance,
 } from './store.ts'
-import type { WorkspaceFileWatchFrame } from '@deepseek-ai/dsh-api-workspace-files/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { WorkspaceFileWatchFrame } from '@bld/bld-api-workspace-files/types'
+import { RemoteError, remoteErrorOf } from '@bld/bld-typert-protocol'
 import { DirectoryNode } from './directory-node.ts'
 import { FILL_BELOW, FULLSCREEN_QUERY } from './navigator-layout.ts'
 import type { WorkspaceSearchPreferenceBook } from './search-preferences.ts'

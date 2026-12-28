@@ -3,7 +3,7 @@ description: "Authenticated browser presence and the Host device directory."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-device-hub
+# @bld/bld-device-hub
 
 English | [中文](README.zh.md)
 
@@ -56,11 +56,11 @@ The `secure` flag reports TLS observed by the Host listener. A TLS-terminating r
 A Host plugin can declare its own device kind in `DeviceKindMap`. For example, an SSH provider can bind an authenticated Peer to a device ID it has issued or verified. Pass `ctx.deviceHub` to the helper and call the returned disposer when the binding ends.
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId } from '@bld/bld-device-hub/types'
+import type { PeerScope } from '@bld/bld-typert-protocol'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceKindMap {
     ssh: true
   }
@@ -78,12 +78,12 @@ The directory sends the literal value `ssh` even to clients built without the pr
 A Host plugin can add information to a device registered by another plugin. Declare the key and its JSON value type in `DeviceAttributeMap`, then call `registerAttribute(key)` once from the contributing plugin's scope. Use a plugin prefix to avoid naming collisions. The Hub rejects a second registration for the same key. The directory's JSON decoder drops keys named exactly `__proto__`, so the Hub rejects that name for both attributes and keys in JSON objects at any depth.
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId } from '@bld/bld-device-hub/types'
 
 type Author = 'custom' | 'my' | 'remote'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceAttributeMap {
     'inventory/author': Author
     'audit/lastAccessAt': string
@@ -128,9 +128,9 @@ A Host plugin can call `ctx.deviceHub.observeLifecycle(listener)` to discover de
 For example, a plugin can keep track of the device associated with each currently bound Peer. Pass the plugin's `ctx.deviceHub` to this helper.
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerId } from '@deepseek-ai/dsh-typert-protocol'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId } from '@bld/bld-device-hub/types'
+import type { PeerId } from '@bld/bld-typert-protocol'
 
 function trackBindings(hub: DeviceHub) {
   const deviceByPeer = new Map<PeerId, DeviceId>()
@@ -167,8 +167,8 @@ Call `ctx.deviceHub.observeDirectory(listener)` to track records across all devi
 For example, a Host plugin can maintain a set of SSH devices with at least one reconnecting channel. When the last such channel recovers, the plugin receives an `updated` event and removes the device from its set. The device stays in the directory.
 
 ```ts
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId, DeviceInfo } from '@deepseek-ai/dsh-device-hub/types'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { DeviceId, DeviceInfo } from '@bld/bld-device-hub/types'
 
 function trackReconnectingSsh(hub: DeviceHub) {
   const ids = new Set<DeviceId>()
@@ -200,8 +200,8 @@ After binding a Peer, a Host plugin can call `registerPresence(peer, source, ope
 
 ```ts
 import { on, type EventEmitter } from 'node:events'
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type DeviceHub from '@bld/bld-device-hub'
+import type { PeerScope } from '@bld/bld-typert-protocol'
 
 type SshChannel = EventEmitter & {
   readonly closed: boolean

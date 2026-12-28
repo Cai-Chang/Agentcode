@@ -2,7 +2,7 @@
  * Sync the temporary sibling before renaming it over the target and sync the parent directory afterward on
  * POSIX. Each unit write intentionally replaces the previous version.
  * @see [Observable behavior](../README.md#observable-behavior)
- * @module @deepseek-ai/dsh-storage-json/src/atomic
+ * @module @bld/bld-storage-json/src/atomic
  */
 
 import { open, rename, rm } from 'node:fs/promises'

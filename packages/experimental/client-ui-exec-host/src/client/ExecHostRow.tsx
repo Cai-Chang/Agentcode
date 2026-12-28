@@ -1,10 +1,10 @@
 /** Session panel row: the execution host the Session's tool calls run on now. */
 
 import type { ReactNode } from 'react'
-import { IconHubOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type {} from '@deepseek-ai/dsh-working-directory/types'
+import { IconHubOutlineRegular, Tooltip } from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-session-panel/client'
+import type {} from '@bld/bld-working-directory/types'
 import type { ExecHostListFace } from './hosts.ts'
 import type { NS } from './locales.ts'
 import css from './ExecHostRow.module.css'

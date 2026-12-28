@@ -1,8 +1,8 @@
 /** Explicit patch overlays bypass bundle admission and must not import an absent native provider. */
 import { readFile } from 'node:fs/promises'
-import { Context } from '@deepseek-ai/cordis'
-import Loader, { interpolate, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
+import { Context } from '@bld/cordis'
+import Loader, { interpolate, type EntryOptions } from '@bld/cordis-plugin-loader'
+import { parseEntryYaml } from '@bld/cordis-plugin-include'
 import { expect, it, vi } from 'vitest'
 import ComputerUseGroup from '../../../computer-use/cua/src/runtime-group.ts'
 
@@ -11,17 +11,17 @@ it.each(['darwin', 'win32', 'linux'])('loads the exported patch directly on %s a
   const rows = patch[0]!.insert.find(entry => entry.id === 'cua-runtime')!.config as EntryOptions[]
   for (const id of ['cua-macos', 'cua-windows']) {
     const row = rows.find(entry => entry.id === id)
-    expect(row?.name).toBe(`@deepseek-ai/dsh-${id}`)
+    expect(row?.name).toBe(`@bld/bld-${id}`)
     expect(row?.config).toEqual({ agentPreset: 'ptc' })
   }
   const ctx = new Context()
   await ctx.plugin(Loader)
   if (!ctx.loader.internal) throw new Error('Loader module importer is unavailable')
   const imported = vi.spyOn(ctx.loader.internal, 'import').mockImplementation(async (name: string) => {
-    if (platform !== 'darwin' && name === '@deepseek-ai/dsh-cua-macos') {
+    if (platform !== 'darwin' && name === '@bld/bld-cua-macos') {
       throw new Error('native provider is absent from this installation')
     }
-    if (name === '@deepseek-ai/dsh-cua/runtime-group') return { default: ComputerUseGroup }
+    if (name === '@bld/bld-cua/runtime-group') return { default: ComputerUseGroup }
     return { name, apply: () => {} }
   })
   try {
@@ -32,14 +32,14 @@ it.each(['darwin', 'win32', 'linux'])('loads the exported patch directly on %s a
       })
     }
     await ctx.loader.await()
-    expect(imported.mock.calls.map(call => call[0])).not.toContain('@deepseek-ai/dsh-computer-use')
+    expect(imported.mock.calls.map(call => call[0])).not.toContain('@bld/bld-computer-use')
     const disable = platform === 'linux' ? undefined : ctx.provide('cuaEnabled', true)
     await ctx.loader.await()
     const imports = imported.mock.calls.map(call => call[0])
-    expect(imports.includes('@deepseek-ai/dsh-cua')).toBe(platform !== 'linux')
-    expect(imports.includes('@deepseek-ai/dsh-computer-use')).toBe(platform !== 'linux')
-    expect(imports.includes('@deepseek-ai/dsh-cua-macos')).toBe(platform === 'darwin')
-    expect(imports.includes('@deepseek-ai/dsh-cua-windows')).toBe(platform === 'win32')
+    expect(imports.includes('@bld/bld-cua')).toBe(platform !== 'linux')
+    expect(imports.includes('@bld/bld-computer-use')).toBe(platform !== 'linux')
+    expect(imports.includes('@bld/bld-cua-macos')).toBe(platform === 'darwin')
+    expect(imports.includes('@bld/bld-cua-windows')).toBe(platform === 'win32')
     if (platform === 'darwin') {
       await Promise.resolve(disable?.())
       await ctx.loader.await()

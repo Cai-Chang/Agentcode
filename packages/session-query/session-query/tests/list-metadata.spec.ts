@@ -1,13 +1,13 @@
 /** Session-list metadata is registered and read through the query service lifecycle. */
 
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { checkpointRowsOf, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import { createUserMessage } from '@bld/bld-llm'
+import SessionStore from '@bld/bld-session-store'
+import type { Session, SessionId } from '@bld/bld-session'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { checkpointRowsOf, createLiveSession } from '@bld/bld-agent-loop-testkit'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { TestSessionQueryEngine } from './test-service.ts'
 

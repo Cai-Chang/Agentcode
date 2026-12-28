@@ -3,7 +3,7 @@ description: "Experimental Chrome DevTools inspection for Host and browser Clien
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-inspector
+# @bld/bld-experimental-inspector
 
 English | [中文](README.zh.md)
 
@@ -44,11 +44,11 @@ When this component is enabled, **Ctrl/Cmd+Shift+.** toggles **NodeJS inspector*
 The Inspector is the single root-scoped `shell.bottom` occupant. Its Client entry exports `DEVTOOLS_TAB_SLOT`, the `DevtoolsTabSlot` and `DevtoolsTabProps` types, and the `SlotMap` row for the Inspector-declared, root-scoped list slot `devtools.bottom.tab`. Import the Client declarations so the registration type-checks, then contribute through `ctx.slots.inject`:
 
 ```ts ignore-check
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-experimental-inspector/client'
-import type { DevtoolsTabProps } from '@deepseek-ai/dsh-experimental-inspector/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { DEVTOOLS_TAB_SLOT } from '@deepseek-ai/dsh-experimental-inspector/client'
+import type { Context } from '@bld/cordis'
+import type {} from '@bld/bld-experimental-inspector/client'
+import type { DevtoolsTabProps } from '@bld/bld-experimental-inspector/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
+import { DEVTOOLS_TAB_SLOT } from '@bld/bld-experimental-inspector/client'
 import { NS, dictionaries } from './locales.ts'
 import { SlotsView } from './SlotsView.tsx'
 
@@ -147,7 +147,7 @@ The Host logs a `devtools://` URL after the Worker listens. The same Worker serv
 <a id="plugins-page-configuration"></a>
 ## Configuration on the Plugins page
 
-The Client half registers the configuration of the bundle row `experimental-inspector` in the Plugins page's `plugins.row.config` slot, under the key `@deepseek-ai/dsh-experimental-inspector-profile#experimental-inspector`, while the Host serves the form of the profile entry `experimental-inspector`. The row on the Developer tools bundle's page then has a **Configure** control that opens the page; Settings does not list it. The page needs the `slots`, `locale`, and `configForms` services and loads as its own chunk; it does not need a connected Worker. The Host plugin registers `configure({ auto: false })` with an available Settings service, because this page replaces a generated one.
+The Client half registers the configuration of the bundle row `experimental-inspector` in the Plugins page's `plugins.row.config` slot, under the key `@bld/bld-experimental-inspector-profile#experimental-inspector`, while the Host serves the form of the profile entry `experimental-inspector`. The row on the Developer tools bundle's page then has a **Configure** control that opens the page; Settings does not list it. The page needs the `slots`, `locale`, and `configForms` services and loads as its own chunk; it does not need a connected Worker. The Host plugin registers `configure({ auto: false })` with an available Settings service, because this page replaces a generated one.
 
 The page groups the eight live fields under **Network** (`captureFetch`) and **Stall capture** (`profileStalls`, the five whole-number limits, and `traceSkill`). Edits are staged: **Save** writes them in one revision-fenced mutation, and leaving the page drops unsaved edits. A number field shows whether a stored override exists and offers **Reset to default**; an empty field saves as that reset. The page marks a number below 1 and a `maxStallProfiles` above 20 as invalid, marks both the heartbeat interval and the stall threshold when the interval is not smaller than the threshold, and disables **Save** while any of them is staged.
 
@@ -157,8 +157,8 @@ The page groups the eight live fields under **Network** (`captureFetch`) and **S
 Both plugin faces provide the same service:
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type { InspectorJsonValue } from '@deepseek-ai/dsh-experimental-inspector'
+import type { Context } from '@bld/cordis'
+import type { InspectorJsonValue } from '@bld/bld-experimental-inspector'
 
 declare const ctx: Context
 declare const topic: string

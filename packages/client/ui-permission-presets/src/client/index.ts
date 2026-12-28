@@ -4,26 +4,26 @@
  * future Sessions only.
  * @see [The picker](../../README.md#the-picker)
  */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { SessionFace } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-api-remotes/client'
-import type { PermissionCatalog, PermissionSelection } from '@deepseek-ai/dsh-permission-presets/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type { SessionFace } from '@bld/bld-api-session-controller/client'
+import type { SessionId } from '@bld/bld-api-remotes/client'
+import type { PermissionCatalog, PermissionSelection } from '@bld/bld-permission-presets/client'
 // Direct dependency: catalog settlements are fenced by the actual connection
 // generation rather than by a parallel domain counter.
-import type {} from '@deepseek-ai/dsh-client-connection/client'
+import type {} from '@bld/bld-client-connection/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
+import type {} from '@bld/bld-client-locale/client'
 // Type-only: the settings slot types (this package registers a General row).
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-settings/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-session/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (the settings invalidation rides the allowlist) into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { CommandUiContract, SelectOption } from '@deepseek-ai/dsh-client-ui-commands/client'
-import type { ClientSessionContext } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@bld/bld-api-remotes/client'
+import type { CommandUiContract, SelectOption } from '@bld/bld-client-ui-commands/client'
+import type { ClientSessionContext } from '@bld/bld-client-ui-input-trigger/client'
+import type { TranslateNS } from '@bld/bld-client-ui-slots/client'
 import { PermissionCatalogDirectory } from './catalog.ts'
 import { PermissionSelect } from './PermissionSelect.tsx'
 import type { PermissionSelectInjected } from './PermissionSelect.tsx'
@@ -51,7 +51,7 @@ export const inject = [
   'configForms', 'settingsSchema',
 ]
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Current-session permission picker and confirmation copy. */
     'permission.access': keyof typeof accessEn

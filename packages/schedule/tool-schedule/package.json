@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-schedule",
+  "name": "@bld/bld-tool-schedule",
   "description": "Model-facing scheduled task tools (schedule_create, schedule_list, schedule_view, schedule_edit) over the Host ctx.schedule service",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,31 +32,31 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@bld/bld-brand": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-schedule": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-tools": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-ptc": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-ptc-runtime": "workspace:*",
+    "@bld/bld-schedule": "workspace:*",
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-tool-registry-ptc": "workspace:*",
+    "@bld/bld-tool-testkit": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/bld-agent-preset-registry": "workspace:*",
+    "@bld/bld-workspace": "workspace:*"
   }
 }

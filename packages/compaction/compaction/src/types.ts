@@ -4,12 +4,12 @@
  * surface events; a separate replacement `user/message` carries the summary.
  * Backend packages own configuration and retention policy; see the
  * [compaction reference](../README.md#understand-the-implementation).
- * @module @deepseek-ai/dsh-compaction/types
+ * @module @bld/bld-compaction/types
  */
 
-import type { ContentBlock, TokenUsage } from '@deepseek-ai/dsh-llm'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import type { SessionSeq } from '@deepseek-ai/dsh-session/types'
+import type { ContentBlock, TokenUsage } from '@bld/bld-llm'
+import type { CommandId } from '@bld/bld-commands/types'
+import type { SessionSeq } from '@bld/bld-session/types'
 import type { CompactionId } from './brand.ts'
 
 export type { CompactionId }
@@ -21,13 +21,13 @@ export type CompactionCheckpointSource = {
   readonly sourceCommandId?: CommandId
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'compact-checkpoint': CompactionCheckpointSource
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface SessionEventMap {
     /**
      * Marks the start of a compaction — log-only, holds the lock until

@@ -16,27 +16,27 @@ import type {
   InboxTarget,
   PreStepDecision,
   RequestFinishAction,
-} from '@deepseek-ai/dsh-agent'
-import { AgentModel, agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@deepseek-ai/dsh-llm'
+} from '@bld/bld-agent'
+import { AgentModel, agentEvents, assembleContextFor } from '@bld/bld-agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@bld/bld-llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@deepseek-ai/dsh-session'
-import { ToolCallRecovery } from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals } from '@deepseek-ai/dsh-session-store'
-import { renderContextSections } from '@deepseek-ai/dsh-system-prompt'
-import type { PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { ToolBatchExecutionError } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { Context } from '@deepseek-ai/cordis'
+} from '@bld/bld-llm'
+import { assertNever, deepFreeze } from '@bld/bld-util-values'
+import type { Scope } from '@bld/bld-scope'
+import { createScope } from '@bld/bld-scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@bld/bld-session'
+import { ToolCallRecovery } from '@bld/bld-session'
+import { canonicalHeader, headerEquals } from '@bld/bld-session-store'
+import { renderContextSections } from '@bld/bld-system-prompt'
+import type { PromptAssembly } from '@bld/bld-system-prompt'
+import { ToolBatchExecutionError } from '@bld/bld-tools'
+import { ToolStep } from '@bld/bld-tools/pipeline'
+import type { Context } from '@bld/cordis'
 import { ReactLoopInbox, type InboxProjectionState } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'
 import { AssistantStreamAttempt } from './assistant-stream.ts'

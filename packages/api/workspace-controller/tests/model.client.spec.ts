@@ -30,10 +30,10 @@ import type {
   WorkspaceId,
   WorkspaceView,
 } from '../src/types.ts'
-import { RemoteError, type RemoteFailure, type RemoteResult, type RemoteStreamHandle } from '@deepseek-ai/dsh-typert-protocol'
-import { streamHandle } from '@deepseek-ai/dsh-remote-mock'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { DirectoryResource } from '@deepseek-ai/dsh-workspace/types'
+import { RemoteError, type RemoteFailure, type RemoteResult, type RemoteStreamHandle } from '@bld/bld-typert-protocol'
+import { streamHandle } from '@bld/bld-remote-mock'
+import type { SessionId } from '@bld/bld-session/types'
+import type { DirectoryResource } from '@bld/bld-workspace/types'
 
 /** Directory resources of the given paths, in order. */
 const dirs = (...paths: string[]): DirectoryResource[] => paths.map(path => ({ kind: 'dir', path }))

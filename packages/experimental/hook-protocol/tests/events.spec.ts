@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { appendHookInvoked, appendHookResult, summarizeStderr, type HookOutput } from '@deepseek-ai/dsh-hook-protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@bld/cordis'
+import { type SessionId } from '@bld/bld-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import { appendHookInvoked, appendHookResult, summarizeStderr, type HookOutput } from '@bld/bld-hook-protocol'
+import { brandString } from '@bld/bld-brand'
 
 /** A {@link HookOutput} with the required stream fields defaulted. */
 function output(over: Partial<HookOutput> = {}): HookOutput {

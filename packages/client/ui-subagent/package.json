@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-subagent",
+  "name": "@bld/bld-client-ui-subagent",
   "description": "Subagent conversation catalog, continuation routing UI, and '@' reference source",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -29,17 +29,17 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-resources",
-        "@deepseek-ai/dsh-client-ui-chat",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-input-trigger",
-        "@deepseek-ai/dsh-client-ui-primitives",
-        "@deepseek-ai/dsh-client-ui-session-panel",
-        "@deepseek-ai/dsh-client-ui-session-status",
-        "@deepseek-ai/dsh-client-ui-sidebar-right",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@bld/bld-api-session-controller",
+        "@bld/bld-client-locale",
+        "@bld/bld-client-resources",
+        "@bld/bld-client-ui-chat",
+        "@bld/bld-client-ui-conversation",
+        "@bld/bld-client-ui-input-trigger",
+        "@bld/bld-client-ui-primitives",
+        "@bld/bld-client-ui-session-panel",
+        "@bld/bld-client-ui-session-status",
+        "@bld/bld-client-ui-sidebar-right",
+        "@bld/bld-client-ui-workspace"
       ],
       "platform": "web"
     }
@@ -50,30 +50,30 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-input-trigger": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session-panel": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session-status": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-workspace": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-api-session-controller": "workspace:*",
+    "@bld/bld-client-connection": "workspace:*",
+    "@bld/bld-client-locale": "workspace:*",
+    "@bld/bld-client-resources": "workspace:*",
+    "@bld/bld-client-store": "workspace:*",
+    "@bld/bld-client-test-runtime": "workspace:*",
+    "@bld/bld-client-ui-chat": "workspace:*",
+    "@bld/bld-client-ui-conversation": "workspace:*",
+    "@bld/bld-client-ui-input-trigger": "workspace:*",
+    "@bld/bld-client-ui-primitives": "workspace:*",
+    "@bld/bld-client-ui-renderer": "workspace:*",
+    "@bld/bld-client-ui-session": "workspace:*",
+    "@bld/bld-client-ui-session-panel": "workspace:*",
+    "@bld/bld-client-ui-session-status": "workspace:*",
+    "@bld/bld-client-ui-sidebar-right": "workspace:*",
+    "@bld/bld-client-ui-slots": "workspace:*",
+    "@bld/bld-client-ui-workspace": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-token-meter": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

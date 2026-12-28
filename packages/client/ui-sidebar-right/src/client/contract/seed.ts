@@ -3,7 +3,7 @@
  * ordinary tab registration and remains available for empty panes.
  * @see [The guide](../../../README.md#the-guide)
  */
-import type { TabRecord } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { TabRecord } from '@bld/bld-client-ui-dockkit/client'
 import type { SidebarRightTabRegistry } from '../tab-registry.ts'
 
 /** One pane's initial page, resolved from the current registered guide entries. */

@@ -236,45 +236,45 @@ const frameForwardingRemoteBuild = fileURLToPath(new URL('./packages/shared-text
 const worktreeUiRemoteBuild = fileURLToPath(new URL('./packages/experimental/client-ui-worktree/lib/typert.remote-client.js', import.meta.url))
 const generatedRemoteAliases = {
   ...existsSync(hmrRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-client-hmr/remote': fileURLToPath(new URL('./packages/client/hmr/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-client-hmr/remote': fileURLToPath(new URL('./packages/client/hmr/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(liveshareRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-experimental-liveshare/remote': fileURLToPath(new URL('./packages/experimental/liveshare/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-experimental-liveshare/remote': fileURLToPath(new URL('./packages/experimental/liveshare/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(chatImportRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-deepseek-chat-import/remote': fileURLToPath(new URL('./packages/account/deepseek-chat-import/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-deepseek-chat-import/remote': fileURLToPath(new URL('./packages/account/deepseek-chat-import/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(connectorsRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-client-ui-connectors/remote': fileURLToPath(new URL('./packages/experimental/client-ui-connectors/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-client-ui-connectors/remote': fileURLToPath(new URL('./packages/experimental/client-ui-connectors/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(sidechatRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-client-ui-sidechat/remote': fileURLToPath(new URL('./packages/experimental/client-ui-sidechat/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-client-ui-sidechat/remote': fileURLToPath(new URL('./packages/experimental/client-ui-sidechat/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(execHostRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-client-ui-exec-host/remote': fileURLToPath(new URL('./packages/experimental/client-ui-exec-host/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-client-ui-exec-host/remote': fileURLToPath(new URL('./packages/experimental/client-ui-exec-host/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(autoResumeRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-session-auto-resume/remote': fileURLToPath(new URL('./packages/experimental/session-auto-resume/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-session-auto-resume/remote': fileURLToPath(new URL('./packages/experimental/session-auto-resume/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(cuaRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-cua/remote': fileURLToPath(new URL('./packages/computer-use/cua/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-cua/remote': fileURLToPath(new URL('./packages/computer-use/cua/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(appCastRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-app-cast/remote': fileURLToPath(new URL('./packages/computer-use/app-cast/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-app-cast/remote': fileURLToPath(new URL('./packages/computer-use/app-cast/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(frameForwardingRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-frame-forwarding/remote': fileURLToPath(new URL('./packages/shared-texture/frame-forwarding/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-frame-forwarding/remote': fileURLToPath(new URL('./packages/shared-texture/frame-forwarding/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(worktreeUiRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-client-ui-worktree/remote': fileURLToPath(new URL('./packages/experimental/client-ui-worktree/tests/generated-remote-stub.ts', import.meta.url)),
+    '@bld/bld-client-ui-worktree/remote': fileURLToPath(new URL('./packages/experimental/client-ui-worktree/tests/generated-remote-stub.ts', import.meta.url)),
   },
 }
 const testingAliases = { ...claudeCodeTestingAliases, ...generatedRemoteAliases }
 const testPlugins = () => [
   pathsPlugin(),
   standardDecoratorPlugin(),
-  sourceRemotePlugin(import.meta.dirname, '@deepseek-ai/dsh-device-hub'),
-  sourceRemotePlugin(import.meta.dirname, '@deepseek-ai/dsh-client-remote-connection'),
+  sourceRemotePlugin(import.meta.dirname, '@bld/bld-device-hub'),
+  sourceRemotePlugin(import.meta.dirname, '@bld/bld-client-remote-connection'),
 ]
 
 export default defineConfig({

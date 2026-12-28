@@ -123,7 +123,7 @@ async function main(): Promise<void> {
     // 2. Current official artifacts, so the run never serves an earlier build.
     await runStep(root, ['run', 'build:official'], abort.signal, 'build:official')
     verifyBuiltBundles({ entries, packages })
-    if (selection.members.some(member => member.name === '@deepseek-ai/dsh-cua-macos')) {
+    if (selection.members.some(member => member.name === '@bld/bld-cua-macos')) {
       await runStep(root, ['--dir', 'packages/computer-use/cua-macos', 'run', 'build:native'], abort.signal, 'CUA native build')
     }
 

@@ -2,15 +2,15 @@
  * Grants each Session that works in a linked Git worktree write access to the Git directory the worktree
  * shares with its repository, through `ctx.sandboxPolicy.registerWritableRoot`. The grant follows the
  * Session's directory and is never stored; the [README](../README.md) states when the layout is read.
- * @module @deepseek-ai/dsh-sandbox-policy-git
+ * @module @bld/bld-sandbox-policy-git
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-fs'
+import type {} from '@bld/bld-sandbox-policy'
+import type { Session } from '@bld/bld-session'
+import type {} from '@bld/bld-working-directory'
 import { directoryAt, linkedWorktree, within } from './linked-worktree.ts'
 import type { LinkedWorktree } from './linked-worktree.ts'
 

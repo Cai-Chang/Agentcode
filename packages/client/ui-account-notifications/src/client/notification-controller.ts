@@ -2,11 +2,11 @@
  * Serializes notification polls per signed-in account. A visible frame counts even under an overlay. Only
  * explicit dismissal reports dismissal. Credential and connection changes end the current lifecycle.
  * @see [Use this package](../../README.md#use-this-package)
- * @module @deepseek-ai/dsh-client-ui-account-notifications/src/client/notification-controller
+ * @module @bld/bld-client-ui-account-notifications/src/client/notification-controller
  */
 import type {
   AccountNotification, AccountNotificationBatch, AccountNotificationEvent, AccountNotificationId,
-} from '@deepseek-ai/dsh-deepseek-account/types'
+} from '@bld/bld-deepseek-account/types'
 
 /** Notification content currently available to the sidebar presentation. */
 export type AccountNotice = AccountNotification

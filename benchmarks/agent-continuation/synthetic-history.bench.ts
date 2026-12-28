@@ -1,11 +1,11 @@
 /** Current-generation benchmark seeds retain the system head across continuation. */
 import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createSystemMessage } from '@deepseek-ai/dsh-llm'
-import { parseSessionLog } from '@deepseek-ai/dsh-llm-replay'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { Context } from '@bld/cordis'
+import { createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import { createSystemMessage } from '@bld/bld-llm'
+import { parseSessionLog } from '@bld/bld-llm-replay'
+import { brandString } from '@bld/bld-brand'
+import { type SessionId, SESSION_FORMAT_VERSION } from '@bld/bld-session'
 import { syntheticHistory as browserHistory } from '../long-session-browser/synthetic-history.ts'
 import { syntheticHistory } from './workload.ts'
 

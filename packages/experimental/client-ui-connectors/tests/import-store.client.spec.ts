@@ -2,9 +2,9 @@
  * The import controller scans other tools' configuration files when the dialog opens, imports the picked servers as
  * one call, closes the dialog when the Host imported every pick, and scans again when it skipped every pick.
  */
-import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
+import { Context } from '@bld/cordis'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { TestRemote } from '@bld/bld-client-test-runtime'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import type { CustomServersState } from '../src/client/custom-servers-store.ts'
 import { ImportServersController } from '../src/client/import-store.ts'

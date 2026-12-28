@@ -3,7 +3,7 @@ description: "通过托管的 Node 进程提供本地执行主机。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-local
+# @bld/bld-exec-host-local
 
 [English](README.md) | 中文
 
@@ -28,8 +28,8 @@ kind: "package-reference"
 挂载注册表和提供方，然后将贡献的执行主机标识传给 `ctx.execHosts.define` 返回的运行器。多个提供方实例可以贡献不同的本地执行主机。
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-local'
+- name: '@bld/bld-exec-host'
+- name: '@bld/bld-exec-host-local'
   config:
     handle: local
     displayName: Local workspace

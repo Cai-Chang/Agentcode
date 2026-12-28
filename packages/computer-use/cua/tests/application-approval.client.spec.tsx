@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /** Fixed decisions retain the caller's answer labels and pending-question lifetime. */
 import { act, cleanup, render } from '@testing-library/react'
-import { keyedObservableHook } from '@deepseek-ai/dsh-client-ui-renderer/src/client/bindings.tsx'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { keyedObservableHook } from '@bld/bld-client-ui-renderer/src/client/bindings.tsx'
+import { makeTranslate } from '@bld/bld-client-test-runtime'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { ApprovalCardInput } from '@deepseek-ai/dsh-client-ui-approval/client'
-import { PendingQuestion, createWaterfallRequest } from '@deepseek-ai/dsh-client-ui-user-questions/src/client/contract/slots.ts'
+import type { ApprovalCardInput } from '@bld/bld-client-ui-approval/client'
+import { PendingQuestion, createWaterfallRequest } from '@bld/bld-client-ui-user-questions/src/client/contract/slots.ts'
 import { ApplicationApproval, selectApplicationApproval, type ApplicationApprovalProps } from '../src/client/ApplicationApproval.tsx'
 import { en, zh } from '../src/client/locales.ts'
 

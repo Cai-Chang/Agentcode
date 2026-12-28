@@ -1,19 +1,19 @@
 /** Builtin PDF registration through document metadata, keyed body, and toolbar warning slot. */
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import { retainDocumentTabs } from '../document/tab-lifetime.ts'
 import type {} from '../index.ts'
 import type { DocumentPreviewDefinition } from '../document/registry.ts'
 import type { PdfBodyInjected } from './pdf.tsx'
 import { LazyPdfBody } from './LazyPdfBody.tsx'
 import { PdfPageNoticeAction } from './PageNotice.tsx'
-import type { BoundActions } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { BoundActions } from '@bld/bld-client-store'
+import type { SessionId } from '@bld/bld-session/types'
 import { createPdfStore, type PdfStore } from './store.ts'
 import { ZoomViewport } from '../zoom/ZoomViewport.tsx'
 import { en, ja, es, fr, de, ru, pt, zh } from './locales.ts'
 
 /** PDF metadata and keyed body share this package-local implementation identity. */
-export const PDF_BODY_ID = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/pdf'
+export const PDF_BODY_ID = '@bld/bld-client-ui-sidebar-documentpreview/pdf'
 
 /**
  * Describe the builtin PDF renderer independently from its keyed body slot.

@@ -6,7 +6,7 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'execHost'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Copy of the header action and its flow, the workspace control's mark, and the Session panel row. */
     execHost: ExecHostLocaleKey

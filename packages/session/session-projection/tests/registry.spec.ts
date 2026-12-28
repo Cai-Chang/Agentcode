@@ -9,10 +9,10 @@
 
 import {
   checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession, restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@bld/bld-agent-loop-testkit'
+import type { DecodedSessionLog } from '@bld/bld-agent-loop-testkit'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { z } from 'zod'
 import {
   buildSessionHeader,
@@ -21,22 +21,22 @@ import {
   SessionLogOffset,
   SessionSeq,
   type SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionStateMeta } from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore, { type Session } from '@bld/bld-session-store'
+import type { SessionEvent, SessionHeader } from '@bld/bld-session'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import type { ProjectionDefinition, ProjectionStateMeta } from '@bld/bld-session-projection'
+import { brandString } from '@bld/bld-brand'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@bld/bld-session-projection/types' {
   interface SessionProjectionMap {
     'test/marks': { marks: string[] }
     'test/stable-view': { marks: string[] }
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface SessionEventMap {
     'test/mark': { marks: string[] }
   }

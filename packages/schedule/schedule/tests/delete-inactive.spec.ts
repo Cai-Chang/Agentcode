@@ -1,16 +1,16 @@
 /** Host-wide removal of every ended task shares per-row deletion's durability rules. */
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+import type { SessionId } from '@bld/bld-session'
+import { brandString } from '@bld/bld-brand'
+import type { MessageId } from '@bld/bld-llm/types'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createAfterScheduleRecord, createEveryScheduleRecord } from '../src/domain.ts'
 import type { ScheduleId } from '../src/types.ts'
-import type { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
+import type { DomainFacility } from '@bld/bld-storage-domain'
 import { scheduleDomain, scheduleTaskSchema, type ScheduleTask } from '../src/storage.ts'
-import { StorageError } from '@deepseek-ai/dsh-storage'
+import { StorageError } from '@bld/bld-storage'
 import { MemoryMediaPool } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import { agentFor, gatedScheduleBackend, harness } from './harness.ts'
-import { registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { registerTestAgent } from '@bld/bld-agent-loop-testkit'
 
 const tests: Awaited<ReturnType<typeof harness>>[] = []
 beforeEach(() => {

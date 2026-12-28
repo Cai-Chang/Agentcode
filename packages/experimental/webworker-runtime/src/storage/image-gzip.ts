@@ -2,7 +2,7 @@
  * Inflates the gzip image as it downloads. Check the gzip signature before decompression so plain tar or
  * an HTTP error page reports a format mismatch instead of a corrupt archive.
  * @see [Use this package](../../README.md#use-this-package)
- * @module @deepseek-ai/dsh-experimental-webworker-runtime/src/storage/image-gzip
+ * @module @bld/bld-experimental-webworker-runtime/src/storage/image-gzip
  */
 
 /** gzip member identification bytes (RFC 1952 §2.3.1). */

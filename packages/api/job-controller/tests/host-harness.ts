@@ -1,12 +1,12 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { JobAppendOptions, JobHandle, JobOutcome } from '@deepseek-ai/dsh-jobs'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { Context } from '@bld/cordis'
+import AgentRegistry from '@bld/bld-agent'
+import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@bld/bld-agent-loop-testkit'
+import type { Agent } from '@bld/bld-agent'
+import type { JobAppendOptions, JobHandle, JobOutcome } from '@bld/bld-jobs'
+import LocalJobRegistry from '@bld/bld-jobs-local'
+import { type SessionId } from '@bld/bld-session'
+import { brandString } from '@bld/bld-brand'
 
 /** A registry with a tiny ring so eviction is cheap to reach. */
 export async function harness(): Promise<Context> {

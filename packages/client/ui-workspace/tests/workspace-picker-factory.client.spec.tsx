@@ -9,20 +9,20 @@
  * listed Workspaces, the occupancy-gated add entry, and the creation hop
  * before `onPick`.
  */
-import { syncedConfig } from '@deepseek-ai/dsh-client-test-runtime'
+import { syncedConfig } from '@bld/bld-client-test-runtime'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import { useRef, useState } from 'react'
-import type { Context } from '@deepseek-ai/cordis'
-import type { EnvironmentId, WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { SlotTestRuntime, usePinnedBrowserLanguages } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyMenus, inject as injectMenus } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import { apply, inject } from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type { Context } from '@bld/cordis'
+import type { EnvironmentId, WorkspaceId, WorkspaceView } from '@bld/bld-api-workspace-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import { Modal } from '@bld/bld-client-ui-primitives/client'
+import type { PropsRenderFactories, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import { SlotTestRuntime, usePinnedBrowserLanguages } from '@bld/bld-client-test-runtime'
+import { apply as applyMenus, inject as injectMenus } from '@bld/bld-client-ui-context-menu/client'
+import { apply, inject } from '@bld/bld-client-ui-workspace/client'
 
 // The service reads its initial locale from the browser; these specs assert
 // the shipped Chinese copy, so they state the browser they assume.

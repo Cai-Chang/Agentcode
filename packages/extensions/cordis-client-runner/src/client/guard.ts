@@ -5,10 +5,10 @@
  * @see [Lifecycle boundaries](../../README.md#lifecycle-boundaries)
  */
 
-import { Context, normalizeServiceName } from '@deepseek-ai/cordis'
-import type { DynamicCordisPackage } from '@deepseek-ai/dsh-api-remotes/client'
-import type { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { ThemeRuntime } from '@deepseek-ai/dsh-client-ui-theme/client'
+import { Context, normalizeServiceName } from '@bld/cordis'
+import type { DynamicCordisPackage } from '@bld/bld-api-remotes/client'
+import type { SlotRegistry } from '@bld/bld-client-ui-renderer/client'
+import type { ThemeRuntime } from '@bld/bld-client-ui-theme/client'
 
 /** Facade verbs beyond declared services (host CTX_VERBS twin). */
 const CTX_VERBS = new Set([

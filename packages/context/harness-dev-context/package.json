@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-harness-dev-context",
+  "name": "@bld/bld-harness-dev-context",
   "description": "Model context naming the Beiliande checkout and Web GUI URL without letting either change the system prompt",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -35,23 +35,23 @@
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-web-app": "workspace:*",
-    "@deepseek-ai/dsh-exec-host-policy": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-web-app": "workspace:*",
+    "@bld/bld-exec-host-policy": "workspace:*",
+    "@bld/bld-working-directory": "workspace:*"
   }
 }

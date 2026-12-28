@@ -2,13 +2,13 @@
  * Labels messages and steering inputs from share viewers. Wait for the Host's recorded source because
  * local echoes carry no author. Chat owns the bubble and actions.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/user-origin
+ * @module @bld/bld-experimental-liveshare/src/client/user-origin
  */
 
 import type { ReactNode } from 'react'
-import type { MatchedShare, PropsLocale, PropsRuntime, SlotMap } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { MatchedShare, PropsLocale, PropsRuntime, SlotMap } from '@bld/bld-client-ui-slots/client'
 // Type-only: merges Chat's SlotMap and standard declarations into this program.
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
+import type {} from '@bld/bld-client-ui-chat/client'
 import type { NS } from './locales.ts'
 import { useOwnerDisplay } from './owner-display.ts'
 import css from './user-origin.module.css'

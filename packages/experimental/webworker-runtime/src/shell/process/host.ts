@@ -2,7 +2,7 @@
  * Runs commands in dedicated workers so termination can preempt a busy command. Inline execution on a test
  * host without Worker supports only cooperative cancellation.
  * @see [Use this package](../../../README.md#use-this-package)
- * @module @deepseek-ai/dsh-experimental-webworker-runtime/src/shell/process/host
+ * @module @bld/bld-experimental-webworker-runtime/src/shell/process/host
  */
 
 import { runShellCommand, runShellProgram } from '../interpret.ts'

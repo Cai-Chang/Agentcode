@@ -1,9 +1,9 @@
 /**
  * Import-free type declarations of the `workingDirectory` Session projection, for Client programs that read it.
- * @module @deepseek-ai/dsh-working-directory/types
+ * @module @bld/bld-working-directory/types
  */
 
-import type { SessionProjectionSummaryExcluded } from '@deepseek-ai/dsh-session-projection/types'
+import type { SessionProjectionSummaryExcluded } from '@bld/bld-session-projection/types'
 
 /** The non-local execution host a Session's following tool calls target, and the directory they run in there. */
 export interface WorkingDirectoryHost {
@@ -13,7 +13,7 @@ export interface WorkingDirectoryHost {
   readonly cwd: string
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@bld/bld-session-projection/types' {
   interface SessionProjectionMap {
     /** Recorded directory of the Session for observations, or null when none is recorded. */
     workingDirectory: string | null

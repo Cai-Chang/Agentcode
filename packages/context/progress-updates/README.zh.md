@@ -3,7 +3,7 @@ description: "让 Agent 告诉用户刚发现或完成了什么，以及接下�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-progress-updates
+# @bld/bld-progress-updates
 
 [English](README.md) | 中文
 
@@ -27,7 +27,7 @@ kind: "package-reference"
 
 ```yaml
 - id: progress-updates
-  name: '@deepseek-ai/dsh-progress-updates'
+  name: '@bld/bld-progress-updates'
 ```
 
 <a id="understand-the-implementation"></a>

@@ -1,5 +1,5 @@
 /** Public JSON carried by Device Hub remote methods. */
-import { snapshotJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import { snapshotJsonValue, type JsonValue } from '@bld/bld-util-values'
 
 /**
  * Detach a value that the Hub's JSON record codec can transmit without dropping properties.

@@ -3,16 +3,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@bld/cordis'
+import Include from '@bld/cordis-plugin-include'
+import Loader from '@bld/cordis-plugin-loader'
+import { createLiveSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { type SessionId, type SessionEvent } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import * as JsonlSessionPersistence from '@bld/bld-session-persistence-jsonl'
+import { remoteMethods } from '@bld/bld-typert-protocol'
 import MessageFeedbackService from '../src/index.ts'
 import { appendMessageFixture, feedbackEvents } from './helpers.ts'
 
@@ -31,10 +31,10 @@ async function loadComposition(configPath: string): Promise<Context> {
   await ctx.plugin(Loader)
   ctx.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlSessionPersistence],
-    ['@deepseek-ai/dsh-message-feedback', MessageFeedbackService],
+    ['@bld/bld-session-store', SessionStore],
+    ['@bld/bld-session-projection', SessionProjectionRegistry],
+    ['@bld/bld-session-persistence-jsonl', JsonlSessionPersistence],
+    ['@bld/bld-message-feedback', MessageFeedbackService],
   ])
   ctx.loader.internal = {
     version: 'v2',
@@ -70,13 +70,13 @@ describe('message feedback through a real Loader composition', () => {
     root = await mkdtemp(join(tmpdir(), 'dsh-message-feedback-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-session-store'",
-      "- name: '@deepseek-ai/dsh-session-persistence-jsonl'",
+      "- name: '@bld/bld-session-store'",
+      "- name: '@bld/bld-session-persistence-jsonl'",
       '  config:',
       `    root: ${JSON.stringify(join(root, 'sessions'))}`,
       '    compression: none',
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-message-feedback'",
+      "- name: '@bld/bld-session-projection'",
+      "- name: '@bld/bld-message-feedback'",
       '  config:',
       '    maxNoteBytes: 32',
       '',

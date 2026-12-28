@@ -3,7 +3,7 @@ description: "Reuse Computer Use application and window objects with authorized,
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-cua
+# @bld/bld-cua
 
 English | [中文](README.zh.md)
 
@@ -29,7 +29,7 @@ Application consent supplies English, Chinese, and Japanese display text from `s
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount the [macOS provider](../cua-macos/README.md) or the [Windows provider](../cua-windows/README.md) to enable native operations on that platform. External PTC hosts import `connectCua` from `@deepseek-ai/dsh-cua/bridge` and supply the current `tools.cua` binding. Source compositions and native preparation belong to the provider.
+Mount the [macOS provider](../cua-macos/README.md) or the [Windows provider](../cua-windows/README.md) to enable native operations on that platform. External PTC hosts import `connectCua` from `@bld/bld-cua/bridge` and supply the current `tools.cua` binding. Source compositions and native preparation belong to the provider.
 
 `cua_run_code` runs TypeScript as scoped REPL statements in a separate persistent Node environment for each Agent. The global `cua` object is available before the program starts; `tools` contains only `cua`. Call ordinary tools directly outside the program. Use top-level `await` and `inspect(...values)` to display selected text and screenshots; top-level `return` is invalid. The tool accepts the same timeout and sandbox controls as `run_code`. A restarted runtime automatically recreates `cua`, but other variables and selected application objects must be created again.
 
@@ -99,14 +99,14 @@ The `ui-cua` entry stores the profile switch `enabled` (on by default) and the p
 <a id="simulate-user-input"></a>
 ### Simulate user input
 
-To test interruptions, start the simulator and the Agent under test in separate Harness processes. Enable `simulateUserInput: true` only on the simulator’s native CUA provider. The provider logs a startup warning and applies the setting to all its Sessions. The default is `false`. If the provider already exists, add the field to its `config`. Otherwise, this launch patch adds CUA to the simulator’s `sdk` profile. On Windows use `@deepseek-ai/dsh-cua-windows`.
+To test interruptions, start the simulator and the Agent under test in separate Harness processes. Enable `simulateUserInput: true` only on the simulator’s native CUA provider. The provider logs a startup warning and applies the setting to all its Sessions. The default is `false`. If the provider already exists, add the field to its `config`. Otherwise, this launch patch adds CUA to the simulator’s `sdk` profile. On Windows use `@bld/bld-cua-windows`.
 
 ```yaml
 - insert:
     - id: cua-provider-registry
-      name: '@deepseek-ai/dsh-computer-use'
+      name: '@bld/bld-computer-use'
     - id: cua
-      name: '@deepseek-ai/dsh-cua-macos'
+      name: '@bld/bld-cua-macos'
       config:
         agentPreset: false
         simulateUserInput: true
@@ -181,7 +181,7 @@ Provider startup capabilities are fixed at installation: platform, methods, app-
 Check `methods` and `keyboard` in the result of `await cua.getCapabilities()` for the supported operations and input scopes. `pressKey(key, modifiers?)` presses and releases one key while holding the listed modifiers; `sendKeyEvent(key, direction)` sends exactly one key-down or key-up. `typeText` and `paste` deliver literal text at the provider's declared keyboard scope. Keyboard modifier names are plain strings that the provider interprets.
 
 
-Platform providers import `CuaConfigFields` from `@deepseek-ai/dsh-cua/config` to extend the shared configuration. The root Host entry exports `installCua`, `CuaConfig`, and the Typert-discovered `CuaAccess` service; its `apply()` provides the `ui-cua` system-input and preview preferences. `/client` loads the permission UI through the existing module loader. Separate Host and Client compiler projects keep React, CSS, and browser registrations out of headless imports. `/api` owns the app/window API and its types; `/bridge`, `/native-client`, and `/protocol` retain runtime and platform consumers. `/types` exports only the named types required by generated Remote declarations. The Client uses package-local types. `/typert` supplies Host reflection and `/remote` supplies generated browser descriptors and codecs; permission authority remains on the Host.
+Platform providers import `CuaConfigFields` from `@bld/bld-cua/config` to extend the shared configuration. The root Host entry exports `installCua`, `CuaConfig`, and the Typert-discovered `CuaAccess` service; its `apply()` provides the `ui-cua` system-input and preview preferences. `/client` loads the permission UI through the existing module loader. Separate Host and Client compiler projects keep React, CSS, and browser registrations out of headless imports. `/api` owns the app/window API and its types; `/bridge`, `/native-client`, and `/protocol` retain runtime and platform consumers. `/types` exports only the named types required by generated Remote declarations. The Client uses package-local types. `/typert` supplies Host reflection and `/remote` supplies generated browser descriptors and codecs; permission authority remains on the Host.
 
 The optional browser contribution mounts the native provider's permission Remote and registers its built-in settings item and permission guidance. The system permission rows remain visible while unknown fields use placeholders; platform-specific guidance updates once the platform is identified. System checks, application decisions, and application icons fill in as each query completes. Application names and actions do not wait for icons; icon positions retain their space. User actions run in order without waiting for pending observation queries. Disposal waits for both actions and queries to settle before releasing the separately owned Remote mount. Known query errors stay visible while management operations or retries run, with their actions disabled. Query errors stay with the affected section, and activation guidance depends only on system checks. The injection layer observes Plugin Manager operations independently of the page. Bundle and row changes pause permission queries and invalidate in-flight results; settlement refreshes observations even after the page closes. Last known errors remain until a successful read. Disposal discards late results. When no native system observation is available, the controller reads the Host plugin inventory to identify an enabled Windows provider so startup helper failures still render the Windows warning layout. If that lookup also fails, the page shows the lookup failure in place of the native query error and offers a retry. It projects queries into the page and setup dialog; reconnects refresh it. Page entry, focus and completed actions read the current permission store. Operation notices live in the shell overlay, so closing the page does not remove them. The provider owns permission checks, persisted decisions, and cancellation; the browser owns no authorization state.
 </details>

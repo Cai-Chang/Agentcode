@@ -2,13 +2,13 @@
  * Tracks a running token estimate and at most one pending replacement price. A replacement without a
  * preceding claim contributes zero delta. This permits replay but can leave the estimate stale.
  * @see [Projection semantics](../README.md#projection-semantics)
- * @module @deepseek-ai/dsh-token-meter/surface-projection
+ * @module @bld/bld-token-meter/surface-projection
  */
 
-import { deriveEventMessage, isSurfaceEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { deriveEventMessage, isSurfaceEvent, SessionSeq } from '@bld/bld-session'
+import type { SessionEvent } from '@bld/bld-session'
 // Type-only: the `compaction/*` SessionEventMap merges (shadow-price events).
-import type {} from '@deepseek-ai/dsh-compaction'
+import type {} from '@bld/bld-compaction'
 import { estimateMessage } from './estimate.ts'
 
 /**

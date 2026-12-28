@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { jsonSchemaToTs, omitSandboxParameters, renderToolsSdk } from '@deepseek-ai/dsh-tool-registry-ptc/src/ts-types.ts'
-import { ESCALATION_SCHEMA_FIELDS } from '@deepseek-ai/dsh-sandbox'
-import type { ToolSdkSchema } from '@deepseek-ai/dsh-tool-registry-ptc/src/ts-types.ts'
-import type { JsonSchemaNode } from '@deepseek-ai/dsh-tools/src/json-schema.ts'
-import { parameterSchemaSpecToJsonSchema } from '@deepseek-ai/dsh-tools'
+import { jsonSchemaToTs, omitSandboxParameters, renderToolsSdk } from '@bld/bld-tool-registry-ptc/src/ts-types.ts'
+import { ESCALATION_SCHEMA_FIELDS } from '@bld/bld-sandbox'
+import type { ToolSdkSchema } from '@bld/bld-tool-registry-ptc/src/ts-types.ts'
+import type { JsonSchemaNode } from '@bld/bld-tools/src/json-schema.ts'
+import { parameterSchemaSpecToJsonSchema } from '@bld/bld-tools'
 
 describe('jsonSchemaToTs', () => {
   it('maps every unified schema construct', () => {

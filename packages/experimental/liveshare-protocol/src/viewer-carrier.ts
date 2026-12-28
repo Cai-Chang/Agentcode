@@ -3,7 +3,7 @@
  * forwarded to the owner, including the upload carrier installed for the composer. Keep
  * {@link installViewerCarrier} self-contained because the browser executes its serialized source.
  * @see [Understand the implementation](../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-experimental-liveshare-protocol
+ * @module @bld/bld-experimental-liveshare-protocol
  */
 
 /** Page global naming the share one viewer page presents; the Liveshare client plugin reads it. */

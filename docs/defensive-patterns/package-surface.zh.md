@@ -16,8 +16,8 @@
 合规的入口——四件套，同包测试路径以注释记录，而不是加出第五个导出。
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
 
 // The plugin entry: the Loader four, and no fifth value
 export const name = 'web-app'
@@ -56,7 +56,7 @@ import { isSurfaceEligibleType } from '../../core/session/src/surface.ts'
 
 ```json
 {
-  "name": "@deepseek-ai/dsh-example",
+  "name": "@bld/bld-example",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -69,7 +69,7 @@ import { isSurfaceEligibleType } from '../../core/session/src/surface.ts'
 手写的 `external` 清单——以及在它旁边为单个包新造的 `tsconfig.foo.json`——让扫描无从推导，构建产物与清单随之不再一致。
 
 ```json
-{ "name": "@deepseek-ai/dsh-example", "external": ["@deepseek-ai/*"] }
+{ "name": "@bld/bld-example", "external": ["@bld/*"] }
 ```
 
 ## `package.json` `exports` 使用标准键集合
@@ -80,8 +80,8 @@ import { isSurfaceEligibleType } from '../../core/session/src/surface.ts'
 - 集合之外的键（`./brand` 5 个包、`./worker` 4 个、`./startup`、`./runner`、`./protocol` 各 2 个，另有大量一次性键）没有文档含义，属待核项，不是可照抄的先例。
 - `dsh-tools` 另行提供 `./pipeline`，用于复用调用阶段与批量调度。主入口与 pipeline bundle 共享运行时 chunk，以保持错误类的身份一致；工作区检查验证导出目标与发布文件。
 - `dsh-auxiliary-model` 通过 `./slot` 提供独立的任务配置行，通过 `./slot/locale/*.json` 提供对应的语言资源。每行向同一包的辅助模型服务注册一项任务偏好。
-- `dsh-llm-pi-ai` 提供 `./provider`，用于它的提供方条目插件：这是第二个 Loader 入口，配置层以 `@deepseek-ai/dsh-llm-pi-ai/provider` 指名；另提供 `./provider/locale/*.json`，用于该插件的 locale 资源。条目插件向适配器入口的注册表注册，因此两个入口位于同一个包。工作区检查验证其导出目标与发布文件。
-- `dsh-mcp-manager` 提供 `./server`，用于它的服务器条目插件：这是第二个 Loader 入口，配置层以 `@deepseek-ai/dsh-mcp-manager/server` 指名；另提供 `./server/locale/*.json`，用于该插件的 locale 资源。条目插件向管理器入口的注册表注册，因此两个入口位于同一个包。工作区检查验证其导出目标与发布文件。
+- `dsh-llm-pi-ai` 提供 `./provider`，用于它的提供方条目插件：这是第二个 Loader 入口，配置层以 `@bld/bld-llm-pi-ai/provider` 指名；另提供 `./provider/locale/*.json`，用于该插件的 locale 资源。条目插件向适配器入口的注册表注册，因此两个入口位于同一个包。工作区检查验证其导出目标与发布文件。
+- `dsh-mcp-manager` 提供 `./server`，用于它的服务器条目插件：这是第二个 Loader 入口，配置层以 `@bld/bld-mcp-manager/server` 指名；另提供 `./server/locale/*.json`，用于该插件的 locale 资源。条目插件向管理器入口的注册表注册，因此两个入口位于同一个包。工作区检查验证其导出目标与发布文件。
 - 判定条件：改动是否新增了标准集合以外的 export 键？
 - 例外：无默认例外；新增键须先改正家文档与检查，并取得对应领域专家确认。
 - 复算分布：
@@ -133,10 +133,10 @@ python3 -c "import json,glob,collections; c=collections.Counter(); [c.update(jso
 pnpm run verify-package-dependencies
 
 # 2. The diagnostic names the manifest, the section, the dependency, and the expected range
-#    packages/example/package.json: dependencies.@deepseek-ai/dsh-base must use workspace:*, found workspace:~
+#    packages/example/package.json: dependencies.@bld/bld-base must use workspace:*, found workspace:~
 
 # 3. The fix goes into the manifest, never into the policy file or the scan
-#    "dependencies": { "@deepseek-ai/dsh-base": "workspace:*" }
+#    "dependencies": { "@bld/bld-base": "workspace:*" }
 
 # 4. Re-run the scan until every package matches the published policy
 pnpm run verify-package-dependencies
@@ -151,16 +151,16 @@ Restating a required-devDependency package list or the field rules on this page 
 
 ## 内部依赖写法按包族保证
 
-内部依赖写法按包族决定：`@deepseek-ai/dsh` 与 `@deepseek-ai/dsh-*` 用 `workspace:*`，其余内部包用 `workspace:~`，`workspace:^` 已退出。同一个依赖名在所有 workspace 内写法一致，不一致是扫描硬失败，不是评审可以放行的警告。写法统一才能保持一条解析路径，避免同一个依赖出现重复实例以及随之而来的解析差异。
+内部依赖写法按包族决定：`@bld/bld` 与 `@bld/bld-*` 用 `workspace:*`，其余内部包用 `workspace:~`，`workspace:^` 已退出。同一个依赖名在所有 workspace 内写法一致，不一致是扫描硬失败，不是评审可以放行的警告。写法统一才能保持一条解析路径，避免同一个依赖出现重复实例以及随之而来的解析差异。
 
-- 判定在 [verify-package-dependencies.ts](../../scripts/verify-package-dependencies.ts) 的 `workspaceRange()`：`@deepseek-ai/dsh` 与 `@deepseek-ai/dsh-*` 包族取 `workspace:*`，其余内部包取 `workspace:~`；扫描遍历受管清单，比对同一依赖名的每一处声明。
+- 判定在 [verify-package-dependencies.ts](../../scripts/verify-package-dependencies.ts) 的 `workspaceRange()`：`@bld/bld` 与 `@bld/bld-*` 包族取 `workspace:*`，其余内部包取 `workspace:~`；扫描遍历受管清单，比对同一依赖名的每一处声明。
 - 边界：同命名空间但不是 workspace 成员的包按普通第三方版本范围声明，不受包族规则约束——`@deepseek-ai/libreoffice-kit` 在 `packages/bundle/web-app/package.json`（devDependencies）和 `packages/document/office-kit/package.json`（dependencies）中声明为 `0.2.5`。
 - 分布不在此复述；下面的复算命令会打印 `workspace:*`、`workspace:~`、`workspace:^` 的当前数量，以及族规则之外的精确版本声明。
 - 例外：门禁机械判定；确需例外意味着修改扫描与策略文件，并须经对应领域专家确认、在改动上说明理由。
 - 复算：
 
 ```sh
-python3 -c "import json,glob,collections; c=collections.Counter(); [c.update([r]) for p in glob.glob('apps/*/package.json')+glob.glob('packages/*/*/package.json')+glob.glob('vendor/*/package.json')+glob.glob('vendor/im/*/package.json') for s in ('dependencies','devDependencies','optionalDependencies','peerDependencies') for n,r in (json.load(open(p)).get(s) or {}).items() if n.startswith('@deepseek-ai/')]; print(c.most_common())"
+python3 -c "import json,glob,collections; c=collections.Counter(); [c.update([r]) for p in glob.glob('apps/*/package.json')+glob.glob('packages/*/*/package.json')+glob.glob('vendor/*/package.json')+glob.glob('vendor/im/*/package.json') for s in ('dependencies','devDependencies','optionalDependencies','peerDependencies') for n,r in (json.load(open(p)).get(s) or {}).items() if n.startswith('@bld/')]; print(c.most_common())"
 ```
 
 每个包族各用其写法，非成员的例外保持普通版本范围。
@@ -168,12 +168,12 @@ python3 -c "import json,glob,collections; c=collections.Counter(); [c.update([r]
 ```json
 {
   "dependencies": {
-    "@deepseek-ai/dsh-base": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@bld/bld-base": "workspace:*",
+    "@bld/cordis": "workspace:~",
     "@deepseek-ai/libreoffice-kit": "0.2.5"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-typert-registry": "workspace:*"
+    "@bld/bld-typert-registry": "workspace:*"
   }
 }
 ```
@@ -183,8 +183,8 @@ python3 -c "import json,glob,collections; c=collections.Counter(); [c.update([r]
 ```json
 {
   "dependencies": {
-    "@deepseek-ai/dsh-base": "workspace:~",
-    "@deepseek-ai/cordis": "^4.0.0"
+    "@bld/bld-base": "workspace:~",
+    "@bld/cordis": "^4.0.0"
   }
 }
 ```
@@ -217,7 +217,7 @@ not a confirmation.
 ```ts ignore-check
 // Added so one specifier resolves to the local source copy
 export async function resolve(specifier: string, parentURL: string, importAttributes: object) {
-  if (specifier === '@deepseek-ai/dsh-example') return { url: localSourceUrl, shortCircuit: true }
+  if (specifier === '@bld/bld-example') return { url: localSourceUrl, shortCircuit: true }
   return defaultResolve(specifier, parentURL, importAttributes)
 }
 

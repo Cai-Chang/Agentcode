@@ -2,11 +2,11 @@
  * Registers one MCP server for this Loader row's lifetime. Disable the row to withdraw its tools. A name
  * collision leaves the original server running and fails only the conflicting row.
  * @see [Declaring a server as its own row](../README.md#declaring-a-server-as-its-own-row)
- * @module @deepseek-ai/dsh-mcp-manager/server
+ * @module @bld/bld-mcp-manager/server
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
 import { ServerEntrySchema } from './entry.ts'
 import type { McpManagedServerEntry, McpServerRegistration } from './entry.ts'
 // Side-effect type import: declares `ctx.mcpManager`.

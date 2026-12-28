@@ -1,6 +1,6 @@
 /** `reference` dictionaries for the unified `@` source and inline file navigation. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-slots/client'
 
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'reference'
@@ -37,7 +37,7 @@ export const zh = {
 /** The reference namespace key union. */
 export type ReferenceKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Reference menu and per-file navigation feedback. */
     reference: ReferenceKey

@@ -1,15 +1,15 @@
 /** Product analytics RPC and Session compaction collection. */
-import { type Context, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-host-product-telemetry-otel'
-import { collectEnvironment, type EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import type {} from '@deepseek-ai/dsh-settings'
-import type {} from '@deepseek-ai/dsh-app-boot'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-compaction/types'
+import { type Context, type Volatile } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { Remote, TypertRemoteService } from '@bld/bld-typert-protocol'
+import type {} from '@bld/bld-host-product-telemetry-otel'
+import { collectEnvironment, type EnvironmentAttributes } from '@bld/bld-host-environment'
+import type {} from '@bld/bld-deepseek-account'
+import type {} from '@bld/bld-settings'
+import type {} from '@bld/bld-app-boot'
+import type {} from '@bld/cordis-plugin-loader'
+import type {} from '@bld/bld-session'
+import type {} from '@bld/bld-compaction/types'
 import type { ProductEvent } from './events.ts'
 
 /** Application-owned collection policy; no user settings surface. */
@@ -24,7 +24,7 @@ export interface Config {
   environmentQueryMaxOutputBytes: number
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     productAnalytics: ProductAnalytics
   }

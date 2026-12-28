@@ -2,16 +2,16 @@
  * Shares sandbox policy and escalation handling across file mutations. Request approval locally with the
  * target host named and forward the resolved policy with each remote operation.
  * @see [Policy and sandbox behavior](../README.md#policy-and-sandbox-behavior)
- * @module @deepseek-ai/dsh-tool-fs/sandbox
+ * @module @bld/bld-tool-fs/sandbox
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { ESCALATION_TARGETS, approveEscalation, escalationHintMarker, sandboxDenialMarker, validateEscalationArgs } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import { FsError } from '@deepseek-ai/dsh-fs'
+import type { Context } from '@bld/cordis'
+import { ToolArgsError } from '@bld/bld-tools'
+import type { ToolExecution } from '@bld/bld-tools'
+import type { SandboxExecutionPolicy, SandboxMode } from '@bld/bld-sandbox'
+import { ESCALATION_TARGETS, approveEscalation, escalationHintMarker, sandboxDenialMarker, validateEscalationArgs } from '@bld/bld-sandbox'
+import type { SandboxPolicyService } from '@bld/bld-sandbox-policy'
+import { FsError } from '@bld/bld-fs'
 import type { CallFileSelection } from './exec-host.ts'
 
 /** The two escalation arguments a mutating tool may carry (advertised only under a confining backend). */

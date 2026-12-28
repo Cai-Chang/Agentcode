@@ -16,6 +16,6 @@
 
 - insert:
     - id: ui-cua
-      name: '@deepseek-ai/dsh-cua'
+      name: '@bld/bld-cua'
     - id: cua-unattended
       name: './unattended.mjs'

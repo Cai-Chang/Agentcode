@@ -1,15 +1,15 @@
 /** Automatically show live previews of the on-screen Session's CUA windows in floating panels above the application. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-frame-forwarding/client'
+import type { Context } from '@bld/cordis'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
+import type { TypertRemoteContribution } from '@bld/bld-typert-protocol'
+import type { ConnectionHandle } from '@bld/bld-client-connection/client'
+import type {} from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-client-ui-layout/client'
+import type {} from '@bld/bld-client-ui-sidebar-right/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-locale/client'
+import type {} from '@bld/bld-client-ui-plugin-manager/client'
+import type {} from '@bld/bld-frame-forwarding/client'
 import type { AppCastOverlayData, AppCastId, AppCastState } from '../types.ts'
 import { frameAttacher, type AttachDisplay } from './display.ts'
 import { FloatLayer } from './FloatLayer.tsx'
@@ -26,7 +26,7 @@ export interface OverlayOwner {
   readonly frameRate: number
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface SlotMap {
     /** A provider renders its latest snapshot in the preview, above video and below panel controls. */
     'app-cast.overlay': {

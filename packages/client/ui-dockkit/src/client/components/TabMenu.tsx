@@ -3,11 +3,11 @@
  * bubble through the strip. Dismissal restores tab focus and empty menus stay hidden.
  * @see [Interaction rules worth keeping](../../../README.md#interaction-rules-worth-keeping)
  */
-import { MenuSurface } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MenuSurface } from '@bld/bld-client-ui-primitives/client'
 import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { focusWithoutRing, modalSelector, observeComposition } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { focusWithoutRing, modalSelector, observeComposition } from '@bld/bld-client-ui-primitives/client'
 import type { DockLabels } from '../contract/adapter.ts'
 import css from './dockkit.module.css'
 

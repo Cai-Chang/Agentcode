@@ -1,5 +1,5 @@
-import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import OTel, { type ExecutionEnvironmentSnapshot } from '@deepseek-ai/dsh-otel'
+import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import OTel, { type ExecutionEnvironmentSnapshot } from '@bld/bld-otel'
 /**
  * OTel backend unit tier: wire assertions against a scripted `node:http`
  * mock collector through the SDK's REAL pipeline (BatchLogRecordProcessor →
@@ -14,22 +14,22 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
-import { Context } from '@deepseek-ai/cordis'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { recordFeedback } from '@deepseek-ai/dsh-command-feedback'
-import { createAssistantMessage, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@bld/cordis'
+import { getOrCreateAnonymousUserId } from '@bld/bld-anonymous-user-id'
+import Loader from '@bld/cordis-plugin-loader'
+import { recordFeedback } from '@bld/bld-command-feedback'
+import { createAssistantMessage, type ReasoningEffortId } from '@bld/bld-llm'
 import {
   buildForkSeed, buildSessionHeader, SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import MessageFeedbackService from '@deepseek-ai/dsh-message-feedback'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+} from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import MessageFeedbackService from '@bld/bld-message-feedback'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import * as JsonlPersistence from '@bld/bld-session-persistence-jsonl'
 import OpenTelemetrySessionBackend, { Config, DEFAULT_TELEMETRY_MODE, SessionTelemetryMode } from '../src/index.ts'
 import { SessionLogBatcher } from '../src/batch.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 interface Capture {
   headers: import('node:http').IncomingHttpHeaders
@@ -210,7 +210,7 @@ describe('OpenTelemetrySessionBackend wire', () => {
     const records = allRecords(captures)
     expect(records).toHaveLength(1)
     const { scope, record } = records[0]!
-    expect(scope).toBe('@deepseek-ai/dsh-session-telemetry-otel')
+    expect(scope).toBe('@bld/bld-session-telemetry-otel')
     expect(record).toMatchObject({ eventName: 'session-log', severityNumber: 17, severityText: 'ERROR' })
     const submitted = session.snapshotEvents()
     expect(deliveryAttribute(record, 'session.format_version')).toEqual({ intValue: SESSION_FORMAT_VERSION })

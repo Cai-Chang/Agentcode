@@ -1,20 +1,20 @@
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 import type { z } from 'zod'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, join, relative, sep } from 'node:path'
 import { scheduler } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
-import Storage from '@deepseek-ai/dsh-storage'
-import type { StorageBackend } from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import type { DomainChanged } from '@deepseek-ai/dsh-storage-domain'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { SessionHeader } from '@deepseek-ai/dsh-session'
-import type { SessionPersistenceRevision } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
+import { Context } from '@bld/cordis'
+import Storage from '@bld/bld-storage'
+import type { StorageBackend } from '@bld/bld-storage'
+import { DomainFacility } from '@bld/bld-storage-domain'
+import type { DomainChanged } from '@bld/bld-storage-domain'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import type { SessionHeader } from '@bld/bld-session'
+import type { SessionPersistenceRevision } from '@bld/bld-session-persistence'
+import type { SessionPersistenceSnapshot } from '@bld/bld-session-persistence'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import WorkspaceRegistry, {
   type EnvironmentId,
@@ -1786,7 +1786,7 @@ describe('first-use Workspace preparation', () => {
 })
 
 // The registry knows no family: the providers merge theirs, and this suite merges its own.
-declare module '@deepseek-ai/dsh-workspace/types' {
+declare module '@bld/bld-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
     'probe-items': true

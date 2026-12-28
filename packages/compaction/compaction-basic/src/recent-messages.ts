@@ -1,11 +1,11 @@
 /**
  * Recent dialogue and tool steps recorded as text inside a compaction checkpoint.
  *
- * @module @deepseek-ai/dsh-compaction-basic/recent-messages
+ * @module @bld/bld-compaction-basic/recent-messages
  */
 
-import type { ContentBlock, Message, ToolResultMessage } from '@deepseek-ai/dsh-llm'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { ContentBlock, Message, ToolResultMessage } from '@bld/bld-llm'
+import { assertNever } from '@bld/bld-util-values'
 import type { ToolResultLimits } from './types.ts'
 
 /** User-role sources that carry a person's or an external task's input. */

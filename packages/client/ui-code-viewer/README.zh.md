@@ -3,7 +3,7 @@ description: "只读 CodeMirror 代码查看器：提供 code.viewer Component F
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-code-viewer
+# @bld/bld-client-ui-code-viewer
 
 [English](README.md) | 中文
 
@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-组合 web-app bundle 或在客户端名册中加入 `@deepseek-ai/dsh-client-ui-code-viewer`。调用方仅做类型导入（`import type {} from '@deepseek-ai/dsh-client-ui-code-viewer/client'`），再通过 `renderFactorySlot('code.viewer', props, { fallback })` 渲染实例。
+组合 web-app bundle 或在客户端名册中加入 `@bld/bld-client-ui-code-viewer`。调用方仅做类型导入（`import type {} from '@bld/bld-client-ui-code-viewer/client'`），再通过 `renderFactorySlot('code.viewer', props, { fallback })` 渲染实例。
 
 `CodeViewerInput` 接收 `code`（源码文本）、可选 `path`（用于推断语言与匹配已打包语法的文件路径）、`wrap`（默认 `false`）、`partial`（为 `true` 时显示仅搜索已加载内容的提示）、`scrollportRef`（报告 CodeMirror 的 `.cm-scroller` 和 `{ revealLine, restoreScroll }` 导航句柄，卸载时传 `null`）以及必填的 `onLoadFailure`（惰性编辑器分块加载或挂载失败时调用，随后组件不渲染任何内容，由调用方切换到回退视图）。
 

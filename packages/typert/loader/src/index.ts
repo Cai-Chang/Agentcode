@@ -3,19 +3,19 @@
  * tolerates a missing export. Report activation errors together and isolate later failures per package.
  * Cached package decisions last until restart.
  * @see [Caching and ownership](../README.md#caching-and-ownership)
- * @module @deepseek-ai/dsh-typert-loader
+ * @module @bld/bld-typert-loader
  */
 
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-app-boot'
-import type {} from '@deepseek-ai/dsh-typert-registry'
-import type { TypertContribution } from '@deepseek-ai/dsh-typert-registry/types'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type {} from '@bld/cordis-plugin-loader'
+import type {} from '@bld/bld-app-boot'
+import type {} from '@bld/bld-typert-registry'
+import type { TypertContribution } from '@bld/bld-typert-registry/types'
 
 /** The package.json exports key naming a package's host-face typert artifact. */
 export const TYPERT_HOST_EXPORT = './typert'

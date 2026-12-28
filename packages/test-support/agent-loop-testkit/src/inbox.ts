@@ -1,6 +1,6 @@
-import type { Inbox, InboxTarget } from '@deepseek-ai/dsh-agent'
-import type { MessageId } from '@deepseek-ai/dsh-llm'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
+import type { Inbox, InboxTarget } from '@bld/bld-agent'
+import type { MessageId } from '@bld/bld-llm'
+import type { UserMessage } from '@bld/bld-session'
 
 /**
  * Create a mutable in-memory Inbox stub for tests that exercise only the public

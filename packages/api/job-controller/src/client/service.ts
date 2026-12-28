@@ -4,16 +4,16 @@
  * `job.follow` stream per observed job — so overlapping viewers share a
  * stream, rosters resume whole after a reconnect, and observations resume
  * from the model's cursor, plus the human kill passthrough over `job.kill`.
- * @module @deepseek-ai/dsh-api-job-controller/client/service
+ * @module @bld/bld-api-job-controller/client/service
  */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import { RemoteStreamCarrierError, type ClientRemote } from '@deepseek-ai/dsh-api-gateway/client'
+import { Service, type Context } from '@bld/cordis'
+import { RemoteStreamCarrierError, type ClientRemote } from '@bld/bld-api-gateway/client'
 // Merges the generated `job` namespace into the Remote face.
-import type {} from '@deepseek-ai/dsh-api-job-controller/remote'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type { JobId } from '@deepseek-ai/dsh-jobs/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type {} from '@bld/bld-api-job-controller/remote'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
+import type { JobId } from '@bld/bld-jobs/types'
+import type { SessionId } from '@bld/bld-session/types'
 import type { JobKillValue, JobFollowFrame, JobListFrame } from '../types.ts'
 import type { ClientJobsModel, JobsSource } from './model.ts'
 
@@ -60,7 +60,7 @@ interface StreamEntry {
   dispose: () => Promise<void>
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** React-free client job rosters and observation control. */
     jobs: IJobs

@@ -3,7 +3,7 @@ description: "面向用户与维护者的文件型凭据提供方：选择、配
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-credentials-local
+# @bld/bld-credentials-local
 
 [English](README.md) | 中文
 
@@ -34,7 +34,7 @@ kind: "package-reference"
 ### 设置
 
 ```yaml
-- name: '@deepseek-ai/dsh-credentials-local'
+- name: '@bld/bld-credentials-local'
   config:
     path: /absolute/path/to/.credentials.yaml
 ```
@@ -53,8 +53,8 @@ kind: "package-reference"
 用 `set` 保存密钥、用 `unset` 移除、用 `describe` 检查密钥是否已配置——与凭据 API 提供的操作相同：
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
+import type { Context } from '@bld/cordis'
+import { credentialRef } from '@bld/bld-credentials'
 
 declare const ctx: Context
 
@@ -163,7 +163,7 @@ watcher 事件或就绪时的对账会将一次刷新排到同一链条之后。
 
 文档内容被拒绝时——YAML 语法错误、不支持的 `version`、无法识别的布局，或 `refs`、`records` 中不合规的条目——一律抛出 `CredentialsDocumentError`，错误码为 `CREDENTIALS_DOCUMENT_INVALID`，并带有文档路径和 `issue`；`issue` 用位置、所在分区或条目名称说明原因。权限或读取失败保留各自的错误，因为把文件移开解决不了它们。
 
-`@deepseek-ai/dsh-credentials-local/document-recovery` 入口供无法加载提供方的启动器进程使用。`credentialsDocumentFailureOf` 在启动失败的原因链中查找这类拒绝，按 `name` 和 `code` 匹配，因此从该包另一份副本加载的提供方也能识别。`parseCredentialsDocumentFailure` 在跨进程之后校验这份描述。`resetCredentialsDocument` 在写锁下把文档改名为 `<path>.bak-<Unix 毫秒>`（重名时追加序号），调用前提供方必须已经停止；改名失败时抛出 `CREDENTIALS_DOCUMENT_RESET_FAILED`，文档留在原处。备份文件保留全部已保存的值，权限位不变；之后没有任何程序读取或删除它，不再需要时请手动删除。
+`@bld/bld-credentials-local/document-recovery` 入口供无法加载提供方的启动器进程使用。`credentialsDocumentFailureOf` 在启动失败的原因链中查找这类拒绝，按 `name` 和 `code` 匹配，因此从该包另一份副本加载的提供方也能识别。`parseCredentialsDocumentFailure` 在跨进程之后校验这份描述。`resetCredentialsDocument` 在写锁下把文档改名为 `<path>.bak-<Unix 毫秒>`（重名时追加序号），调用前提供方必须已经停止；改名失败时抛出 `CREDENTIALS_DOCUMENT_RESET_FAILED`，文档留在原处。备份文件保留全部已保存的值，权限位不变；之后没有任何程序读取或删除它，不再需要时请手动删除。
 
 ### 诊断信息绝不引用值
 

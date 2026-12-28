@@ -40,12 +40,12 @@
  * Recall is the only mutating operation the platform has — there is no message update anywhere, which is why
  * this adapter never installs `editPayload`.
  *
- * @module @deepseek-ai/cordis-plugin-im-adapter-qq/send
+ * @module @bld/cordis-plugin-im-adapter-qq/send
  */
 
 import {
   PlatformError, type MessageHandle, type SendContext, type SentPart, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+} from '@bld/cordis-plugin-im-core'
 import { type QqAddress, type QqMessageRequest, parseChatId } from './api.ts'
 import type { QQBot } from './bot.ts'
 import { type QQReferrer } from './decode.ts'

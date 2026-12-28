@@ -3,7 +3,7 @@ description: "Native function calls with scoped tools and bounded batch executio
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-registry-native
+# @bld/bld-tool-registry-native
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ Use this root registry when models should call each visible tool directly. Mount
 Add this row to a composition with `dsh-tools` mounted. The plugin installs a native root in the mounting scope. By default, Agents can call every tool visible in their scope. Agents use the nearest root, and each scope allows one; the [tools package](../tools/README.md#compose-registries) owns root selection and unavailable roots.
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-registry-native'
+- name: '@bld/bld-tool-registry-native'
 ```
 
 Set [`config.allow`](../../../docs/config-catalog.md#deepseek-aidsh-tool-registry-native) to limit declarations and calls to the listed names, including tools registered directly on an Agent. An empty list offers no tools. A listed tool becomes callable only while its provider offers it to the Agent. Calls to unlisted names fail with `UNKNOWN_TOOL`.

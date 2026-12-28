@@ -12,7 +12,7 @@
  * enclosing chat and its kind, the message or card that was interacted with, and when this process saw the event.
  * {@link readLarkReferrer} is the narrowing guard for a `Target.referrer: unknown`.
  *
- * @module @deepseek-ai/cordis-plugin-im-adapter-lark/api/events
+ * @module @bld/cordis-plugin-im-adapter-lark/api/events
  */
 
 /** A decoded JSON object of a wire body. */

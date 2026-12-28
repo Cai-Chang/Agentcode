@@ -1,20 +1,20 @@
-import { Context } from '@deepseek-ai/cordis'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionHeader, SurfaceIntent } from '@deepseek-ai/dsh-session'
-import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
-import SessionStore, { Session as SessionClass } from '@deepseek-ai/dsh-session-store'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { snapshotSubagentDescriptor } from '@deepseek-ai/dsh-subagent'
-import { subagentIdentityProjectionDefinition } from '@deepseek-ai/dsh-subagent/src/projection.ts'
+import { Context } from '@bld/cordis'
+import { createLiveSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import { createScope } from '@bld/bld-scope'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@bld/bld-session'
+import type { Session, SessionEvent, SessionHeader, SurfaceIntent } from '@bld/bld-session'
+import { ArraySessionData } from '@bld/bld-session-data'
+import SessionStore, { Session as SessionClass } from '@bld/bld-session-store'
+import type { SessionObservation } from '@bld/bld-session-query'
+import { snapshotSubagentDescriptor } from '@bld/bld-subagent'
+import { subagentIdentityProjectionDefinition } from '@bld/bld-subagent/src/projection.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { HistoryController } from '../src/history/controller.ts'
 import { WebController } from '../src/web/controller.ts'
 import {
   attachStoredSession, installSessionReadTestServices, mountTestPersistence, observationData, storeSession, testSessionPersistence,
 } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 const signal = (): AbortSignal => new AbortController().signal
 

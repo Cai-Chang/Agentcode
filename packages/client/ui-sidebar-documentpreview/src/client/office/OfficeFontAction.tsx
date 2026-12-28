@@ -1,6 +1,6 @@
 /** Native controls, font warnings, and nested PDF notices in the owning document toolbar. */
 import type { ReactNode } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale, PropsRuntime, PropsStore, PropsRenderSlots } from '@bld/bld-client-ui-slots/client'
 import type { OfficeStore } from './store.ts'
 import { FontNotice } from './FontNotice.tsx'
 
@@ -25,7 +25,7 @@ export function OfficeFontAction({ content, useTabInfo, useStore, useDocumentPor
     {content.kind === 'renderer' && held?.revision === content.revision && held.file !== undefined && 'missingFonts' in held.file
       && <FontNotice key={content.revision} fonts={held.file.missingFonts} t={t} Portal={Portal} />}
     {renderSlot('sidebar.right.tab.document.office.pdf.action', { content }, {
-      entryKey: '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/office', hookContext: useTabInfo,
+      entryKey: '@bld/bld-client-ui-sidebar-documentpreview/office', hookContext: useTabInfo,
     })}
   </>
 }

@@ -3,7 +3,7 @@ description: "Contribute one execution host reached through OpenSSH with strict 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-ssh
+# @bld/bld-exec-host-ssh
 
 English | [中文](README.zh.md)
 
@@ -28,8 +28,8 @@ Run execution-host functions and copy files to or from a machine reachable throu
 Install `ssh` and `ssh-keygen` locally and mount this provider beside the registry. The destination needs an SSH server, not a preinstalled Node: the provider uses a compatible Node and `rg` already on the destination's `PATH`, and installs only what is missing. Linux and macOS use a POSIX shell; native Windows uses Windows PowerShell through OpenSSH. The provider prepares the daemon on first use and defaults to `~/.cache/dsh/daemon/daemon-1.js` in the SSH user's home. Set `daemonPath` to a destination-native absolute path to override it.
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-ssh'
+- name: '@bld/bld-exec-host'
+- name: '@bld/bld-exec-host-ssh'
   config:
     handle: ssh-build
     displayName: Build machine
@@ -99,7 +99,7 @@ On macOS and Linux, the remote download uses `curl`, and the installer needs `ta
 
 ### Daemon bootstrap
 
-The provider checks that the selected Node executable meets the daemon's engine range and provides the required built-in modules. It reads the standalone bundle from the installed `@deepseek-ai/dsh-exec-host/daemon.js` export. A daemon file's first line (its banner) states the package version, protocol `{ major, minor }`, capabilities, and Node engine range. The provider reads the banner and checks the file's SHA-256 before reuse without executing the file.
+The provider checks that the selected Node executable meets the daemon's engine range and provides the required built-in modules. It reads the standalone bundle from the installed `@bld/bld-exec-host/daemon.js` export. A daemon file's first line (its banner) states the package version, protocol `{ major, minor }`, capabilities, and Node engine range. The provider reads the banner and checks the file's SHA-256 before reuse without executing the file.
 
 An installed daemon is reused, without rewriting it, when its protocol major equals the bundle's and its capabilities cover every capability the bundle requires, whatever its release. A different patch version, a newer minor and an identical release stay untouched, so one destination serves Harness releases of the same major and a rolled-back Harness keeps working. A same-release file with different bytes is replaced, because the local build differs. A daemon that lacks a required capability is replaced when it comes from an older release.
 

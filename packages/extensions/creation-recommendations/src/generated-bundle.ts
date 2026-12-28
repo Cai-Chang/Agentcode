@@ -4,7 +4,7 @@ import { dirname, extname, isAbsolute, join, resolve, sep } from 'node:path'
 import { z } from 'zod'
 import { parseDocument } from 'yaml'
 import { resolve as resolvePackageEntry } from 'resolve.exports'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@bld/bld-llm'
 
 /** Invalid generated output never changes the profile. */
 export class CreationRecommendationError extends HarnessError {}

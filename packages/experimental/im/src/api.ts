@@ -1,18 +1,18 @@
 /**
- * Public contract of `@deepseek-ai/dsh-im`: the platform-neutral IM host. Platform output is never produced by the
+ * Public contract of `@bld/bld-im`: the platform-neutral IM host. Platform output is never produced by the
  * core — sessions publish through output renderers (`ctx.im.outputs`) or tools; inbound messages are routed by
  * plugins listening to the `im/message` waterfall.
  */
-import { brandString, type Branded } from '@deepseek-ai/dsh-brand'
+import { brandString, type Branded } from '@bld/bld-brand'
 import type {
   Bot, ButtonEvent, ChatRef, CheckEvent, ContentDirectives, Element, Fragment, InboundMessage, MembersPage,
   MessageHandle, MessageStream, RenderReport, SelectEvent, SendOptions, SendResult, StreamOptions, StreamStrategy,
   UserRef,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { UserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { ToolRestriction } from '@deepseek-ai/dsh-tools'
+} from '@bld/cordis-plugin-im-core'
+import type { Agent } from '@bld/bld-agent'
+import type { UserMessage } from '@bld/bld-llm'
+import type { SessionId } from '@bld/bld-session'
+import type { ToolRestriction } from '@bld/bld-tools'
 
 // ---------------------------------------------------------------------------------------------------------------
 // Identities
@@ -243,7 +243,7 @@ export interface ImResolveChatRequest {
   readonly trigger?: ImMessage
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Events {
     /**
      * An admitted inbound message; listeners call `next()` to pass it on and the default outcome ignores it.

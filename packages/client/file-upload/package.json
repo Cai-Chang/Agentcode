@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-file-upload",
+  "name": "@bld/bld-client-file-upload",
   "description": "Agent-scoped browser file upload, streaming intake, and staged receipt service",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -41,7 +41,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes"
+        "@bld/bld-api-remotes"
       ],
       "platform": "web",
       "immediately": true
@@ -69,20 +69,20 @@
   ],
   "dependencies": {
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-brand": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-client-connection": "workspace:*",
+    "@bld/bld-commands": "workspace:*",
+    "@bld/bld-util-crypto": "workspace:*",
+    "@bld/bld-api-remotes": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-attachment": "workspace:*"
   }
 }

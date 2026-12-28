@@ -2,22 +2,22 @@
  * Mounts the Web frontend and announces its entry URL. A configured publicUrl replaces the bind address in
  * announcements. Warn on non-loopback HTTP exposure.
  * @see [Listening, trust, and public deployments](../README.md#listening-trust-and-public-deployments)
- * @module @deepseek-ai/dsh-web-app
+ * @module @bld/bld-web-app
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { auditStartupEntries } from '@deepseek-ai/dsh-app-boot'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import * as FrontendStatic from '@deepseek-ai/dsh-host-frontend-static'
-import { bindUrlHost, isLoopbackHost, type WebEntryUrl } from '@deepseek-ai/dsh-host-webserver'
-import { launchedThroughSsh, launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-shell-env'
+import { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { auditStartupEntries } from '@bld/bld-app-boot'
+import type {} from '@bld/bld-client-connection'
+import * as FrontendStatic from '@bld/bld-host-frontend-static'
+import { bindUrlHost, isLoopbackHost, type WebEntryUrl } from '@bld/bld-host-webserver'
+import { launchedThroughSsh, launchEnvironmentOf } from '@bld/bld-launch-environment'
+import { scrubbedParentEnv } from '@bld/bld-subprocess'
+import type {} from '@bld/cordis-plugin-loader'
+import type {} from '@bld/bld-shell-env'
 import { parsePublicUrl } from './public-url.ts'
 
 /** The Web GUI this process serves, provided by the `web-runtime` row. */
@@ -29,7 +29,7 @@ export interface WebApp {
   getAdvertisedUrl(): string
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** The Web GUI this process serves; absent when no Web runtime is mounted. */
     webApp: WebApp
@@ -116,10 +116,10 @@ try {
 function resolveDistIndex(): string {
   const require = createRequire(import.meta.url)
   try {
-    return join(dirname(require.resolve('@deepseek-ai/dsh-web-frontend/package.json')), 'dist', 'index.html')
+    return join(dirname(require.resolve('@bld/bld-web-frontend/package.json')), 'dist', 'index.html')
   } catch {
     /* v8 ignore next 2 -- reachable only when the frontend package is absent from the checkout */
-    throw new Error('web-app: @deepseek-ai/dsh-web-frontend is not resolvable from this composition')
+    throw new Error('web-app: @bld/bld-web-frontend is not resolvable from this composition')
   }
 }
 

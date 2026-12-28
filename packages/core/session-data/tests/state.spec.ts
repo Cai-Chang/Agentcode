@@ -3,12 +3,12 @@
  * keyed reads with meta, handles pinned to their generation, the event drive,
  * and failing transitions.
  */
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionStateRegistration } from '@deepseek-ai/dsh-session-data'
-import SessionStore from '@deepseek-ai/dsh-session-store'
+import { Context, FiberState } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import type { Session, SessionEvent, SessionId } from '@bld/bld-session'
+import type { SessionStateRegistration } from '@bld/bld-session-data'
+import SessionStore from '@bld/bld-session-store'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 

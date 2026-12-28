@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useId, useRef, type KeyboardEvent, type MouseEvent } from 'react'
-import { IconAgentPresetOutlineRegular, IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconAgentPresetOutlineRegular, IconCloseOutlineRegular } from '@bld/bld-client-ui-primitives/client'
 import css from './ComposerPresetNotice.module.css'
 
 /** Props of the composer preset notice. */

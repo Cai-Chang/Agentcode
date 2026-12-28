@@ -2,7 +2,7 @@
  * Validates and formats time values and computes recurrences from explicit instants. Callers own timers,
  * task state and diagnostics for rejected inputs.
  * @see [Entry point](../README.md#entry-point)
- * @module @deepseek-ai/dsh-util-time
+ * @module @bld/bld-util-time
  */
 
 import { canonicalizeTimeZone } from './instant.ts'

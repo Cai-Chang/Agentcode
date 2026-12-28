@@ -3,7 +3,7 @@ description: "Per-turn user metadata in the DeepSeek chat application's reminder
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-latest-reminder
+# @bld/bld-latest-reminder
 
 English | [中文](README.zh.md)
 
@@ -36,7 +36,7 @@ Each line is a `<system-reminder>` block, which marks it as injected context rat
 The minimal mount needs no configuration.
 
 ```yaml
-- name: '@deepseek-ai/dsh-latest-reminder'
+- name: '@bld/bld-latest-reminder'
   config:
     language: zh
 ```

@@ -24,11 +24,11 @@ Affected: people who selected a host in the option, profiles that mount the plug
 ## Migration
 
 1. To work in a folder on a host, choose **Add a folder on another machine** in the header of the sidebar's **Workspaces** section, the button after **Add workspace**, then the host, when several are registered, and the folder. Start Sessions in the workspace that appears.
-2. In a profile that mounts `@deepseek-ai/dsh-client-ui-exec-host` without the bundle's patch, add the setting to its row:
+2. In a profile that mounts `@bld/bld-client-ui-exec-host` without the bundle's patch, add the setting to its row:
 
    ```yaml
    - id: client-ui-exec-host
-     name: '@deepseek-ai/dsh-client-ui-exec-host'
+     name: '@bld/bld-client-ui-exec-host'
      config:
        workspaces: !!js dshPath('data', 'client-ui-exec-host', 'workspaces')
    ```

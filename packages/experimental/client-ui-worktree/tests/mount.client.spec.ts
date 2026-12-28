@@ -4,14 +4,14 @@
  * notices, the worktree row settings, archive cleanup notices, and unload.
  */
 import assert from 'node:assert/strict'
-import { Context, Service } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { WorktreeBases, WorktreeCleanup } from '@deepseek-ai/dsh-experimental-worktree/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError, type RemoteResult, type TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context, Service } from '@bld/cordis'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import { stubConfigForm } from '@bld/bld-client-test-runtime'
+import { SlotRegistry } from '@bld/bld-client-ui-renderer/client'
+import type { WorktreeBases, WorktreeCleanup } from '@bld/bld-experimental-worktree/types'
+import type { SessionId } from '@bld/bld-session/types'
+import { RemoteError, type RemoteResult, type TypertRemoteContribution } from '@bld/bld-typert-protocol'
+import { brandString } from '@bld/bld-brand'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { de, en, NS } from '../src/client/locales.ts'
 import { inject, mountWorktreeUi } from '../src/client/mount.ts'
@@ -30,7 +30,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const REMOTE: TypertRemoteContribution = { package: '@deepseek-ai/dsh-client-ui-worktree', descriptors: [] }
+const REMOTE: TypertRemoteContribution = { package: '@bld/bld-client-ui-worktree', descriptors: [] }
 const S1 = brandString<SessionId>('s1')
 const S2 = brandString<SessionId>('s2')
 const BASES: WorktreeBases = { current: { ref: 'refs/heads/main', name: 'main' }, defaults: [], local: [], remotes: [] }
@@ -190,7 +190,7 @@ describe('mountWorktreeUi registration', () => {
     expect(f.entry('conversation.input.dock', WorktreeProgress)).toMatchObject({ options: { id: 'worktree-ui.progress', order: 5 }, locale: NS })
     expect(f.entry('shell.overlay', WorktreeToast)).toMatchObject({ options: { id: 'worktree-ui.toast' }, locale: NS })
     expect(f.entry('plugins.row.config', WorktreeSettings))
-      .toMatchObject({ options: { key: '@deepseek-ai/dsh-experimental-forge-bundle#worktree' }, locale: NS })
+      .toMatchObject({ options: { key: '@bld/bld-experimental-forge-bundle#worktree' }, locale: NS })
     expect(f.formNames).toEqual(['worktree'])
     expect(f.notice()).toBeNull()
     expect(f.worktreeUi.follow).not.toHaveBeenCalled()

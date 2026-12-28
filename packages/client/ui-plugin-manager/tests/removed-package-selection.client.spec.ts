@@ -1,5 +1,5 @@
 /** Removal and upgrade reconciliation wait for confirmed Host inventory and own their subscription lifetime. */
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@bld/bld-client-store'
 import { expect, it, onTestFinished } from 'vitest'
 import { followCompletedUpgrades, followRemovedPackages } from '../src/client/removed-package-selection.ts'
 import { createNavigationStore } from '../src/client/navigation-store.ts'

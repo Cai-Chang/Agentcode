@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   type ChatRef, createThreadChat, isThreadChat, parentChatOf, type ThreadChatRef,
-} from '@deepseek-ai/cordis-plugin-im-core'
+} from '@bld/cordis-plugin-im-core'
 
 describe('createThreadChat', () => {
   it('derives a deterministic child ThreadChatRef from a group or topic parent', () => {

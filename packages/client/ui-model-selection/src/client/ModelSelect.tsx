@@ -4,25 +4,25 @@
  * in a toast and offer catalog retries inside the menu.
  * @see [Model and effort](../../README.md#model-and-effort)
  */
-import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@bld/bld-client-ui-primitives/client'
 import {
   useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
   type ChangeEvent, type CSSProperties, type KeyboardEvent, type FocusEvent, type PointerEvent as ReactPointerEvent,
 } from 'react'
 import clsx from 'clsx'
-import type {} from '@deepseek-ai/dsh-agent-team/client'
-import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ModelReasoningEffort } from '@deepseek-ai/dsh-api-settings-controller/types'
+import type {} from '@bld/bld-agent-team/client'
+import type { ModelSelection } from '@bld/bld-api-remotes/client'
+import type { ModelReasoningEffort } from '@bld/bld-api-settings-controller/types'
 import {
   IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular,
   IconDataOutlineRegular, IconWarningOutlineRegular, Input, StateDot, Tag, Toast,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 // Type-only: the `useMobile` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@bld/bld-client-ui-responsive/client'
 import type { ModelLabelOwner, ModelMenuControls, ModelMenuPaneRef, ModelSelectInjected } from './slots.ts'
 import css from './ModelSelect.module.css'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import { TextSearchIndex } from '@bld/bld-util-text-search'
 import { pickerGroups } from './provider-order.ts'
 
 /** Which pane the dropdown shows: the root menu, one drilled-in list, or a plugin-owned detail pane. */

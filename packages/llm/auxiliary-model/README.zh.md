@@ -3,7 +3,7 @@ description: "配置共用的辅助模型，并为各项任务单独指定模型
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-auxiliary-model
+# @bld/bld-auxiliary-model
 
 [English](README.md) | 中文
 
@@ -61,7 +61,7 @@ kind: "package-reference"
 
 插件在加载时用 `AuxiliaryModel.bindSlot(ctx, { id, label, defaultModel, defaultEffort })` 声明任务。`lowest` 使用所选模型支持的最低推理等级。`inherit` 允许继承共用等级。控件显示在声明方所在组合包的设置页签中。隐藏的组合包或独立加载的插件应将第三个参数设为 `'builtin'`。相同声明共用一个列表项，最后一个声明方卸载后才移除。互相冲突的声明会报错。
 
-第三方组合包自行提供偏好行，将 `name` 设为 `@deepseek-ai/dsh-auxiliary-model/slot`。行 ID 必须以 `auxiliary-model-` 开头，后接声明的任务 ID。配置档的覆盖值仅在对应行启用时生效。由 Loader 加载的插件在解析任务时，如果对应偏好行缺失或已停用，服务会发出警告并使用任务声明的默认值。
+第三方组合包自行提供偏好行，将 `name` 设为 `@bld/bld-auxiliary-model/slot`。行 ID 必须以 `auxiliary-model-` 开头，后接声明的任务 ID。配置档的覆盖值仅在对应行启用时生效。由 Loader 加载的插件在解析任务时，如果对应偏好行缺失或已停用，服务会发出警告并使用任务声明的默认值。
 
 调用方可直接提供主模型及其提供方，也可提供按需读取它们的函数。调用 `slot.resolve(primary, signal)`，再将返回的 `route` 和 `configure` 传给 `ctx.llm.prepareCall(route, signal, configure)`。已绑定的适配器提供可用推理等级。没有加载服务的组合使用主模型。取消会结束调用方的等待。相同提供方和模型的并发查询共用一次读取，直到适配器或目录变更。服务卸载时会等待已发起的查询结束。
 

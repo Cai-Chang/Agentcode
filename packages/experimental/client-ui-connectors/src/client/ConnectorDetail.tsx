@@ -3,12 +3,12 @@
  * connector through the shared `plugins.detail.shell` Factory, or delegates to `connectors.custom` for creating or
  * editing an MCP server.
  */
-import { useRetryNotice } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { useRetryNotice } from '@bld/bld-client-ui-primitives/client'
 import { useEffect, type ReactNode } from 'react'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+} from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-plugin-manager/client'
 import dingtalkPreview from './assets/previews/dingtalk.svg'
 import dingtalkPreviewZh from './assets/previews/dingtalk.zh.svg'
 import feishuPreview from './assets/previews/feishu.svg'

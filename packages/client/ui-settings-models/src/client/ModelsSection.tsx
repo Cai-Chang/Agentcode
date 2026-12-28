@@ -7,9 +7,9 @@
 
 import { useCallback, useId, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, IconPlusOutlineRegular, Modal, SegmentedControl } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { LlmNativeAuth, SettingsNamespaceView } from '@deepseek-ai/dsh-api-remotes/client'
+import { Button, IconPlusOutlineRegular, Modal, SegmentedControl } from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsRenderSlots } from '@bld/bld-client-ui-slots/client'
+import type { LlmNativeAuth, SettingsNamespaceView } from '@bld/bld-api-remotes/client'
 // Type-only: pulls this package's SlotMap merge (the two Models child slots).
 import type {} from './slot-contract.ts'
 import { AuxiliaryModels, auxiliaryActions } from './AuxiliaryModels.tsx'

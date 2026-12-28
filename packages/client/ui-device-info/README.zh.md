@@ -3,7 +3,7 @@ description: "无需已认证连接，即可同步读取可用的浏览器设备
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-device-info
+# @bld/bld-client-ui-device-info
 
 [English](README.md) | 中文
 
@@ -27,7 +27,7 @@ User-Agent 规则解析页面能获取的字段。浏览器特征有助于识别
 <a id="use-the-plugin"></a>
 ## 使用插件
 
-包根入口为 Cordis Loader 注册客户端插件。`/client` 入口提供 `ctx.deviceInfo.getClientInfo()`，同步读取当前页面。通过 `@deepseek-ai/dsh-client-ui-device-info/types` 导入 `DeviceInfoService` 接口和结果类型。
+包根入口为 Cordis Loader 注册客户端插件。`/client` 入口提供 `ctx.deviceInfo.getClientInfo()`，同步读取当前页面。通过 `@bld/bld-client-ui-device-info/types` 导入 `DeviceInfoService` 接口和结果类型。
 
 默认 Web 应用同时挂载此插件和 [Device Hub](../../host/device-hub/README.zh.md#register-devices)。Device Hub 在浏览器登录后采集信息，补充设备目录中的展示字段。其他调用方可以自行决定何时读取、传输或展示结果。
 

@@ -4,18 +4,18 @@
  * of a directory on a host, which the workspace registry adopts as a workspace. Each top-level Session of such a
  * workspace may use that host alone and runs its tool calls in that directory: the plugin records both through
  * `ctx.execHostPolicy` when the Session's Agent is created.
- * @module @deepseek-ai/dsh-client-ui-exec-host
+ * @module @bld/bld-client-ui-exec-host
  */
 
 import { posix, resolve, win32 } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, SessionStartSource } from '@deepseek-ai/dsh-agent'
-import type { ExecHostRegistry } from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { ExecHostFiles } from '@deepseek-ai/dsh-fs-exec-host'
-import type { AllowedHost } from '@deepseek-ai/dsh-exec-host-policy'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@bld/cordis'
+import type { Agent, SessionStartSource } from '@bld/bld-agent'
+import type { ExecHostRegistry } from '@bld/bld-exec-host'
+import { HarnessError } from '@bld/bld-error'
+import { ExecHostFiles } from '@bld/bld-fs-exec-host'
+import type { AllowedHost } from '@bld/bld-exec-host-policy'
+import { Remote, RemoteError, TypertRemoteService } from '@bld/bld-typert-protocol'
+import z from '@bld/schemastery'
 import type {
   ExecHostOptionConnectProgress, ExecHostOptionDirectory, ExecHostOptionHost, ExecHostOptionListing,
   ExecHostOptionUnavailableReason, ExecHostOptionWorkspace,
@@ -26,7 +26,7 @@ export type * from './types.ts'
 export { ExecHostWorkspaceError } from './workspaces.ts'
 export type { ExecHostWorkspaceErrorCode } from './workspaces.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Host half of remote workspaces; present while this bundle is enabled. */
     execHostOption: ExecHostOptionService

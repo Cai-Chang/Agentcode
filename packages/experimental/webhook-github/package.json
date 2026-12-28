@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-webhook-github",
+  "name": "@bld/bld-webhook-github",
   "description": "Signed GitHub HTTP webhook adapter for the Beiliande webhook runtime",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -40,25 +40,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-webhook": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-host-webserver": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-webhook": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "@octokit/webhooks": "^14.2.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-webhook": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-host-webserver": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-webhook": "workspace:*"
   }
 }

@@ -6,7 +6,7 @@
 
 import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { withFileLock, writeFileAtomic } from '@bld/bld-atomic-write'
 import type { ForkCeiling } from './fork-policy.ts'
 
 /** Trusted creator identity of one child session. */

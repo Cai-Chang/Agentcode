@@ -3,7 +3,7 @@ description: "The execution-host filesystem for ctx.fs, for deployments and main
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-fs-exec-host
+# @bld/bld-fs-exec-host
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ Use `dsh-fs-exec-host` to read, list, write, edit, patch, delete, and move files
 Construct `ExecHostFiles` over the exec-host registry, then ask it for the operations of one exec host. The constructor defines each exec-host function once; it contacts no exec host.
 
 ```ts ignore-check
-import { ExecHostFiles } from '@deepseek-ai/dsh-fs-exec-host'
+import { ExecHostFiles } from '@bld/bld-fs-exec-host'
 
 const files = new ExecHostFiles(ctx.execHosts).files(handle)
 const target = await files.resolve('src/index.ts', { cwd: '/srv/app' })
@@ -45,7 +45,7 @@ Choose this package when a tool call names an execution host that is not the pro
 
 ### Sandbox policy
 
-A mutation takes its sandbox policy per call, through the same `sandboxPolicy` argument every `FileSystem` mutation has, and each of its runs carries it to the exec host, which enforces it against its own paths: the daemon's file guard refuses a denied write before it touches the file, and the denial arrives here as `FS_SANDBOX_DENIED`. The policy's paths are that machine's, so a caller maps its workspace root onto the exec host first, as `remoteSandboxPolicy` from `@deepseek-ai/dsh-sandbox` does; an omitted policy runs the mutation unconfined. Reads carry no policy, because no mode restricts reading.
+A mutation takes its sandbox policy per call, through the same `sandboxPolicy` argument every `FileSystem` mutation has, and each of its runs carries it to the exec host, which enforces it against its own paths: the daemon's file guard refuses a denied write before it touches the file, and the denial arrives here as `FS_SANDBOX_DENIED`. The policy's paths are that machine's, so a caller maps its workspace root onto the exec host first, as `remoteSandboxPolicy` from `@bld/bld-sandbox` does; an omitted policy runs the mutation unconfined. Reads carry no policy, because no mode restricts reading.
 
 -----
 
@@ -57,7 +57,7 @@ A mutation takes its sandbox policy per call, through the same `sandboxPolicy` a
 
 ### Design concept
 
-The operations are the same function the local provider runs. This package hands `fileOperation` from `@deepseek-ai/dsh-util-file-operations` to `ctx.execHosts.define()`, so an exec host's files and the local provider's cannot diverge: a rule fixed for one is fixed for both. What this package owns is the exec-host half — one runner per operation, the sandbox policy each mutation's runs carry, the result-size bound it passes as `maxTextUnits`, and turning a run's failure into an `FsError`.
+The operations are the same function the local provider runs. This package hands `fileOperation` from `@bld/bld-util-file-operations` to `ctx.execHosts.define()`, so an exec host's files and the local provider's cannot diverge: a rule fixed for one is fixed for both. What this package owns is the exec-host half — one runner per operation, the sandbox policy each mutation's runs carry, the result-size bound it passes as `maxTextUnits`, and turning a run's failure into an `FsError`.
 
 ### Source map
 

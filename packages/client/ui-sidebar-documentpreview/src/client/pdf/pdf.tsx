@@ -1,9 +1,9 @@
 /** PDF page presentation; binary content and tab information come from the document owner. */
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { PixelsPerInch, type PDFPageProxy } from 'pdfjs-dist'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import { Button } from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale, PropsStore } from '@bld/bld-client-ui-slots/client'
+import type { TabId } from '@bld/bld-client-ui-dockkit/client'
 import type { DocumentPreviewProps } from '../document/contract.ts'
 import type { PdfPosition, PdfStore, PdfView } from './store.ts'
 import { openPdf } from './runtime.ts'

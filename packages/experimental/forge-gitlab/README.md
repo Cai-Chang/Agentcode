@@ -3,7 +3,7 @@ description: "Serve the experimental forge registry for GitLab hosts through the
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-forge-gitlab
+# @bld/bld-forge-gitlab
 
 English | [中文](README.zh.md)
 
@@ -28,8 +28,8 @@ Read and write GitLab.com and self-managed GitLab merge requests for `ctx.forge`
 Mount the provider after the forge registry. It serves the hosts of `hosts` and the hosts the GitLab CLI is signed in to, so list a self-managed host in `hosts` only when the CLI does not report it. The Forge bundle mounts it with `gitlab.com`. `hosts` lists at least one host name, each with an optional port, and is editable while the provider runs: the [forge panel](../client-ui-forge/README.md) draws the list on this row's page on the Plugins page, and a saved list replaces the registered provider without mounting the plugin again. A list that names a host the GitHub provider serves is not registered: the Loader logs the refusal and the previous list keeps being served until a restart, where the provider that mounts second fails to load.
 
 ```yaml
-- name: '@deepseek-ai/dsh-experimental-forge'
-- name: '@deepseek-ai/dsh-forge-gitlab'
+- name: '@bld/bld-experimental-forge'
+- name: '@bld/bld-forge-gitlab'
   config:
     hosts: [gitlab.com, gitlab.example.com]
 ```

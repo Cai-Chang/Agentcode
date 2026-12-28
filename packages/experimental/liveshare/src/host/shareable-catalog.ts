@@ -2,7 +2,7 @@
  * Groups eligible plugin methods for both the share dialog and authorization. Exclude core and LiveShare
  * namespaces. A catalog entry alone grants nothing and says nothing about read or write access.
  * @see [Owner configuration](../../README.md#owner-configuration)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/shareable-catalog
+ * @module @bld/bld-experimental-liveshare/src/host/shareable-catalog
  */
 
 import { createRequire } from 'node:module'

@@ -457,7 +457,7 @@ export type Upload =
 ### 反例
 
 ```ts
-import z from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
 
 export interface Config {
   target: string
@@ -479,7 +479,7 @@ export const Config = z.object({
 ### 示例
 
 ```ts
-import z from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
 
 export interface Config {
   target: string

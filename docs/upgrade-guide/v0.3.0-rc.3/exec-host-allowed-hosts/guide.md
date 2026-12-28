@@ -25,9 +25,9 @@ Affected: profiles that register execution hosts and rely on the model reaching 
 2. Add the hosts each Session may use. The [Execution Host bundle](../../../../packages/experimental/client-ui-exec-host/README.md) adds a person's chosen host; otherwise a Host plugin calls the [exec-host-policy service](../../../../packages/experimental/exec-host-policy/README.md) at Session start:
 
    ```ts
-   import type { Context } from '@deepseek-ai/cordis'
-   import type {} from '@deepseek-ai/dsh-agent'
-   import type {} from '@deepseek-ai/dsh-exec-host-policy'
+   import type { Context } from '@bld/cordis'
+   import type {} from '@bld/bld-agent'
+   import type {} from '@bld/bld-exec-host-policy'
 
    export const inject = ['execHostPolicy']
 

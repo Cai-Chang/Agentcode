@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 // A draft with attachments holds its Session without the event connection, so leaving every view keeps the same
 // composer and its attachments; a removed Session releases them, and a page unload reports what it discarded.
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { FileUploadValue } from '@deepseek-ai/dsh-client-file-upload/client'
-import { makeTranslate, SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { AttachmentId } from '@bld/bld-attachment'
+import { brandString } from '@bld/bld-brand'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { FileUploadValue } from '@bld/bld-client-file-upload/client'
+import { makeTranslate, SlotTestRuntime } from '@bld/bld-client-test-runtime'
+import type { SessionId } from '@bld/bld-session/types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ComposerBlockRegistry } from '../src/client/input/blocks.ts'
 import { InputHub } from '../src/client/input/hub.ts'

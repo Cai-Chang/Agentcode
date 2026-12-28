@@ -6,13 +6,13 @@
  * session and a workspace path while a tab carries a `dsh-resource://file/`
  * session address, so this module also owns that translation.
  */
-import type { ClientRemote } from '@deepseek-ai/dsh-api-gateway/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ClientRemote } from '@bld/bld-api-gateway/client'
+import type { RemoteResult } from '@bld/bld-api-remotes/client'
 // Merges the generated `workspaceFiles` namespace into the Remote face.
-import type {} from '@deepseek-ai/dsh-api-workspace-files/remote'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { WorkspaceFileBytes, WorkspaceFileText } from '@deepseek-ai/dsh-api-workspace-files/types'
-import { parseFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type {} from '@bld/bld-api-workspace-files/remote'
+import type { SessionId } from '@bld/bld-session/types'
+import type { WorkspaceFileBytes, WorkspaceFileText } from '@bld/bld-api-workspace-files/types'
+import { parseFileAddress } from '@bld/bld-util-workspace-path'
 
 /** The slice of the Client Remote this package calls: the generated `workspaceFiles.read`, one page of lines per call. */
 export interface WorkspaceFilesReadRemote {

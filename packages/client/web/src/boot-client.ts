@@ -2,11 +2,11 @@
  * Production client composition without the page: mount the Loader over a
  * module system, create every manifest row, wait for quiescence, and audit
  * activation. `AppWebEntry` and the whole-client test carrier both call it.
- * @module @deepseek-ai/dsh-client-web/src/boot-client
+ * @module @bld/bld-client-web/src/boot-client
  */
-import type { Context, Fiber } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import type { BootManifest, ClientModuleLoader } from '@deepseek-ai/dsh-client-modules/client'
+import type { Context, Fiber } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import type { BootManifest, ClientModuleLoader } from '@bld/bld-client-modules/client'
 import { STATE_LABELS } from './loader-status.ts'
 
 /** Entry state label as the boot page renders it. */
@@ -17,14 +17,14 @@ export type EntryStateLabel = (typeof STATE_LABELS)[keyof typeof STATE_LABELS] |
  * unsatisfied dependency of a present entry can block startup.
  */
 const requiredClientEntryNames = new Set<string>([
-  '@deepseek-ai/dsh-client-modules',
-  '@deepseek-ai/dsh-api-session-controller',
-  '@deepseek-ai/dsh-client-ui-renderer',
-  '@deepseek-ai/dsh-client-ui-layout',
-  '@deepseek-ai/dsh-client-ui-session',
-  '@deepseek-ai/dsh-client-ui-session-status',
-  '@deepseek-ai/dsh-client-ui-chat',
-  '@deepseek-ai/dsh-client-ui-sidebar',
+  '@bld/bld-client-modules',
+  '@bld/bld-api-session-controller',
+  '@bld/bld-client-ui-renderer',
+  '@bld/bld-client-ui-layout',
+  '@bld/bld-client-ui-session',
+  '@bld/bld-client-ui-session-status',
+  '@bld/bld-client-ui-chat',
+  '@bld/bld-client-ui-sidebar',
 ])
 
 /** Inputs of {@link bootClient}. */

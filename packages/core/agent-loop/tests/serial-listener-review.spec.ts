@@ -5,18 +5,18 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import LocalFileReference from '@deepseek-ai/dsh-file-reference-local'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@bld/cordis'
+import AgentLoop from '@bld/bld-agent-loop'
+import * as JsonlSessionPersistence from '@bld/bld-session-persistence-jsonl'
+import { mountAgentLoopTestDependencies } from '@bld/bld-agent-loop-testkit'
+import type { SessionId } from '@bld/bld-session'
+import LocalFileReference from '@bld/bld-file-reference-local'
+import type { Agent } from '@bld/bld-agent'
+import { createUserMessage } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+import { brandString } from '@bld/bld-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'due-work': { kind: 'due-work'; plugin: string } & ContextFormed
   }

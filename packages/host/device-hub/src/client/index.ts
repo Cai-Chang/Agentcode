@@ -1,10 +1,10 @@
 /** Browser presence and the read-only device directory. */
-import type { Context } from '@deepseek-ai/cordis'
-import deviceHubRemote from '@deepseek-ai/dsh-device-hub/remote'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@bld/cordis'
+import deviceHubRemote from '@bld/bld-device-hub/remote'
+import type {} from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-api-remote-access/client'
+import type { ConnectionHandle } from '@bld/bld-client-connection/client'
+import type { JsonValue } from '@bld/bld-util-values'
 import { followBrowserDetails } from './browser-details.ts'
 import { browserProfileKey } from './browser-profile.ts'
 import { deviceResource } from './device-resource.ts'
@@ -27,7 +27,7 @@ export interface DeviceRecognitionRequest {
   report(evidence: JsonValue): Promise<void>
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Available while the Host requests evidence and the current Peer can submit it. */
     deviceRecognition: DeviceRecognitionRequest

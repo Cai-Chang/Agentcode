@@ -3,13 +3,13 @@ description: "Connect Feishu/Lark and QQ chats to agent sessions through bots cr
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-im-bundle
+# @bld/bld-im-bundle
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Add experimental IM automation to an existing profile such as `web`. The installation does not ship this bundle, and the plugin manager does not list it until it is installed by its package name. It inserts Host rows for the Satori IM core, the IM host (`@deepseek-ai/dsh-im`), slash commands, the [IM connector](../im-connector/README.md) and its Feishu/Lark and QQ platforms. Bots are created at run time, any number per platform, each with its own credentials, admission rule and agent session; the bundle itself reads no credentials or environment variables.
+Add experimental IM automation to an existing profile such as `web`. The installation does not ship this bundle, and the plugin manager does not list it until it is installed by its package name. It inserts Host rows for the Satori IM core, the IM host (`@bld/bld-im`), slash commands, the [IM connector](../im-connector/README.md) and its Feishu/Lark and QQ platforms. Bots are created at run time, any number per platform, each with its own credentials, admission rule and agent session; the bundle itself reads no credentials or environment variables.
 
 ## Table of Contents
 
@@ -25,11 +25,11 @@ Add experimental IM automation to an existing profile such as `web`. The install
 <a id="use-this-package"></a>
 ## Use this package
 
-Install the bundle by its package name: run `dsh plugin --profile web add @deepseek-ai/dsh-im-bundle`, or enter `@deepseek-ai/dsh-im-bundle` in the plugin manager's Add plugin dialog. Once installed, it appears among the installed plugins, where it can be switched off or removed. The IM rows run while that profile's process runs and stop with it.
+Install the bundle by its package name: run `dsh plugin --profile web add @bld/bld-im-bundle`, or enter `@bld/bld-im-bundle` in the plugin manager's Add plugin dialog. Once installed, it appears among the installed plugins, where it can be switched off or removed. The IM rows run while that profile's process runs and stop with it.
 
 ### Create bots
 
-Create, edit, check and remove bots on the Bots page in the sidebar, which this bundle's page in the plugin manager also links to, served by [`@deepseek-ai/dsh-client-ui-im-connector`](../client-ui-im-connector/README.md), or through `ctx.imConnector`. With [`@deepseek-ai/dsh-im-connector-lark`](../im-connector-lark/README.md), scanning a QR code with the Feishu or Lark app creates a new application; with [`@deepseek-ai/dsh-im-connector-qq`](../im-connector-qq/README.md), scanning with mobile QQ binds a QQ bot. A bot whose credentials already exist is created from its application id and secret. The secret is stored in the profile's credential store.
+Create, edit, check and remove bots on the Bots page in the sidebar, which this bundle's page in the plugin manager also links to, served by [`@bld/bld-client-ui-im-connector`](../client-ui-im-connector/README.md), or through `ctx.imConnector`. With [`@bld/bld-im-connector-lark`](../im-connector-lark/README.md), scanning a QR code with the Feishu or Lark app creates a new application; with [`@bld/bld-im-connector-qq`](../im-connector-qq/README.md), scanning with mobile QQ binds a QQ bot. A bot whose credentials already exist is created from its application id and secret. The secret is stored in the profile's credential store.
 
 A bot's `access` decides which chats and senders it admits, whether hosted sessions may publish into those chats, and which dispatcher session its messages reach (`dispatch`: agent preset, model route and absolute working directory). A bot without `dispatch` admits and stores its messages but hands them to no agent until one is set. After a bot is created, `ctx.imConnector.check(id)` reports what its platform application still lacks.
 
@@ -47,7 +47,7 @@ Keep `$DSH_HOME` on persistent storage across restarts so Session logs, bot reco
 <details>
 <summary>Implementation internals — click to expand</summary>
 
-The [bundle patch](cordis.patch.yml) inserts HTTP (`im-http`), Satori core (`im-core`), the fallback `<markdown>` element plugin (`im-markdown`), the IM host (`im`), slash commands (`im-session-commands`), the connector (`im-connector`), its Bots page (`im-connector-ui`) and its platforms (`im-connector-lark`, `im-connector-qq`). Answers published through `@deepseek-ai/dsh-im` have `<markdown>` expanded by `dsh-im` (`ctx.im.markdown`) before entering `im/publish`; `im-markdown` remains in the bundle only as a fallback for callers publishing `<markdown>` directly through Satori core outside `dsh-im`, so custom profiles that publish solely through `dsh-im` do not need the `im-markdown` row. `im-http`, the IM rows, the connector and its platforms isolate `http` under `isolate: { http: im }`, so the bundle's transport does not collide with another `http` service on the profile, and every adapter a platform starts uses it. It declares no application entry and overrides no row of the profile. A platform runs no adapter until a bot of it exists; the connector runs one adapter per enabled bot under the platform's row. Because `dsh-im` registers the `im_*` tools globally, a dispatcher session's preset needs no plugin rows of its own.
+The [bundle patch](cordis.patch.yml) inserts HTTP (`im-http`), Satori core (`im-core`), the fallback `<markdown>` element plugin (`im-markdown`), the IM host (`im`), slash commands (`im-session-commands`), the connector (`im-connector`), its Bots page (`im-connector-ui`) and its platforms (`im-connector-lark`, `im-connector-qq`). Answers published through `@bld/bld-im` have `<markdown>` expanded by `dsh-im` (`ctx.im.markdown`) before entering `im/publish`; `im-markdown` remains in the bundle only as a fallback for callers publishing `<markdown>` directly through Satori core outside `dsh-im`, so custom profiles that publish solely through `dsh-im` do not need the `im-markdown` row. `im-http`, the IM rows, the connector and its platforms isolate `http` under `isolate: { http: im }`, so the bundle's transport does not collide with another `http` service on the profile, and every adapter a platform starts uses it. It declares no application entry and overrides no row of the profile. A platform runs no adapter until a bot of it exists; the connector runs one adapter per enabled bot under the platform's row. Because `dsh-im` registers the `im_*` tools globally, a dispatcher session's preset needs no plugin rows of its own.
 
 </details>
 

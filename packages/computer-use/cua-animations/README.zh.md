@@ -3,7 +3,7 @@ description: "自动电脑操作在所操作窗口上绘制的边框和虚拟指
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-cua-animations
+# @bld/bld-cua-animations
 
 [English](README.md) | 中文
 

@@ -1,20 +1,20 @@
 /** Anonymous or auxiliary-model translation with durable Session results. */
-import { Context, Service } from '@deepseek-ai/cordis'
-import { AuxiliaryModel, type AuxiliarySlot } from '@deepseek-ai/dsh-auxiliary-model'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import { AuxiliaryModel, type AuxiliarySlot } from '@bld/bld-auxiliary-model'
+import z from '@bld/schemastery'
 import type { TranslationProvider, TranslationRequest, TranslationSpec } from './types.ts'
 import { TranslationError } from './error.ts'
 import { anonymousRecipe, translateText } from './provider.ts'
 import { TranslationStorage } from './storage.ts'
 import { addAbortListener } from 'node:events'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@bld/bld-util-values'
 import { translateWithAuxiliaryModel } from './llm.ts'
 import type { TranslationIdentity } from './types.ts'
 
 export type * from './types.ts'
 export { TranslationError } from './error.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Experimental text translator with optional durable Session reuse. */
     translator: Translator

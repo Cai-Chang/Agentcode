@@ -9,15 +9,15 @@ description: "`workspace/follow`、`IWorkspaces` 和 Workspace UI 的注入接�
 
 ## 变更
 
-`workspace/follow` 现在下发每个 Workspace 的环境。`WorkspaceView` 新增必填的 `defaultEnvironmentId`，`WorkspaceBaseline` 新增必填的 `environments` 数组，其中为 `items` 里的每个 Workspace 带一个 `EnvironmentView`（`environmentId`、`resources`、`createdAt`、`updatedAt`）。流多发两种增量：`environment` 和 `environmentRemoved`。新增的 Remote 方法 `workspace/updateEnvironment` 替换某个环境的资源；一项资源是 `{ kind: 'dir', path }`。新增的 Remote 方法 `workspace/checkResources` 报告一份列表里哪些资源在 Host 上不可用。`@deepseek-ai/dsh-api-workspace-controller/client` 中的 `IWorkspaces` 新增 `environments`、`updateEnvironment`、`unavailableDirectories` 和 `checkResources`，`WorkspaceFollowSink` 新增 `upsertEnvironment` 和 `removeEnvironment`。
+`workspace/follow` 现在下发每个 Workspace 的环境。`WorkspaceView` 新增必填的 `defaultEnvironmentId`，`WorkspaceBaseline` 新增必填的 `environments` 数组，其中为 `items` 里的每个 Workspace 带一个 `EnvironmentView`（`environmentId`、`resources`、`createdAt`、`updatedAt`）。流多发两种增量：`environment` 和 `environmentRemoved`。新增的 Remote 方法 `workspace/updateEnvironment` 替换某个环境的资源；一项资源是 `{ kind: 'dir', path }`。新增的 Remote 方法 `workspace/checkResources` 报告一份列表里哪些资源在 Host 上不可用。`@bld/bld-api-workspace-controller/client` 中的 `IWorkspaces` 新增 `environments`、`updateEnvironment`、`unavailableDirectories` 和 `checkResources`，`WorkspaceFollowSink` 新增 `upsertEnvironment` 和 `removeEnvironment`。
 
-`@deepseek-ai/dsh-client-ui-workspace` 用编辑工作区对话框取代了重命名对话框，前者可以修改工作区的名称和文件夹：
+`@bld/bld-client-ui-workspace` 用编辑工作区对话框取代了重命名对话框，前者可以修改工作区的名称和文件夹：
 
 - 该对话框声明了第四个目录流 slot `workspace.dialogs.directoryFlow`，由它的**添加文件夹**打开。
 - `WorkspaceBrowserInjected.renameWorkspace` 被移除，`UiWorkspace` 新增 `editProject(workspaceId)`。
 - `workspace` 右键菜单的注册 `workspace.rename` 现在是 `workspace.edit`，它的菜单项 id 是 `edit`。`contextMenu.icon` 的 key `workspace.rename` 名字不变。
 
-`@deepseek-ai/dsh-client-ui-session-panel` 向 `conversation.session.panel.environment.row` 注册了 id 为 `environment` 的行；这一行显示工作区的名称，并打开编辑工作区对话框。
+`@bld/bld-client-ui-session-panel` 向 `conversation.session.panel.environment.row` 注册了 id 为 `environment` 的行；这一行显示工作区的名称，并打开编辑工作区对话框。
 
 只使用 Web 应用的人不需要做任何事。提供目录选择器、消费 `workspace/follow`、实现 `IWorkspaces` 或 `UiWorkspace`、自己注册 Workspace 浏览器条目，或者用这个 id 注册了行的插件作者会受影响。
 

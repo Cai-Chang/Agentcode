@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type {
   AssistantBlock, AssistantMessageNode, ConvViewProps, MessageImageLoader,
   ToolCallBlock,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { InjectFace, PropsLocale, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { JsonTreeProps } from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@bld/bld-client-ui-conversation/client'
+import type { InjectFace, PropsLocale, PropsRenderSlots } from '@bld/bld-client-ui-slots/client'
+import type { SnapshotStore } from '@bld/bld-client-store'
+import type { JsonTreeProps } from '@bld/bld-client-ui-primitives/client'
 import {
   TrajectoryTable,
   type TrajectoryRequestNumber,

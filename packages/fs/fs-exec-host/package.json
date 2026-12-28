@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-fs-exec-host",
+  "name": "@bld/bld-fs-exec-host",
   "description": "Filesystem operations of a registered execution host for Beiliande — the ctx.fs rules applied where the file lives",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -30,19 +30,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-fs": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-file-operations": "workspace:*",
+    "@bld/bld-util-file-operations": "workspace:*",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-fs-patch": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-exec-host": "workspace:*",
+    "@bld/bld-fs": "workspace:*",
+    "@bld/bld-fs-local": "workspace:*",
+    "@bld/bld-fs-patch": "workspace:*",
+    "@bld/bld-sandbox": "workspace:*"
   }
 }

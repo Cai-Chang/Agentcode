@@ -1,13 +1,13 @@
 /** Discover the caller's entire subagent tree; the control plugin owns registration. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@bld/cordis'
+import { defineTool, ToolContextUnavailableError } from '@bld/bld-tools'
+import type { ToolDefinition } from '@bld/bld-tools'
 // Declares `ctx.agents`.
-import type {} from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { ROOT_AGENT_NAME } from '@deepseek-ai/dsh-subagent'
-import type { SubagentDescendantListEntry } from '@deepseek-ai/dsh-subagent'
+import type {} from '@bld/bld-agent'
+import type { SessionId } from '@bld/bld-session'
+import { ROOT_AGENT_NAME } from '@bld/bld-subagent'
+import type { SubagentDescendantListEntry } from '@bld/bld-subagent'
 
 
 type ListAgentsStatus = 'running' | 'inactive' | 'corrupt' | 'unsupported' | 'unavailable'

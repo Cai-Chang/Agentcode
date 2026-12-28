@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-webhook",
+  "name": "@bld/bld-webhook",
   "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed Beiliande Sessions",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,31 +37,31 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-default-model": "workspace:*",
+    "@bld/bld-agent-preset-registry": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-permission-presets": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-title": "workspace:*",
+    "@bld/bld-workspace": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-default-model": "workspace:*",
+    "@bld/bld-agent-preset-registry": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-permission-presets": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-title": "workspace:*",
+    "@bld/bld-workspace": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-util-values": "workspace:*"
   }
 }

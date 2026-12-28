@@ -8,13 +8,13 @@
  * removing every contribution (HMR safety), and the inert node entry.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { StaticUiResponsive, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyLocale, inject as localeInject } from '@deepseek-ai/dsh-client-locale/client'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Context } from '@bld/cordis'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { SlotRegistry } from '@bld/bld-client-ui-renderer/client'
+import { StaticUiResponsive, stubConfigForm } from '@bld/bld-client-test-runtime'
+import { apply as applyLocale, inject as localeInject } from '@bld/bld-client-locale/client'
+import type { WorkspaceId } from '@bld/bld-api-workspace-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
 import { apply, inject } from '../src/client/index.ts'
 import {
   SessionPanelActivityHub,

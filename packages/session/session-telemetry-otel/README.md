@@ -3,7 +3,7 @@ description: "OpenTelemetry session-telemetry backend for deployments choosing a
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-telemetry-otel
+# @bld/bld-session-telemetry-otel
 
 English | [中文](README.zh.md)
 
@@ -44,7 +44,7 @@ Uploading modes require an exporter URL. Processor settings control the independ
 
 ```yaml
 - id: sessionTelemetry-otel
-  name: '@deepseek-ai/dsh-session-telemetry-otel'
+  name: '@bld/bld-session-telemetry-otel'
   config:
     mode: FEEDBACK_ONLY       # optional; defaults to FEEDBACK_ONLY
     shutdownTimeoutMillis: 3000 # optional; defaults to 3000
@@ -99,7 +99,7 @@ A deployment that enables `per-batch` confirms two things first: the collector a
 
 Each Session event becomes one `eventName: "session-log"` record. `attributes.sessionId` is the collector Session identity; `attributes.content` encodes the complete event envelope with redacted `event.data`. JSON values are preserved, not the original JSONL bytes or key ordering. Legacy `session.id`, `event.seq`, and `event.type` metadata remain for existing consumers. Resources carry application and anonymous-user identity; scope carries the backend package name and version. The base profile uses `https://dsh-otel-collector.deepseeksvc.com/v1/logs`; `DSH_TELEMETRY_OTLP_URL` overrides it. No channel header is added implicitly.
 
-Each captured record also attaches one cached host snapshot from [`@deepseek-ai/dsh-host-environment`](../../telemetry/host-environment/README.md) and cached execution-environment facts from the shared OTel service: `shell_impl` when the probe identifies the implementation from version output or the recognized executable name, `shell_version` when version output parses, plus `sandbox_mode` and, when the provider reports it, `sandbox_runner` and `sandbox_enforcement`. Unavailable fields are omitted. The backend waits for pending shared probes up to the OTel `probeTimeoutMs` before handing a capture to the SDK queue.
+Each captured record also attaches one cached host snapshot from [`@bld/bld-host-environment`](../../telemetry/host-environment/README.md) and cached execution-environment facts from the shared OTel service: `shell_impl` when the probe identifies the implementation from version output or the recognized executable name, `shell_version` when version output parses, plus `sandbox_mode` and, when the provider reports it, `sandbox_runner` and `sandbox_enforcement`. Unavailable fields are omitted. The backend waits for pending shared probes up to the OTel `probeTimeoutMs` before handing a capture to the SDK queue.
 
 
 The shared OTel channel measures each record once with the SDK OTLP JSON serializer, including its resource/scope envelope, then greedily packs requests using those conservative sizes. A single oversized event produces one rejection diagnostic without truncation. Session logs never mix with product analytics in a request. Capture handoff and shutdown are not collector acknowledgements.

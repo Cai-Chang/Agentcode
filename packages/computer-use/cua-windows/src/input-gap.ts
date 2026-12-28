@@ -1,7 +1,7 @@
 /** Cordis defaults for Windows actions that wait for desktop input to pause. */
 // Native providers own their input admission configuration independently.
 /* jscpd:ignore-start */
-import Schema from '@deepseek-ai/schemastery'
+import Schema from '@bld/schemastery'
 
 function inputGapSchema(quietForMs: number, maxWaitMs: number, events: 'keyboard' | 'all') {
   const milliseconds = () => Schema.number().step(1).min(1).max(2 ** 31 - 1)

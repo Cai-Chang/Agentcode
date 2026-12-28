@@ -6,7 +6,7 @@
  */
 import { isAbsolute } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@bld/bld-agent'
 import {
   splitKey, type ImChat, type ImComposition, type ImMessageEvent, type ImOutcome, type ImResolveChatRequest,
   type ImSessionRecord, type ImSessions, type ImSourceConfig, type ImSourceDispatch,

@@ -3,8 +3,8 @@
  * can reveal it. A cross-Session preview must keep its own error state.
  * @see [Navigation](../../README.md#navigation)
  */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { relativeDirectoryUnder, resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
+import type { SessionId } from '@bld/bld-session/types'
+import { relativeDirectoryUnder, resolveWorkspacePath } from '@bld/bld-util-workspace-path'
 import type { SessionFile } from './rpc.ts'
 
 /** The `files` page's kind. Spelled here, not imported: that page ships in a plugin this one loads without. */

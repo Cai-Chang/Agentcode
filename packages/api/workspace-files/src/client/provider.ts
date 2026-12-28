@@ -4,11 +4,11 @@
  * recover on a later change or reconnect.
  * @see [Client file resources](../../README.md#client-file-resources)
  */
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { parseFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type { ResourceProvider } from '@bld/bld-client-resources/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { RemoteError } from '@bld/bld-typert-protocol'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
+import { parseFileAddress } from '@bld/bld-util-workspace-path'
 import type { WorkspaceFileStat } from '../types.ts'
 import type { ChangeFeed } from './change-feed.ts'
 import type { WorkspaceFilesRemote } from './remote.ts'

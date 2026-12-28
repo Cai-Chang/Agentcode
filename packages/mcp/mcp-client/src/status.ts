@@ -1,5 +1,5 @@
-import type { Context, Fiber } from '@deepseek-ai/cordis'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import type { Context, Fiber } from '@bld/cordis'
+import type { ToolDefinition } from '@bld/bld-tools'
 import type { McpCloseResult, McpConnectionStatus } from './types.ts'
 
 /**

@@ -3,12 +3,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { expect, it } from 'vitest'
-import type {} from '@deepseek-ai/dsh-skill'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
+import type {} from '@bld/bld-skill'
+import type { SessionId } from '@bld/bld-session'
+import type {} from '@bld/bld-agent-preset-registry'
 import { captureStableAria, launchWebScaffold, type WebScaffold } from './scaffold.ts'
 import { WEB_FIXTURE_TIME } from './support.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 async function writeSkill(root: string, name: string): Promise<void> {
   const bundle = join(root, name)

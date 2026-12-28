@@ -2,7 +2,7 @@
  * Discovers filesystem skills and reads their bodies on demand. Project roots follow the execution host.
  * When it is the agent's only machine, its home roots replace all local roots.
  * @see [Roots and priority](../README.md#roots-and-priority)
- * @module @deepseek-ai/dsh-skill-filesystem
+ * @module @bld/bld-skill-filesystem
  */
 
 import * as nodeFs from 'node:fs/promises'
@@ -10,17 +10,17 @@ import { lstat, readFile, realpath, stat } from 'node:fs/promises'
 import { unwatchFile, watchFile, type Stats } from 'node:fs'
 import * as nodePath from 'node:path'
 import { dirname, isAbsolute, join, posix, relative, resolve, sep, win32 } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { ExecHostFiles } from '@deepseek-ai/dsh-fs-exec-host'
-import { fileOperation, fileOperationError, fileOperations } from '@deepseek-ai/dsh-util-file-operations'
+import type { Context } from '@bld/cordis'
+import type { ExecHostRegistry, ExecHostRunner } from '@bld/bld-exec-host'
+import { ExecHostFiles } from '@bld/bld-fs-exec-host'
+import { fileOperation, fileOperationError, fileOperations } from '@bld/bld-util-file-operations'
 import chokidar from 'chokidar'
-import z from '@deepseek-ai/schemastery'
-import type Schema from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
+import type Schema from '@bld/schemastery'
 import { parse as parseYaml } from 'yaml'
-import type { FileSystem, FsTarget } from '@deepseek-ai/dsh-fs'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, DSH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import type { FileSystem, FsTarget } from '@bld/bld-fs'
+import { errorMessage } from '@bld/bld-error'
+import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, DSH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@bld/bld-home-paths'
 import {
   BUNDLED_SKILL_RANK,
   isSkillName,
@@ -33,7 +33,7 @@ import {
   type SkillProviderControl,
   type SkillProviderObservation,
   type SkillResourceBase,
-} from '@deepseek-ai/dsh-skill'
+} from '@bld/bld-skill'
 import {
   scanSkillRoots,
   skillDiscoveryResultSchema,

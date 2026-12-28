@@ -3,22 +3,22 @@
  *
  * This package owns the Service Definition role of the skill capability seam.
  * Concrete
- * providers such as `@deepseek-ai/dsh-skill-filesystem` decide where skills come
+ * providers such as `@bld/bld-skill-filesystem` decide where skills come
  * from; this service only merges provider catalogs, resolves the winning skill
  * for a name, and exposes the winning summaries and definitions to consumers.
  *
- * @module @deepseek-ai/dsh-skill
+ * @module @bld/bld-skill
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-llm'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+import { Context, Service } from '@bld/cordis'
+import type {} from '@bld/bld-llm'
+import { errorMessage } from '@bld/bld-error'
 import { SkillError } from './error.ts'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { NamedEntries, ScopedLayers, scopeChainOf, scopeOf } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey, ScopeLayer } from '@deepseek-ai/dsh-scope'
-import z from '@deepseek-ai/schemastery'
-import type Schema from '@deepseek-ai/schemastery'
+import { assertNever } from '@bld/bld-util-values'
+import { NamedEntries, ScopedLayers, scopeChainOf, scopeOf } from '@bld/bld-scope'
+import type { ScopeKey, ScopeLayer } from '@bld/bld-scope'
+import z from '@bld/schemastery'
+import type Schema from '@bld/schemastery'
 
 export { SkillError, type SkillErrorCode } from './error.ts'
 
@@ -170,7 +170,7 @@ export interface SkillInvocationSource {
   readonly form: 'instructions'
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     /** A user-explicit skill invocation injected by the host. */
     'skill-invocation': SkillInvocationSource
@@ -308,7 +308,7 @@ export interface Config {
   readonly collectCacheMaxEntries?: number
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     skills: SkillRegistry
   }

@@ -22,7 +22,7 @@ Status: implemented
 
 | 层 | 持有 | 不持有 |
 |---|---|---|
-| **`SessionDataService`**（`@deepseek-ai/dsh-session-data`） | 一个 Session 的数据内容：Event Log + State Map。状态定义有 `key/init/apply`；注册对象可带 `stateVersion/stateSchema`，即持久化形式。一个 prepended 的 `session/event` 监听推进每个 live 注册；读取按 key 给出值与 meta。 | 视图、存储介质、写出时机 |
+| **`SessionDataService`**（`@bld/bld-session-data`） | 一个 Session 的数据内容：Event Log + State Map。状态定义有 `key/init/apply`；注册对象可带 `stateVersion/stateSchema`，即持久化形式。一个 prepended 的 `session/event` 监听推进每个 live 注册；读取按 key 给出值与 meta。 | 视图、存储介质、写出时机 |
 | **`session-data-persisted`**（provider） | 经 `sessionPersistence` 存储 Event Log；读模式打开时从缓存的行恢复状态 cell 并校验；实现零 I/O 的 `getStatesFromCache`。 | 回写缓存、写出时机 |
 | **`session-projection-cache`** | 存储、身份、写出时机与配置；`write` 从 `getStates()` 编码行；通过 `checkpointRowsFor(data)` / `checkpointRowsForHeader(header, options)` 把身份匹配的行交给 provider。 | 投影包（无依赖）、计算、视图 |
 | **`SessionProjectionRegistry`** | 只做状态 → 视图：`register` 在同一个 effect 内把状态注册到 `sessionData` 并保留 wire 部分；视图阶段按既有条件发布；`getProjections(subject, keys?)` 读 `getState` 并转成视图，`snapshot`/`snapshotData` 已弃用并转调它；`getProjectionsFromCache` 把 `getStatesFromCache` 映射为视图。 | `apply`、状态 cell、任何 checkpoint API |
@@ -101,7 +101,7 @@ session-projection-cache  → session-data, storage-domain, session   static inj
 ## Consequences
 
 - 投影单元与内核状态走同一条登记、推进与持久化路径；写出记录的 key 集合是每个带 `stateVersion` 的 `sessionData` 注册，今天等于投影单元集合，将来按设计可以超出它。
-- 挂载 `@deepseek-ai/dsh-session-projection` 的组合要先有 `sessionData` provider；每个测试 harness 都挂载一个，[升级指南](../../../../docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.zh.md)列出被删除的门面。
+- 挂载 `@bld/bld-session-projection` 的组合要先有 `sessionData` provider；每个测试 harness 都挂载一个，[升级指南](../../../../docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.zh.md)列出被删除的门面。
 - 缓存包不再依赖投影包，`session-data-persisted` 以 peer 依赖缓存包；长日志的冷读在行恢复时不付整段折叠，`session-query` 的冷观察只走一条路径。
 - 内核转移抛错只停该 key；其它 key（含投影单元）继续推进。警告文案把 `projection` 改为 `state`。
 - 本次变更之外的后续：内核状态持久化（三个内核注册带 `stateVersion/stateSchema`）、写模式打开时恢复、重命名缓存包、删除已弃用的 `snapshot`/`snapshotData` 与 `stateOf(session, key)`、改写 `eventAt/snapshotEvents` 上的过渡标记。

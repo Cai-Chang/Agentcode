@@ -4,7 +4,7 @@
  * @see [How the panel stays current](../../README.md#how-the-panel-stays-current)
  */
 
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
 import type { CordisDynamicPort, CordisInventoryRow } from './dynamic-port.ts'
 import type { CordisDynamicPluginId } from './events.ts'
 

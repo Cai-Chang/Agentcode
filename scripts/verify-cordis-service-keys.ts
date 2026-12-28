@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
+import { parseEntryYaml } from '@bld/cordis-plugin-include'
 import ts from 'typescript'
 import { listInventorySources } from './baseline-inventory.ts'
 import { cordisConfigFiles } from './cordis-config-files.ts'
@@ -192,7 +192,7 @@ export function findInvalidCordisServiceKeys(file: string, text: string): Cordis
 
   const visit = (node: ts.Node): void => {
     if (ts.isModuleDeclaration(node) && ts.isStringLiteral(node.name)
-      && (node.name.text === '@deepseek-ai/cordis' || node.name.text === './context.ts')
+      && (node.name.text === '@bld/cordis' || node.name.text === './context.ts')
       && node.body !== undefined && ts.isModuleBlock(node.body)) {
       collectContextAugmentationKeys(node.body, source, normalized, findings)
     }

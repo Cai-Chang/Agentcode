@@ -1,11 +1,11 @@
 import { fixtureLive } from './fixtures.ts'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@bld/cordis'
+import type { SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import TypertRegistry from '@bld/bld-typert-registry'
+import { brandString } from '@bld/bld-brand'
 
 describe('Session Typert provider', () => {
   it('contributes live Session lookup in either service load order', async () => {
@@ -22,8 +22,8 @@ describe('Session Typert provider', () => {
       parameter: 'session',
       wire: 'sessionId',
       resource: 'session',
-      hostTypeSymbol: '@deepseek-ai/dsh-session#Session',
-      wireTypeSymbol: '@deepseek-ai/dsh-session/types#SessionId',
+      hostTypeSymbol: '@bld/bld-session#Session',
+      wireTypeSymbol: '@bld/bld-session/types#SessionId',
     })
     expect(lookup?.resolve(session.id)).toBe(session)
 

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { JobsSnapshot, JobView, ObservedJob } from '@deepseek-ai/dsh-api-job-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { makeTranslate } from '@bld/bld-client-test-runtime'
+import type { JobsSnapshot, JobView, ObservedJob } from '@bld/bld-api-job-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
 import {
   jobActivities, JobHoverCommand, JobOutputPanel,
   type JobHoverCommandProps, type JobOutputPanelProps,

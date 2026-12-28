@@ -1,9 +1,9 @@
 /** Composable tool registries and the batches `ctx.tools.execute()` runs. @module */
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ToolCallBlock, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
+import { HarnessError } from '@bld/bld-llm'
+import type { ToolCallBlock, ToolCallId } from '@bld/bld-llm'
+import type { Agent } from '@bld/bld-agent'
+import type { ScopeKey } from '@bld/bld-scope'
+import type { UserMessage } from '@bld/bld-session'
 import type { ToolDefinition, ToolExecutionResult } from './contracts.ts'
 import type { ToolStep } from './step.ts'
 
@@ -55,7 +55,7 @@ export interface ToolBatchInput {
   /**
    * Positive integer limiting how many concurrency-safe calls of this batch run
    * at once; program call limits remain separate. Undefined allows
-   * `DEFAULT_MAX_PARALLEL_TOOL_CALLS` from `@deepseek-ai/dsh-tools/pipeline`.
+   * `DEFAULT_MAX_PARALLEL_TOOL_CALLS` from `@bld/bld-tools/pipeline`.
    */
   readonly maxParallelToolCalls?: number
   /**

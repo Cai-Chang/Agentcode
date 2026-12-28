@@ -1,12 +1,12 @@
 /** Host-owned device directory and connection presence for authenticated Peers. */
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import z from '@deepseek-ai/schemastery'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { Remote, RemoteError, TypertRemoteService, type PeerScope } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import type {} from '@bld/bld-client-connection'
+import z from '@bld/schemastery'
+import { HarnessError } from '@bld/bld-error'
+import { Remote, RemoteError, TypertRemoteService, type PeerScope } from '@bld/bld-typert-protocol'
+import type { JsonValue } from '@bld/bld-util-values'
 import { mergeBrowserDetails, readBrowserDetailsReport, sameBrowserPlatform, withBrowserDetails } from './browser-details.ts'
 import { browserProfileSource, isBrowserProfileKey, recognizedDeviceId } from './recognition.ts'
 import { DeviceLifecycle } from './lifecycle.ts'
@@ -22,7 +22,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Device registration and presence in the current Host. */
     deviceHub: DeviceHub

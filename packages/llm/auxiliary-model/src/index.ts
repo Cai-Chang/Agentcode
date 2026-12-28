@@ -1,15 +1,15 @@
 /** Independent task preferences over the primary model and one shared auxiliary model. */
 import { addAbortListener } from 'node:events'
 import { isDeepStrictEqual } from 'node:util'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import { Context, Service, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { HarnessError, LlmError, type ConfigureCall, type LlmCallConfig } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@bld/cordis-plugin-loader'
+import { Context, Service, type Volatile } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { HarnessError, LlmError, type ConfigureCall, type LlmCallConfig } from '@bld/bld-llm'
+import type {} from '@bld/bld-settings'
 import { exact, reasoningEffort, SLOT_PREFIX } from './preference.ts'
 import type { AuxiliarySlotDescriptor, AuxiliaryTaskPreference } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Live preferences for plugin-declared auxiliary tasks. */
     auxiliaryModel: AuxiliaryModel

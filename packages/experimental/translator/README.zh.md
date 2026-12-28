@@ -3,7 +3,7 @@ description: "通过免登录端点或指定模型翻译文本，复用 Session 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-translator
+# @bld/bld-experimental-translator
 
 [English](README.md) | 中文
 

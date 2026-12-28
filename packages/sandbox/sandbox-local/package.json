@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-sandbox-local",
+  "name": "@bld/bld-sandbox-local",
   "description": "Local process-sandbox backends for the Beiliande sandbox seam: bwrap, the npm-distributed landlock-run launcher, macOS Seatbelt, or the Windows ACL restricted-token runner — functionally probed, fail-closed",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,23 +32,23 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-sandbox": "workspace:*",
+    "@bld/bld-session": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-sandbox-windows-acl": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/node-addon-system": "workspace:~",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-util-bwrap": "workspace:*"
+    "@bld/bld-sandbox-windows-acl": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/node-addon-system": "workspace:~",
+    "@bld/schemastery": "workspace:~",
+    "@bld/bld-util-bwrap": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-sandbox": "workspace:*",
+    "@bld/bld-session": "workspace:*"
   }
 }

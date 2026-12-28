@@ -1,14 +1,14 @@
 /** Fork creation stores the supplied seed without reading the parent through persistence. */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session'
-import * as persistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { createDetachedSession, createLiveSession, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentLoop from '@bld/bld-agent-loop'
+import { SessionId, SessionLogOffset, SessionSeq } from '@bld/bld-session'
+import { buildForkSeed } from '@bld/bld-session'
+import * as persistence from '@bld/bld-session-persistence-jsonl'
+import { createDetachedSession, createLiveSession, mountAgentLoopTestDependencies } from '@bld/bld-agent-loop-testkit'
 
 async function fixture(cold: boolean) {
   const root = await mkdtemp(join(tmpdir(), 'dsh-fork-load-cancel-'))

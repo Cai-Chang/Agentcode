@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   abbreviateHomePath, fileAddressFor, isAbsoluteWorkspacePath, listedWorkingDirectory, parseFileAddress, pathPartsOf,
   relativeDirectoryUnder, relativePathUnder, relativizeToCwd, resolveWorkspacePath, workspaceTitleOf,
-} from '@deepseek-ai/dsh-util-workspace-path'
+} from '@bld/bld-util-workspace-path'
 
 describe('Workspace path helpers', () => {
   it('reads a listed directory from the row and falls back to the original project for a malformed projection', () => {

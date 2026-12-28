@@ -1,5 +1,5 @@
 /** Attach a capture's receive channel to the element a preview panel draws it in. */
-import type { FrameForwardingClient, FrameRx } from '@deepseek-ai/dsh-frame-forwarding/client'
+import type { FrameForwardingClient, FrameRx } from '@bld/bld-frame-forwarding/client'
 import type { AppCastMedia } from '../types.ts'
 
 /**

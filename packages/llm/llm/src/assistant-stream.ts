@@ -5,7 +5,7 @@
  * path for records read at a durable boundary.
  */
 
-import { assertNever, deepFreeze, snapshotJsonValue } from '@deepseek-ai/dsh-util-values'
+import { assertNever, deepFreeze, snapshotJsonValue } from '@bld/bld-util-values'
 import { BlockAssembler } from './assembler.ts'
 import type { ContentBlock, StreamChunk, ToolCallId } from './types.ts'
 

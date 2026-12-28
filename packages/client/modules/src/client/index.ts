@@ -2,13 +2,13 @@
  * Enrolls the browser module system as ctx.modules. The shell must bootstrap it before Cordis can load
  * plugins. Reuse those same exports for the package's graph entry.
  * @see [Boot manifest injection](../../README.md#boot-manifest-injection)
- * @module @deepseek-ai/dsh-client-modules/client
+ * @module @bld/bld-client-modules/client
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Loader } from '@deepseek-ai/cordis-plugin-loader'
+import type { Context } from '@bld/cordis'
+import type { Loader } from '@bld/cordis-plugin-loader'
 import { ClientModuleSystem } from './system.ts'
 import { parseBootManifest } from './manifest.ts'
-import type { SyncedConfig, SyncedConfigService } from '@deepseek-ai/dsh-client-config/types'
+import type { SyncedConfig, SyncedConfigService } from '@bld/bld-client-config/types'
 import type {
   ClientBootstrapModule, ClientModuleCreateOptions, ClientModuleLoader, ClientModuleLoaderTarget,
 } from './manifest.ts'

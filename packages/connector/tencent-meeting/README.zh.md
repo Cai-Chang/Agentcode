@@ -3,7 +3,7 @@ description: "把腾讯会议插件加入 profile：官方 tmeet 及其技能，
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-tencent-meeting
+# @bld/bld-tencent-meeting
 
 [English](README.md) | 中文
 
@@ -30,8 +30,8 @@ kind: "package-bundle"
 在 Web 侧栏的 **插件** 页面安装，或使用 CLI：
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-tencent-meeting
-dsh plugin --profile web remove @deepseek-ai/dsh-tencent-meeting
+dsh plugin --profile web add @bld/bld-tencent-meeting
+dsh plugin --profile web remove @bld/bld-tencent-meeting
 ```
 
 `@tencentcloud/tmeet` 声明了安装脚本，因此第一次安装会停下来，待处理的构建脚本中列出 `@tencentcloud/tmeet`。在插件页面选择 **允许这些脚本并重试**；使用 CLI 时，在 profile 的 `pnpm-workspace.yaml` 中把它的 `allowBuilds` 设为 `true`，然后重新运行命令。该脚本会把包里的可执行文件设为可执行，并停止 tmeet 的事件守护进程，这会结束这台电脑上正在运行的事件订阅，包括用户自己终端里的订阅。这项允许会保留在 profile 中，因此之后每次安装新版本的 `@tencentcloud/tmeet` 都会再次运行该脚本；登录状态保持不变。包里没有当前平台的可执行文件，或可执行文件缺失时，插件加载会失败，错误信息会给出平台或路径。

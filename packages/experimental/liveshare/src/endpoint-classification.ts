@@ -2,7 +2,7 @@
  * Classifies every Remote endpoint for viewer access. Host roles must match the policy-controlled set.
  * Plugin declarations can offer only plugin endpoints, and each share still requires owner selection.
  * @see [Session tiers](../README.md#session-tiers)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/endpoint-classification
+ * @module @bld/bld-experimental-liveshare/src/endpoint-classification
  */
 
 /** Why one Remote endpoint may be called on a share viewer's behalf. */

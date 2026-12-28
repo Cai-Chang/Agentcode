@@ -3,7 +3,7 @@ description: "面向部署方的 OpenTelemetry 会话遥测后端说明，用于
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-telemetry-otel
+# @bld/bld-session-telemetry-otel
 
 [English](README.md) | 中文
 
@@ -44,7 +44,7 @@ kind: "package-reference"
 
 ```yaml
 - id: sessionTelemetry-otel
-  name: '@deepseek-ai/dsh-session-telemetry-otel'
+  name: '@bld/bld-session-telemetry-otel'
   config:
     mode: FEEDBACK_ONLY       # optional; defaults to FEEDBACK_ONLY
     shutdownTimeoutMillis: 3000 # optional; defaults to 3000
@@ -99,7 +99,7 @@ kind: "package-reference"
 
 每条 Session 事件对应一个 `eventName: "session-log"` 记录。`attributes.sessionId` 是 collector 使用的 Session 身份；`attributes.content` 编码完整事件 envelope 和脱敏后的 `event.data`。保留的是 JSON 值，不保证原 JSONL 字节或键顺序相同。为现有消费者保留 `session.id`、`event.seq` 和 `event.type` 元数据。Resource 携带应用和匿名用户身份；scope 携带后端包名和版本。基础配置使用 `https://dsh-otel-collector.deepseeksvc.com/v1/logs`，可用 `DSH_TELEMETRY_OTLP_URL` 覆盖。不隐式添加 channel 头。
 
-每条被捕获的记录也会附带一份来自 [`@deepseek-ai/dsh-host-environment`](../../telemetry/host-environment/README.zh.md) 的缓存主机快照，以及来自共享 OTel 服务的缓存执行环境事实：探测从版本输出或可识别文件名得到实现时的 `shell_impl`、版本输出可解析时的 `shell_version`，以及 `sandbox_mode` 和提供方报告时的 `sandbox_runner`、`sandbox_enforcement`。不可用字段直接省略。后端会把捕获交给 SDK 队列前，最多等待共享探测 `probeTimeoutMs` 的时间。
+每条被捕获的记录也会附带一份来自 [`@bld/bld-host-environment`](../../telemetry/host-environment/README.zh.md) 的缓存主机快照，以及来自共享 OTel 服务的缓存执行环境事实：探测从版本输出或可识别文件名得到实现时的 `shell_impl`、版本输出可解析时的 `shell_version`，以及 `sandbox_mode` 和提供方报告时的 `sandbox_runner`、`sandbox_enforcement`。不可用字段直接省略。后端会把捕获交给 SDK 队列前，最多等待共享探测 `probeTimeoutMs` 的时间。
 
 
 共享 OTel 通道使用 SDK 的 OTLP JSON 序列化器对每条记录计量一次，包含其 resource/scope envelope，再按保守大小顺序组包。单条超限事件产生一次拒绝诊断且不截断。Session 日志不会与产品埋点混在一个请求中。捕获交接和关闭完成不代表 collector 确认。

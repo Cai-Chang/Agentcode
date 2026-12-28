@@ -1,18 +1,18 @@
-- name: '@deepseek-ai/dsh-llm'
-- name: '@deepseek-ai/dsh-session-store'
-- name: '@deepseek-ai/dsh-session-data-persisted'
-- name: '@deepseek-ai/dsh-session-projection'
-- name: '@deepseek-ai/dsh-system-prompt'
-- name: '@deepseek-ai/dsh-tools'
-- name: '@deepseek-ai/dsh-tool-registry-native'
-- name: '@deepseek-ai/dsh-agent'
-- name: '@deepseek-ai/dsh-agent-loop'
-- name: '@deepseek-ai/dsh-credentials-local'
+- name: '@bld/bld-llm'
+- name: '@bld/bld-session-store'
+- name: '@bld/bld-session-data-persisted'
+- name: '@bld/bld-session-projection'
+- name: '@bld/bld-system-prompt'
+- name: '@bld/bld-tools'
+- name: '@bld/bld-tool-registry-native'
+- name: '@bld/bld-agent'
+- name: '@bld/bld-agent-loop'
+- name: '@bld/bld-credentials-local'
   config:
     path: {{credentials}}
     watch: false
-- name: '@deepseek-ai/dsh-deepseek-auth'
-- name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+- name: '@bld/bld-deepseek-auth'
+- name: '@bld/bld-llm-deepseek-api-key'
   config:
     apiKeyEnv: DEEPSEEK_API_KEY
     baseURL: {{endpoint}}
@@ -20,6 +20,6 @@
     reasoningEffort: high
     maxTokens: 256000
     streamIdleTimeoutMs: 300000
-- name: '@deepseek-ai/dsh-llm-deepseek-account'
+- name: '@bld/bld-llm-deepseek-account'
   config:
     baseURL: {{endpoint}}

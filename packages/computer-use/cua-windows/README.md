@@ -3,7 +3,7 @@ description: "Discover Windows applications, manage application consent, and obs
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-cua-windows
+# @bld/bld-cua-windows
 
 English | [中文](README.zh.md)
 
@@ -105,7 +105,7 @@ In the Computer Use plugin details, **Allow requests to use the system mouse and
 <a id="npm-release"></a>
 ## npm release and recovery
 
-For npm releases, the Windows packaging runner signs the helper with Authenticode and verifies the release certificate and timestamp. Before running any npm command, the publisher requires exactly one `@deepseek-ai/dsh-cua-windows` package in `publish-order.txt`. It checks the packaged manifest’s commit against the release checkout, requires Authenticode signing status and verifies the `native/bin/win-x64` files against the manifest. Other native directories are rejected.
+For npm releases, the Windows packaging runner signs the helper with Authenticode and verifies the release certificate and timestamp. Before running any npm command, the publisher requires exactly one `@bld/bld-cua-windows` package in `publish-order.txt`. It checks the packaged manifest’s commit against the release checkout, requires Authenticode signing status and verifies the `native/bin/win-x64` files against the manifest. Other native directories are rejected.
 
 In **Release publish (dsh)**, leave `cua_windows_run_id` empty to search the last 14 days for a signed win-x64 ZIP from the same commit and .NET SDK version. A match skips dependency installation, compilation and signing. A miss builds a new ZIP. To require a specific ZIP, enter the original producer run ID from the pack summary. An unavailable or incompatible selection stops the release. Manual helper builds and internal releases produce unsigned ZIPs and cannot supply this input.
 

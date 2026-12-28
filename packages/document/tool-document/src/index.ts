@@ -5,25 +5,25 @@
  * one source byte before the service runs, so a cached result never answers a call that cannot read the source.
  * Converted files stay in the Office kit's private output store; the model copies them into the workspace with the
  * shell, so these tools write no workspace file.
- * @module @deepseek-ai/dsh-tool-document
+ * @module @bld/bld-tool-document
  */
 
 import { basename } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { AttachmentError, type ImageAttachmentRef, type ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import { FsError, type FsInfo, type FsTarget } from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-llm'
-import { SubagentError } from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-skill'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { OfficeSourceKey } from '@deepseek-ai/dsh-office-kit/types'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type { Agent } from '@bld/bld-agent'
+import { AttachmentError, type ImageAttachmentRef, type ImageMediaType } from '@bld/bld-attachment'
+import { FsError, type FsInfo, type FsTarget } from '@bld/bld-fs'
+import type {} from '@bld/bld-llm'
+import { SubagentError } from '@bld/bld-subagent'
+import type {} from '@bld/bld-skill'
+import { brandString } from '@bld/bld-brand'
+import type { OfficeSourceKey } from '@bld/bld-office-kit/types'
 import { OfficeKitError, type OfficeDocumentExtension, type OfficeImageInputExtension, type OfficeKit,
-  type OfficeKitSource, type DocumentRenderer, type OfficeWorkbookExtension } from '@deepseek-ai/dsh-office-kit'
-import { defineTool, ToolContextUnavailableError, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type {} from '@deepseek-ai/dsh-working-directory'
+  type OfficeKitSource, type DocumentRenderer, type OfficeWorkbookExtension } from '@bld/bld-office-kit'
+import { defineTool, ToolContextUnavailableError, type ToolExecution } from '@bld/bld-tools'
+import { AgentToolRegistry } from '@bld/bld-tools/pipeline'
+import type {} from '@bld/bld-working-directory'
 import { checkParameterNames, checkRenderArguments, checkConversionArguments, extensionOf, inputFamily, OUTPUT_FORMATS,
   RECALCULATION_FORMATS,
   type OfficeRenderArgs, type OfficeConvertArgs, type OfficeRecalculateArgs, type OfficeFamily, type OfficeOperationName,

@@ -4,8 +4,8 @@
  * the sum of the files' `value:` lines. Over a PTC root, whose only tool starts a program, it runs one program that
  * reads the file where the Session's tool calls run and leaves a file on the machine the program itself runs on.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import { LlmAdapter, ToolCallId, type GenerateOptions, type StreamChunk, type ToolSchema } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@bld/cordis'
+import { LlmAdapter, ToolCallId, type GenerateOptions, type StreamChunk, type ToolSchema } from '@bld/bld-llm'
 
 const HOST = 'dev'
 const FILE = 'answer-source.txt'

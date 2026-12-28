@@ -16,9 +16,9 @@ import {
   grantArgs,
   launcherPath,
   probe,
-} from '@deepseek-ai/node-addon-system/landlock-run';
+} from '@bld/node-addon-system/landlock-run';
 
-await assert.rejects(import('@deepseek-ai/node-addon-system'), {
+await assert.rejects(import('@bld/node-addon-system'), {
   code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
 });
 
@@ -36,7 +36,7 @@ assert.deepEqual(
 assert.deepEqual(grantArgs({ readWrite: ['/a'], readOnly: ['/b'] }), ['--ro', '/b', '--rw', '/a']);
 
 // --- launcherPath: resolves the platform package next to its package.json ---
-const platformPackage = `@deepseek-ai/node-addon-system-${process.platform}-${process.arch}`;
+const platformPackage = `@bld/node-addon-system-${process.platform}-${process.arch}`;
 const resolvedViaSeam = launcherPath((specifier) => {
   assert.equal(specifier, `${platformPackage}/package.json`);
   return path.join('/fake-install', specifier);
@@ -59,7 +59,7 @@ try {
   fs.mkdirSync(archive);
   const entry = path.join(archive, 'lib', 'entry.mjs');
   fs.mkdirSync(path.dirname(entry));
-  fs.copyFileSync(fileURLToPath(import.meta.resolve('@deepseek-ai/node-addon-system/landlock-run')), entry);
+  fs.copyFileSync(fileURLToPath(import.meta.resolve('@bld/node-addon-system/landlock-run')), entry);
   const packaged = await import(pathToFileURL(entry).href);
   const resolveManifest = () => path.join(archive, platformPackage, 'package.json');
   const missingManifest = () => { throw new Error('not installed'); };

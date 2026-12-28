@@ -5,36 +5,36 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { strToU8, zipSync } from 'fflate'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import * as AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { ConnectionFetchRoute } from '@deepseek-ai/dsh-client-connection'
-import * as SessionStore from '@deepseek-ai/dsh-session-store'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as SessionDataPersisted from '@deepseek-ai/dsh-session-data-persisted'
-import * as SessionProjection from '@deepseek-ai/dsh-session-projection'
-import * as SessionProjectionCache from '@deepseek-ai/dsh-session-projection-cache'
-import * as SessionTitle from '@deepseek-ai/dsh-session-title'
-import * as Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import * as Workspace from '@deepseek-ai/dsh-workspace'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import Include from '@bld/cordis-plugin-include'
+import * as AgentRegistry from '@bld/bld-agent'
+import type { Agent } from '@bld/bld-agent'
+import type { ImageAttachmentRef, SaveImageAttachment } from '@bld/bld-attachment'
+import { AttachmentId } from '@bld/bld-attachment'
+import type { ConnectionFetchRoute } from '@bld/bld-client-connection'
+import * as SessionStore from '@bld/bld-session-store'
+import { SessionId } from '@bld/bld-session'
+import * as JsonlPersistence from '@bld/bld-session-persistence-jsonl'
+import * as SessionDataPersisted from '@bld/bld-session-data-persisted'
+import * as SessionProjection from '@bld/bld-session-projection'
+import * as SessionProjectionCache from '@bld/bld-session-projection-cache'
+import * as SessionTitle from '@bld/bld-session-title'
+import * as Storage from '@bld/bld-storage'
+import * as StorageDomain from '@bld/bld-storage-domain'
+import * as StorageJson from '@bld/bld-storage-json'
+import * as TypertRegistry from '@bld/bld-typert-registry'
+import * as Workspace from '@bld/bld-workspace'
 import * as DeepseekChatImport from '../src/index.ts'
 import type { AccountExportSource } from '../src/account-export.ts'
 import { ACCOUNT_PATH, UPLOAD_PATH } from '../src/protocol.ts'
 import { CLIENT, fileHost, finishedTask, scriptedAccount } from './helpers/account-source.ts'
 import type { ExportSessionFile } from '../src/format.ts'
 import type { DeepseekChatImportLine } from '../src/types.ts'
-import type { PeerId, Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import { registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import type { PeerId, Principal, RemoteInvocation } from '@bld/bld-typert-protocol'
+import { registerTestAgent } from '@bld/bld-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller shared by the access specs. */
     'test-guest': { readonly kind: 'test-guest'; readonly guest: string }
@@ -80,33 +80,33 @@ async function boot(
   await mkdir(workspacePath)
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@deepseek-ai/dsh-session-store'",
-    "- name: '@deepseek-ai/dsh-session-persistence-jsonl'",
+    "- name: '@bld/bld-session-store'",
+    "- name: '@bld/bld-session-persistence-jsonl'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'sessions'))}`,
-    "- name: '@deepseek-ai/dsh-storage'",
-    "- name: '@deepseek-ai/dsh-storage-json'",
+    "- name: '@bld/bld-storage'",
+    "- name: '@bld/bld-storage-json'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'storage'))}`,
-    "- name: '@deepseek-ai/dsh-storage-domain'",
+    "- name: '@bld/bld-storage-domain'",
     '  config:',
     '    backend: json',
-    "- name: '@deepseek-ai/dsh-workspace'",
-    "- name: '@deepseek-ai/dsh-session-data-persisted'",
-    "- name: '@deepseek-ai/dsh-agent'",
-    "- name: '@deepseek-ai/dsh-session-projection'",
-    "- name: '@deepseek-ai/dsh-session-title'",
+    "- name: '@bld/bld-workspace'",
+    "- name: '@bld/bld-session-data-persisted'",
+    "- name: '@bld/bld-agent'",
+    "- name: '@bld/bld-session-projection'",
+    "- name: '@bld/bld-session-title'",
     '  config:',
     '    fallbackMaxWords: 8',
     '    fallbackMaxBytes: 80',
     '    maxTitleBytes: 80',
-    "- name: '@deepseek-ai/dsh-session-projection-cache'",
+    "- name: '@bld/bld-session-projection-cache'",
     '  config:',
     '    writeEveryEvents: 1',
     '    writeIntervalMs: 1000',
-    "- name: '@deepseek-ai/dsh-typert-registry'",
+    "- name: '@bld/bld-typert-registry'",
     '- id: deepseek-chat-import',
-    "  name: '@deepseek-ai/dsh-deepseek-chat-import'",
+    "  name: '@bld/bld-deepseek-chat-import'",
     '  config:',
     '    maxSessions: 1',
     '    maxUploadBytes: 4096',
@@ -132,19 +132,19 @@ async function boot(
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence],
-    ['@deepseek-ai/dsh-storage', Storage],
-    ['@deepseek-ai/dsh-storage-json', StorageJson],
-    ['@deepseek-ai/dsh-storage-domain', StorageDomain],
-    ['@deepseek-ai/dsh-workspace', Workspace],
-    ['@deepseek-ai/dsh-session-data-persisted', SessionDataPersisted],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-session-projection', SessionProjection],
-    ['@deepseek-ai/dsh-session-title', SessionTitle],
-    ['@deepseek-ai/dsh-session-projection-cache', SessionProjectionCache],
-    ['@deepseek-ai/dsh-typert-registry', TypertRegistry],
-    ['@deepseek-ai/dsh-deepseek-chat-import', DeepseekChatImport],
+    ['@bld/bld-session-store', SessionStore],
+    ['@bld/bld-session-persistence-jsonl', JsonlPersistence],
+    ['@bld/bld-storage', Storage],
+    ['@bld/bld-storage-json', StorageJson],
+    ['@bld/bld-storage-domain', StorageDomain],
+    ['@bld/bld-workspace', Workspace],
+    ['@bld/bld-session-data-persisted', SessionDataPersisted],
+    ['@bld/bld-agent', AgentRegistry],
+    ['@bld/bld-session-projection', SessionProjection],
+    ['@bld/bld-session-title', SessionTitle],
+    ['@bld/bld-session-projection-cache', SessionProjectionCache],
+    ['@bld/bld-typert-registry', TypertRegistry],
+    ['@bld/bld-deepseek-chat-import', DeepseekChatImport],
   ])
   context.loader.internal = {
     version: 'v2',

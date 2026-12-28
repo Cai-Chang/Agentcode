@@ -2,16 +2,16 @@
  * Serves public assets with conditional caching. Render the index for the admitted Peer without caching
  * it. HTTP requests require browser authentication and in-process callers supply the Peer.
  * @see [What the server enforces](../README.md#what-the-server-enforces)
- * @module @deepseek-ai/dsh-host-frontend-static
+ * @module @bld/bld-host-frontend-static
  */
 
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { PeerScope } from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type { PeerScope } from '@bld/bld-client-connection'
+import type {} from '@bld/bld-host-webserver'
 
 /** Stable Cordis plugin name. */
 export const name = 'frontend-static'

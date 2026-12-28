@@ -2,17 +2,17 @@
  * Registers direct DeepSeek search and fetch requests. Bind each credential to its deployment and fail if
  * the selected route cannot resolve. Explicit endpoint or key overrides bypass the billing selection.
  * @see [Authentication](../README.md#authentication)
- * @module @deepseek-ai/dsh-web-deepseek-api
+ * @module @bld/bld-web-deepseek-api
  */
-import type { Context, Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved } from '@deepseek-ai/dsh-deepseek-auth'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import type {} from '@deepseek-ai/dsh-web'
+import type { Context, Volatile } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type {} from '@bld/bld-agent'
+import { credentialRef } from '@bld/bld-credentials'
+import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved } from '@bld/bld-deepseek-auth'
+import { extractTextContent } from '@bld/bld-llm/message'
+import type { Session } from '@bld/bld-session'
+import { errorMessage } from '@bld/bld-error'
+import type {} from '@bld/bld-web'
 import { DeepSeekFetchApiProvider } from './fetch.ts'
 import {
   DEEPSEEK_DEFAULT_COUNT, DEEPSEEK_SEARCH_REQUESTS_PER_SECOND, DEEPSEEK_WEB_API_BASE_URL, DeepSeekSearchApiProvider,

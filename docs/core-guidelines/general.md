@@ -457,7 +457,7 @@ Review: flag types that admit invalid combinations, parsers that return a type t
 ### Example, bad
 
 ```ts
-import z from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
 
 export interface Config {
   target: string
@@ -479,7 +479,7 @@ An earlier release of this plugin sent a message to each `notify` address after 
 ### Example
 
 ```ts
-import z from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
 
 export interface Config {
   target: string

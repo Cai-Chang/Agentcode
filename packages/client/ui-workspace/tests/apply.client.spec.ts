@@ -1,22 +1,22 @@
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { MenuRegistry } from '@deepseek-ai/dsh-client-ui-context-menu/src/client/registry.ts'
-import { Context } from '@deepseek-ai/cordis'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { MenuRegistry } from '@bld/bld-client-ui-context-menu/src/client/registry.ts'
+import { Context } from '@bld/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import type {
   ISessions, SessionListState, SessionReference, SessionSnapshot, SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { SessionForkError } from '@deepseek-ai/dsh-api-session-controller/client'
+} from '@bld/bld-api-session-controller/client'
+import { SessionForkError } from '@bld/bld-api-session-controller/client'
 import type {
   EnvironmentId, EnvironmentView, IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { HostObservable, PropsRenderSlots, StoredEntry } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ShortcutCommand } from '@deepseek-ai/dsh-client-shortcuts/client'
-import { RemoteError, StaticRemoteAccess, syncedConfig, TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { apply, inject } from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type { WorkspaceBrowserInjected, WorkspacePickerInjected } from '@deepseek-ai/dsh-client-ui-workspace/client'
+} from '@bld/bld-api-workspace-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { SlotRegistry } from '@bld/bld-client-ui-renderer/client'
+import type { HostObservable, PropsRenderSlots, StoredEntry } from '@bld/bld-client-ui-slots/client'
+import type { ShortcutCommand } from '@bld/bld-client-shortcuts/client'
+import { RemoteError, StaticRemoteAccess, syncedConfig, TestRemote } from '@bld/bld-client-test-runtime'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import { apply, inject } from '@bld/bld-client-ui-workspace/client'
+import type { WorkspaceBrowserInjected, WorkspacePickerInjected } from '@bld/bld-client-ui-workspace/client'
 import {
   type ArchiveSessionInjected, type EditProjectDialogInjected, menuOpenStateFactory, type PinSessionInjected,
   type RowToastInjected, type SessionArchiveConfirmInjected, type SessionRenameDialogInjected,
@@ -34,7 +34,7 @@ import { FLAT_SESSION_ORDER_KEY } from '../src/client/stores.ts'
 import { UNGROUPED_KEY } from '../src/client/tree.ts'
 import { SECTION_HOOK_CONTEXT, SECTION_INJECT } from './section-scroller.client.ts'
 import { provideSessionStatus } from './session-status.client.ts'
-import type { DirectoryResource } from '@deepseek-ai/dsh-workspace/types'
+import type { DirectoryResource } from '@bld/bld-workspace/types'
 
 /** Directory resources of the given paths, in order. */
 const dirs = (...paths: string[]): DirectoryResource[] => paths.map(path => ({ kind: 'dir', path }))

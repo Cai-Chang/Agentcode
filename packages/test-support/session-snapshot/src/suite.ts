@@ -2,14 +2,14 @@
  * Runs isolated ACP replays concurrently but serializes recording and refresh writes. Pin each distinct
  * header and system-prompt composition with one scenario. Identical sidecars can be shared across classes.
  * @see [Pinning request headers and system prompts](../README.md#pinning-request-headers-and-system-prompts)
- * @module @deepseek-ai/dsh-session-snapshot/suite
+ * @module @bld/bld-session-snapshot/suite
  */
 
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { isSurfaceEligibleType } from '@deepseek-ai/dsh-session/types'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { isSurfaceEligibleType } from '@bld/bld-session/types'
+import { SESSION_FORMAT_VERSION } from '@bld/bld-session'
 import { describe, expect, it } from 'vitest'
 import { type AgentUnderTest, type HarvestedLog, type InputScript, runScenario } from './harness.ts'
 import {

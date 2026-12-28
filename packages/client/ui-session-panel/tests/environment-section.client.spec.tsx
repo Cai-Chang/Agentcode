@@ -6,17 +6,17 @@
  */
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent } from '@testing-library/react'
-import type { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
+import type { Context } from '@bld/cordis'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import { en as commonEn } from '@bld/bld-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@bld/bld-client-locale/src/locales/zh.ts'
 import {
   allowAllAccessPlugin, SlotTestRuntime, staticAccessPlugin, syncedConfig, usePinnedBrowserLanguages,
-} from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyMenus, inject as injectMenus } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { EnvironmentId, WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@bld/bld-client-test-runtime'
+import { apply as applyMenus, inject as injectMenus } from '@bld/bld-client-ui-context-menu/client'
+import type { EnvironmentId, WorkspaceId, WorkspaceView } from '@bld/bld-api-workspace-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
 import { apply, inject } from '../src/client/index.ts'
 
 usePinnedBrowserLanguages('zh-CN')

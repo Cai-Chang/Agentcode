@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-auxiliary-model",
+  "name": "@bld/bld-auxiliary-model",
   "description": "Select a model and reasoning effort for each auxiliary task",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -44,17 +44,17 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-llm": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-package-manifest": "workspace:*",
+    "@bld/bld-settings": "workspace:*"
   }
 }

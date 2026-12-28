@@ -4,8 +4,8 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@bld/bld-session'
+import type { SessionEvent } from '@bld/bld-session'
 import {
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError,
@@ -26,7 +26,7 @@ import {
 } from '../src/index.ts'
 import type { SessionLocation } from '../src/index.ts'
 import { meta } from './contract.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 const LOCATION: SessionLocation = { kind: 'jsonl', path: '/store/session.jsonl' }
 

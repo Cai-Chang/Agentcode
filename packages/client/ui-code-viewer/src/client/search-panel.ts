@@ -9,7 +9,7 @@ import { EditorView, type Command, type Panel, type ViewUpdate } from '@codemirr
 import {
   SearchQuery, closeSearchPanel, findNext, findPrevious, getSearchQuery, searchPanelOpen, setSearchQuery,
 } from '@codemirror/search'
-import type { IconSymbolId } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { IconSymbolId } from '@bld/bld-client-ui-primitives/client'
 
 /** Matches counted for the result label; a larger total shows as this limit followed by a plus sign. */
 const COUNT_LIMIT = 10_000

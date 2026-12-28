@@ -2,7 +2,7 @@
 
 import { tmpdir } from 'node:os'
 import { extname, resolve } from 'node:path'
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
+import { scrubbedParentEnv } from '@bld/bld-subprocess'
 import { execa } from 'execa'
 import { whichCommand } from 'which-command'
 

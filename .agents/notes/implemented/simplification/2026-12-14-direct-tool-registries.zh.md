@@ -6,7 +6,7 @@ Status: implemented
 
 ## Problem
 
-已弃用的 `@deepseek-ai/dsh-agent-tool-presentation` 插件曾根据 preset 的 `mode` 挂载子注册表。preset loader 只检查选择器唯一的依赖 `tools`。当 PTC 子插件仍在等待 `ptcRuntime` 时，preset 就可能通过检查，让配置为使用 PTC 的 agent（智能体）仍能调用继承的原生工具。
+已弃用的 `@bld/bld-agent-tool-presentation` 插件曾根据 preset 的 `mode` 挂载子注册表。preset loader 只检查选择器唯一的依赖 `tools`。当 PTC 子插件仍在等待 `ptcRuntime` 时，preset 就可能通过检查，让配置为使用 PTC 的 agent（智能体）仍能调用继承的原生工具。
 
 ## Decision
 

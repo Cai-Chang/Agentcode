@@ -1,8 +1,8 @@
 /** Compiled synthetic model for the shipped sdk profile: each reply is the wall-clock time its request arrived. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@bld/cordis'
+import { LlmAdapter } from '@bld/bld-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@bld/bld-llm'
 
 class RequestClock extends LlmAdapter {
   override resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {

@@ -3,17 +3,17 @@
  * the installation and falls back to the profile. Preserve the profile's pnpm-managed entries during
  * runtime resolution.
  * @see [Profiles](../README.md#profiles)
- * @module @deepseek-ai/dsh-app-boot/profile
+ * @module @bld/bld-app-boot/profile
  */
 
 import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
-import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import { applyEntryPatches, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { resolveDshHome } from '@deepseek-ai/dsh-home-paths'
-import type { DshBundleManifest, DshPackageManifest } from '@deepseek-ai/dsh-package-manifest'
-import { INSTALLATION_OWNED_PROFILE_TUPLES, PROFILE_TEMPLATES, RETIRED_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
+import type { EntryOptions } from '@bld/cordis-plugin-loader'
+import { applyEntryPatches, type PatchOptions } from '@bld/cordis-plugin-include'
+import { resolveDshHome } from '@bld/bld-home-paths'
+import type { DshBundleManifest, DshPackageManifest } from '@bld/bld-package-manifest'
+import { INSTALLATION_OWNED_PROFILE_TUPLES, PROFILE_TEMPLATES, RETIRED_BUNDLES } from '@bld/bld-official-bundles'
 import { migrateCuaBundle } from './migrate-cua.ts'
 import { assertBundlePlatform } from './bundle-platform.ts'
 import { evaluatePluginCompatibility, pluginCompatibilityWarning } from './plugin-compatibility.ts'
@@ -448,7 +448,7 @@ function insertedPackageNames(patches: readonly PatchOptions[]): Set<string> {
     if (name !== undefined) names.add(name)
     const config: unknown = entry?.config
     // The group plugin mounts its configuration as rows with or without the `group` marker.
-    const group = entry?.group || entry?.name === 'cordis:group' || entry?.name === '@deepseek-ai/cordis-plugin-group'
+    const group = entry?.group || entry?.name === 'cordis:group' || entry?.name === '@bld/cordis-plugin-group'
     const rows = group ? config : (config as { plugins?: unknown } | null | undefined)?.plugins
     if (Array.isArray(rows)) rows.forEach(visit)
   }
@@ -729,7 +729,7 @@ function packageDirFromAnchor(anchor: string, packageName: string): string | und
 /**
  * Resolve one bundle package's directory: installation anchor first, then the
  * profile directory. The installation-first order is the contract that
- * `@deepseek-ai/dsh-base` (and every other in-box bundle) always comes from
+ * `@bld/bld-base` (and every other in-box bundle) always comes from
  * the same installation as the running dsh, never from a profile-local copy.
  * Resolution does not require the package to export `./package.json`.
  * @param binName - the diagnostic prefix on the thrown error.
@@ -772,7 +772,7 @@ export function loadProfileDirectory(
   options: { userLayer?: boolean } = {},
 ): Profile {
   const manifest = dropRetiredBundles(dir, migrateCuaBundle(dir, readProfileManifest(binName, dir),
-    () => resolveBundleDir(binName, '@deepseek-ai/dsh-web-app', installAnchor, dir)))
+    () => resolveBundleDir(binName, '@bld/bld-web-app', installAnchor, dir)))
   const bundles = manifest.dsh?.profile?.bundles ?? []
   const layers: ProfileLayer[] = []
   const skippedBundles: SkippedBundle[] = []

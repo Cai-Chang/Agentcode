@@ -2,8 +2,8 @@
 
 import { win32 } from 'node:path'
 import type { MessageBoxOptions, MessageBoxReturnValue } from 'electron'
-import { credentialsDocumentFailureOf, type CredentialsDocumentFailure, type CredentialsDocumentIssue } from '@deepseek-ai/dsh-credentials-local/document-recovery'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { credentialsDocumentFailureOf, type CredentialsDocumentFailure, type CredentialsDocumentIssue } from '@bld/bld-credentials-local/document-recovery'
+import { assertNever } from '@bld/bld-util-values'
 import type { CrashReportSource } from './crash-report.ts'
 import { formatDesktopMessage, type DesktopMessages } from './locale.ts'
 import { desktopErrorState } from './startup-error.ts'

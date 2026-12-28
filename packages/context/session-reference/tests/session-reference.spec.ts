@@ -1,20 +1,20 @@
-import { prepareStoredSession, createDetachedSession, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { prepareStoredSession, createDetachedSession, createLiveSession } from '@bld/bld-agent-loop-testkit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { compactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import LlmRuntime, { createDeveloperMessage, createMessage, createSystemMessage, createToolResultMessage, createUserMessage, LlmError, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { buildSessionHeader, type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionSnapshot } from '@deepseek-ai/dsh-session-projection'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import { Context } from '@bld/cordis'
+import AgentRegistry, { agentEvents, type Agent } from '@bld/bld-agent'
+import type { CompactionId } from '@bld/bld-compaction/types'
+import { compactCheckpointSource } from '@bld/bld-compaction'
+import LlmRuntime, { createDeveloperMessage, createMessage, createSystemMessage, createToolResultMessage, createUserMessage, LlmError, type ToolCallId } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+import { buildSessionHeader, type SessionId, SessionSeq } from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import type { ProjectionSnapshot } from '@bld/bld-session-projection'
+import SessionQueryEngine from '@bld/bld-session-query'
+import SessionTitleService from '@bld/bld-session-title'
+import SystemPrompt from '@bld/bld-system-prompt'
 import SessionReferenceResolver, {
   decodeSessionReferenceUri,
   encodeSessionReferenceUri,
@@ -22,12 +22,12 @@ import SessionReferenceResolver, {
   parseSessionReferenceText,
   type Config,
   type SessionReferenceErrorCode,
-} from '@deepseek-ai/dsh-session-reference'
+} from '@bld/bld-session-reference'
 import { stringifyTagSafeJson } from '../src/serialization.ts'
-import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@deepseek-ai/dsh-spill'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@bld/bld-spill'
+import { brandString } from '@bld/bld-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'workspace': { kind: 'workspace' } & ContextFormed

@@ -4,10 +4,10 @@
  * TEMP before spawning because an explicit environment block fails through koffi. Mirror the child exit
  * code or report runner failures with the windows-acl-run prefix and exit 127.
  * @see [The confinement runner](../README.md#the-confinement-runner)
- * @module @deepseek-ai/dsh-sandbox-windows-acl/runner
+ * @module @bld/bld-sandbox-windows-acl/runner
  */
 
-import { SUBPROCESS_CONTROL_ENV, SUBPROCESS_CONTROL_FD } from '@deepseek-ai/dsh-subprocess/control'
+import { SUBPROCESS_CONTROL_ENV, SUBPROCESS_CONTROL_FD } from '@bld/bld-subprocess/control'
 import { closeSync, existsSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 

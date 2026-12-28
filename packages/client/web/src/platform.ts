@@ -1,22 +1,22 @@
 /**
  * Shared browser platform modules. Shell seeding and client bundle externals
  * consume these lists so their module identities cannot drift.
- * @module @deepseek-ai/dsh-client-web/src/platform
+ * @module @bld/bld-client-web/src/platform
  */
 
 /**
  * Module specifiers every dynamic Client bundle requires from the module table without declaring them: the shell
- * seeds Cordis, Zod, and the `staticLinked` client-store; the `immediately` row `@deepseek-ai/dsh-client-ui-react`
+ * seeds Cordis, Zod, and the `staticLinked` client-store; the `immediately` row `@bld/bld-client-ui-react`
  * provides React, React DOM, and TanStack Virtual from its own bundle; and each other workspace package in the list
  * is a dynamic Client package with `immediately: true` that registers through its own Client row.
  */
 export const PLATFORM_MODULES = [
-  'react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@deepseek-ai/cordis',
+  'react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@bld/cordis',
   'zod', '@tanstack/react-virtual',
-  '@deepseek-ai/dsh-client-store',
-  '@deepseek-ai/dsh-client-ui-slots',
-  '@deepseek-ai/dsh-client-ui-primitives',
-  '@deepseek-ai/dsh-client-ui-dockkit',
+  '@bld/bld-client-store',
+  '@bld/bld-client-ui-slots',
+  '@bld/bld-client-ui-primitives',
+  '@bld/bld-client-ui-dockkit',
 ] as const
 
 /**

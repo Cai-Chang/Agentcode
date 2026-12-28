@@ -3,17 +3,17 @@
  * click enables it, installing an official connector the profile does not hold.
  */
 import { z } from 'zod'
-import { Service, type Context } from '@deepseek-ai/cordis'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import { CONNECTOR_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { isPluginStopping } from '@deepseek-ai/dsh-action-cards'
-import type { ActionCardDecision, ActionCardId, ActionCardProposalOf, ActionCardResult } from '@deepseek-ai/dsh-action-cards'
-import type {} from '@deepseek-ai/dsh-plugin-manager'
-import type { BundleInfo, ChangeResult } from '@deepseek-ai/dsh-plugin-manager/types'
-import type {} from '@deepseek-ai/dsh-skill'
+import { Service, type Context } from '@bld/cordis'
+import { Remote, TypertRemoteService } from '@bld/bld-typert-protocol'
+import type { Agent } from '@bld/bld-agent'
+import { getDshRuntimeVersion } from '@bld/bld-app-boot'
+import { CONNECTOR_BUNDLES } from '@bld/bld-official-bundles'
+import { assertNever } from '@bld/bld-util-values'
+import { isPluginStopping } from '@bld/bld-action-cards'
+import type { ActionCardDecision, ActionCardId, ActionCardProposalOf, ActionCardResult } from '@bld/bld-action-cards'
+import type {} from '@bld/bld-plugin-manager'
+import type { BundleInfo, ChangeResult } from '@bld/bld-plugin-manager/types'
+import type {} from '@bld/bld-skill'
 import { CONNECTORS_TAB_BUNDLE } from './connectors.ts'
 import { eligible, registerOfficialPluginsSkill, runsInDesktop, targetOf } from './skill.ts'
 import type { PluginData, PluginDetails, PluginPhase, RecommendationDetails } from './types.ts'
@@ -24,7 +24,7 @@ export const name = 'plugin-recommendations'
 /** Services the plugin uses; `actionCards` owns card state and user actions. */
 export const inject = ['pluginManager', 'profileContext', 'agents', 'skills', 'actionCards']
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context { pluginRecommendations: PluginRecommendations }
 }
 

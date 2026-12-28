@@ -27,8 +27,8 @@ In the Web application each task shows its workspace's name, or Deleted workspac
 2. Where code passes `create.cwd` so that created Sessions appear in a workspace, pass the workspace's id:
 
    ```ts
-   import type { ScheduleTargetRequest } from '@deepseek-ai/dsh-schedule'
-   import type { Workspace } from '@deepseek-ai/dsh-workspace'
+   import type { ScheduleTargetRequest } from '@bld/bld-schedule'
+   import type { Workspace } from '@bld/bld-workspace'
 
    declare const workspace: Workspace
 

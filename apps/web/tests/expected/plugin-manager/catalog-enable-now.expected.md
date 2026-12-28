@@ -4,14 +4,14 @@ Catalog metadata: DSH target source and version omitted
 - definition: 未安装
 - term: 包名
 - definition:
-  - code: "@deepseek-ai/dsh-subagent-codex"
-@deepseek-ai/dsh-subagent-codex
+  - code: "@bld/bld-subagent-codex"
+@bld/bld-subagent-codex
 - dialog "已安装":
   - button "关闭"
   - status: 已安装
   - paragraph: Codex 子智能体
   - paragraph: 版本 1.0.0
-  - paragraph: "@deepseek-ai/dsh-subagent-codex@1.0.0"
+  - paragraph: "@bld/bld-subagent-codex@1.0.0"
   - button "查看安装详情"
   - button "立即启用"
 Before click: enable requests = 0
@@ -21,14 +21,14 @@ Catalog metadata: DSH target source and version omitted
 - definition: 未安装
 - term: 包名
 - definition:
-  - code: "@deepseek-ai/dsh-subagent-claude-code"
-@deepseek-ai/dsh-subagent-claude-code
+  - code: "@bld/bld-subagent-claude-code"
+@bld/bld-subagent-claude-code
 - dialog "已安装":
   - button "关闭"
   - status: 已安装
   - paragraph: Claude Code 子智能体
   - paragraph: 版本 1.0.0
-  - paragraph: "@deepseek-ai/dsh-subagent-claude-code@1.0.0"
+  - paragraph: "@bld/bld-subagent-claude-code@1.0.0"
   - button "查看安装详情"
   - button "立即启用"
 Before click: enable requests = 0

@@ -13,7 +13,7 @@
     - listitem:
       - text: "Automatische Autorisierungsüberprüfung Fügt den Zugriffsmodus „Auto review“ hinzu: Vor jedem Tool-Aufruf prüft ein Modell den Aufruf anhand Ihrer Anforderung; zugelassene Aufrufe laufen sofort, abgelehnte Aufrufe warten auf Ihre Genehmigung."
       - code: auto-review
-      - code: "@deepseek-ai/dsh-experimental-auto-review"
+      - code: "@bld/bld-experimental-auto-review"
       - text: Aus
 - complementary:
   - heading "Versionsinformationen" [level=4]
@@ -23,4 +23,4 @@
   - definition: Eingebaut
   - term: Paketname
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-auto-review"
+    - code: "@bld/bld-experimental-auto-review"

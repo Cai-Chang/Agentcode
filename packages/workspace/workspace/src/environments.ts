@@ -4,14 +4,14 @@
  * reads and the resource write through the registry; creating and deleting a
  * record are package-private, and the registry orders them with the writes of
  * the workspace that owns the record.
- * @module @deepseek-ai/dsh-workspace/src/environments
+ * @module @bld/bld-workspace/src/environments
  */
 
 import { randomUUID } from 'node:crypto'
 import { stat } from 'node:fs/promises'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { KvTable } from '@deepseek-ai/dsh-storage-domain'
+import { brandString } from '@bld/bld-brand'
+import { HarnessError } from '@bld/bld-error'
+import type { KvTable } from '@bld/bld-storage-domain'
 import { realpathNormalize } from './paths.ts'
 import type { EnvironmentRecord } from './spec.ts'
 import type { DirectoryResource, Environment, EnvironmentId, EnvironmentResource, EnvironmentStore } from './types.ts'

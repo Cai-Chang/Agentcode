@@ -1,6 +1,6 @@
 /** Browser information stays available without a Connection service. */
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import * as deviceInfo from '../src/client/index.ts'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tmux-context",
+  "name": "@bld/bld-tmux-context",
   "description": "Opt-in durable per-step context with this agent's tmux pane and window location",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,27 +32,27 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-shell": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-projection": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-shell": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

@@ -1,11 +1,11 @@
 /** Recently viewed Sessions that keep their history stream after leaving the main view. */
 import type {
   ISessions, SessionListState, SessionReference,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { IWorkspaces, WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@bld/bld-api-session-controller/client'
+import type { IWorkspaces, WorkspaceSnapshot } from '@bld/bld-api-workspace-controller/client'
+import type { SessionStatusSnapshot } from '@bld/bld-client-ui-session-status/client'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
+import type { SessionId } from '@bld/bld-session/types'
 
 /**
  * Attention-ordered retention of non-blank Sessions left by the main view.

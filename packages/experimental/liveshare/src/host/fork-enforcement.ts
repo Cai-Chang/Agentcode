@@ -5,15 +5,15 @@
  * @see [Session tiers](../../README.md#session-tiers)
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { FsError, type FileSystem, type FsTarget } from '@deepseek-ai/dsh-fs'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import { FsError, type FileSystem, type FsTarget } from '@bld/bld-fs'
 import {
   ToolArgsError, type PreToolDecision, type ToolDefinition, type ToolExecution,
-} from '@deepseek-ai/dsh-tools'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import { scopeOf } from '@deepseek-ai/dsh-scope'
+} from '@bld/bld-tools'
+import type { Session } from '@bld/bld-session'
+import type { SandboxExecutionPolicy } from '@bld/bld-sandbox'
+import { scopeOf } from '@bld/bld-scope'
 import { forkToolDenial, LiveshareForkDeniedError } from './fork-errors.ts'
 import { forkToolGuard, installChildEnforcement, type ForkToolExecution } from './fork-tool-guard.ts'
 import { READ_ONLY_FORK_CEILING, WRITE_FORK_CEILING } from './fork-policy.ts'

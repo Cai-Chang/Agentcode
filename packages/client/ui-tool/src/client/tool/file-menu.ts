@@ -1,7 +1,7 @@
 /** Tool-owned path resolution supplied by the existing toolview registration. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { listedWorkingDirectory, resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
+import type { Context } from '@bld/cordis'
+import type { SessionId } from '@bld/bld-session/types'
+import { listedWorkingDirectory, resolveWorkspacePath } from '@bld/bld-util-workspace-path'
 
 /** File paths are resolved when a gesture begins, not when the Slot is mounted. */
 export interface ToolFileInjected {

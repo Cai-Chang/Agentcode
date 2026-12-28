@@ -2,23 +2,23 @@
 
 import { DeveloperToolsPreference } from './developer-tools.ts'
 import { DEVELOPER_TOOLS_NAMESPACE } from '../developer-tools-settings.ts'
-import { Service } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
+import { Service } from '@bld/cordis'
+import type { Context } from '@bld/cordis'
 import type {
   SettingsNamespaceView, SettingsPathOpView,
-} from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@bld/bld-client-store'
+import type { JsonValue } from '@bld/bld-util-values'
 // The remotes Client declares ctx.remote and the types entry selects forwarded events for $on.
 // Keep both imports type-only to avoid loading generated /remote modules here. The provider
 // plugin injects remote and remote.settings at runtime.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-remotes/types'
+import type {} from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-api-remotes/types'
 // The forwarded event's own declaration: `$on`'s key face is
 // `Extract<keyof Events, keyof Selection>`, so the allowlist alone resolves to
 // never — the owning package's client-safe, type-only subpath supplies the
 // cordis `Events` entry (and with it the branded `SettingsNamespace`).
-import type {} from '@deepseek-ai/dsh-settings/types'
+import type {} from '@bld/bld-settings/types'
 import type { SettingsSchemaService } from './schema.ts'
 import type { ConfigForm, ConfigFormSnapshot } from './config-form-types.ts'
 import { SettingsDescribeMirror, type SettingsDescribeFace } from './settings-mirror.ts'
@@ -214,7 +214,7 @@ export class ConfigFormController<T> implements ConfigForm<T> {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     configForms: ConfigForms
   }

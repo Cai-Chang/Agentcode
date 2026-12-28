@@ -2,22 +2,22 @@
  * Derives the browser test roster from real bundle patches, respecting disabled groups. Treat unmatched
  * patches as test failures even when the launcher only warns.
  * @see [Roster and startup behavior](../../README.md#roster-and-startup-behavior)
- * @module @deepseek-ai/dsh-client-test-runtime/src/assembly/bundle-roster
+ * @module @bld/bld-client-test-runtime/src/assembly/bundle-roster
  */
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { evaluate, isJsExpr, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { exactPackageSpecifier, parseDshClient } from '@deepseek-ai/dsh-client-modules/client'
+import { evaluate, isJsExpr, type EntryOptions } from '@bld/cordis-plugin-loader'
+import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@bld/cordis-plugin-include'
+import { exactPackageSpecifier, parseDshClient } from '@bld/bld-client-modules/client'
 import { ClientRoster, type ClientRosterRow } from './roster.ts'
 
 /**
  * The `web` profile's bundle layers, in the order `dsh --profile web` applies them
- * (`PROFILE_TEMPLATES.web` in `@deepseek-ai/dsh-official-bundles`).
+ * (`PROFILE_TEMPLATES.web` in `@bld/bld-official-bundles`).
  */
-export const WEB_PROFILE_BUNDLES: readonly string[] = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app']
+export const WEB_PROFILE_BUNDLES: readonly string[] = ['@bld/bld-base', '@bld/bld-web-app']
 
 interface PackageManifest {
   name?: unknown

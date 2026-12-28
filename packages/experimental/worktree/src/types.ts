@@ -282,7 +282,7 @@ export interface WorktreeBases {
   readonly remotes: readonly WorktreeRemoteBranches[]
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@bld/bld-session-projection/types' {
   interface SessionProjectionMap {
     /** The worktree a Session requested and started in, while the Session works in it, else null. */
     sessionWorktree: SessionWorktree | null

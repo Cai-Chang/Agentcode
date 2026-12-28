@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@bld/bld-error'
 import { LspConnection } from '../src/connection.ts'
-import type { ConnectionWriter } from '@deepseek-ai/dsh-lsp-stdio/src/connection.ts'
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
-import { spawnSubprocess } from '@deepseek-ai/dsh-subprocess-local/src/spawn.ts'
+import type { ConnectionWriter } from '@bld/bld-lsp-stdio/src/connection.ts'
+import { scrubbedParentEnv } from '@bld/bld-subprocess'
+import { spawnSubprocess } from '@bld/bld-subprocess-local/src/spawn.ts'
 
 const fixtureServer = fileURLToPath(new URL('./fixture-server.ts', import.meta.url))
 

@@ -3,10 +3,10 @@
  * billed, which languages are read, and where the service is documented.
  */
 import { useCallback, useEffect, useId, useState } from 'react'
-import { Button, IconWarningOutlineRegular, Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type { HostObservable, InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ReadAloudStatus } from '@deepseek-ai/dsh-read-aloud/types'
+import { Button, IconWarningOutlineRegular, Toast } from '@bld/bld-client-ui-primitives/client'
+import type {} from '@bld/bld-client-ui-plugin-manager/client'
+import type { HostObservable, InjectFace, PropsLocale } from '@bld/bld-client-ui-slots/client'
+import type { ReadAloudStatus } from '@bld/bld-read-aloud/types'
 import type { NS, ReadAloudKey } from './locales.ts'
 import { ReadControl } from './ReadControl.tsx'
 import type { ReaderState, ReadingNotice, SampleTarget } from './reader.ts'

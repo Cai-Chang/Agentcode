@@ -4,11 +4,11 @@
  * opens its Edit workspace dialog for a reader who may rename the Workspace.
  */
 import { useCallback, type ReactNode } from 'react'
-import { IconCubeOutlineRegular, IconSettingsOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { workspaceDisplayTitle } from '@deepseek-ai/dsh-api-workspace-controller/default-workspace'
+import { IconCubeOutlineRegular, IconSettingsOutlineRegular, Tooltip } from '@bld/bld-client-ui-primitives/client'
+import type { WorkspaceId } from '@bld/bld-api-workspace-controller/client'
+import { workspaceDisplayTitle } from '@bld/bld-api-workspace-controller/default-workspace'
 // Type-only: pulls the `useWorkspaces` and `useWorkspaceAccess` standard-hook merges.
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type {} from '@bld/bld-client-ui-workspace/client'
 import type { ProjectEnvironmentRowProps } from './slots.ts'
 import css from './ProjectEnvironmentRow.module.css'
 

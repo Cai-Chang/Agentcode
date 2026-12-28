@@ -2,9 +2,9 @@
 
 import type {
   ChangeRequestCheck, ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ForgeDescription, ForgeFailure,
-} from '@deepseek-ai/dsh-experimental-forge/types'
-import type { BindingOrigin } from '@deepseek-ai/dsh-experimental-forge-session/types'
-import type { SessionWorktree } from '@deepseek-ai/dsh-experimental-worktree/types'
+} from '@bld/bld-experimental-forge/types'
+import type { BindingOrigin } from '@bld/bld-experimental-forge-session/types'
+import type { SessionWorktree } from '@bld/bld-experimental-worktree/types'
 import type {
   ForgeChangeRequestListState, ForgeCheckout, ForgePanelChangeRequest, ForgePanelState, ForgePanelWorktree,
 } from '../src/types.ts'

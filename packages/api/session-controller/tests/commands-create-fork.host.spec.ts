@@ -1,16 +1,16 @@
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import type { Workspace, WorkspaceId } from '@deepseek-ai/dsh-workspace'
+import { Context } from '@bld/cordis'
+import AgentRegistry from '@bld/bld-agent'
+import { createLiveSession } from '@bld/bld-agent-loop-testkit'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-agent-preset-registry'
+import { createUserMessage } from '@bld/bld-llm'
+import type { Session, SessionHeader, SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import { RemoteError } from '@bld/bld-typert-protocol'
+import TypertRegistry from '@bld/bld-typert-registry'
+import type { Workspace, WorkspaceId } from '@bld/bld-workspace'
 import { describe, expect, it, vi } from 'vitest'
 import {
   ApiSessionAgentController,
@@ -20,7 +20,7 @@ import {
 } from '../src/agent.ts'
 import { SessionCommandController } from '../src/commands.ts'
 import { createServiceBackedSession, installSessionReadTestServices, testSessionPersistence } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 async function expectFailure(operation: Promise<unknown>, code: string): Promise<void> {
   await expect(operation).rejects.toMatchObject({ code })

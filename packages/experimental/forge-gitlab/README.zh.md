@@ -3,7 +3,7 @@ description: "通过宿主上的 GitLab CLI 为实验性 forge 注册表服务 G
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-forge-gitlab
+# @bld/bld-forge-gitlab
 
 [English](README.md) | 中文
 
@@ -28,8 +28,8 @@ kind: "package-reference"
 在 forge 注册表之后挂载提供方。它服务 `hosts` 中的主机和 GitLab CLI 已登录的主机，因此只有 CLI 不报告的自建主机才需要列入 `hosts`。Forge 插件包以 `gitlab.com` 挂载它。`hosts` 至少列出一个主机名，每个可带端口，并且可以在提供方运行期间修改：[forge 面板](../client-ui-forge/README.zh.md)在插件页上这一行的页面里绘制该列表，保存后的列表会替换已注册的提供方，无需重新挂载插件。列出 GitHub 提供方所服务主机的列表不会被注册：Loader 记录这次拒绝，之前的列表继续服务，直到重启；重启时后挂载的提供方加载失败。
 
 ```yaml
-- name: '@deepseek-ai/dsh-experimental-forge'
-- name: '@deepseek-ai/dsh-forge-gitlab'
+- name: '@bld/bld-experimental-forge'
+- name: '@bld/bld-forge-gitlab'
   config:
     hosts: [gitlab.com, gitlab.example.com]
 ```

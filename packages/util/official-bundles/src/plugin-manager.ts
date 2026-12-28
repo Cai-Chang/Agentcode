@@ -6,15 +6,15 @@
  * entry, installation-carried bundles, and unaddressable rows stay protected by their own rules.
  */
 export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-plugin-manager', '@deepseek-ai/cordis-plugin-loader',
-  '@deepseek-ai/cordis-plugin-include', '@deepseek-ai/dsh-api-gateway',
-  '@deepseek-ai/dsh-host-webserver', '@deepseek-ai/dsh-client-modules',
-  '@deepseek-ai/dsh-client-ui-plugin-manager',
-  '@deepseek-ai/dsh-host-plugin-inventory', '@deepseek-ai/dsh-typert-registry',
-  '@deepseek-ai/dsh-api-remotes', '@deepseek-ai/dsh-api-remote-access',
-  '@deepseek-ai/cordis-plugin-timer', '@deepseek-ai/dsh-client-connection',
-  '@deepseek-ai/dsh-host-frontend-static', '@deepseek-ai/dsh-tools',
-  '@deepseek-ai/dsh-hmr',
+  '@bld/bld-plugin-manager', '@bld/cordis-plugin-loader',
+  '@bld/cordis-plugin-include', '@bld/bld-api-gateway',
+  '@bld/bld-host-webserver', '@bld/bld-client-modules',
+  '@bld/bld-client-ui-plugin-manager',
+  '@bld/bld-host-plugin-inventory', '@bld/bld-typert-registry',
+  '@bld/bld-api-remotes', '@bld/bld-api-remote-access',
+  '@bld/cordis-plugin-timer', '@bld/bld-client-connection',
+  '@bld/bld-host-frontend-static', '@bld/bld-tools',
+  '@bld/bld-hmr',
 ])
 
 /**
@@ -23,22 +23,22 @@ export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
  * configuration still enables them.
  */
 export const HIDDEN_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-base',
-  '@deepseek-ai/dsh-web-app',
-  '@deepseek-ai/dsh-desktop-host',
-  '@deepseek-ai/dsh-headless',
-  '@deepseek-ai/dsh-sdk-app',
-  '@deepseek-ai/dsh-sdk-preset',
-  '@deepseek-ai/dsh-acp-app',
-  '@deepseek-ai/dsh-sdk-minimal',
-  '@deepseek-ai/dsh-cua-mcp',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-client-ui-exec-host',
+  '@bld/bld-base',
+  '@bld/bld-web-app',
+  '@bld/bld-desktop-host',
+  '@bld/bld-headless',
+  '@bld/bld-sdk-app',
+  '@bld/bld-sdk-preset',
+  '@bld/bld-acp-app',
+  '@bld/bld-sdk-minimal',
+  '@bld/bld-cua-mcp',
+  '@bld/bld-experimental-tool-worktree',
+  '@bld/bld-client-ui-exec-host',
 ])
 
 /** Bundles whose plugin manager cards and details require the Desktop renderer. */
 export const DESKTOP_ONLY_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@bld/bld-office-frame-forwarding-bundle',
 ])
 
 /**
@@ -46,10 +46,10 @@ export const DESKTOP_ONLY_BUNDLES: ReadonlySet<string> = new Set([
  * this list, decides whether a bundle appears on the main list.
  */
 export const EXTENSION_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-read-aloud-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
+  '@bld/bld-experimental-voice-input-bundle',
+  '@bld/bld-read-aloud-bundle',
+  '@bld/bld-experimental-plugin-market-bundle',
+  '@bld/bld-experimental-auto-review',
 ]
 
 /**
@@ -57,37 +57,37 @@ export const EXTENSION_BUNDLES: readonly string[] = [
  * which includes every eligible bundle, ranks them last in this order.
  */
 export const MORE_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
-  '@deepseek-ai/dsh-session-auto-resume',
-  '@deepseek-ai/dsh-subagent-codex',
-  '@deepseek-ai/dsh-subagent-claude-code',
+  '@bld/bld-experimental-inspector-profile',
+  '@bld/bld-timeline',
+  '@bld/bld-experimental-terminal-bundle',
+  '@bld/bld-experimental-cot-translation-bundle',
+  '@bld/bld-experimental-session-search',
+  '@bld/bld-experimental-session-titles-bundle',
+  '@bld/bld-experimental-badge-skill-bundle',
+  '@bld/bld-office-frame-forwarding-bundle',
+  '@bld/bld-session-auto-resume',
+  '@bld/bld-subagent-codex',
+  '@bld/bld-subagent-claude-code',
 ]
 
 /** Official bundles the plugin manager marks with the Experimental badge. */
 export const EXPERIMENTAL_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-read-aloud-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-experimental-forge-bundle',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-liveshare',
-  '@deepseek-ai/dsh-session-auto-resume',
-  '@deepseek-ai/dsh-client-ui-connectors',
-  '@deepseek-ai/dsh-client-ui-exec-host',
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@bld/bld-timeline',
+  '@bld/bld-experimental-terminal-bundle',
+  '@bld/bld-experimental-voice-input-bundle',
+  '@bld/bld-read-aloud-bundle',
+  '@bld/bld-experimental-auto-review',
+  '@bld/bld-experimental-inspector-profile',
+  '@bld/bld-experimental-forge-bundle',
+  '@bld/bld-experimental-tool-worktree',
+  '@bld/bld-experimental-cot-translation-bundle',
+  '@bld/bld-experimental-session-search',
+  '@bld/bld-experimental-session-titles-bundle',
+  '@bld/bld-experimental-badge-skill-bundle',
+  '@bld/bld-experimental-plugin-market-bundle',
+  '@bld/bld-experimental-liveshare',
+  '@bld/bld-session-auto-resume',
+  '@bld/bld-client-ui-connectors',
+  '@bld/bld-client-ui-exec-host',
+  '@bld/bld-office-frame-forwarding-bundle',
 ])

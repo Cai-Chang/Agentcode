@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { InboundMessage, Session } from '@deepseek-ai/cordis-plugin-im-core'
-import { entitiesToElements } from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
-import { h } from '@deepseek-ai/satori-element'
+import type { InboundMessage, Session } from '@bld/cordis-plugin-im-core'
+import { entitiesToElements } from '@bld/cordis-plugin-im-adapter-telegram'
+import { h } from '@bld/satori-element'
 import { Long } from '@mtcute/core'
 import { message, mountTelegram, until } from './fixtures/fake.ts'
 

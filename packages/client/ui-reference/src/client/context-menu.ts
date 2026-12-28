@@ -1,10 +1,10 @@
 /** File references contributed to the shared file menu. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ContextMenuTargetMap } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { IconPlusOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { formatFileMention } from '@deepseek-ai/dsh-file-reference/grammar'
-import { resolveWorkspacePath, workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
+import type { Context } from '@bld/cordis'
+import type { ContextMenuTargetMap } from '@bld/bld-client-ui-context-menu/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
+import { IconPlusOutlineRegular } from '@bld/bld-client-ui-primitives/client'
+import { formatFileMention } from '@bld/bld-file-reference/grammar'
+import { resolveWorkspacePath, workspaceTitleOf } from '@bld/bld-util-workspace-path'
 import type { ReferenceKey } from './locales.ts'
 
 /**

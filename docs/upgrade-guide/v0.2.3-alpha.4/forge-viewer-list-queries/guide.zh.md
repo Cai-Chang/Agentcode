@@ -9,9 +9,9 @@ description: "ForgeViewerQuery 新增必填的 state、order 和 author，Change
 
 ## 变更
 
-`@deepseek-ai/dsh-experimental-forge` 的 `ForgeViewerQuery` 新增三个必填字段：`state`（`'open'`、`'merged'` 或 `'closed'`，其中 `closed` 不含已合并的变更请求）、`order`（新类型 `ForgeViewerOrder`：`'updated'`、`'newest'` 或 `'oldest'`）和 `author`（一个登录名，`null` 表示全部作者）。此前列表固定是全部作者的打开的变更请求，最近更新的在前。`ChangeRequestSummary` 新增必填的 `state`（读取该列表时指定的状态）和 `createdAt`（ISO 8601 创建时间）。`ForgeProvider.listForViewer` 和注册表的 `listForViewer` 接收扩充后的查询；`countForViewer` 仍然只统计打开的变更请求。
+`@bld/bld-experimental-forge` 的 `ForgeViewerQuery` 新增三个必填字段：`state`（`'open'`、`'merged'` 或 `'closed'`，其中 `closed` 不含已合并的变更请求）、`order`（新类型 `ForgeViewerOrder`：`'updated'`、`'newest'` 或 `'oldest'`）和 `author`（一个登录名，`null` 表示全部作者）。此前列表固定是全部作者的打开的变更请求，最近更新的在前。`ChangeRequestSummary` 新增必填的 `state`（读取该列表时指定的状态）和 `createdAt`（ISO 8601 创建时间）。`ForgeProvider.listForViewer` 和注册表的 `listForViewer` 接收扩充后的查询；`countForViewer` 仍然只统计打开的变更请求。
 
-[forge-github](../../../../packages/experimental/forge-github/README.zh.md#use-this-package) 和 [forge-gitlab](../../../../packages/experimental/forge-gitlab/README.zh.md#use-this-package) 会读取这三个字段。`@deepseek-ai/dsh-experimental-client-ui-forge` 的 Remote 流 `forgePanel.reviewLists` 的参数由单个仓库改为 `ForgeReviewQuery`（`{ repository, states, order, author }`）。
+[forge-github](../../../../packages/experimental/forge-github/README.zh.md#use-this-package) 和 [forge-gitlab](../../../../packages/experimental/forge-gitlab/README.zh.md#use-this-package) 会读取这三个字段。`@bld/bld-experimental-client-ui-forge` 的 Remote 流 `forgePanel.reviewLists` 的参数由单个仓库改为 `ForgeReviewQuery`（`{ repository, states, order, author }`）。
 
 受影响的是提供 `ForgeProvider.viewer`、调用 `listForViewer`、构造 `ChangeRequestSummary`，或调用 `forgePanel.reviewLists` 的第三方插件。
 
@@ -22,7 +22,7 @@ description: "ForgeViewerQuery 新增必填的 state、order 和 author，Change
 3. 在每个调用方传入这三个字段。此前的列表对应：
 
    ```ts
-   import type { ForgeViewerQuery } from '@deepseek-ai/dsh-experimental-forge'
+   import type { ForgeViewerQuery } from '@bld/bld-experimental-forge'
 
    const query: ForgeViewerQuery = {
      host: 'github.com', filter: 'review-requested', repository: null, limit: 50,

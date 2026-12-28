@@ -8,7 +8,7 @@
 import {
   directive, EXPRESSIVE_DIRECTIVE, h, normalize, PlatformError, STREAMABLE_DIRECTIVE, StreamLimitError,
   type Bot, type ContentDirectives, type Element, type Fragment, type SendOptions, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+} from '@bld/cordis-plugin-im-core'
 
 /** Truncation notice appended when body content is structurally trimmed to satisfy platform limits. */
 export const TRUNCATION_NOTICE = '…（内容超出平台上限，已截断）'

@@ -1,22 +1,22 @@
 /** Session panel slot declarations and composed component props. */
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { EnvironmentResource, EnvironmentView, WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { StateDotState } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
+} from '@bld/bld-client-ui-slots/client'
+import type { RemoteHostFacts } from '@bld/bld-api-remotes/client'
+import type { EnvironmentResource, EnvironmentView, WorkspaceId } from '@bld/bld-api-workspace-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
+import type { StateDotState } from '@bld/bld-client-ui-primitives/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-chat/client'
+import type {} from '@bld/bld-client-ui-context-menu/client'
 // Type-only: pulls the `useRemoteAccess` standard-hook merge.
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+import type {} from '@bld/bld-api-remote-access/client'
+import type {} from '@bld/bld-client-ui-session/client'
 import type { SessionPanelActivityItem, SessionPanelActivityItemStatus } from './activities.ts'
 import type { NS } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface SlotMap {
     /**
      * Decorative 16px Session island glyph for one `SessionPanelActivity`,

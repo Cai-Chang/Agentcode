@@ -1,9 +1,9 @@
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import type { ForgeCommitList } from '@deepseek-ai/dsh-experimental-forge'
-import type { Session } from '@deepseek-ai/dsh-session'
+import type { Context } from '@bld/cordis'
+import type { ForgeCommitList } from '@bld/bld-experimental-forge'
+import type { Session } from '@bld/bld-session'
 import type {
   ForgeExtensionState, ForgeLens, ForgeLensFrame, ForgeLensId, ForgeLensInput, ForgeLensRequest, ForgeLensResult,
 } from '../src/index.ts'

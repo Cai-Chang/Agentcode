@@ -3,7 +3,7 @@ description: "GUI panel for the change requests a Session creates, with the Host
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-client-ui-forge
+# @bld/bld-experimental-client-ui-forge
 
 English | [中文](README.zh.md)
 

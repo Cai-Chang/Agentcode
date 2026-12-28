@@ -10,7 +10,7 @@
  * mounted for the seat to exist. Data only — this module is the one legitimate
  * meeting point of the two planes, so it carries strings, never client imports.
  *
- * @module @deepseek-ai/dsh-cordis-client-runner/client/slot-catalog
+ * @module @bld/bld-cordis-client-runner/client/slot-catalog
  */
 
 /* jscpd:ignore-start */
@@ -609,10 +609,10 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     slotInject: '',
     declaredBy: 'an entry in \'conversation.view\' (client-ui-chat), so it exists while that entry is mounted',
     occupants: [
-      'client-ui-action-cards HiddenCardBlock id \'@deepseek-ai/dsh-client-ui-action-cards/block\'',
-      'client-ui-chat MathFenceLayer id \'@deepseek-ai/dsh-client-ui-chat/fence/math\' key \'math\'',
-      'client-ui-chat DiffFenceLayer id \'@deepseek-ai/dsh-client-ui-chat/fence/diff\' key \'diff\'',
-      'client-ui-chat DiffFenceLayer id \'@deepseek-ai/dsh-client-ui-chat/fence/diff\' key \'patch\'',
+      'client-ui-action-cards HiddenCardBlock id \'@bld/bld-client-ui-action-cards/block\'',
+      'client-ui-chat MathFenceLayer id \'@bld/bld-client-ui-chat/fence/math\' key \'math\'',
+      'client-ui-chat DiffFenceLayer id \'@bld/bld-client-ui-chat/fence/diff\' key \'diff\'',
+      'client-ui-chat DiffFenceLayer id \'@bld/bld-client-ui-chat/fence/diff\' key \'patch\'',
     ],
     replaceRisk: 'wraps-owner-content',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'conversation.chat.markdown.fence\', () => ctx.slots.register(\n      { name: \'conversation.chat.markdown.fence\', id: \'my-layer\', order: 100 },\n      ({ children }) => React.createElement(\'div\', null, children),\n    ))\n  },\n}',
@@ -982,8 +982,8 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
     slotInject: '',
     declaredBy: 'an entry in \'conversation.chat.node\' (client-ui-chat), so it exists while that entry is mounted',
     occupants: [
-      'client-ui-action-cards ActionCardTail id \'@deepseek-ai/dsh-client-ui-action-cards\'',
-      'client-ui-deliverables DeliverablesTail id \'@deepseek-ai/dsh-client-ui-deliverables\'',
+      'client-ui-action-cards ActionCardTail id \'@bld/bld-client-ui-action-cards\'',
+      'client-ui-deliverables DeliverablesTail id \'@bld/bld-client-ui-deliverables\'',
       'client-ui-plan PlanCards',
       'client-ui-schedule ScheduleTurnCard id \'schedule-created\'',
     ],
@@ -4492,13 +4492,13 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
       'useTheme: SnapshotSelectorHook<ThemeSnapshot>',
       'useWorkspaceAccess: (workspaceId: WorkspaceId, action: RemoteEndpoint) => boolean',
     ],
-    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @deepseek-ai/dsh-experimental-voice-input-bundle',
+    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @bld/bld-experimental-voice-input-bundle',
     hookContext: '',
     slotInject: '',
     declaredBy: 'an entry in \'main\' (client-ui-plugin-manager), so it exists while that entry is mounted',
     occupants: [
       'client-ui-connector-account ConnectorAccountActivationEntry',
-      'experimental-client-ui-voice-input VoiceSetupPrompt key \'@deepseek-ai/dsh-experimental-voice-input-bundle\'',
+      'experimental-client-ui-voice-input VoiceSetupPrompt key \'@bld/bld-experimental-voice-input-bundle\'',
     ],
     replaceRisk: 'shadows-shipped-ui',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'plugins.bundle.activation\', () => ctx.slots.register(\n      { name: \'plugins.bundle.activation\', key: \'<one key the owner dispatches>\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
@@ -4541,16 +4541,16 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
       'useTheme: SnapshotSelectorHook<ThemeSnapshot>',
       'useWorkspaceAccess: (workspaceId: WorkspaceId, action: RemoteEndpoint) => boolean',
     ],
-    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @deepseek-ai/dsh-experimental-cot-translation-bundle, @deepseek-ai/dsh-experimental-voice-input-bundle',
+    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @bld/bld-experimental-cot-translation-bundle, @bld/bld-experimental-voice-input-bundle',
     hookContext: '',
     slotInject: '',
     declaredBy: 'an entry in \'main\' (client-ui-plugin-manager), so it exists while that entry is mounted',
     occupants: [
       'client-ui-connector-account ConnectorAccountSectionEntry',
-      'experimental-client-ui-cot-translation TranslationSettings key \'@deepseek-ai/dsh-experimental-cot-translation-bundle\'',
+      'experimental-client-ui-cot-translation TranslationSettings key \'@bld/bld-experimental-cot-translation-bundle\'',
       'client-ui-im-connector BundleSummary',
       'client-ui-read-aloud ReadAloudSettings',
-      'experimental-client-ui-voice-input VoicePreparation key \'@deepseek-ai/dsh-experimental-voice-input-bundle\'',
+      'experimental-client-ui-voice-input VoicePreparation key \'@bld/bld-experimental-voice-input-bundle\'',
       'timeline Settings',
     ],
     replaceRisk: 'shadows-shipped-ui',
@@ -4983,14 +4983,14 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
       'useTheme: SnapshotSelectorHook<ThemeSnapshot>',
       'useWorkspaceAccess: (workspaceId: WorkspaceId, action: RemoteEndpoint) => boolean',
     ],
-    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @deepseek-ai/dsh-experimental-inspector-profile#experimental-inspector',
+    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @bld/bld-experimental-inspector-profile#experimental-inspector',
     hookContext: '',
     slotInject: '',
     declaredBy: 'an entry in \'main\' (client-ui-plugin-manager), so it exists while that entry is mounted',
     occupants: [
       'experimental-client-ui-forge HostSettings',
       'client-ui-worktree WorktreeSettings',
-      'experimental-inspector InspectorSettingsPage key \'@deepseek-ai/dsh-experimental-inspector-profile#experimental-inspector\'',
+      'experimental-inspector InspectorSettingsPage key \'@bld/bld-experimental-inspector-profile#experimental-inspector\'',
     ],
     replaceRisk: 'shadows-shipped-ui',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'plugins.row.config\', () => ctx.slots.register(\n      { name: \'plugins.row.config\', key: \'<one key the owner dispatches>\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
@@ -7556,12 +7556,12 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
       'useAccess: (action: RemoteEndpoint) => boolean',
       'useTrajectory: UseTrajectory',
     ],
-    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @deepseek-ai/dsh-client-ui-sidebar-documentpreview/office',
+    keyDomain: 'open: any string the owner dispatches (no compile-time key set), already taken: @bld/bld-client-ui-sidebar-documentpreview/office',
     hookContext: 'UseSidebarRightTabInfo',
     slotInject: '{ hooks: { tabInfo: SlotHookFactory<\'sidebar.right.tab.document\', UseSidebarRightTabInfo> } }',
     declaredBy: 'an entry in \'sidebar.right.tab.document\' (client-ui-sidebar-documentpreview), so it exists while that entry is mounted',
     occupants: [
-      'client-ui-sidebar-documentpreview LazyExcelBody key \'@deepseek-ai/dsh-client-ui-sidebar-documentpreview/office\'',
+      'client-ui-sidebar-documentpreview LazyExcelBody key \'@bld/bld-client-ui-sidebar-documentpreview/office\'',
     ],
     replaceRisk: 'shadows-shipped-ui',
     example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    ctx.slots.inject(\'sidebar.right.tab.document.office.spreadsheet\', () => ctx.slots.register(\n      { name: \'sidebar.right.tab.document.office.spreadsheet\', key: \'<one key the owner dispatches>\' },\n      () => React.createElement(\'div\', null, \'hello\'),\n    ))\n  },\n}',
@@ -8379,7 +8379,7 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
       'client-ui-exec-host AddRemoteWorkspace',
     ],
     replaceRisk: 'none',
-    example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    // import { Button, IconFolderOpenOutlineRegular, Tooltip } from \'@deepseek-ai/dsh-client-ui-primitives/client\'\n    const label = \'Add a shared folder\' // Localize in the contributing package.\n    ctx.slots.inject(\'sidebar.workspaces.header.action\', () => ctx.slots.register(\n      { name: \'sidebar.workspaces.header.action\', id: \'add-shared-folder\', order: 100 },\n      ({ busy, addWorkspace }) => React.createElement(\n        Tooltip,\n        { label, side: \'bottom\', delayMs: 500, portal: true },\n        React.createElement(\n          Button,\n          {\n            \'aria-label\': label,\n            \'disabled\': busy,\n            \'onClick\': () => { void addWorkspace(\'/srv/shared\') },\n          },\n          React.createElement(IconFolderOpenOutlineRegular, { size: 16 }),\n        ),\n      ),\n    ))\n  },\n}',
+    example: 'return {\n  inject: [\'slots\'],\n  apply(ctx) {\n    // import { Button, IconFolderOpenOutlineRegular, Tooltip } from \'@bld/bld-client-ui-primitives/client\'\n    const label = \'Add a shared folder\' // Localize in the contributing package.\n    ctx.slots.inject(\'sidebar.workspaces.header.action\', () => ctx.slots.register(\n      { name: \'sidebar.workspaces.header.action\', id: \'add-shared-folder\', order: 100 },\n      ({ busy, addWorkspace }) => React.createElement(\n        Tooltip,\n        { label, side: \'bottom\', delayMs: 500, portal: true },\n        React.createElement(\n          Button,\n          {\n            \'aria-label\': label,\n            \'disabled\': busy,\n            \'onClick\': () => { void addWorkspace(\'/srv/shared\') },\n          },\n          React.createElement(IconFolderOpenOutlineRegular, { size: 16 }),\n        ),\n      ),\n    ))\n  },\n}',
     source: 'packages/client/ui-workspace/src/client/contract/slots.ts:180',
   },
   {

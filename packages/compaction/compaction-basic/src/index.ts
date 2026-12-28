@@ -1,22 +1,22 @@
 /**
  * Basic replay-aware compaction backend.
  *
- * @module @deepseek-ai/dsh-compaction-basic
+ * @module @bld/bld-compaction-basic
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { CompactionEngine, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult, CompactionTrigger } from '@deepseek-ai/dsh-compaction'
-import type { EpochHeader, Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError, errorChain } from '@deepseek-ai/dsh-llm'
-import type { LlmCallConfig } from '@deepseek-ai/dsh-llm'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { Agent, ModelSelection, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { CompactionEngine, ManualCompactionError } from '@bld/bld-compaction'
+import type { CompactionResult, CompactionTrigger } from '@bld/bld-compaction'
+import type { EpochHeader, Session, SessionSeq } from '@bld/bld-session'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
+import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError, errorChain } from '@bld/bld-llm'
+import type { LlmCallConfig } from '@bld/bld-llm'
+import { assertNever } from '@bld/bld-util-values'
+import type { Agent, ModelSelection, PreStepDecision } from '@bld/bld-agent'
+import type { CommandId } from '@bld/bld-commands/types'
 // Type-only: makes the optional sibling service available to `ctx.get()`.
-import type {} from '@deepseek-ai/dsh-compaction-tool-result-pruner'
+import type {} from '@bld/bld-compaction-tool-result-pruner'
 import { answeredRouteProjectionDefinition } from './answered-route.ts'
 import type { AnsweredRoute } from './answered-route.ts'
 import {

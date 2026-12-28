@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-telemetry",
+  "name": "@bld/bld-session-telemetry",
   "description": "SessionTelemetryBackend seam for the Beiliande: session-event capture, projection, redaction, and handoff to a reporting backend",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -30,17 +30,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-agent-preset-registry": "workspace:*"
   }
 }

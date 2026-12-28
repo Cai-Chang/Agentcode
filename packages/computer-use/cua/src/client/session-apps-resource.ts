@@ -1,11 +1,11 @@
 /** The `cua-session-apps` resource: the live applications a Session operated on through Computer Use. */
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { ResourceProvider } from '@bld/bld-client-resources/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { RemoteError, remoteErrorOf } from '@bld/bld-typert-protocol'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
 import type { CuaSessionApp } from '../access-types.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /**
      * Live applications a Session operated on through Computer Use. Addresses come from

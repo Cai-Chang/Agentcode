@@ -5,8 +5,8 @@
 
 import { readFile, rm } from 'node:fs/promises'
 import { finished } from 'node:stream/promises'
-import type SubprocessRuntime from '@deepseek-ai/dsh-subprocess'
-import { expandHomePath } from '@deepseek-ai/dsh-home-paths'
+import type SubprocessRuntime from '@bld/bld-subprocess'
+import { expandHomePath } from '@bld/bld-home-paths'
 import { SshExecHostError } from './errors.ts'
 
 /** Effective OpenSSH settings of one destination, from `ssh -G`. */

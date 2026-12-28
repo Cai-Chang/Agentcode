@@ -3,7 +3,7 @@ description: "Give agents tools to search and read earlier sessions from the cur
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-session-search
+# @bld/bld-experimental-session-search
 
 English | [中文](README.zh.md)
 
@@ -25,7 +25,7 @@ Register five experimental read-only tools globally to search earlier sessions. 
 <a id="use-this-package"></a>
 ## Use this package
 
-In **Plugins → Add plugin**, enter `@deepseek-ai/dsh-experimental-session-search`, choose **Install**, then **Enable now**. DSH uses the shipped copy without downloading another one. Alternatively, add the name to `dsh.profile.bundles` in the target [profile](../../boot/app-boot/README.md#profiles)'s `package.json`. HMR applies the selection live when enabled; otherwise restart the application. The enabled bundle appears in Plugins; switching it off removes its profile layer and hides its card again. A separately installed profile dependency remains listed while disabled.
+In **Plugins → Add plugin**, enter `@bld/bld-experimental-session-search`, choose **Install**, then **Enable now**. DSH uses the shipped copy without downloading another one. Alternatively, add the name to `dsh.profile.bundles` in the target [profile](../../boot/app-boot/README.md#profiles)'s `package.json`. HMR applies the selection live when enabled; otherwise restart the application. The enabled bundle appears in Plugins; switching it off removes its profile layer and hides its card again. A separately installed profile dependency remains listed while disabled.
 
 With HMR enabled, switching the bundle on or off registers or removes the five session search tools in the running Host. The built-in `chat` preset excludes these tools. In the other built-in presets, including `minimal`, the change takes effect on the next model request.
 

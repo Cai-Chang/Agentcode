@@ -156,7 +156,7 @@ it.each([
   await page.getByRole('button', { name: copy.plugins, exact: true }).click()
   const panel = page.locator('[data-plugin-panel]')
   await panel.getByRole('button', { name: copy.open, exact: true }).click()
-  const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-inspector-profile"]')
+  const detail = panel.locator('[data-plugin-detail="@bld/bld-experimental-inspector-profile"]')
   await detail.getByText(copy.description, { exact: true }).waitFor()
   const snapshot = [
     `- bundle: ${await detail.getByRole('heading', { name: copy.bundle, level: 3, exact: true }).innerText()}`,

@@ -3,7 +3,7 @@ description: "/side 命令在对话最新事件处分支出侧边对话并在右
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-client-ui-sidechat
+# @bld/bld-client-ui-sidechat
 
 [English](README.md) | 中文
 
@@ -28,10 +28,10 @@ kind: "package-bundle"
 将插件加入已初始化的 Web profile：
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-client-ui-sidechat
+dsh plugin --profile web add @bld/bld-client-ui-sidechat
 ```
 
-[补丁](cordis.patch.yml)在 Web 各层之后加入 `ui-sidechat` 行；没有配置项。用 `dsh plugin --profile web remove @deepseek-ai/dsh-client-ui-sidechat` 移除；已创建的 Session 仍可通过普通历史访问。
+[补丁](cordis.patch.yml)在 Web 各层之后加入 `ui-sidechat` 行；没有配置项。用 `dsh plugin --profile web remove @bld/bld-client-ui-sidechat` 移除；已创建的 Session 仍可通过普通历史访问。
 
 **/side** 出现在输入框的命令菜单中，并且始终作为命令被消费，因此输入的 `/side` 不会作为消息发给模型。在主对话中选中消息文本时，选区悬浮胶囊会在**引用文本**右侧追加**侧边对话**按钮，点击后创建新的侧边对话并将所选文本作为引用块预填到其输入框草稿中。右侧栏开始页在「浏览器」之后提供**侧边对话**卡片，点击后用新子对话 tab 替换开始页 tab；`sidechat.new` 快捷键（macOS 为 `⌥ ⌘ S`，Windows 为 `Ctrl + Alt + S`）则可在页面、输入区或终端焦点下为屏幕上的对话创建分支（聚焦在开始页时替换该 tab，其余情况在仍打开的目标停靠窗格打开）。
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { PwshLocalExecutor } from '@deepseek-ai/dsh-pwsh-local'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
+import { Context } from '@bld/cordis'
+import { PwshLocalExecutor } from '@bld/bld-pwsh-local'
+import LocalSubprocessRuntime from '@bld/bld-subprocess-local'
 
 describe('PwshLocalExecutor.program', () => {
   it('identifies the configured PowerShell executable', async () => {

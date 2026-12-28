@@ -2,7 +2,7 @@
  * Renderer half of one receive channel: viewport ordering, the newest-first stream,
  * readiness, mounted video presentation, and every frame's release.
  */
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@bld/bld-util-values'
 import { validateView, validateWindow } from './content.ts'
 import type { ContentState } from './content.ts'
 import { mountElement } from './element-mount.ts'

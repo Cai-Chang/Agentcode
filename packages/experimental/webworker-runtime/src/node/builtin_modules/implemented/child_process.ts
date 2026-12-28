@@ -2,7 +2,7 @@
  * Runs shell commands in dedicated workers so SIGKILL can terminate them. Resolve executable wrappers
  * before built-ins. Missing commands report ENOENT. Synchronous execution and fork are unavailable.
  * @see [Use this package](../../../../README.md#use-this-package)
- * @module @deepseek-ai/dsh-experimental-webworker-runtime/src/node/builtin_modules/implemented/child_process
+ * @module @bld/bld-experimental-webworker-runtime/src/node/builtin_modules/implemented/child_process
  */
 
 import { Buffer } from 'buffer'

@@ -3,11 +3,11 @@
  * only when empty. Closing the menu leaves its overlay mounted.
  * @see [Keyboard and mouse](../../README.md#keyboard-and-mouse)
  */
-import { MenuSurface } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MenuSurface } from '@bld/bld-client-ui-primitives/client'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import clsx from 'clsx'
-import { IconChevronRightOutlineRegular, ReferenceIconRegular, useAnchoredMaxHeight } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { IconChevronRightOutlineRegular, ReferenceIconRegular, useAnchoredMaxHeight } from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
 import css from './MenuView.module.css'
 import type { MenuViewInjected } from './slots.ts'
 import type { MenuKey } from './locales.ts'

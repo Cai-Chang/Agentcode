@@ -2,11 +2,11 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   Button, IconRefreshOutlineRegular, IconTrashOutlineRegular, SettingsForm, StateDot, Tooltip, type StateDotState,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-client-ui-primitives/client'
+import type { SnapshotStore } from '@bld/bld-client-store'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-plugin-manager/client'
+import { assertNever } from '@bld/bld-util-values'
 import type { ForgePanelKey, NS } from './locales.ts'
 import { CopyCommandButton } from './CopyCommandButton.tsx'
 import type { HostFormActions, HostFormState, HostProblem } from './host-settings-form.ts'

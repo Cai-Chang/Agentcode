@@ -1,7 +1,7 @@
 import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { AgentCancelCause } from '@deepseek-ai/dsh-agent'
+import type { AgentCancelCause } from '@bld/bld-agent'
 import type { SessionWorktreeState } from '../src/index.ts'
 import { CreationFailure } from '../src/session-worktree.ts'
 import { git, repository } from './harness.ts'

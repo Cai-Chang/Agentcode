@@ -1,28 +1,28 @@
 /**
  * Service Definition for the user-questions capability seam (`ctx.userQuestions`): a UI-backed service for
  * pausing an agent tool call until the human answers a question. The model-
- * facing tool lives in `@deepseek-ai/dsh-tool-ask-user`; UI packages compose
+ * facing tool lives in `@bld/bld-tool-ask-user`; UI packages compose
  * answerers on the Agent-scoped Cordis waterfall.
  *
- * @module @deepseek-ai/dsh-user-questions
+ * @module @bld/bld-user-questions
  */
 
 import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
-import { Context, Service } from '@deepseek-ai/cordis'
-import { emitAgentEvent, type Agent, type AgentPauseId } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, HarnessError, type MessageId, type ToolCallId, type UserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import { emitAgentEvent, type Agent, type AgentPauseId } from '@bld/bld-agent'
+import { brandString } from '@bld/bld-brand'
+import { createUserMessage, HarnessError, type MessageId, type ToolCallId, type UserMessage } from '@bld/bld-llm'
+import type { Session } from '@bld/bld-session'
+import { scopeTarget } from '@bld/bld-scope'
+import { Remote, TypertRemoteService } from '@bld/bld-typert-protocol'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
+import z from '@bld/schemastery'
 import { userQuestionProjectionDefinition, type UserQuestionProjectionState } from './projection.ts'
 import { QuestionDeadline } from './question-deadline.ts'
 import { TimedQuestionWait } from './timed-wait.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     userQuestions: UserQuestionService
   }

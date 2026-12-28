@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-projection-cache",
+  "name": "@bld/bld-session-projection-cache",
   "description": "Persisted projection cache (ctx.sessionProjectionCache): durable per-session checkpoint records on the session_projcache storage domain (per-record layout), throttled write-behind, and the cached listing read",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,29 +32,29 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/bld-storage-domain": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-storage-json": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*",
+    "@bld/bld-session-persistence": "workspace:*",
+    "@bld/bld-session-persistence-jsonl": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-storage": "workspace:*",
+    "@bld/bld-storage-domain": "workspace:*",
+    "@bld/bld-storage-json": "workspace:*"
   }
 }

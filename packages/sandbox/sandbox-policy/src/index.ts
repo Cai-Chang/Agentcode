@@ -2,21 +2,21 @@
  * Resolves one policy per operation for filesystem, shell and terminal enforcement. Publish that policy
  * through the logged request context so replay sees the same mode and roots. Backends own enforcement.
  * @see [Resolution precedence](../README.md#resolution-precedence)
- * @module @deepseek-ai/dsh-sandbox-policy
+ * @module @bld/bld-sandbox-policy
  */
 
 import { isAbsolute } from 'node:path'
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@bld/cordis'
 import { z as zod } from 'zod'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import { SandboxInvalidRootError } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-exec-host-policy'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import z from '@bld/schemastery'
+import type {} from '@bld/bld-agent'
+import { SandboxInvalidRootError } from '@bld/bld-sandbox'
+import type { SandboxExecutionPolicy, SandboxMode } from '@bld/bld-sandbox'
+import type { Session } from '@bld/bld-session'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
+import type {} from '@bld/bld-system-prompt'
+import type {} from '@bld/bld-exec-host-policy'
+import type {} from '@bld/bld-working-directory'
 
 export { SANDBOX_MODES, setSandboxMode } from './session-mode.ts'
 
@@ -64,7 +64,7 @@ function renderPolicyContext(policy: SandboxExecutionPolicy): string {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     sandboxPolicy: SandboxPolicyService
   }

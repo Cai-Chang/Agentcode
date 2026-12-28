@@ -4,7 +4,7 @@ import { CRASH_REPORT_WAIT_MS, CREDENTIALS_RESET_ARGUMENT, DesktopFatalRecovery,
 import type { CrashReportSource } from '../src/crash-report.ts'
 import { DesktopHostFatalError } from '../src/host-process.ts'
 import { resolveDesktopLocale, type DesktopMessages } from '../src/locale.ts'
-import { invalidCredentialsDocument, type CredentialsDocumentIssue } from '@deepseek-ai/dsh-credentials-local/document-recovery'
+import { invalidCredentialsDocument, type CredentialsDocumentIssue } from '@bld/bld-credentials-local/document-recovery'
 
 function fixture(
   locale = 'en',
@@ -39,7 +39,7 @@ afterEach(() => { vi.restoreAllMocks() })
 it.each(['en', 'zh-CN'])('offers exit and restart for a listener conflict without a saved report in %s', async (locale) => {
   const { operations, choice, stopped, recovery } = fixture(locale)
   const pending = recovery.report(new AggregateError([
-    new Error('webserver (@deepseek-ai/dsh-host-webserver): Error: listen EADDRINUSE: address already in use 127.0.0.1:19387'),
+    new Error('webserver (@bld/bld-host-webserver): Error: listen EADDRINUSE: address already in use 127.0.0.1:19387'),
   ], 'required startup failure'), 'host')
   await shown(operations)
   const options = operations.show.mock.calls[0]![0]

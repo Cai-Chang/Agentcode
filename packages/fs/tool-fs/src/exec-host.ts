@@ -3,16 +3,16 @@
  * the exec host's files through `ctx.execHosts` for a call that targets a non-local exec host. A mutation on
  * an exec host passes the call's sandbox policy, mapped onto that machine's own paths, so the daemon enforces
  * exactly what a local call under the same policy leaves to this host.
- * @module @deepseek-ai/dsh-tool-fs/exec-host
+ * @module @bld/bld-tool-fs/exec-host
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostRegistry } from '@deepseek-ai/dsh-exec-host'
-import type { FileSystem } from '@deepseek-ai/dsh-fs'
-import type { EscalationHost, SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import { remoteSandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import { HostUnavailableError, type ToolHostTarget, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import { ExecHostFiles, type ExecHostFileOperations } from '@deepseek-ai/dsh-fs-exec-host'
+import type { Context } from '@bld/cordis'
+import type { ExecHostRegistry } from '@bld/bld-exec-host'
+import type { FileSystem } from '@bld/bld-fs'
+import type { EscalationHost, SandboxExecutionPolicy } from '@bld/bld-sandbox'
+import { remoteSandboxPolicy } from '@bld/bld-sandbox'
+import { HostUnavailableError, type ToolHostTarget, type ToolExecution } from '@bld/bld-tools'
+import { ExecHostFiles, type ExecHostFileOperations } from '@bld/bld-fs-exec-host'
 import { sessionResolveOptions } from './session-cwd.ts'
 
 /** The filesystem operations of the file tools. */

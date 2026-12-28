@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { inspect } from 'node:util'
-import { credentialRef, isCredentialKeySegment, isCredentialRefName } from '@deepseek-ai/dsh-credentials'
+import { credentialRef, isCredentialKeySegment, isCredentialRefName } from '@bld/bld-credentials'
 import { LocalCredentialProvider, parseCredentialsDocument } from '../src/index.ts'
 import {
   CredentialsDocumentError,

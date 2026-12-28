@@ -1,6 +1,6 @@
 /** Consent answerer for the connection's Agent: unattended approval or MCP elicitation. @module */
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { UserQuestionError, type AskUserQuestionAnswer, type AskUserQuestionItem } from '@deepseek-ai/dsh-user-questions'
+import type { Agent } from '@bld/bld-agent'
+import { UserQuestionError, type AskUserQuestionAnswer, type AskUserQuestionItem } from '@bld/bld-user-questions'
 import type { ElicitResult } from '@modelcontextprotocol/server'
 
 /** Who approves access to applications and the system mouse and keyboard for this connection. */

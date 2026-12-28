@@ -2,7 +2,7 @@
  * Localized copy for the Computer Use window border hint pill across the eight
  * baseline Beiliande locales.
  *
- * @module @deepseek-ai/dsh-cua-animations/locales
+ * @module @bld/bld-cua-animations/locales
  */
 
 /** Localized status strings displayed in the bottom-rim window hint pill. */

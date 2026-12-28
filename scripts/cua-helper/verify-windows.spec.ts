@@ -32,7 +32,7 @@ function archive(change = '') {
     new Header({ path, type: linkpath ? 'SymbolicLink' : type, linkpath, size }).encode(header)
     chunks.push(header, Buffer.from(text), Buffer.alloc((512 - size % 512) % 512))
   }
-  add('package/package.json', JSON.stringify({ name: '@deepseek-ai/dsh-cua-windows', version: '1.0.0' }))
+  add('package/package.json', JSON.stringify({ name: '@bld/bld-cua-windows', version: '1.0.0' }))
   const receipt = JSON.stringify({
     schemaVersion: 1, platform: 'windows', architecture: 'x64', executable: exe,
     commit: change === 'commit' ? '0'.repeat(40) : commit, signing: change === 'unsigned' ? 'unsigned' : 'authenticode',
@@ -73,7 +73,7 @@ it.each([
 
 it('rejects a changed provider in publish-order.txt even with a valid filename match beside it', async () => {
   const { root } = archive('executable')
-  const decoy = join(root, 'deepseek-ai-dsh-cua-windows-1.0.0.tgz')
+  const decoy = join(root, 'bld-bld-cua-windows-1.0.0.tgz')
   copyFileSync(archive().file, decoy)
   verifyWindowsHelperTarball(decoy, { commit })
   writeFileSync(join(root, 'publish-order.txt'), 'provider.tgz\n')

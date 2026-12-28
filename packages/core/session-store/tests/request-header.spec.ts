@@ -4,15 +4,15 @@ import { memoryContext } from './context.ts'
 import { fixtureSession } from './fixtures.ts'
 import { Session } from '../src/index.ts'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { EpochHeader, RequestContext, SessionEvent } from '@deepseek-ai/dsh-session'
+import { type SessionId, SessionSeq } from '@bld/bld-session'
+import type { EpochHeader, RequestContext, SessionEvent } from '@bld/bld-session'
 import {
   canonicalHeader, headerEquals, requestContextStateDefinition, requestHeaderStateDefinition,
 } from '../src/request-header.ts'
 import { toolHistoryStateDefinition } from '../src/tool-history.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@bld/bld-brand'
+import { createUserMessage, type ReasoningEffortId } from '@bld/bld-llm'
+import type { ToolSchema } from '@bld/bld-llm'
 
 const CONFIG = { provider: 'mock', model: 'm' }
 

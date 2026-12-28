@@ -1,10 +1,10 @@
 /** Row-end control of a subagent row in the Session panel: open the subagent in the right Sidebar. */
-import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
-import { IconChevronRightOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
+import type { SessionListState } from '@bld/bld-api-session-controller/client'
+import type { SessionId } from '@bld/bld-session/types'
+import type { SubagentAddress } from '@bld/bld-subagent/client'
+import { IconChevronRightOutlineRegular, Tooltip } from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-session-panel/client'
 import { describeCatalogEntry } from './SubagentCatalog.tsx'
 import type { NS } from './locales.ts'
 

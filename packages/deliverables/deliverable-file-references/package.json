@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-deliverable-file-references",
+  "name": "@bld/bld-deliverable-file-references",
   "description": "Shared model guidance for file links and deliverables across Beiliande hosts",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,13 +32,13 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-system-prompt": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

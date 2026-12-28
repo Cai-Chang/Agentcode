@@ -6,13 +6,13 @@
  * releases the lock and claim and removes the residue recursively. A crash
  * after the rename leaves only residue, which the next listing of the
  * project directory removes.
- * @module @deepseek-ai/dsh-session-persistence-jsonl/deletion
+ * @module @bld/bld-session-persistence-jsonl/deletion
  */
 
 import { randomBytes } from 'node:crypto'
 import { rename, rm } from 'node:fs/promises'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionDeletionReservation } from '@deepseek-ai/dsh-session-persistence'
+import type { SessionId } from '@bld/bld-session'
+import type { SessionDeletionReservation } from '@bld/bld-session-persistence'
 import type { SessionWriteLease } from './lease.ts'
 
 /**

@@ -1,25 +1,25 @@
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore, { foldSurface } from '@deepseek-ai/dsh-session-store'
-import * as commandFeedback from '@deepseek-ai/dsh-command-feedback'
-import type { FeedbackRecord } from '@deepseek-ai/dsh-command-feedback/types'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
-import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import AgentRegistry from '@bld/bld-agent'
+import type { Agent, AgentStatus } from '@bld/bld-agent'
+import CommandRuntime from '@bld/bld-commands'
+import type { Session, SessionId } from '@bld/bld-session'
+import SessionStore, { foldSurface } from '@bld/bld-session-store'
+import * as commandFeedback from '@bld/bld-command-feedback'
+import type { FeedbackRecord } from '@bld/bld-command-feedback/types'
+import { remoteMethods } from '@bld/bld-typert-protocol'
+import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
 
 const { USER_ID, getOrCreateAnonymousUserId } = vi.hoisted(() => {
   const USER_ID = '01234567-89ab-4cde-8f01-23456789abcd'
   return { USER_ID, getOrCreateAnonymousUserId: vi.fn(() => USER_ID) }
 })
 
-vi.mock('@deepseek-ai/dsh-anonymous-user-id', () => ({
+vi.mock('@bld/bld-anonymous-user-id', () => ({
   getOrCreateAnonymousUserId,
 }))
 
@@ -93,7 +93,7 @@ function feedbackTexts(session: Session): (string | undefined)[] {
   return feedbackRecords(session).map(record => record.text)
 }
 
-describe('@deepseek-ai/dsh-command-feedback registration', () => {
+describe('@bld/bld-command-feedback registration', () => {
   it('registers one global command with Loader-safe exports and disposes it', async () => {
     const test = await harness()
     expect(commandFeedback.name).toBe('command-feedback')
@@ -103,7 +103,7 @@ describe('@deepseek-ai/dsh-command-feedback registration', () => {
     expect(loader.unwrapExports(commandFeedback)).toBe(commandFeedback)
 
     expect(test.ctx.commands.list(test.agent)).toContainEqual({
-      definitionId: '@deepseek-ai/dsh-command-feedback',
+      definitionId: '@bld/bld-command-feedback',
       name: 'feedback',
       description: 'Record feedback about this session',
       input: { hint: '<text>' },

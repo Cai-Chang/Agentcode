@@ -3,7 +3,7 @@
  * another Host can cancel an active turn. Reclaim dead or same-process claims, never a stalled holder by
  * timeout. PID reuse may delay recovery. This claim cannot protect file writes.
  * @see [Known Limitations and Deferred Work](../../README.md#known-limitations-and-deferred-work)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/owner-host-claim
+ * @module @bld/bld-experimental-liveshare/src/host/owner-host-claim
  */
 
 import { randomBytes } from 'node:crypto'

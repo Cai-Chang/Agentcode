@@ -2,13 +2,13 @@
 
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-storage-domain'
-import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@deepseek-ai/dsh-workspace'
-import type { EnvironmentId } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@bld/cordis'
+import { SessionId } from '@bld/bld-session'
+import { createLiveSession } from '@bld/bld-agent-loop-testkit'
+import type {} from '@bld/bld-session-title'
+import type {} from '@bld/bld-storage-domain'
+import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@bld/bld-workspace'
+import type { EnvironmentId } from '@bld/bld-workspace'
 
 /** Loader fixture identity. */
 export const name = 'session-list-seed'

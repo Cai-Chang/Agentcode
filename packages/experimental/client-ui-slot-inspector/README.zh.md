@@ -3,7 +3,7 @@ description: "开发者工具底部面板中的实验性插槽页签：面向实
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-slot-inspector
+# @bld/bld-client-ui-slot-inspector
 
 [English](README.md) | 中文
 

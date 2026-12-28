@@ -4,20 +4,20 @@
  * removed checkout; and creates the worktree a Session requests before it starts.
  */
 
-import { Context, Service, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import * as sandboxPolicyGit from '@deepseek-ai/dsh-sandbox-policy-git'
-import type {} from '@deepseek-ai/dsh-settings'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type { WorkingDirectoryHost } from '@deepseek-ai/dsh-working-directory'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import { Context, Service, type Volatile } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-fs'
+import type { SandboxExecutionPolicy } from '@bld/bld-sandbox'
+import type {} from '@bld/bld-sandbox-policy'
+import * as sandboxPolicyGit from '@bld/bld-sandbox-policy-git'
+import type {} from '@bld/bld-settings'
+import { appendPluginRecord } from '@bld/bld-session-store'
+import type { Session, SessionEvent, SessionId, UserMessage } from '@bld/bld-session'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
+import type { WorkingDirectoryHost } from '@bld/bld-working-directory'
+import { HarnessError } from '@bld/bld-error'
+import { MAX_TIMER_DELAY_MS } from '@bld/bld-timeout'
 import { within, WorktreeReclamation } from './archive.ts'
 import { inspectSource, listWorktreeBases, missingSessionWorktree, sourceBlocker } from './checkout.ts'
 import type { GitQuery, SourceCheckout } from './checkout.ts'
@@ -91,7 +91,7 @@ const REMOTE_REFS = 'refs/remotes/'
 /** Runs one confined Git command; output with an exit code outside `allowedExitCodes` throws. */
 type GitRun = (directory: string, args: string[], allowedExitCodes?: number[], env?: NodeJS.ProcessEnv) => ReturnType<typeof runCommand>
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     worktrees: WorktreeService
   }

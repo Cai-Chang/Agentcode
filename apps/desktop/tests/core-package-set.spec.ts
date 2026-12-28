@@ -42,9 +42,9 @@ function packageSetProject(): {
   const dshBody = Buffer.from('dsh')
   const baseBody = Buffer.from('base')
   const hostBody = Buffer.from('host')
-  const dsh = record('@deepseek-ai/dsh', 'dsh.tgz', dshBody)
-  const base = record('@deepseek-ai/dsh-base', 'dsh-base.tgz', baseBody)
-  const host = record('@deepseek-ai/dsh-desktop-host', 'dsh-desktop-host.tgz', hostBody)
+  const dsh = record('@bld/bld', 'dsh.tgz', dshBody)
+  const base = record('@bld/bld-base', 'dsh-base.tgz', baseBody)
+  const host = record('@bld/bld-desktop-host', 'dsh-desktop-host.tgz', hostBody)
   writeFileSync(join(packageDir, dsh.file), dshBody)
   writeFileSync(join(packageDir, base.file), baseBody)
   writeFileSync(join(packageDir, host.file), hostBody)
@@ -65,9 +65,9 @@ describe('desktop core package set', () => {
     const packageSet = verifyDesktopCorePackageSet(root, '1.2.3')
     expect(desktopDshPackageSpec(packageSet)).toBe('file:./desktop-packages/dsh.tgz')
     expect(desktopCorePackageOverrides(packageSet)).toEqual({
-      '@deepseek-ai/dsh': 'file:./desktop-packages/dsh.tgz',
-      '@deepseek-ai/dsh-base': 'file:./desktop-packages/dsh-base.tgz',
-      '@deepseek-ai/dsh-desktop-host': 'file:./desktop-packages/dsh-desktop-host.tgz',
+      '@bld/bld': 'file:./desktop-packages/dsh.tgz',
+      '@bld/bld-base': 'file:./desktop-packages/dsh-base.tgz',
+      '@bld/bld-desktop-host': 'file:./desktop-packages/dsh-desktop-host.tgz',
     })
   })
 
@@ -96,18 +96,18 @@ describe('desktop core package set', () => {
   })
 
   it('rejects registry resolutions for names supplied by the local package set', () => {
-    const dsh = record('@deepseek-ai/dsh', 'dsh.tgz', Buffer.from('dsh'))
-    const host = record('@deepseek-ai/dsh-desktop-host', 'host.tgz', Buffer.from('host'))
+    const dsh = record('@bld/bld', 'dsh.tgz', Buffer.from('dsh'))
+    const host = record('@bld/bld-desktop-host', 'host.tgz', Buffer.from('host'))
     const packageSet = parseDesktopCorePackageSet({ schemaVersion: 1, packages: [dsh, host] })
     expect(() => {
       verifyDesktopCoreLockfile(
-        "packages:\n  '@deepseek-ai/dsh@file:desktop-packages/dsh.tgz':\n    resolution: {}\n",
+        "packages:\n  '@bld/bld@file:desktop-packages/dsh.tgz':\n    resolution: {}\n",
         packageSet,
       )
     }).not.toThrow()
     expect(() => {
       verifyDesktopCoreLockfile(
-        "packages:\n  '@deepseek-ai/dsh@1.2.3':\n    resolution: {integrity: sha512-registry}\n",
+        "packages:\n  '@bld/bld@1.2.3':\n    resolution: {integrity: sha512-registry}\n",
         packageSet,
       )
     }).toThrow(/outside the local package set/u)

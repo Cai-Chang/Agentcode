@@ -4,7 +4,7 @@
  * directive extraction, phrasing container unwrapping, and reference identity preservation.
  */
 import { describe, expect, it } from 'vitest'
-import { directive, EXPRESSIVE_DIRECTIVE, h, STREAMABLE_DIRECTIVE, type Element } from '@deepseek-ai/cordis-plugin-im-core'
+import { directive, EXPRESSIVE_DIRECTIVE, h, STREAMABLE_DIRECTIVE, type Element } from '@bld/cordis-plugin-im-core'
 import { expandMarkdown, markdownApi, parseMarkdown } from '../src/markdown.ts'
 
 /** Recursively assert that no `<markdown>` node remains anywhere in an element tree. */

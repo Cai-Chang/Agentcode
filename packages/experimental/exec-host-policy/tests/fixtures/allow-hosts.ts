@@ -2,9 +2,9 @@
  * Gives every Session that starts the configured allowed hosts and keeps its tool calls on the local machine, as a
  * Host plugin that acts for a person does. The hosts are recorded without contacting them.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@bld/cordis'
+import type {} from '@bld/bld-agent'
+import z from '@bld/schemastery'
 import type { AllowedHost } from '../../src/index.ts'
 
 /** Cordis plugin name. */

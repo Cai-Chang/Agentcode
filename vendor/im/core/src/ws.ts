@@ -1,8 +1,8 @@
-import { type Awaitable, Time } from '@deepseek-ai/cosmokit'
-import { Context, FiberState } from '@deepseek-ai/cordis'
+import { type Awaitable, Time } from '@bld/cosmokit'
+import { Context, FiberState } from '@bld/cordis'
 import type { Bot } from './bot.ts'
 import { Status, type WebSocket } from './protocol.ts'
-import z from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
 
 export interface WsClientConfig {
   retryLazy: number

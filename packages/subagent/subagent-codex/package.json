@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-subagent-codex",
+  "name": "@bld/bld-subagent-codex",
   "description": "One-shot Codex subagent provider over the official app-server protocol",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -40,41 +40,41 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-subprocess": "workspace:*",
+    "@bld/bld-timeout": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-sdk-protocol": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-sdk-protocol": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "@openai/codex": "0.153.4",
-    "@deepseek-ai/dsh-tool-subagent": "workspace:*"
+    "@bld/bld-tool-subagent": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-checkpoint-policy": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tool-jobs": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-loader-smoke": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-checkpoint-policy": "workspace:*",
+    "@bld/bld-session-persistence-jsonl": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-subagent": "workspace:*",
+    "@bld/bld-subprocess": "workspace:*",
+    "@bld/bld-subprocess-local": "workspace:*",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/bld-tool-jobs": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   },
   "icon": "./icon.svg"
 }

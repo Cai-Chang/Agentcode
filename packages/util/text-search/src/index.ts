@@ -2,12 +2,12 @@
  * Indexes multilingual keys once per list. Every query term must match. Fuzzy keys allow subsequences
  * starting at word boundaries, while substring keys require contiguous matches. Ties preserve input order.
  * @see [API](../README.md#api)
- * @module @deepseek-ai/dsh-util-text-search
+ * @module @bld/bld-util-text-search
  */
 
 import fuzzysort from 'fuzzysort'
 import type { Prepared } from 'fuzzysort'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { LocalizedText } from '@bld/bld-package-manifest'
 
 /** The text one item offers to a search; absent and empty values never match. */
 export interface SearchKeys {

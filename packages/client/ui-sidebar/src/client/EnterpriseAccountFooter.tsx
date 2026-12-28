@@ -1,8 +1,8 @@
 /** Bottom-left unified enterprise account & settings menu trigger. */
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import clsx from 'clsx'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
+import type { MainPanelId } from '@bld/bld-client-ui-layout/client'
 import {
   changeEnterprisePassword,
   logoutEnterprise,

@@ -9,7 +9,7 @@
  */
 
 import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
-import type { PluginInstallFailureKind, Registry } from '@deepseek-ai/dsh-api-remotes/client'
+import type { PluginInstallFailureKind, Registry } from '@bld/bld-api-remotes/client'
 import {
   Button, FailureNotice, focusWithoutRing, IconArrowBigUpOutlineRegular, IconCheckCircleFillRegular, IconChevronDownOutlineRegular,
   IconChevronLeftOutlineMedium,
@@ -20,17 +20,17 @@ import {
   PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
   SegmentedTabs, StateDot, Switch, Tag, TerminalBlock, Toast, Tooltip, useDismissOnOutsidePointer,
   type IconProps, type StateDotState, type TerminalBlockLabels,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ClientEntryState } from '@deepseek-ai/dsh-client-modules/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+} from '@bld/bld-client-ui-primitives/client'
+import type { ClientEntryState } from '@bld/bld-client-modules/client'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
 import type {
   GlobalStandardProps, InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore, SlotFactoryMap,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import { CONNECTOR_BUNDLES, EXTENSION_BUNDLES, MORE_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { listedInPlugins } from '@deepseek-ai/dsh-plugin-manager/catalog'
-import { localizedValues, TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+} from '@bld/bld-client-ui-slots/client'
+import { CONNECTOR_BUNDLES, EXTENSION_BUNDLES, MORE_BUNDLES } from '@bld/bld-official-bundles'
+import { listedInPlugins } from '@bld/bld-plugin-manager/catalog'
+import { localizedValues, TextSearchIndex } from '@bld/bld-util-text-search'
 // Type-only: the `useMediaQuery` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@bld/bld-client-ui-responsive/client'
 import type { createNavigationStore } from './navigation-store.ts'
 import type { PluginSectionsFace } from './section-ledger.ts'
 import { rowConfigKey, type OfficialItem, type SettingsSectionItem } from './config-ledger.ts'
@@ -412,8 +412,8 @@ function PackageFacts({ pkg, t }: { readonly pkg: PackageView; readonly t: Trans
         <dt>{t('sourcePackageName')}</dt>
         <dd><code data-plugin-name>{pkg.name}</code></dd>
       </div>
-      {pkg.installTarget === undefined || pkg.name === '@deepseek-ai/dsh-subagent-codex'
-        || pkg.name === '@deepseek-ai/dsh-subagent-claude-code' ? null : (
+      {pkg.installTarget === undefined || pkg.name === '@bld/bld-subagent-codex'
+        || pkg.name === '@bld/bld-subagent-claude-code' ? null : (
           <>
             <div>
               <dt>{t('sourceTargetSpec')}</dt>

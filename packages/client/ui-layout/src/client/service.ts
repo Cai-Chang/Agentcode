@@ -3,8 +3,8 @@
  * service.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
-import type { BoundActions, HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { BoundActions, HostObservable } from '@bld/bld-client-ui-slots/client'
+import type { Branded } from '@bld/bld-brand'
 import type { createLayoutStore } from './stores.ts'
 
 /** Identity shared by a sidebar panel entry and its main-slot occupant. */

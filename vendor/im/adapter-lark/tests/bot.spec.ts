@@ -7,8 +7,8 @@
  * network.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Http from '@deepseek-ai/cordis-plugin-http'
+import { Context } from '@bld/cordis'
+import Http from '@bld/cordis-plugin-http'
 import {
   PlatformError,
   Satori,
@@ -21,8 +21,8 @@ import {
   type ChatRef,
   type InboundMessage,
   type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { h } from '@deepseek-ai/satori-element'
+} from '@bld/cordis-plugin-im-core'
+import { h } from '@bld/satori-element'
 import LarkBot, {
   AccessToken,
   Config,
@@ -32,7 +32,7 @@ import LarkBot, {
   resolveBaseUrl,
   WsClient,
   type LarkConfig,
-} from '@deepseek-ai/cordis-plugin-im-adapter-lark'
+} from '@bld/cordis-plugin-im-adapter-lark'
 
 const contexts: Context[] = []
 

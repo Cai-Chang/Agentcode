@@ -1,12 +1,12 @@
 /** Permission admission must finish before Agent creation completes. */
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { createDetachedSession, createLiveSession, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PermissionPresetService, { AUTO_PRESET } from '@deepseek-ai/dsh-permission-presets'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import ApprovalService from '@deepseek-ai/dsh-user-approval'
+import { Context } from '@bld/cordis'
+import AgentLoop from '@bld/bld-agent-loop'
+import { createDetachedSession, createLiveSession, mountAgentLoopTestDependencies } from '@bld/bld-agent-loop-testkit'
+import PermissionPresetService, { AUTO_PRESET } from '@bld/bld-permission-presets'
+import { type SessionId } from '@bld/bld-session'
+import ApprovalService from '@bld/bld-user-approval'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 async function setup() {
   const ctx = new Context()

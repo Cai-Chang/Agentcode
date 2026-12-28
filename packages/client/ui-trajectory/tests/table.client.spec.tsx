@@ -1,20 +1,20 @@
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate } from '@bld/bld-client-test-runtime'
 import { es, pt } from '../src/client/locales.ts'
 // @vitest-environment jsdom
 /** Trajectory ledger selection, details, status, and fold behavior. */
 
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { AttachmentId } from '@bld/bld-attachment/types'
+import { brandString } from '@bld/bld-brand'
+import type { JsonValue } from '@bld/bld-util-values'
 import { useState, type ComponentProps, type ReactNode } from 'react'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
+import type { SessionId } from '@bld/bld-session/types'
+import { SlotTestRuntime } from '@bld/bld-client-test-runtime'
 import type {
   ConversationPromptSnapshot, MessageImageLoader, MessageImagesOwnerProps,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@bld/bld-client-ui-conversation/client'
+import type { PropsRenderSlots } from '@bld/bld-client-ui-slots/client'
 import { TrajectoryTable as LocalizedTrajectoryTable } from '../src/client/TrajectoryTable.tsx'
 import { deriveTrajectoryLayout, type TrajectoryTurnModel } from '../src/client/layout.ts'
 import { trajectoryRecordId, type TrajectoryCellProps } from '../src/client/trajectory-record.ts'

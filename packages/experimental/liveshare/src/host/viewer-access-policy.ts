@@ -3,11 +3,11 @@
  * Session read access includes uploads. Keep asynchronous checks in the reader before dispatch and share
  * refusal rules with the Gateway.
  * @see [Session tiers](../../README.md#session-tiers)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/viewer-access-policy
+ * @module @bld/bld-experimental-liveshare/src/host/viewer-access-policy
  */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { brandString } from '@bld/bld-brand'
+import type { SessionId } from '@bld/bld-session/types'
 import type {
   RemoteAccessAction,
   RemoteAccessBinding,
@@ -18,10 +18,10 @@ import type {
   RemoteAccessRequest,
   RemoteAccessResourceKind,
   RemoteAccessRole,
-} from '@deepseek-ai/dsh-api-remote-access/types'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import { identityKeyOf } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import type { Workspace } from '@deepseek-ai/dsh-workspace/types'
+} from '@bld/bld-api-remote-access/types'
+import type { ShareRpcActor } from '@bld/bld-experimental-liveshare-protocol'
+import { identityKeyOf } from '@bld/bld-experimental-liveshare-protocol'
+import type { Workspace } from '@bld/bld-workspace/types'
 import {
   VIEWER_ENDPOINT_CLASSES,
   VIEWER_FORWARDED_EVENTS,

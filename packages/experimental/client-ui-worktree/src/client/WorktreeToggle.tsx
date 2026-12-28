@@ -5,11 +5,11 @@ import clsx from 'clsx'
 import {
   IconGitBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconEditOutlineRegular, IconPlusOutlineRegular,
   Menu, MenuItemButton, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type { WorktreeBaseBranch, WorktreeBases } from '@deepseek-ai/dsh-experimental-worktree/types'
+} from '@bld/bld-client-ui-primitives/client'
+import type { HostObservable, InjectFace, PropsLocale } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
+import type { WorktreeBaseBranch, WorktreeBases } from '@bld/bld-experimental-worktree/types'
 import type { WorktreeUiBlocker, WorktreeUiState } from '../types.ts'
 import { BaseListStatus, useBaseList } from './base-list.tsx'
 import { branchLabel, LOCAL_REF_PREFIX, REMOTE_REF_PREFIX } from './branch-name.ts'

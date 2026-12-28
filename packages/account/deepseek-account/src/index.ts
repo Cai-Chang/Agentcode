@@ -2,18 +2,18 @@
 import { randomBytes, randomUUID, createHash, timingSafeEqual } from 'node:crypto'
 import type { ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import type {} from '@bld/bld-host-webserver'
 import { arch, platform, release } from 'node:os'
 import { promises as streamPromises } from 'node:stream'
-import { Context, Service } from '@deepseek-ai/cordis'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import Schema from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import { Remote, TypertRemoteService } from '@bld/bld-typert-protocol'
+import Schema from '@bld/schemastery'
 import { z } from 'zod'
 import { clientIdentityHeaders } from './client-identity.ts'
 import { mergePlatformCookies, platformClientHeaders, platformWireLocale } from './client-metadata.ts'
 import { type AccountNotification, type AccountNotificationBatch, type AccountNotificationEvent, type AccountNotificationId, type AccountClientMetadata, type ChatHistoryExportAccess, type AccountDetails, type AccountRequestCredential, type AccountUserId, type AccountView, type AccountUpdate, type PlatformSession, type SignInAttemptId, type SignInAttemptView } from './types.ts'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { AuthorizationSession } from '@deepseek-ai/dsh-authorization'
+import { credentialKey } from '@bld/bld-credentials'
+import type { AuthorizationSession } from '@bld/bld-authorization'
 import { profile, readAccountDetail } from './details.ts'
 import { readExport, requestExport } from './chat-history.ts'
 import { readNotificationContent, readNotifications, sendNotificationEvent } from './notifications.ts'
@@ -22,7 +22,7 @@ import { ACCOUNT_TOKEN_HEADER, AccountUnauthorizedError, PlatformAuthError, plat
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context { deepseekAccount: DeepSeekAccount }
   interface Events {
     /** Local grant removal has completed. After the listeners return, the `revoked` signal of that grant's request credentials aborts.

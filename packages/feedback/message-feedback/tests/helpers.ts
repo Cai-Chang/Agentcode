@@ -2,20 +2,20 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+import { Context } from '@bld/cordis'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { createAssistantMessage, createUserMessage } from '@bld/bld-llm'
+import type { MessageId } from '@bld/bld-llm/types'
 import { SessionLogOffset,
   SESSION_FORMAT_VERSION,
   type SessionId,
   type SessionEvent,
   type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface, SessionHeaderMeta } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+} from '@bld/bld-session'
+import type { Session as SessionInterface, SessionHeaderMeta } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
 import SessionPersistence, {
   SessionAlreadyExistsError,
   SessionHandleClosedError,
@@ -25,7 +25,7 @@ import SessionPersistence, {
   type SessionAccess,
   type SessionHandle,
   type SessionPersistenceSnapshot,
-} from '@deepseek-ai/dsh-session-persistence'
+} from '@bld/bld-session-persistence'
 import MessageFeedbackService, {
   type MessageFeedbackDeleteRequest,
   type MessageFeedbackDeleteResult,

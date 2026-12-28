@@ -1,9 +1,9 @@
 /** The base branch listing of the worktree menu: its search text, the listing it read, and the status shown instead of rows. */
 
 import { useCallback, useEffect, useReducer, useState, type ReactNode } from 'react'
-import { Button, StateDot } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { Button, StateDot } from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
 import type { NS } from './locales.ts'
 
 /** Milliseconds a changed search text rests before the listing is read again. */

@@ -2,13 +2,13 @@
  * Publishes the entire unit atomically once per operation, including batch deletion. Callers must
  * serialize writes through the domain.
  * @see [File formats](../README.md#file-formats)
- * @module @deepseek-ai/dsh-storage-json/src/single-unit
+ * @module @bld/bld-storage-json/src/single-unit
  */
 
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { StorageError } from '@deepseek-ai/dsh-storage'
-import type { KvUnit, KvUnitDescriptor } from '@deepseek-ai/dsh-storage'
+import { StorageError } from '@bld/bld-storage'
+import type { KvUnit, KvUnitDescriptor } from '@bld/bld-storage'
 import { writeAtomic } from './atomic.ts'
 import { parse, serialize } from './format.ts'
 import type { UnitState } from './format.ts'

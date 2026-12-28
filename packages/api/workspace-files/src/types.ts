@@ -3,12 +3,12 @@
  * execution-host paths, listings use workspace paths and search uses slash-separated paths relative to the
  * workspace.
  * @see [Addressing and paths](../README.md#addressing-and-paths)
- * @module @deepseek-ai/dsh-api-workspace-files/types
+ * @module @bld/bld-api-workspace-files/types
  */
 
 // Import the protocol module so the declaration at the end of this file
 // augments its error map rather than defining an unrelated ambient module.
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@bld/bld-typert-protocol'
 
 /** Identity and freshness of one workspace file, without its content. */
 export interface WorkspaceFileStat {
@@ -193,7 +193,7 @@ export type WorkspaceFileWatchFrame =
   | { readonly kind: 'ready' }
   | { readonly kind: 'change'; readonly change: WorkspaceFileChange }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** Search cannot run: missing subprocess, launch/execution failure, or configured timeout. */
     'workspace-file/search-failed': Record<string, never>
@@ -238,4 +238,4 @@ export interface DesktopFileOpenValue {
   readonly opened: true
 }
 
-export type { NativeFileApplication } from '@deepseek-ai/dsh-native-command/types'
+export type { NativeFileApplication } from '@bld/bld-native-command/types'

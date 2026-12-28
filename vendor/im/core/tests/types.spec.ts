@@ -11,7 +11,7 @@ import {
   type Element, type ElementKey, ElementRegistry, type Fallback, type InboundMessage, isThreadChat,
   type LimitKey, type Mode, parentChatOf, type Prepared, ResourceRef, type RenderContext, type SentPart,
   type Target, type ThreadChatRef, type UserRef,
-} from '@deepseek-ai/cordis-plugin-im-core'
+} from '@bld/cordis-plugin-im-core'
 
 type Equal<A, B> = (<X>() => X extends A ? 1 : 2) extends (<X>() => X extends B ? 1 : 2) ? true : false
 type Expect<T extends true> = T

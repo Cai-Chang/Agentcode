@@ -3,7 +3,7 @@ description: "The one-shot Claude Code subagent provider for users and maintaine
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-subagent-claude-code
+# @bld/bld-subagent-claude-code
 
 English | [中文](README.zh.md)
 
@@ -63,9 +63,9 @@ The bundle inserts `tool-subagent-claude-code` as a Host row. The built-in `chat
 ```yaml
 - insert:
     - id: subagent-claude-code
-      name: '@deepseek-ai/dsh-subagent-claude-code'
+      name: '@bld/bld-subagent-claude-code'
     - id: tool-subagent-claude-code
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@bld/bld-tool-subagent'
       config:
         provider: claude-code
         toolName: subagent_claude_code

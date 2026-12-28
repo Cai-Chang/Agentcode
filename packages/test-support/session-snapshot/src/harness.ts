@@ -2,7 +2,7 @@
  * Drives the profile's agent over ACP stdio, capturing raw stdout alongside the SDK client. Recording
  * reads the persisted log only after graceful shutdown flushes it.
  * @see [Record, replay, and refresh](../README.md#record-replay-and-refresh)
- * @module @deepseek-ai/dsh-session-snapshot/harness
+ * @module @bld/bld-session-snapshot/harness
  */
 
 import { cp, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
@@ -24,7 +24,7 @@ import {
   type AgentUnderTest,
   type LaunchedAcpTestAgent,
 } from './launcher.ts'
-import { clearedProxyEnv } from '@deepseek-ai/dsh-http-proxy'
+import { clearedProxyEnv } from '@bld/bld-http-proxy'
 import {
   assertPersistedSessionVersion,
   latestPersistedSessionPaths,

@@ -9,7 +9,7 @@ description: "subagent 包不再导出 parentAgentOptionsForDelegation。"
 
 ## 变更
 
-`@deepseek-ai/dsh-subagent` 不再导出 `parentAgentOptionsForDelegation`。需要读取父 Agent 模型或准备本地子 Agent 配置的插件可以使用现有的 Agent 和 subagent API。
+`@bld/bld-subagent` 不再导出 `parentAgentOptionsForDelegation`。需要读取父 Agent 模型或准备本地子 Agent 配置的插件可以使用现有的 Agent 和 subagent API。
 
 ## 迁移
 

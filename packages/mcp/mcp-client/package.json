@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-mcp-client",
+  "name": "@bld/bld-mcp-client",
   "description": "MCP client bridge: connects to MCP servers and registers their tools on ctx.tools",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,74 +37,74 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-mcp-resources": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-output-retention": "workspace:*"
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-subprocess": "workspace:*",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-mcp-resources": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-authorization": "workspace:*",
+    "@bld/bld-host-webserver": "workspace:*",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-output-retention": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/schemastery": "workspace:~",
     "@modelcontextprotocol/client": "2.2.0",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/bld-brand": "workspace:*",
     "@modelcontextprotocol/core": "2.2.0",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-attachment-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-attachment-local": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-subprocess": "workspace:*",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/bld-tool-registry-native": "workspace:*",
+    "@bld/bld-tool-testkit": "workspace:*",
+    "@bld/bld-tools": "workspace:*",
     "@modelcontextprotocol/server-everything": "^2026.8.31",
     "@modelcontextprotocol/server-filesystem": "^2026.8.31",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-http-proxy": "workspace:*",
     "@modelcontextprotocol/server": "2.2.0",
     "@modelcontextprotocol/node": "2.0.0",
-    "@deepseek-ai/dsh-mcp-resources": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-credentials-local": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-output-retention": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-mcp-resources": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-authorization": "workspace:*",
+    "@bld/bld-host-webserver": "workspace:*",
+    "@bld/bld-credentials-local": "workspace:*",
+    "@bld/bld-client-connection": "workspace:*",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/bld-output-retention": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-mcp-resources": {
+    "@bld/bld-mcp-resources": {
       "optional": true
     },
-    "@deepseek-ai/dsh-system-prompt": {
+    "@bld/bld-system-prompt": {
       "optional": true
     },
-    "@deepseek-ai/dsh-authorization": {
+    "@bld/bld-authorization": {
       "optional": true
     },
-    "@deepseek-ai/dsh-host-webserver": {
+    "@bld/bld-host-webserver": {
       "optional": true
     }
   }

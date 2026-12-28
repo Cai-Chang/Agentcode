@@ -1,42 +1,42 @@
 /** HTTP lifecycle, routing and optional Cordis services under real composition. */
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
-import type { AnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
+import type { AnonymousUserId } from '@bld/bld-anonymous-user-id'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, LoggerLevel, Service } from '@deepseek-ai/cordis'
-import LocalAttachments from '@deepseek-ai/dsh-attachment-local'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, lastAssistantStreamChunk, LlmError, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Message } from '@deepseek-ai/dsh-llm'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import LocalCredentials from '@deepseek-ai/dsh-credentials-local'
+import { Context, LoggerLevel, Service } from '@bld/cordis'
+import LocalAttachments from '@bld/bld-attachment-local'
+import AgentRegistry from '@bld/bld-agent'
+import type { Agent } from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { brandString } from '@bld/bld-brand'
+import type { AttachmentId } from '@bld/bld-attachment/types'
+import Loader from '@bld/cordis-plugin-loader'
+import Include from '@bld/cordis-plugin-include'
+import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, lastAssistantStreamChunk, LlmError, type ToolCallId } from '@bld/bld-llm'
+import type { Message } from '@bld/bld-llm'
+import { credentialRef } from '@bld/bld-credentials'
+import LocalCredentials from '@bld/bld-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import * as SessionLogDeepSeek from '@deepseek-ai/dsh-session-log-deepseek'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import DeepSeekLlmApiExtensionRegistry from '@bld/bld-deepseek-llm-api-extensions'
+import * as SessionLogDeepSeek from '@bld/bld-session-log-deepseek'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
 import { DeepSeekAdapter } from '../src/adapter.ts'
 import { object } from '../src/replay.ts'
 import { DeepSeekFileStore } from '../src/file-store.ts'
 import { resolveAdapterOptions } from '../src/config.ts'
-import * as Messages from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import * as AccountProvider from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import * as Messages from '@bld/bld-llm-deepseek-api-key'
+import * as AccountProvider from '@bld/bld-llm-deepseek-account'
+import DeepSeekAuth from '@bld/bld-deepseek-auth'
+import { createLiveSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
 import { adapter, assemble, chunks, MODEL, options, prepareExtensions, server, sse, textEvents, user, sourceModuleLoader } from './helpers.ts'
 
 const cleanup: (() => Promise<unknown>)[] = []
@@ -66,13 +66,13 @@ async function send(agent: Agent, text: string) {
   expect(agent.session.snapshotEvents().at(-1)).toMatchObject({ type: 'turn/end', data: { reason: { kind: 'completed' } } })
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'saved-notice': { kind: 'saved-notice' }
   }
 }
 
-declare module '@deepseek-ai/dsh-deepseek-llm-api-extensions/types' {
+declare module '@bld/bld-deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiHeaderMap {
     'x-deepseek-harness-test-credential': string
   }
@@ -322,7 +322,7 @@ describe('direct Messages HTTP', () => {
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' },
         onRequestError: async () => { throw new Error('credential storage unavailable') },
       }),
-      resolveUserId: () => 'fixture-user' as import('@deepseek-ai/dsh-anonymous-user-id').AnonymousUserId,
+      resolveUserId: () => 'fixture-user' as import('@bld/bld-anonymous-user-id').AnonymousUserId,
       prepareExtensions,
     })
     await expect(chunks(llm.stream(options()))).rejects.toMatchObject({ code: 'AUTH', failure: { status: 401 } })
@@ -501,13 +501,13 @@ describe('Cordis provider composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-llm', LlmRuntime], ['@deepseek-ai/dsh-llm-deepseek-api-key', Messages], ['@deepseek-ai/dsh-llm-deepseek-account', AccountProvider],
-      ['@deepseek-ai/dsh-credentials-local', LocalCredentials], ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-      ['@deepseek-ai/dsh-agent', AgentRegistry], ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-      ['@deepseek-ai/dsh-session-store', SessionStore], ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-system-prompt', SystemPrompt], ['@deepseek-ai/dsh-tools', ToolRuntime],
-      ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
+      ['@bld/bld-llm', LlmRuntime], ['@bld/bld-llm-deepseek-api-key', Messages], ['@bld/bld-llm-deepseek-account', AccountProvider],
+      ['@bld/bld-credentials-local', LocalCredentials], ['@bld/bld-deepseek-auth', DeepSeekAuth],
+      ['@bld/bld-agent', AgentRegistry], ['@bld/bld-agent-loop', AgentLoop],
+      ['@bld/bld-session-store', SessionStore], ['@bld/bld-session-data-persisted', PersistedSessionDataService],
+      ['@bld/bld-session-projection', SessionProjectionRegistry],
+      ['@bld/bld-system-prompt', SystemPrompt], ['@bld/bld-tools', ToolRuntime],
+      ['@bld/bld-tool-registry-native', NativeToolRegistry],
     ])
     // The importer supplies source modules while Loader still owns configuration and effects.
     for (const name of modules.keys()) {

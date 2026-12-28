@@ -1,4 +1,4 @@
-import { FishLogo } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { FishLogo } from '@bld/bld-client-ui-primitives/client'
 import css from './ChatView.module.css'
 
 /** Display the Beiliande mark while a turn is running. */

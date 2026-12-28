@@ -1,8 +1,8 @@
 /** App-owned portals keep Office state while sidebar bodies detach. */
 import { useCallback, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
+import type { InjectFace } from '@bld/bld-client-ui-slots/client'
 import { FrameForwardingAttempt } from './Preview.tsx'
 import type { RetainedOfficeView } from './retained-views.ts'
 

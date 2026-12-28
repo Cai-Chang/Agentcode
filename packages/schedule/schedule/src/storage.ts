@@ -2,12 +2,12 @@
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
-import { defineDomain, domainTable } from '@deepseek-ai/dsh-storage-domain'
+import type { SessionId } from '@bld/bld-session/types'
+import { brandString } from '@bld/bld-brand'
+import type { MessageId } from '@bld/bld-llm/types'
+import { defineDomain, domainTable } from '@bld/bld-storage-domain'
 import { decodeScheduleRecord } from './domain.ts'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+import type { WorkspaceId } from '@bld/bld-workspace/types'
 import type { ScheduleDeliveryRecord, ScheduleId, ScheduleRecord, ScheduleSessionCreateSpec, ScheduleTarget } from './types.ts'
 
 const recordSchema = z.unknown().transform((value, context): ScheduleRecord => {

@@ -1,13 +1,13 @@
 /** Host Schedule refuses to arm delivery for a Session a delegated child owns. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { Context } from '@bld/cordis'
+import type { SessionId } from '@bld/bld-session'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createAfterScheduleRecord } from '../src/domain.ts'
 import type { ScheduleTask } from '../src/storage.ts'
 import type { ScheduleRecord, ScheduleId } from '../src/types.ts'
 import { agentFor, boundTask, harness, storedSession, seedTasks, taskTable } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { registerTestAgent } from '@bld/bld-agent-loop-testkit'
 
 const contexts: Context[] = []
 const childId = brandString<SessionId>('subagent-child')

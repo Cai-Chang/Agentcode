@@ -5,21 +5,21 @@
  * Under the `ask` approval policy a reviewer denial asks the user; under
  * `never` it is final.
  *
- * @module @deepseek-ai/dsh-experimental-auto-review
+ * @module @bld/bld-experimental-auto-review
  */
 
-declare module '@deepseek-ai/dsh-llm/types' {
+declare module '@bld/bld-llm/types' {
   interface LlmRequestPurposeMap {
     'auto-review': true
   }
 }
 
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/types'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import { AuxiliaryModel, type AuxiliarySlot } from '@deepseek-ai/dsh-auxiliary-model'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-instructions'
+import type {} from '@bld/bld-tool-registry-ptc/types'
+import type {} from '@bld/bld-working-directory'
+import { Context, FiberState } from '@bld/cordis'
+import { AuxiliaryModel, type AuxiliarySlot } from '@bld/bld-auxiliary-model'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-agent-instructions'
 import {
   BlockAssembler,
   type ContentBlock,
@@ -29,17 +29,17 @@ import {
   type StreamChunk,
   type ToolCallId,
   type ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
-import { AUTO_PRESET } from '@deepseek-ai/dsh-permission-presets'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-user-approval'
+} from '@bld/bld-llm'
+import { deepFreeze } from '@bld/bld-util-values'
+import { AUTO_PRESET } from '@bld/bld-permission-presets'
+import type { Session, SessionEvent } from '@bld/bld-session'
+import type {} from '@bld/bld-subagent'
+import type {} from '@bld/bld-user-approval'
 import {
   RUN_CODE_NAME,
   type PreToolDecision,
   type ToolExecution,
-} from '@deepseek-ai/dsh-tools'
+} from '@bld/bld-tools'
 import { deniedDisplayReason } from './locales.ts'
 
 /** Structured error name persisted for every final reviewer denial. */

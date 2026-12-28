@@ -1,19 +1,19 @@
 /** Independent, durably audited translation through the shared auxiliary route. */
 import { addAbortListener } from 'node:events'
-import type { Context } from '@deepseek-ai/cordis'
-import type { AuxiliarySelection, AuxiliarySlot } from '@deepseek-ai/dsh-auxiliary-model'
+import type { Context } from '@bld/cordis'
+import type { AuxiliarySelection, AuxiliarySlot } from '@bld/bld-auxiliary-model'
 import {
   BlockAssembler, HarnessError,
   type FinishReason, type GenerateOptions, type RequestUserInput,
-} from '@deepseek-ai/dsh-llm'
-import { deadline, timeoutOf } from '@deepseek-ai/dsh-timeout'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-llm'
+import { deadline, timeoutOf } from '@bld/bld-timeout'
+import { deepFreeze } from '@bld/bld-util-values'
 import type { Config } from './index.ts'
 import type { LlmTranslationSpec, TranslationIdentity } from './types.ts'
 import type { TranslationLog, TranslationStorage } from './storage.ts'
 import { TranslationError } from './error.ts'
 
-declare module '@deepseek-ai/dsh-llm/types' {
+declare module '@bld/bld-llm/types' {
   interface LlmRequestPurposeMap { translation: true }
 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-office-kit",
+  "name": "@bld/bld-office-kit",
   "description": "Shared Office rendering, conversion, and recalculation with bounded queues and caching",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -50,24 +50,24 @@
     "src"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/bld-api-workspace-files": "workspace:*",
+    "@bld/bld-fs": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-subprocess-local": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/libreoffice-kit": "0.2.5",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
+    "@bld/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-subprocess": "workspace:*",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-home-paths": "workspace:*"
+    "@bld/bld-home-paths": "workspace:*"
   }
 }

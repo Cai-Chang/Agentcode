@@ -9,7 +9,7 @@ description: "子代理的调用方和提供方需移除 outputSchema，改为�
 
 ## 变更
 
-`@deepseek-ai/dsh-subagent` 移除了 `SubagentStartRequest.outputSchema`、`SubagentCapabilities.outputSchema`、`SubagentResult.structured` 和导出项 `STRUCTURED_OUTPUT_TOOL`。子代理不再获得 `structured_output` 工具。父级通知包含完成状态，并在适用时附带结束文本和诊断信息。
+`@bld/bld-subagent` 移除了 `SubagentStartRequest.outputSchema`、`SubagentCapabilities.outputSchema`、`SubagentResult.structured` 和导出项 `STRUCTURED_OUTPUT_TOOL`。子代理不再获得 `structured_output` 工具。父级通知包含完成状态，并在适用时附带结束文本和诊断信息。
 
 ## 迁移
 

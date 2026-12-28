@@ -1,6 +1,6 @@
 /** Resolve pi-ai image resize metadata and route-owned overrides. */
 
-import { LlmError } from '@deepseek-ai/dsh-llm'
+import { LlmError } from '@bld/bld-llm'
 import type { Api, Model } from '@earendil-works/pi-ai'
 import { DEFAULT_REQUEST_IMAGE_MAX_BYTES, DEFAULT_REQUEST_IMAGE_MAX_HEIGHT, DEFAULT_REQUEST_IMAGE_MAX_WIDTH } from './config.ts'
 import type { ResolvedPiAiProviderProfile } from './config.ts'

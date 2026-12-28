@@ -2,13 +2,13 @@
  * Correlates JSON-RPC requests for one language server. Answer configuration reads, refuse workspace edits
  * and close on framing or decoding errors. The owning instance terminates the subprocess.
  * @see [Protocol behavior](../README.md#protocol-behavior)
- * @module @deepseek-ai/dsh-lsp-stdio/connection
+ * @module @bld/bld-lsp-stdio/connection
  */
 
 import type { Writable } from 'node:stream'
-import { LspError } from '@deepseek-ai/dsh-lsp'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { SubprocessHandle, SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess'
+import { LspError } from '@bld/bld-lsp'
+import { HarnessError } from '@bld/bld-error'
+import type { SubprocessHandle, SubprocessSpawnSpec } from '@bld/bld-subprocess'
 import { encodeMessage, MessageDecoder } from './framing.ts'
 
 /** How to launch the server and answer its config requests. */

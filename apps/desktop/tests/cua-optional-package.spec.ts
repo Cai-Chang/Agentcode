@@ -9,9 +9,9 @@ import { expect, it, onTestFinished } from 'vitest'
 import { pnpmCommand } from '../../../scripts/release/process.ts'
 
 const repository = resolve(import.meta.dirname, '../../..')
-const providerName = '@deepseek-ai/dsh-cua-macos'
-const windowsProvider = '@deepseek-ai/dsh-cua-windows'
-const bundleName = '@deepseek-ai/dsh-web-app'
+const providerName = '@bld/bld-cua-macos'
+const windowsProvider = '@bld/bld-cua-windows'
+const bundleName = '@bld/bld-web-app'
 const readManifest = async (path: string): Promise<Record<string, unknown>> =>
   JSON.parse(await readFile(join(repository, path, 'package.json'), 'utf8')) as Record<string, unknown>
 
@@ -46,7 +46,7 @@ it('fetches the platform-declared CUA provider tarballs with an empty cache for 
   expect(windows.os).toEqual(['win32', 'linux'])
   expect(native.os).toEqual(['darwin'])
   const version = '1.0.0'
-  const bundleDependencies = Object.fromEntries(['@deepseek-ai/dsh-cua', '@deepseek-ai/dsh-app-cast', '@deepseek-ai/dsh-computer-use', '@deepseek-ai/dsh-frame-forwarding'].map((name) => {
+  const bundleDependencies = Object.fromEntries(['@bld/bld-cua', '@bld/bld-app-cast', '@bld/bld-computer-use', '@bld/bld-frame-forwarding'].map((name) => {
     expect(bundle.dependencies).toHaveProperty(name)
     return [name, version]
   }))
@@ -63,7 +63,7 @@ it('fetches the platform-declared CUA provider tarballs with an empty cache for 
   const packages = new Map<string, { manifest: Record<string, unknown>; bytes: Buffer }>()
   for (const manifest of manifests) {
     const name = String(manifest.name)
-    const directory = join(root, name.replace('@deepseek-ai/', ''))
+    const directory = join(root, name.replace('@bld/', ''))
     await mkdir(directory)
     await writeFile(join(directory, 'package.json'), JSON.stringify(manifest))
     if (name === providerName) {
@@ -127,7 +127,7 @@ it('fetches the platform-declared CUA provider tarballs with an empty cache for 
       `--config.cache-dir=${join(project, 'cache')}`, `--config.state-dir=${join(project, 'state')}`,
     ], project)
     expect(requests).toContain(`/${bundleName}.tgz`)
-    expect(requests).toContain('/@deepseek-ai/dsh-cua.tgz')
+    expect(requests).toContain('/@bld/bld-cua.tgz')
     expect(requests.includes(`/${providerName}.tgz`), `${target}: ${JSON.stringify(requests)}\n${output}`)
       .toBe(target === 'darwin' || unrestricted)
     expect(requests.includes(`/${windowsProvider}.tgz`), `${target}: ${JSON.stringify(requests)}\n${output}`)

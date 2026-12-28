@@ -2,7 +2,7 @@
  * Opens paths using desktop associations. WSL translates paths for Windows Explorer. Text-editor requests
  * skip browser selection.
  * @see [Opening a Host path](../README.md#opening-a-host-path)
- * @module @deepseek-ai/dsh-native-command/path-opener
+ * @module @bld/bld-native-command/path-opener
  */
 
 import { isWsl } from './host-environment.ts'

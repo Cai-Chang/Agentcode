@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@bld/bld-client-store'
 import { createSectionLedger } from '../src/client/section-ledger.ts'
 import type { PluginSectionSnapshot } from '../src/client/slot-contract.ts'
 

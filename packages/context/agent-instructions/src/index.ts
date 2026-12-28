@@ -2,19 +2,19 @@
  * Loads initial instructions before the first request and queues changes after successful file operations.
  * Project instructions follow the execution host. Without a filesystem provider the plugin does nothing.
  * @see [What the agent gets](../README.md#what-the-agent-gets)
- * @module @deepseek-ai/dsh-agent-instructions
+ * @module @bld/bld-agent-instructions
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@bld/bld-working-directory'
+import type { Context } from '@bld/cordis'
 import * as nodePath from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ToolHostTarget, ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-exec-host-policy'
+import type { Agent, PreStepDecision } from '@bld/bld-agent'
+import type { ExecHostRegistry, ExecHostRunner } from '@bld/bld-exec-host'
+import { createUserMessage } from '@bld/bld-llm'
+import type { Session, UserMessage } from '@bld/bld-session'
+import type { ToolHostTarget, ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@bld/bld-tools'
+import type {} from '@bld/bld-exec-host-policy'
 import { Config, resolveConfig, workspaceBaselineIdentity, type ResolvedConfig } from './config.ts'
 import { executionHostHomeFiles, loadBaselineInstructionSet, type ExecutionHostFiles } from './files.ts'
 import { trimmedInstructionDigest } from './digest.ts'

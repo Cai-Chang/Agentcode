@@ -1,9 +1,9 @@
 /** Environment rows naming the Session's folders: its main folder and, behind it, the Workspace's other folders. */
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react'
-import { IconFolderCloseRegular, IconWarningTriangleOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { EnvironmentResource } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { abbreviateHomePath, pathPartsOf } from '@deepseek-ai/dsh-util-workspace-path'
-import type {} from '@deepseek-ai/dsh-working-directory/types'
+import { IconFolderCloseRegular, IconWarningTriangleOutlineRegular, Tooltip } from '@bld/bld-client-ui-primitives/client'
+import type { EnvironmentResource } from '@bld/bld-api-workspace-controller/client'
+import { abbreviateHomePath, pathPartsOf } from '@bld/bld-util-workspace-path'
+import type {} from '@bld/bld-working-directory/types'
 import type { ProjectRowProps } from './slots.ts'
 import css from './ProjectRow.module.css'
 // The badges of the panel: the count beside an activity title, and the attention tone.

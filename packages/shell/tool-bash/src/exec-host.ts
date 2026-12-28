@@ -2,21 +2,21 @@
  * Send the resolved sandbox policy with each remote Bash run. Refuse before spawn if the target cannot
  * enforce it. Job cancellation waits for the host to confirm termination.
  * @see [Running on a remote execution host](../README.md#running-on-a-remote-execution-host)
- * @module @deepseek-ai/dsh-tool-bash/exec-host
+ * @module @bld/bld-tool-bash/exec-host
  */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import type {
   ExecHostContext, ExecHostHandle, ExecHostRegistry, ExecHostRunner, ExecHostSandboxEnforcement,
-} from '@deepseek-ai/dsh-exec-host'
-import type { JobHandle, JobHooks, JobOutcome } from '@deepseek-ai/dsh-jobs'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+} from '@bld/bld-exec-host'
+import type { JobHandle, JobHooks, JobOutcome } from '@bld/bld-jobs'
+import { HarnessError } from '@bld/bld-llm'
 import { posix } from 'node:path'
-import { HostUnavailableError, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import { remoteSandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { ShellSandboxInfo } from '@deepseek-ai/dsh-shell'
+import { HostUnavailableError, ToolArgsError } from '@bld/bld-tools'
+import type { ToolHostTarget } from '@bld/bld-tools'
+import { remoteSandboxPolicy } from '@bld/bld-sandbox'
+import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@bld/bld-sandbox'
+import type { ShellSandboxInfo } from '@bld/bld-shell'
 import { z } from 'zod'
 import { processOutcome } from './background.ts'
 

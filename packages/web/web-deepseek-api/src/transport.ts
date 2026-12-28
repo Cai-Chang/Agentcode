@@ -2,10 +2,10 @@
  * Authentication and redirect-rejecting transport shared by the Search and
  * Fetch API providers in this package
  * ([rationale](../../../../.agents/notes/archived/feature/2026-10-15-deepseek-search-fetch-api.md)).
- * @module @deepseek-ai/dsh-web-deepseek-api/transport
+ * @module @bld/bld-web-deepseek-api/transport
  */
-import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthorization } from '@deepseek-ai/dsh-deepseek-auth'
-import { WebError } from '@deepseek-ai/dsh-web'
+import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthorization } from '@bld/bld-deepseek-auth'
+import { WebError } from '@bld/bld-web'
 
 const USER_AGENT = 'deepseek-harness/0.0.1'
 

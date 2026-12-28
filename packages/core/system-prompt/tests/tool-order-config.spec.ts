@@ -1,11 +1,11 @@
 /** The tool order read from volatile configuration at each assembly. */
 
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { Context, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import SystemPrompt, { TOOL_ORDER_REST } from '@deepseek-ai/dsh-system-prompt'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context, type Volatile } from '@bld/cordis'
+import z from '@bld/schemastery'
+import SystemPrompt, { TOOL_ORDER_REST } from '@bld/bld-system-prompt'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 
 async function boot(config: { toolOrder?: string[] }) {

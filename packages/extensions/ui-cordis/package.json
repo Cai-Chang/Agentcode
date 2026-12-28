@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-cordis",
+  "name": "@bld/bld-client-ui-cordis",
   "description": "Cordis dynamic-plugin definition card: the keyed cordis_define tool row with its run/stop switch",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -29,14 +29,14 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-cordis-client-runner",
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-ui-tool",
-        "@deepseek-ai/dsh-client-ui-sidebar"
+        "@bld/bld-client-connection",
+        "@bld/bld-cordis-client-runner",
+        "@bld/bld-api-remotes",
+        "@bld/bld-client-locale",
+        "@bld/bld-client-ui-renderer",
+        "@bld/bld-client-ui-session",
+        "@bld/bld-client-ui-tool",
+        "@bld/bld-client-ui-sidebar"
       ],
       "platform": "web"
     }
@@ -47,23 +47,23 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-cordis-client-runner": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-tool": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-api-remotes": "workspace:*",
+    "@bld/bld-client-connection": "workspace:*",
+    "@bld/bld-cordis-client-runner": "workspace:*",
+    "@bld/bld-client-locale": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-client-ui-primitives": "workspace:*",
+    "@bld/bld-client-ui-sidebar": "workspace:*",
+    "@bld/bld-client-ui-renderer": "workspace:*",
+    "@bld/bld-client-ui-session": "workspace:*",
+    "@bld/bld-client-ui-slots": "workspace:*",
+    "@bld/bld-client-ui-tool": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/cordis": "workspace:~",
     "react": "^19.3.1"
   },
   "files": [

@@ -1,12 +1,12 @@
 /** The worktree a Session requests before it starts: its record, its projection, and its creation. */
 
 import { isAbsolute, relative, sep } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@bld/cordis'
+import type { Agent, PreStepDecision } from '@bld/bld-agent'
+import { appendPluginRecord, pluginRecordOf } from '@bld/bld-session-store'
+import type { Session, SessionEvent } from '@bld/bld-session'
+import type { ProjectionDefinition, ProjectionHandle } from '@bld/bld-session-projection'
+import { assertNever } from '@bld/bld-util-values'
 import { z } from 'zod'
 import { WorktreeError } from './error.ts'
 import { generatedWorktreeName } from './name.ts'
@@ -29,7 +29,7 @@ const EARLIER_REQUEST_RECORD = 'plugin:client-ui-forge/worktree'
 /** Prefix of the full names of remote-tracking branches, which a creation fetches first. */
 const REMOTE_REF_PREFIX = 'refs/remotes/'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface PluginRecordMap {
     /** A request or withdrawal of the worktree a Session starts in, or a step of that worktree's restoration. */
     'plugin:worktree/request': SessionWorktreeRecord

@@ -37,12 +37,12 @@ it.each(languages)('selects %s from the browser, localizes metadata and persists
   const panel = page.locator('[data-plugin-panel]')
   const metadata = JSON.parse(await readFile(new URL(`../../../packages/experimental/auto-review/locale/${id}.json`, import.meta.url), 'utf8')) as { meta: { title: string; description: string } }
   await panel.getByRole('button', { name: metadata.meta.title, exact: true }).click()
-  const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]')
+  const detail = panel.locator('[data-plugin-detail="@bld/bld-experimental-auto-review"]')
   await detail.getByText(metadata.meta.description, { exact: true }).first().waitFor()
   await compareOrRefreshGolden(fileURLToPath(new URL(`./expected/additional-locales/${id}.expected.md`, import.meta.url)),
     await captureStableAria(
       page,
-      '[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]',
+      '[data-plugin-detail="@bld/bld-experimental-auto-review"]',
       scaffold.workspaceCwd,
       { replacements: [[autoReviewVersion, '{{version}}']] },
     ),
@@ -95,10 +95,10 @@ it.each(forgePreviews)('reads the Forge preview in %s before activation', async 
   await page.goto(scaffold.authenticatedUrl)
   await expect.poll(() => page.locator('html').getAttribute('lang')).toBe(id)
   await page.getByRole('button', { name: plugins, exact: true }).click()
-  const card = page.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-forge-bundle"]')
+  const card = page.locator('[data-plugin-package="@bld/bld-experimental-forge-bundle"]')
   expect(await card.getByRole('switch').count()).toBe(0)
   await card.getByRole('button').click()
-  const detail = page.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]')
+  const detail = page.locator('[data-plugin-detail="@bld/bld-experimental-forge-bundle"]')
   const image = detail.locator('[data-plugin-preview]').getByRole('img', { name: alt, exact: true })
   await image.waitFor()
   await image.evaluate(async (node: HTMLImageElement) => { await node.decode() })

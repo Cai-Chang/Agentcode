@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-workspace",
+  "name": "@bld/bld-workspace",
   "description": "Workspace entity registry (ctx.workspaceRegistry): durable workspace records, their saved environments, and session membership by id over the domain data form for the Beiliande",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,28 +37,28 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-persistence": "workspace:*",
+    "@bld/bld-storage": "workspace:*",
+    "@bld/bld-storage-domain": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-error": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "p-limit": "7.3.3",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-session-persistence": "workspace:*",
+    "@bld/bld-storage": "workspace:*",
+    "@bld/bld-storage-domain": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-error": "workspace:*"
   }
 }

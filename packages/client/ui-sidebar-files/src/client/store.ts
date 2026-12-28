@@ -3,12 +3,12 @@
  * each pane's listings, expansion, geometry and search state.
  * @see [The navigator](../../README.md#the-navigator)
  */
-import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'
-import type { RemoteFailure } from '@deepseek-ai/dsh-api-remotes/client'
-import type { PaneId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { WorkspaceDirectoryEntry } from '@deepseek-ai/dsh-api-workspace-files/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { isAbsoluteWorkspacePath, parseFileAddress, relativePathUnder } from '@deepseek-ai/dsh-util-workspace-path'
+import { defineStore, type EngineStoreHandle } from '@bld/bld-client-store'
+import type { RemoteFailure } from '@bld/bld-api-remotes/client'
+import type { PaneId } from '@bld/bld-client-ui-dockkit/client'
+import type { WorkspaceDirectoryEntry } from '@bld/bld-api-workspace-files/types'
+import type { SessionId } from '@bld/bld-session/types'
+import { isAbsoluteWorkspacePath, parseFileAddress, relativePathUnder } from '@bld/bld-util-workspace-path'
 
 /** The navigator's width before a pane has a preference, in CSS pixels. */
 export const DEFAULT_NAVIGATOR_WIDTH = 260

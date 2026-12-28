@@ -1,29 +1,29 @@
-import { AuxiliaryModel } from '@deepseek-ai/dsh-auxiliary-model'
-import * as ModelSlot from '@deepseek-ai/dsh-auxiliary-model/slot'
+import { AuxiliaryModel } from '@bld/bld-auxiliary-model'
+import * as ModelSlot from '@bld/bld-auxiliary-model/slot'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import LlmRuntime, { createUserMessage, isAgentLoopRequest, LlmAdapter, type ReasoningEffortId, type ToolCallId } from '@deepseek-ai/dsh-llm'
+import LlmRuntime, { createUserMessage, isAgentLoopRequest, LlmAdapter, type ReasoningEffortId, type ToolCallId } from '@bld/bld-llm'
 import type {
   FinishReason,
   GenerateOptions,
   LlmResolvedModelInfo,
   StreamChunk,
-} from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
-import type { SessionTitleProviderRequest } from '@deepseek-ai/dsh-session-title'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+} from '@bld/bld-llm'
+import { type SessionId } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import { brandString } from '@bld/bld-brand'
+import { createLiveSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import type { SessionTitleProviderId } from '@bld/bld-session-title/types'
+import type { SessionTitleProviderRequest } from '@bld/bld-session-title'
+import { MAX_TIMER_DELAY_MS } from '@bld/bld-timeout'
 import {
   bindSessionTitleModel,
   executeSessionTitleLlm,
   resolveSessionTitleLlmConfig,
   SESSION_TITLE_TIMEOUT_CODE,
-} from '@deepseek-ai/dsh-session-title-llm'
-import type { SessionTitleLlmConfig, SessionTitleLlmPreparedRequest } from '@deepseek-ai/dsh-session-title-llm'
+} from '@bld/bld-session-title-llm'
+import type { SessionTitleLlmConfig, SessionTitleLlmPreparedRequest } from '@bld/bld-session-title-llm'
 
 class RecordingAdapter extends LlmAdapter {
   readonly requests: GenerateOptions[] = []

@@ -1,6 +1,6 @@
 /** The worktree state of one Session, streamed from the Host while a surface reads it. */
 
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
 import type { WorktreeUiState } from '../types.ts'
 
 /** What the worktree surfaces of one Session read; `state` is null before the first state arrives and after the Host's stream ended. */

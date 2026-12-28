@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-The abstract `SessionPersistence` class in `@deepseek-ai/dsh-session-persistence` now declares two more abstract members that every backend implements:
+The abstract `SessionPersistence` class in `@bld/bld-session-persistence` now declares two more abstract members that every backend implements:
 
 - `capabilities()` returns `{ delete: boolean }`, whether the backend can delete a stored session.
 - `reserveDeletion(id, options?)` takes and keeps the session's write lock and resolves a `SessionDeletionReservation` with `delete()` and `release()`.

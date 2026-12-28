@@ -7,16 +7,16 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
-import { boot } from '@deepseek-ai/dsh-app-boot'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import * as Account from '@deepseek-ai/dsh-llm-deepseek-account'
-import * as Official from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as webApiPlugin from '@deepseek-ai/dsh-web-deepseek-api'
+import type { Context } from '@bld/cordis'
+import type { ModuleLoaderV2 } from '@bld/cordis-plugin-loader'
+import { boot } from '@bld/bld-app-boot'
+import { createLaunchEnvironmentSnapshot } from '@bld/bld-launch-environment'
+import LlmRuntime from '@bld/bld-llm'
+import * as Account from '@bld/bld-llm-deepseek-account'
+import * as Official from '@bld/bld-llm-deepseek-api-key'
+import DeepSeekAuth from '@bld/bld-deepseek-auth'
+import WebRuntime from '@bld/bld-web'
+import * as webApiPlugin from '@bld/bld-web-deepseek-api'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
 
 const cleanups: Array<() => Promise<void>> = []
@@ -27,12 +27,12 @@ afterEach(async () => {
 })
 
 const MODULES = new Map<string, unknown>([
-  ['@deepseek-ai/dsh-llm', LlmRuntime],
-  ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-  ['@deepseek-ai/dsh-llm-deepseek-api-key', Official],
-  ['@deepseek-ai/dsh-llm-deepseek-account', Account],
-  ['@deepseek-ai/dsh-web', WebRuntime],
-  ['@deepseek-ai/dsh-web-deepseek-api', webApiPlugin],
+  ['@bld/bld-llm', LlmRuntime],
+  ['@bld/bld-deepseek-auth', DeepSeekAuth],
+  ['@bld/bld-llm-deepseek-api-key', Official],
+  ['@bld/bld-llm-deepseek-account', Account],
+  ['@bld/bld-web', WebRuntime],
+  ['@bld/bld-web-deepseek-api', webApiPlugin],
 ])
 
 /** One dispatched Search or Fetch API request. */
@@ -70,12 +70,12 @@ async function bootComposition(
   })
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, JSON.stringify([
-    { id: 'llm', name: '@deepseek-ai/dsh-llm' },
-    { id: 'deepseek-auth', name: '@deepseek-ai/dsh-deepseek-auth' },
-    { id: 'llm-deepseek', name: '@deepseek-ai/dsh-llm-deepseek-api-key' },
-    { id: 'llm-deepseek-account', name: '@deepseek-ai/dsh-llm-deepseek-account' },
-    { id: 'web', name: '@deepseek-ai/dsh-web', config: { searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api' } },
-    { id: 'web-deepseek-api', name: '@deepseek-ai/dsh-web-deepseek-api', config: web },
+    { id: 'llm', name: '@bld/bld-llm' },
+    { id: 'deepseek-auth', name: '@bld/bld-deepseek-auth' },
+    { id: 'llm-deepseek', name: '@bld/bld-llm-deepseek-api-key' },
+    { id: 'llm-deepseek-account', name: '@bld/bld-llm-deepseek-account' },
+    { id: 'web', name: '@bld/bld-web', config: { searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api' } },
+    { id: 'web-deepseek-api', name: '@bld/bld-web-deepseek-api', config: web },
   ]))
   const ctx: Context = await boot('web-deepseek-api-composition', configPath, [], (host) => {
     const modules: ModuleLoaderV2 = {

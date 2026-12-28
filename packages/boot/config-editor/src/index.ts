@@ -3,17 +3,17 @@ import { readFileSync, realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import { Context, FiberState, Service } from '@deepseek-ai/cordis'
-import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import type { Entry, EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-hmr'
+import { Context, FiberState, Service } from '@bld/cordis'
+import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@bld/cordis-plugin-include'
+import type { Entry, EntryOptions } from '@bld/cordis-plugin-loader'
+import type {} from '@bld/bld-hmr'
 import {
   composeEntries, loadOptionalPatches, loadProfileDirectory, PROFILE_PATCH_FILENAME, readProfilePatches, reconcileProfilePatches,
-} from '@deepseek-ai/dsh-app-boot'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+} from '@bld/bld-app-boot'
+import { withFileLock, writeFileAtomic } from '@bld/bld-atomic-write'
 import { isMap, isNode, isSeq, parseDocument, Scalar, visit, type Document, type YAMLSeq } from 'yaml'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Persistent edits to the active profile's plugin configuration, stored in its profile or home patch. */
     configEditor: ConfigEditor

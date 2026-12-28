@@ -3,9 +3,9 @@
  * too, so a POSIX root becomes empty and a drive root keeps only its drive prefix.
  * @see [The tree](../../README.md#the-tree)
  */
-import type { RemoteFailure } from '@deepseek-ai/dsh-api-remotes/client'
+import type { RemoteFailure } from '@bld/bld-api-remotes/client'
 import type { TreeDirectoryState, TreeEntry } from './FileTree.tsx'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { TranslateNS } from '@bld/bld-client-ui-slots/client'
 import type {} from './locales.ts'
 import { isHiddenEntry } from './search-rules.ts'
 import { childPath, type DirLevel, type FilesTreeState } from './store.ts'

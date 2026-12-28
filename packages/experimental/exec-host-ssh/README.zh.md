@@ -3,7 +3,7 @@ description: "通过严格检查主机密钥的 OpenSSH 连接贡献一个执行
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-ssh
+# @bld/bld-exec-host-ssh
 
 [English](README.md) | 中文
 
@@ -28,8 +28,8 @@ kind: "package-reference"
 在本地安装 `ssh` 和 `ssh-keygen`，将本提供方与注册表一起挂载。目标机器需要 SSH 服务端，无需预装 Node：提供方使用目标机器 `PATH` 上已有的兼容 Node 和 `rg`，只安装缺失的部分。Linux 和 macOS 使用 POSIX shell；原生 Windows 通过 OpenSSH 使用 Windows PowerShell。提供方在首次使用时准备守护进程，默认路径为 SSH 用户主目录下的 `~/.cache/dsh/daemon/daemon-1.js`。可将 `daemonPath` 设为目标系统原生格式的绝对路径来覆盖默认值。
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-ssh'
+- name: '@bld/bld-exec-host'
+- name: '@bld/bld-exec-host-ssh'
   config:
     handle: ssh-build
     displayName: Build machine
@@ -99,7 +99,7 @@ kind: "package-reference"
 
 ### 守护进程准备
 
-提供方检查所选的 Node 可执行文件是否符合守护进程要求的 Node 版本范围，以及是否提供所需的内置模块。它从已安装的 `@deepseek-ai/dsh-exec-host/daemon.js` 导出读取独立打包文件。守护进程文件的首行写明包版本、协议 `{ major, minor }`、能力名称和 Node 版本范围。提供方在复用前读取首行并校验文件的 SHA-256 摘要，不执行该文件。
+提供方检查所选的 Node 可执行文件是否符合守护进程要求的 Node 版本范围，以及是否提供所需的内置模块。它从已安装的 `@bld/bld-exec-host/daemon.js` 导出读取独立打包文件。守护进程文件的首行写明包版本、协议 `{ major, minor }`、能力名称和 Node 版本范围。提供方在复用前读取首行并校验文件的 SHA-256 摘要，不执行该文件。
 
 当已有守护进程的协议 major 与打包文件相同，且其能力覆盖打包文件要求的全部能力时，提供方直接复用该文件而不重写，无论它来自哪个发布版本。patch 版本不同、minor 更新以及版本完全相同的文件都保持原样，因此同一目标机器可服务同一 major 的多个 Harness 发布，回退后的 Harness 也能继续工作。版本相同但字节不同的文件会被替换，因为本地构建不同。缺少所需能力的守护进程只有在来自更早的发布版本时才会被替换。
 

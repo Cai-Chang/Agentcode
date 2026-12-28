@@ -1,5 +1,5 @@
 /** Available device information in the current browser document. */
-import { readBrowserUserAgent } from '@deepseek-ai/dsh-util-values'
+import { readBrowserUserAgent } from '@bld/bld-util-values'
 import type { BrowserDeviceInfo, BrowserInfoField } from './types.ts'
 
 const clientFields: readonly BrowserInfoField[] = ['platform', 'browserName', 'browserVersion', 'osVersion', 'formFactor', 'model']

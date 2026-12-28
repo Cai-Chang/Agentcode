@@ -7,10 +7,10 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { SANDBOX_PREPARATION_ERROR_CODES, SANDBOX_UNAVAILABLE, SandboxPreparationError, SandboxProvider, SandboxUnavailableError } from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
+import { Context } from '@bld/cordis'
+import { HarnessError } from '@bld/bld-error'
+import { SANDBOX_PREPARATION_ERROR_CODES, SANDBOX_UNAVAILABLE, SandboxPreparationError, SandboxProvider, SandboxUnavailableError } from '@bld/bld-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@bld/bld-sandbox'
 
 class BareProvider extends SandboxProvider {
   confine(_argv: readonly string[], _policy: SandboxPolicy): Promise<ConfinedArgv> {

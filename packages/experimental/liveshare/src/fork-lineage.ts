@@ -2,12 +2,12 @@
  * Projects branch visibility and write restrictions separately for each viewer. Derive both from the fork
  * registry and keep them out of the shared Session log.
  * @see [Session tiers](../README.md#session-tiers)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/fork-lineage
+ * @module @bld/bld-experimental-liveshare/src/fork-lineage
  */
 
 // Loads the projection package's type namespace, which the augmentation below merges into; the
 // `/types` outlet it augments is reached through that package, never through its host runtime.
-import type {} from '@deepseek-ai/dsh-session-projection'
+import type {} from '@bld/bld-session-projection'
 
 /** Projection key carrying {@link ForkLineage} for one session list row. */
 export const FORK_LINEAGE_KEY = 'forkLineage'
@@ -29,7 +29,7 @@ export interface ForkLineage {
   readonly workspaceReadOnly: boolean
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@bld/bld-session-projection/types' {
   interface SessionProjectionMap {
     /** Branch facts one reader was given for a branch of a shared Session. */
     forkLineage: ForkLineage

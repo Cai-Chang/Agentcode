@@ -1,8 +1,8 @@
 /** Remote form operations over real Cordis profile configuration. */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { remoteErrorOf, remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
+import { Context } from '@bld/cordis'
+import { remoteErrorOf, remoteMethods } from '@bld/bld-typert-protocol'
+import LlmRuntime from '@bld/bld-llm'
 import SettingsController from '../src/index.ts'
 import { configurationFixture } from '../../../settings/settings/tests/configuration-fixture.ts'
 

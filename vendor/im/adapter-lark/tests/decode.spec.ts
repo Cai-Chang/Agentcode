@@ -6,15 +6,15 @@
  * a reply needs, and the never-empty rule, without touching the network.
  */
 import { afterEach, describe, expect, it } from 'vitest'
-import { createThreadChat, type Session } from '@deepseek-ai/cordis-plugin-im-core'
-import { toText, type Element, type Tag } from '@deepseek-ai/satori-element'
+import { createThreadChat, type Session } from '@bld/cordis-plugin-im-core'
+import { toText, type Element, type Tag } from '@bld/satori-element'
 import {
   Lark,
   readLarkReferrer,
   type LarkRawEvent,
   type LarkReferrer,
-} from '@deepseek-ai/cordis-plugin-im-adapter-lark'
-import { decodeEvent, decodeMessage, epochTime } from '@deepseek-ai/cordis-plugin-im-adapter-lark/src/decode.ts'
+} from '@bld/cordis-plugin-im-adapter-lark'
+import { decodeEvent, decodeMessage, epochTime } from '@bld/cordis-plugin-im-adapter-lark/src/decode.ts'
 import { disposeAll, fixture, mount, SELF_ID } from './fixtures/harness.ts'
 
 /** Decode clock of the suite; `referrer.receivedAt` and the timestamp fallbacks use it. */

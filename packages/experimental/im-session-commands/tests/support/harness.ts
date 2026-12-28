@@ -4,20 +4,20 @@
  * arrives through the production `im/message` waterfall — including the core's outcome recording that makes
  * redelivery a no-op — and the dsh command registry the passthrough executes against.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import { Satori, createThreadChat, h, normalize } from '@deepseek-ai/cordis-plugin-im-core'
-import { FakeAdapter, createTextMode } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import type { ChatRef, Fragment, InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
+import type { Context } from '@bld/cordis'
+import { Satori, createThreadChat, h, normalize } from '@bld/cordis-plugin-im-core'
+import { FakeAdapter, createTextMode } from '@bld/cordis-plugin-im-core/src/testing.ts'
+import type { ChatRef, Fragment, InboundMessage } from '@bld/cordis-plugin-im-core'
+import CommandRuntime from '@bld/bld-commands'
 import {
   ImMessageKey, type ImConfig, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSendResult,
   type ImSourceConfig,
-} from '@deepseek-ai/dsh-im/src/api.ts'
-import { Config as ImConfigSchema } from '@deepseek-ai/dsh-im/src/config.ts'
-import { ImError } from '@deepseek-ai/dsh-im/src/error.ts'
-import { ImIntake } from '@deepseek-ai/dsh-im/src/intake.ts'
-import { ImSourceRegistry } from '@deepseek-ai/dsh-im/src/sources.ts'
-import { ImStore } from '@deepseek-ai/dsh-im/src/store.ts'
+} from '@bld/bld-im/src/api.ts'
+import { Config as ImConfigSchema } from '@bld/bld-im/src/config.ts'
+import { ImError } from '@bld/bld-im/src/error.ts'
+import { ImIntake } from '@bld/bld-im/src/intake.ts'
+import { ImSourceRegistry } from '@bld/bld-im/src/sources.ts'
+import { ImStore } from '@bld/bld-im/src/store.ts'
 import {
   boot, cleanRoots, type BootOptions, type SessionsHarness,
 } from '../../../im/tests/support/sessions-harness.ts'

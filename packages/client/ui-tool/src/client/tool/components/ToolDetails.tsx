@@ -1,9 +1,9 @@
 /** Compact, read-only fields and lists for recorded Tool results. */
 import {
   CodeBlock, MarkdownText, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconPlayOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { OpenFileOptions } from '@deepseek-ai/dsh-client-ui-chat/client'
+} from '@bld/bld-client-ui-primitives/client'
+import type { TranslateNS } from '@bld/bld-client-ui-slots/client'
+import type { OpenFileOptions } from '@bld/bld-client-ui-chat/client'
 import { codeToolbarLabels, markdownLabels } from '../models/primitive-labels.ts'
 import css from './ToolDetails.module.css'
 

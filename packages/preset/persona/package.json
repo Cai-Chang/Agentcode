@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-persona",
+  "name": "@bld/bld-persona",
   "description": "Composition-authored deployment persona section for the Beiliande",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,17 +32,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

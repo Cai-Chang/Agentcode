@@ -13,16 +13,16 @@ import { mkdir, mkdtemp, readdir, rename, rm, symlink, writeFile } from 'node:fs
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@bld/cordis'
+import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@bld/bld-session'
+import type { SessionEvent, SessionHeader, SessionId } from '@bld/bld-session'
 import {
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError,
   SessionPersistenceNotFoundError,
-} from '@deepseek-ai/dsh-session-persistence'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@bld/bld-session-persistence'
+import type { SessionPersistence } from '@bld/bld-session-persistence'
+import { brandString } from '@bld/bld-brand'
 import * as JsonlSessionPersistence from '../src/index.ts'
 import { DELETION_RESIDUE_INFIX, isDeletionResidue } from '../src/deletion.ts'
 import { generationLogPath, sessionDir } from '../src/format.ts'
@@ -65,8 +65,8 @@ vi.mock('node:fs/promises', async (importOriginal) => {
   }
 })
 
-vi.mock('@deepseek-ai/node-addon-system/flock', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@deepseek-ai/node-addon-system/flock')>()
+vi.mock('@bld/node-addon-system/flock', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@bld/node-addon-system/flock')>()
   return {
     tryLockExclusive: async (fd: number): Promise<void> => {
       if (refuse.flock) {

@@ -1,6 +1,6 @@
 ---
 kind: upgrade-guide
-description: "External @deepseek-ai/dsh-jobs consumers must implement JobRegistry.detach() and handle the 'detached' JobEvent variant."
+description: "External @bld/bld-jobs consumers must implement JobRegistry.detach() and handle the 'detached' JobEvent variant."
 ---
 
 # Implement `JobRegistry.detach()` and handle `'detached'` events
@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`@deepseek-ai/dsh-jobs` adds the abstract method `detach(id: JobId, caller?: SessionId): void` to `JobRegistry` and adds the `'detached'` event variant to the `JobEvent` union. Foreground shell calls now register with `attached: true` and stay hidden from `job.list` and `job_list` until `detach()` moves them into the visible background roster. External plugins that subclass `JobRegistry` or perform exhaustive `switch` checks on `JobEvent['type']` fail TypeScript compilation until updated.
+`@bld/bld-jobs` adds the abstract method `detach(id: JobId, caller?: SessionId): void` to `JobRegistry` and adds the `'detached'` event variant to the `JobEvent` union. Foreground shell calls now register with `attached: true` and stay hidden from `job.list` and `job_list` until `detach()` moves them into the visible background roster. External plugins that subclass `JobRegistry` or perform exhaustive `switch` checks on `JobEvent['type']` fail TypeScript compilation until updated.
 
 ## Migration
 

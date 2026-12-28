@@ -7,8 +7,8 @@
 import {
   isElement, isPhrasingContainer, normalize, splitDirectives,
   type Element, type Fragment, type Tag,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { fromMarkdown, fromMarkdownWithMeta, settledMarkdown } from '@deepseek-ai/cordis-plugin-im-markdown'
+} from '@bld/cordis-plugin-im-core'
+import { fromMarkdown, fromMarkdownWithMeta, settledMarkdown } from '@bld/cordis-plugin-im-markdown'
 import type {
   ImExpandedContent, ImMarkdownApi, ImMarkdownParseOptions, ImParsedMarkdown,
 } from './api.ts'

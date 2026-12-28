@@ -1,10 +1,10 @@
 /** Host plugins can track the content of the whole device directory with one subscription. */
-import type { DeviceDirectoryObservation } from '@deepseek-ai/dsh-device-hub/types'
+import type { DeviceDirectoryObservation } from '@bld/bld-device-hub/types'
 import { expect, it, vi } from 'vitest'
 import { newDeviceId } from '../src/identity.ts'
 import { fixture, gateway } from './host-fixture.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceAttributeMap {
     'inventory/tags': string[]
   }

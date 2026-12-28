@@ -2,7 +2,7 @@
  * Owns the SDK subprocess outside Cordis, including stdio JSON-RPC notifications and shutdown. Wait for
  * exit, escalating from EOF to SIGTERM and then SIGKILL when needed.
  * @see [Lower-level control with HarnessClient](../README.md#lower-level-control-with-harnessclient)
- * @module @deepseek-ai/dsh-sdk-client/client
+ * @module @bld/bld-sdk-client/client
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -18,10 +18,10 @@ import {
   type SessionQueryResult,
   type SdkPromptContentBlock,
   type SdkUserQuestionRequest,
-} from '@deepseek-ai/dsh-sdk-protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session/types'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+} from '@bld/bld-sdk-protocol'
+import { brandString } from '@bld/bld-brand'
+import { type SessionId, SessionSeq } from '@bld/bld-session/types'
+import { errorMessage } from '@bld/bld-error'
 import { disposeRuntimeProcess } from './dispose.ts'
 import { resolveDshLaunch, type RuntimeProcessOptions } from './launch.ts'
 import type { HarnessClientOptions, HarnessNotification, NotificationFilter } from './types.ts'

@@ -1,14 +1,14 @@
 /** Which native Computer Use providers the Host has enabled, as its plugin inventory reports them. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@bld/cordis'
+import type {} from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-client-ui-plugin-manager/client'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
 import type { CuaKeyPlatform } from './actions/key-notation.ts'
 
 /** Operating system each native provider package controls. */
 const PROVIDER_PLATFORMS: ReadonlyMap<string, CuaKeyPlatform> = new Map([
-  ['@deepseek-ai/dsh-cua-macos', 'macos'],
-  ['@deepseek-ai/dsh-cua-windows', 'windows'],
+  ['@bld/bld-cua-macos', 'macos'],
+  ['@bld/bld-cua-windows', 'windows'],
 ])
 
 /**

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-product-analytics",
+  "name": "@bld/bld-client-product-analytics",
   "description": "Desktop product event collection and authenticated Host reporting",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -40,7 +40,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway"
+        "@bld/bld-api-gateway"
       ],
       "platform": "web"
     }
@@ -51,25 +51,25 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-host-product-telemetry-otel": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-otel": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-api-gateway": "workspace:*",
+    "@bld/bld-compaction": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-host-product-telemetry-otel": "workspace:*",
+    "@bld/bld-deepseek-account": "workspace:*",
+    "@bld/bld-host-webserver": "workspace:*",
+    "@bld/bld-settings": "workspace:*",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-otel": "workspace:*",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/bld-loader-smoke": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -86,9 +86,9 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-host-environment": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-host-environment": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "zod": "4.6.6"
   }
 }

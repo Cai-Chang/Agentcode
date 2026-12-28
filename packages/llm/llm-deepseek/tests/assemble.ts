@@ -5,9 +5,9 @@
  * one-shot convenience method.
  */
 
-import { BlockAssembler } from '@deepseek-ai/dsh-llm'
-import type { Context } from '@deepseek-ai/cordis'
-import type { AssistantMessage, FinishReason, GenerateOptions, TokenUsage } from '@deepseek-ai/dsh-llm'
+import { BlockAssembler } from '@bld/bld-llm'
+import type { Context } from '@bld/cordis'
+import type { AssistantMessage, FinishReason, GenerateOptions, TokenUsage } from '@bld/bld-llm'
 
 export interface AssembledResult {
   message: AssistantMessage

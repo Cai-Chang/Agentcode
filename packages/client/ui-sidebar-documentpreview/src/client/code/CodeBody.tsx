@@ -4,9 +4,9 @@
  */
 import { useCallback, useLayoutEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import type {} from '@deepseek-ai/dsh-client-ui-code-viewer/client'
-import type { PropsRenderFactories } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { parseFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type {} from '@bld/bld-client-ui-code-viewer/client'
+import type { PropsRenderFactories } from '@bld/bld-client-ui-slots/client'
+import { parseFileAddress } from '@bld/bld-util-workspace-path'
 import type { DocumentPreviewProps } from '../document/contract.ts'
 import { TextBody } from '../text/TextBody.tsx'
 

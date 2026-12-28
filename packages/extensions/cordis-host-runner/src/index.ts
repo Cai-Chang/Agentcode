@@ -2,24 +2,24 @@
  * Dynamic Cordis Plugin service: immutable package definitions, one active run
  * per Plugin, human-approved Client activation, Host/Client invocation, and the
  * runtime inspection registry with its first-party Host providers.
- * @module @deepseek-ai/dsh-cordis-host-runner
+ * @module @bld/bld-cordis-host-runner
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Fiber } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import type { Fiber } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type { Agent } from '@bld/bld-agent'
+import type { SessionId } from '@bld/bld-session'
+import { createUserMessage } from '@bld/bld-llm'
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'cordis-host-runner': { kind: 'cordis-host-runner' }
   }
 }
 
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { TypertRemoteService, Remote } from '@bld/bld-typert-protocol'
+import type { JsonValue } from '@bld/bld-util-values'
 import { isPlugin, normalizeHandler } from './guard.ts'
 import { hostInspectProviders } from './inspect-providers.ts'
 import { CordisInspectRegistryService } from './inspect-registry.ts'
@@ -98,7 +98,7 @@ export {
   brandCordisDynamicPluginRunId as CordisDynamicPluginRunId,
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Process-local dynamic Plugin registry and lifecycle service. */
     dynamicCordisRunner: DynamicCordisRunnerService

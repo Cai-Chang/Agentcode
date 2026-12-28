@@ -2,8 +2,8 @@
 import { rm, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
+import { Context } from '@bld/cordis'
+import LocalFileSystem from '@bld/bld-fs-local'
 import { physicalDirectory, usableDirectories, within } from '../src/directories.ts'
 import { cleanup, scratch } from './harness.ts'
 

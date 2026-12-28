@@ -1,16 +1,16 @@
 /** Session Remote owner: cold reads, explicit Agent commands, and live control state. */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { errorChain, type MessageSource } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { Remote, RemoteError, TypertRemoteService, principalOf } from '@deepseek-ai/dsh-typert-protocol'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
+import type { Agent } from '@bld/bld-agent'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { errorChain, type MessageSource } from '@bld/bld-llm'
+import type {} from '@bld/bld-client-file-upload'
+import type { SessionId } from '@bld/bld-session'
+import type { SessionObservation } from '@bld/bld-session-query'
+import { Remote, RemoteError, TypertRemoteService, principalOf } from '@bld/bld-typert-protocol'
+import { canonicalClientTimeZone } from '@bld/bld-util-time'
+import { assertNever } from '@bld/bld-util-values'
+import type {} from '@bld/bld-api-remote-access'
 import {
   ApiSessionAgentController,
   type ApiSessionAgentResult,
@@ -63,7 +63,7 @@ export type { ForkPlan, ForkPlanner, ForkSetupHook } from './commands.ts'
 export type { ForkCut } from './fork-cut.ts'
 export { SessionSkillCatalog } from './skill-catalog.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Host Session business API and Remote namespace owner. */
     sessionController: SessionController

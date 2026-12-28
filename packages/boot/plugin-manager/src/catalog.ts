@@ -1,5 +1,5 @@
 /** Which bundles Plugins lists, and the English display fields shared by model-facing bundle catalogs. */
-import { DESKTOP_ONLY_BUNDLES, HIDDEN_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
+import { DESKTOP_ONLY_BUNDLES, HIDDEN_BUNDLES } from '@bld/bld-official-bundles'
 import type { BundleInfo } from './types.ts'
 
 /**

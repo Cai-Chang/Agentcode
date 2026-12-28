@@ -13,7 +13,7 @@
     - listitem:
       - text: "Revisión de autorización automática Añade el modo de acceso “Auto review”: antes de cada llamada a una herramienta, un modelo comprueba la llamada frente a lo que usted pidió; las llamadas permitidas se ejecutan de inmediato y las denegadas esperan su aprobación."
       - code: auto-review
-      - code: "@deepseek-ai/dsh-experimental-auto-review"
+      - code: "@bld/bld-experimental-auto-review"
       - text: Apagado
 - complementary:
   - heading "Información de versión" [level=4]
@@ -23,4 +23,4 @@
   - definition: Construido en
   - term: Nombre del paquete
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-auto-review"
+    - code: "@bld/bld-experimental-auto-review"

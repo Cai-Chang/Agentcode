@@ -1,5 +1,5 @@
 /** Parameter style: each call names its execution host in an optional argument. @module */
-import { ToolArgsError, ToolCompositionError, type ToolDefinition, type ToolExecutionInput, type ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import { ToolArgsError, ToolCompositionError, type ToolDefinition, type ToolExecutionInput, type ToolHostTarget } from '@bld/bld-tools'
 import type { ExecHostAliases } from './aliases.ts'
 import { holdsMachine } from './selection.ts'
 import { EntryStyle, hostNotAllowed, type AllowedOf, type TargetIn } from './style.ts'

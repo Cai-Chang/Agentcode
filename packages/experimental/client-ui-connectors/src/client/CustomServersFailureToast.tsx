@@ -1,8 +1,8 @@
 /** Persistent overlay reporting custom MCP server operation failures even after the detail editor closes. */
 import type { ReactNode } from 'react'
-import { IconWarningOutlineRegular, Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { IconWarningOutlineRegular, Toast } from '@bld/bld-client-ui-primitives/client'
+import type { SnapshotStore } from '@bld/bld-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 import type { CustomServersFace } from './custom-servers-store.ts'
 
 /** Failure state and dismissal shared with the custom servers controller and add-server dialog. */

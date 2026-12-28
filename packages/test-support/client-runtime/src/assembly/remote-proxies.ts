@@ -2,24 +2,24 @@
  * Maps whole-client test calls to scripted Connection endpoints. Match generated clients by converting
  * unary rejections to Gateway failures and passing stream failures through unchanged.
  * @see [Scripting Remote answers and failures](../../README.md#scripting-remote-answers-and-failures)
- * @module @deepseek-ai/dsh-client-test-runtime/src/assembly/remote-proxies
+ * @module @bld/bld-client-test-runtime/src/assembly/remote-proxies
  */
-import type { Context } from '@deepseek-ai/cordis'
-import { cancelledFailure, carrierFailure } from '@deepseek-ai/dsh-api-gateway/client'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type { RemoteMock } from '@deepseek-ai/dsh-remote-mock'
+import type { Context } from '@bld/cordis'
+import { cancelledFailure, carrierFailure } from '@bld/bld-api-gateway/client'
+import type { ConnectionHandle } from '@bld/bld-client-connection/client'
+import type { RemoteMock } from '@bld/bld-remote-mock'
 import type { ClientPluginModule } from './roster.ts'
 
 /** The assembly row the proxies stand in for; its generated clients exist only in built `lib/`. */
-export const REMOTES_PACKAGE = '@deepseek-ai/dsh-api-remotes'
+export const REMOTES_PACKAGE = '@bld/bld-api-remotes'
 
 const PREFIX = 'remote:'
 
 /** Namespaces a roster package mounts through its own generated Remote client; a proxy would collide with that mount. */
 const SELF_MOUNTED_NAMESPACES: Readonly<Record<string, string>> = {
-  pluginEvents: '@deepseek-ai/dsh-client-hmr',
-  remoteConnection: '@deepseek-ai/dsh-client-remote-connection',
-  deviceHub: '@deepseek-ai/dsh-device-hub',
+  pluginEvents: '@bld/bld-client-hmr',
+  remoteConnection: '@bld/bld-client-remote-connection',
+  deviceHub: '@bld/bld-device-hub',
 }
 
 /**

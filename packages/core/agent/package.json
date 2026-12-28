@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-agent",
+  "name": "@bld/bld-agent",
   "description": "Agent interface, registry, initiator scope, and event vocabulary for the Beiliande",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,40 +37,40 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/bld-workspace": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-workspace": {
+    "@bld/bld-workspace": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-typert-registry": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/bld-workspace": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-data-persisted": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@bld/bld-brand": "workspace:*",
     "zod": "4.6.6"
   }
 }

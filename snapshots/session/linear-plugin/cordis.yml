@@ -4,9 +4,9 @@
 
 - insert:
     - id: mcp-manager
-      name: '@deepseek-ai/dsh-mcp-manager'
+      name: '@bld/bld-mcp-manager'
       inject: [credentials, mcpResources]
     - id: linear
-      name: '@deepseek-ai/dsh-linear'
+      name: '@bld/bld-linear'
       config:
         url: !!js process.env.DSH_MCP_DEMO_URL

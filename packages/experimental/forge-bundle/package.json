@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-forge-bundle",
+  "name": "@bld/bld-experimental-forge-bundle",
   "description": "Experimental change request panel and worktree option for Sessions in Git repositories",
   "version": "0.4.0-alpha.1",
   "icon": "./icon.svg",
@@ -37,20 +37,20 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-client-ui-worktree": "workspace:*",
-    "@deepseek-ai/dsh-experimental-client-ui-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-github": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-experimental-tool-worktree": "workspace:*",
-    "@deepseek-ai/dsh-experimental-worktree": "workspace:*",
-    "@deepseek-ai/dsh-forge-gitlab": "workspace:*"
+    "@bld/bld-client-ui-worktree": "workspace:*",
+    "@bld/bld-experimental-client-ui-forge": "workspace:*",
+    "@bld/bld-experimental-forge": "workspace:*",
+    "@bld/bld-experimental-forge-github": "workspace:*",
+    "@bld/bld-experimental-forge-session": "workspace:*",
+    "@bld/bld-experimental-tool-worktree": "workspace:*",
+    "@bld/bld-experimental-worktree": "workspace:*",
+    "@bld/bld-forge-gitlab": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "dsh": {
     "bundle": {

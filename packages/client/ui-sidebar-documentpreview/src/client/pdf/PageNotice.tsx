@@ -1,6 +1,6 @@
 /** Toolbar warning and non-modal details for PDF pages that could not be displayed. */
 import type { ReactNode } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@bld/bld-client-ui-slots/client'
 import type { PdfStore } from './store.ts'
 import { WarningNotice } from '../WarningNotice.tsx'
 

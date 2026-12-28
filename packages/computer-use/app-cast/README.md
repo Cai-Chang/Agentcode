@@ -3,7 +3,7 @@ description: "Preview the application window selected by a Session’s Agent thr
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-app-cast
+# @bld/bld-app-cast
 
 English | [中文](README.zh.md)
 

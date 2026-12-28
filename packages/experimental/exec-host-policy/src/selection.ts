@@ -4,15 +4,15 @@
  * `ctx.workingDirectory.host()`.
  * @module
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ToolHostId, ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@bld/cordis'
+import type { Session } from '@bld/bld-session'
+import { appendPluginRecord, pluginRecordOf } from '@bld/bld-session-store'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
+import { brandString } from '@bld/bld-brand'
+import { HarnessError } from '@bld/bld-llm'
+import type { ToolHostId, ToolHostTarget } from '@bld/bld-tools'
 import { z } from 'zod'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+import type { WorkingDirectoryService } from '@bld/bld-working-directory'
 
 /** One machine a Session's tool calls may run on. */
 export type AllowedHost =
@@ -30,7 +30,7 @@ export interface AllowedHostsRecord {
 /** Plugin record type that carries a Session's allowed hosts. */
 export const ALLOWED_HOSTS_RECORD = 'plugin:exec-host-policy/allowed-hosts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface PluginRecordMap {
     /** The machines a Session's tool calls may run on; the last record of a log decides. */
     'plugin:exec-host-policy/allowed-hosts': AllowedHostsRecord

@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-Vendored `@deepseek-ai/cordis` now matches [cordiverse/cordis#460](https://github.com/cordiverse/cordis/pull/460): the third argument of `ctx.on()` and `ctx.once()` is an `EventOptions` object, and a boolean is no longer shorthand for `prepend`. The runtime no longer converts a boolean to `{ prepend: options }`, so such a listener registers in ordinary order; TypeScript reports the boolean because the parameter type is `EventOptions`.
+Vendored `@bld/cordis` now matches [cordiverse/cordis#460](https://github.com/cordiverse/cordis/pull/460): the third argument of `ctx.on()` and `ctx.once()` is an `EventOptions` object, and a boolean is no longer shorthand for `prepend`. The runtime no longer converts a boolean to `{ prepend: options }`, so such a listener registers in ordinary order; TypeScript reports the boolean because the parameter type is `EventOptions`.
 
 Affected: downstream plugins, extensions, scripts, and tests that pass `true` or `false` as the third argument, and any code that relied on that form to prepend a listener. `false` had no effect before the change; `true` requested `prepend`, which the new runtime no longer honors.
 

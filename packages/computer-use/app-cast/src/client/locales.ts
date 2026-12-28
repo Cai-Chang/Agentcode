@@ -1,5 +1,5 @@
 /** Locale-owned application casting controls. */
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@bld/bld-util-values'
 import type { AppCastFailureCode } from '../types.ts'
 
 /** en preview controls. */

@@ -3,16 +3,16 @@
 import { randomBytes } from 'node:crypto'
 import { createServer as createHttpServer, request as httpRequest, type IncomingMessage, type ServerResponse } from 'node:http'
 import { connect, createConnection, createServer, type AddressInfo, type Socket } from 'node:net'
-import { Context } from '@deepseek-ai/cordis'
-import type { Message } from '@deepseek-ai/cordis'
-import type { WebRoute, WebServer, WebUpgradeRoute } from '@deepseek-ai/dsh-host-webserver'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
+import { Context } from '@bld/cordis'
+import type { Message } from '@bld/cordis'
+import type { WebRoute, WebServer, WebUpgradeRoute } from '@bld/bld-host-webserver'
+import * as Connection from '@bld/bld-client-connection'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { apply, Config, inject, name } from '../src/index.ts'
 import { startInspector, type InspectorHandle } from '../src/host/bridge/controller.ts'
 import { dispatchHttp, dispatchUpgrade } from './fixtures/web-carrier.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface PrincipalMap {
     inspectorAuthorizationTest: { readonly kind: 'inspector-authorization-test' }
   }

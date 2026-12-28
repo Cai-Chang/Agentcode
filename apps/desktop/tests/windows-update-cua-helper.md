@@ -36,7 +36,7 @@ A 的 helper 必须由 Host 进程持有共享服务的 Job 句柄，这样 A �
 ```powershell
 $installRoot = Split-Path -Parent $desktopExe
 if ($arch -cnotin 'x64','arm64') { throw 'Expected x64 or arm64' }
-$relativeHelper = "resources\app.asar.unpacked\dsh\node_modules\@deepseek-ai\dsh-cua-windows\native\bin\win-$arch\dsh-cua-windows.exe"
+$relativeHelper = "resources\app.asar.unpacked\dsh\node_modules\@bld\dsh-cua-windows\native\bin\win-$arch\dsh-cua-windows.exe"
 $diskHelper = Join-Path $installRoot $relativeHelper
 $env:DSH_DESKTOP_UPDATE_JOURNAL_DIR = Join-Path $caseDir 'journal'
 Get-FileHash -Algorithm SHA256 -LiteralPath $diskHelper

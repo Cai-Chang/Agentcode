@@ -24,9 +24,9 @@ description: "投影单元的 `apply` 抛错时停在它已接受的事件处，
 1. 凡是 `snapshot`、`snapshotData` 或缓存读取在任一单元失败时仍须失败的地方，在调用后重新抛出该字段：
 
    ```ts
-   import type { Context } from '@deepseek-ai/cordis'
-   import type { Session } from '@deepseek-ai/dsh-session'
-   import type {} from '@deepseek-ai/dsh-session-projection'
+   import type { Context } from '@bld/cordis'
+   import type { Session } from '@bld/bld-session'
+   import type {} from '@bld/bld-session-projection'
 
    declare const ctx: Context
    declare const session: Session

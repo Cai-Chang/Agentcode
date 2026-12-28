@@ -9,10 +9,10 @@
  * @module
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { errorChain } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
+import type { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import { errorChain } from '@bld/bld-llm'
+import type { Session, SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@bld/bld-session'
 import {
   assertContiguous,
   SessionAlreadyExistsError,
@@ -22,7 +22,7 @@ import {
   SessionPersistenceNotFoundError,
   type SessionPersistenceRevision,
   SessionReadOnlyError,
-} from '@deepseek-ai/dsh-session-persistence'
+} from '@bld/bld-session-persistence'
 import type {
   SessionAccess,
   SessionDeletionReservation,
@@ -31,7 +31,7 @@ import type {
   SessionHandleFlushOptions,
   SessionHandleReadOptions,
   SessionHandleReadResult,
-} from '@deepseek-ai/dsh-session-persistence'
+} from '@bld/bld-session-persistence'
 import type { SessionWriteLease } from './lease.ts'
 
 /** Maximum intentional wait before a routed live session batch starts writing. */

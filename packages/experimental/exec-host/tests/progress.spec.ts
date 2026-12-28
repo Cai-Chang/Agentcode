@@ -1,7 +1,7 @@
 /** Connection-opening progress the registry delivers to the calls waiting for an open. */
 
 import { PassThrough } from 'node:stream'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import ExecHostRegistry, {
   type ExecHostChannel, type ExecHostOpenContext, type ExecHostOpenProgressReporter,

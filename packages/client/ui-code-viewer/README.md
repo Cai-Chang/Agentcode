@@ -3,7 +3,7 @@ description: "Read-only CodeMirror code viewer: provider of the code.viewer Comp
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-code-viewer
+# @bld/bld-client-ui-code-viewer
 
 English | [中文](README.zh.md)
 
@@ -25,7 +25,7 @@ This package provides a reusable read-only CodeMirror 6 viewer for the Web GUI a
 <a id="use-this-package"></a>
 ## Use this package
 
-Compose the web-app bundle or include `@deepseek-ai/dsh-client-ui-code-viewer` in the client roster. Callers import this package type-only (`import type {} from '@deepseek-ai/dsh-client-ui-code-viewer/client'`) and render occurrences through `renderFactorySlot('code.viewer', props, { fallback })`.
+Compose the web-app bundle or include `@bld/bld-client-ui-code-viewer` in the client roster. Callers import this package type-only (`import type {} from '@bld/bld-client-ui-code-viewer/client'`) and render occurrences through `renderFactorySlot('code.viewer', props, { fallback })`.
 
 `CodeViewerInput` accepts `code` (the source string), optional `path` (file path used for language detection and bundled grammar matching), `wrap` (default `false`), `partial` (shows the partial-content search notice while `true`), `scrollportRef` (reports CodeMirror's `.cm-scroller` and `{ revealLine, restoreScroll }` navigation handle, or `null` on unmount), and required `onLoadFailure` (invoked when the lazy editor chunk fails to load or mount, after which the viewer renders nothing so the caller can switch to its fallback view).
 

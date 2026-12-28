@@ -2,12 +2,12 @@
  * Registers one route without replacing the adapter's providers dictionary. The last declaration in
  * composition order wins, counting the dictionary at the adapter row.
  * @see [Add a route from another composition layer](../README.md#add-a-route-from-another-composition-layer)
- * @module @deepseek-ai/dsh-llm-pi-ai/provider
+ * @module @bld/bld-llm-pi-ai/provider
  */
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@bld/cordis-plugin-loader'
+import type {} from '@bld/bld-settings'
 import { ProviderConfig, resolveProfiles, rowProfile } from './config.ts'
 import type { ProviderRowConfig } from './config.ts'
 import type {} from './registry.ts'

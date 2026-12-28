@@ -3,32 +3,32 @@
  * a job registry is present, even foreground calls register at launch so callers can resume waiting after
  * a timeout.
  * @see [Running a command](../README.md#running-a-command)
- * @module @deepseek-ai/dsh-tool-pwsh
+ * @module @bld/bld-tool-pwsh
  */
 
 import { isAbsolute, resolve as resolvePath } from 'node:path'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { FiberState } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { defineTool, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, TerminalCallView, ToolDefinition, ToolExecution, ToolResult, ToolResultView } from '@deepseek-ai/dsh-tools'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { JobId, JobRegistry, JobView } from '@deepseek-ai/dsh-jobs'
-import type {} from '@deepseek-ai/dsh-shell-env'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { ESCALATION_SCHEMA_FIELDS, ESCALATION_TARGETS, approveEscalation, validateEscalationArgs } from '@deepseek-ai/dsh-sandbox'
-import { subprocessSpawnFailure } from '@deepseek-ai/dsh-subprocess'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@deepseek-ai/dsh-shell'
-import { parseExitStatus } from '@deepseek-ai/dsh-shell'
+import type {} from '@bld/bld-working-directory'
+import { FiberState } from '@bld/cordis'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { defineTool, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError } from '@bld/bld-tools'
+import type { GenericCallView, TerminalCallView, ToolDefinition, ToolExecution, ToolResult, ToolResultView } from '@bld/bld-tools'
+import { HarnessError } from '@bld/bld-llm'
+import type { JobId, JobRegistry, JobView } from '@bld/bld-jobs'
+import type {} from '@bld/bld-shell-env'
+import type {} from '@bld/bld-user-approval'
+import type { SandboxExecutionPolicy, SandboxMode } from '@bld/bld-sandbox'
+import { ESCALATION_SCHEMA_FIELDS, ESCALATION_TARGETS, approveEscalation, validateEscalationArgs } from '@bld/bld-sandbox'
+import { subprocessSpawnFailure } from '@bld/bld-subprocess'
+import type { SandboxPolicyService } from '@bld/bld-sandbox-policy'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@bld/bld-shell'
+import { parseExitStatus } from '@bld/bld-shell'
 import { processJob, processOutcome, processSources, ringDelta } from './background.ts'
 import type { ProcessJobHooks } from './background.ts'
 import { renderPwshJobRead, renderPwshPromoted, renderPwshResult } from './render.ts'
 import type { RenderablePwshResult } from './render.ts'
 
-declare module '@deepseek-ai/dsh-jobs' {
+declare module '@bld/bld-jobs' {
   interface JobKindMap {
     pwsh: 'pwsh'
   }
@@ -541,7 +541,7 @@ export function apply(ctx: Context, config: Config = {}): void {
         }
         if (args.run_in_background === true) {
           if (jobs === undefined) {
-            throw new ToolContextUnavailableError('background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs')
+            throw new ToolContextUnavailableError('background jobs unavailable: load @bld/bld-jobs and @bld/bld-tool-jobs')
           }
           // The caller owns cancellation until ctx.jobs commits detached ownership.
           if (exec.signal.aborted) throw toolAborted()

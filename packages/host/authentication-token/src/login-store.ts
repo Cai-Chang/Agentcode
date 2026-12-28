@@ -1,9 +1,9 @@
 /** Token's durable browser credential bindings and committed revocations. */
 import { createHash } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import { credentialKey, type CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { Context } from '@bld/cordis'
+import { credentialKey, type CredentialRecord } from '@bld/bld-credentials'
+import type { DeviceId } from '@bld/bld-device-hub/types'
+import { HarnessError } from '@bld/bld-error'
 import { z } from 'zod'
 
 const fingerprintSchema = z.hash('sha256', { enc: 'base64url' })

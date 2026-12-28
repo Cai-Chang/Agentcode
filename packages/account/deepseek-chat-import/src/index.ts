@@ -4,23 +4,23 @@
  * browser uploads the archive, or the Host obtains it from the signed-in
  * DeepSeek account. The archive is staged in an unnamed file of the staging
  * directory while it is imported.
- * @module @deepseek-ai/dsh-deepseek-chat-import
+ * @module @bld/bld-deepseek-chat-import
  */
 
 import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import Schema from '@deepseek-ai/schemastery'
-import { principalOf, Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import type {} from '@deepseek-ai/dsh-session-data'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type {} from '@deepseek-ai/dsh-workspace'
-import type { EnvironmentStore, Workspace, WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+import type { Context } from '@bld/cordis'
+import Schema from '@bld/schemastery'
+import { principalOf, Remote, RemoteError, TypertRemoteService } from '@bld/bld-typert-protocol'
+import type {} from '@bld/bld-agent'
+import type {} from '@bld/bld-attachment'
+import type {} from '@bld/bld-client-connection'
+import type {} from '@bld/bld-deepseek-account'
+import type {} from '@bld/bld-session-data'
+import type {} from '@bld/bld-session-persistence'
+import type {} from '@bld/bld-workspace'
+import type { EnvironmentStore, Workspace, WorkspaceId } from '@bld/bld-workspace/types'
 import { importDeepseekChatExport } from './importer.ts'
 import type { DeepseekChatImportWorkspace } from './importer.ts'
 import { ACCOUNT_PATH, UPLOAD_PATH } from './protocol.ts'
@@ -77,7 +77,7 @@ function importTarget(environments: EnvironmentStore, workspace: Workspace | und
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Import routes and Remote limits of the DeepSeek chat export importer. */
     deepseekChatImport: DeepseekChatImportService

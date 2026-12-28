@@ -5,9 +5,9 @@
  * @see [Configuration slots](../../README.md#configuration-slots)
  */
 
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { BundleInfo } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ConfigForm, ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
+import type { BundleInfo } from '@bld/bld-api-remotes/client'
+import type { ConfigForm, ConfigFormSnapshot } from '@bld/bld-client-ui-settings/client'
 
 /** The view the page asks a configuration entry for. */
 export interface PluginConfigViewProps {
@@ -269,7 +269,7 @@ export interface PluginSectionDetailProps {
   readonly clearSelection: () => void
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface SlotFactoryMap {
     /** Shared 16:9 feature image for the plugin detail header. */
     'plugins.detail.preview': {

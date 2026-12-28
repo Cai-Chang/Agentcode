@@ -1,11 +1,11 @@
 import { access, mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ForgeFailure, ForgeProvider, ForgeReadiness, ForgeReviewData, ForgeViewedFiles } from '@deepseek-ai/dsh-experimental-forge'
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import WorktreeService, { WorktreeError } from '@deepseek-ai/dsh-experimental-worktree'
-import type { SessionWorktree } from '@deepseek-ai/dsh-experimental-worktree'
+import type { ForgeFailure, ForgeProvider, ForgeReadiness, ForgeReviewData, ForgeViewedFiles } from '@bld/bld-experimental-forge'
+import { setSandboxMode } from '@bld/bld-sandbox-policy'
+import type { Session, SessionId } from '@bld/bld-session'
+import WorktreeService, { WorktreeError } from '@bld/bld-experimental-worktree'
+import type { SessionWorktree } from '@bld/bld-experimental-worktree'
 import ForgePanelController from '../src/index.ts'
 import type { Config, ForgeLocalDiff, ForgeLocalWriteFile, ForgePanelState } from '../src/index.ts'
 import { GitOutputTooLarge } from '../src/git.ts'
@@ -13,8 +13,8 @@ import {
   bench, commitAt, demo, follow, git, hold, pullUrl, rejectionOf, repository, scratch, sendPrompt, shellTurn, snapshot, startTurn,
 } from './harness.ts'
 import type { Bench, BenchOptions, Follower } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { createLiveSession } from '@bld/bld-agent-loop-testkit'
 
 const cleanups: (() => Promise<void>)[] = []
 

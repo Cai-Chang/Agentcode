@@ -2,18 +2,18 @@
  * Workspace entity registry (`ctx.workspaceRegistry`): durable workspace
  * records, stable registry order, session membership by id, and the
  * environment each workspace owns, over the domain data form.
- * @module @deepseek-ai/dsh-workspace
+ * @module @bld/bld-workspace
  */
 
 import { randomUUID } from 'node:crypto'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 import { mkdir, stat } from 'node:fs/promises'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
 import pLimit, { type LimitFunction } from 'p-limit'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type { DomainGlobal, KvTable } from '@deepseek-ai/dsh-storage-domain'
+import type { SessionHeader, SessionId } from '@bld/bld-session'
+import type {} from '@bld/bld-session-persistence'
+import type { DomainGlobal, KvTable } from '@bld/bld-storage-domain'
 import { currentWorkspaceRecord, WorkspaceEntity } from './entity.ts'
 import type { WorkspaceEntityHost } from './entity.ts'
 import { Environments, mainDirectoryOf } from './environments.ts'
@@ -142,7 +142,7 @@ export interface ArchiveSessionOptions {
   readonly stopActivity?: boolean
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     workspaceRegistry: WorkspaceRegistry
   }

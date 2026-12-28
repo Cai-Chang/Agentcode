@@ -3,14 +3,14 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, onTestFinished } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-action-cards'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
+import { createUserMessage } from '@bld/bld-llm'
+import type { Session } from '@bld/bld-session'
+import type {} from '@bld/bld-working-directory'
+import type {} from '@bld/bld-action-cards'
+import type {} from '@bld/bld-api-session-controller'
 import {
   normalizeSessionSnapshot, normalizedToolSchemas, reconcileCatalogCreationTimes, redactSessionSnapshotIds,
-} from '@deepseek-ai/dsh-session-snapshot'
+} from '@bld/bld-session-snapshot'
 import {
   assertFinalWorkspaceSnapshot, fixtureUserPrompts, launchWebScaffold, normalizeWebSessionVolatiles,
   rawSessionLog, readPersistedEvents, recordedSessionFixturePath, selectedSessionFixture, webSnapshotMode,

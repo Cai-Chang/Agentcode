@@ -5,15 +5,15 @@
  */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Button, Modal, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Button, Modal, Tooltip } from '@bld/bld-client-ui-primitives/client'
+import type { SnapshotStore } from '@bld/bld-client-store'
+import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@bld/bld-client-ui-slots/client'
 // Type-only: the `directory.browser.dialog` Factory and its listing contract.
-import type { DirectoryBrowserListing } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/client'
+import type { DirectoryBrowserListing } from '@bld/bld-client-ui-directory-picker-browse/client'
 // Type-only: the header action list and its owner props.
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@bld/bld-client-ui-workspace/client'
+import { HarnessError } from '@bld/bld-error'
+import type { RemoteFailure, RemoteResult } from '@bld/bld-typert-protocol'
 import type { ExecHostOptionHost, ExecHostOptionListing, ExecHostOptionWorkspace } from '../types.ts'
 import { ExecHostConnectDialog } from './ExecHostConnectDialog.tsx'
 import { FolderCloudIcon } from './FolderCloudIcon.tsx'

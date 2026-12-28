@@ -3,13 +3,13 @@ description: "供遥测相关包复用的有界静态主机环境信息采集辅
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-host-environment
+# @bld/bld-host-environment
 
 [English](README.md) | 中文
 
 ## 概述
 
-`@deepseek-ai/dsh-host-environment` 在每个调用方生命周期内有界读取一次静态主机信息（操作系统名称/版本/构建号、原生与应用架构、CPU 型号与核心数、物理内存）。它不注册 Cordis 服务，也不做缓存；快照生命周期与查询上限由调用方自行持有。
+`@bld/bld-host-environment` 在每个调用方生命周期内有界读取一次静态主机信息（操作系统名称/版本/构建号、原生与应用架构、CPU 型号与核心数、物理内存）。它不注册 Cordis 服务，也不做缓存；快照生命周期与查询上限由调用方自行持有。
 
 ## 目录
 
@@ -24,7 +24,7 @@ kind: "package-reference"
 在每个上报生命周期内调用一次 `collectEnvironment({ timeoutMillis, maxOutputBytes, signal })` 并复用快照。`environmentTelemetryFields(snapshot)` 展平可用标量属性，失败原因保留在 `missing_fields` 中。
 
 ```ts
-import { collectEnvironment, environmentTelemetryFields } from '@deepseek-ai/dsh-host-environment'
+import { collectEnvironment, environmentTelemetryFields } from '@bld/bld-host-environment'
 
 declare const lifetime: AbortController
 const snapshot = await collectEnvironment({ timeoutMillis: 5_000, maxOutputBytes: 16_384, signal: lifetime.signal })

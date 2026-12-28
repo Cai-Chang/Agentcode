@@ -1,15 +1,15 @@
 ---
 kind: upgrade-guide
-description: "@deepseek-ai/dsh-compaction-basic 拒绝 compactionRetries；默认在检查点中引用近期对话，不再保留一段原始消息尾部；retainTail 选择保留形式。"
+description: "@bld/bld-compaction-basic 拒绝 compactionRetries；默认在检查点中引用近期对话，不再保留一段原始消息尾部；retainTail 选择保留形式。"
 ---
 
-# `@deepseek-ai/dsh-compaction-basic` 在检查点中引用近期对话，并移除 `compactionRetries`
+# `@bld/bld-compaction-basic` 在检查点中引用近期对话，并移除 `compactionRetries`
 
 [English](guide.md) | 中文
 
 ## 变更
 
-`@deepseek-ai/dsh-compaction-basic` 原先把最新的消息作为原始消息保留在检查点之后。这段尾部的大小由 `retainRatio`（上下文窗口减去输出预留后的比例）或 `retainTokens` 决定；两者同时设置，或尾部不小于压力阈值，都会报错。压力仍高于阈值时，压缩最多再执行 `compactionRetries` 次。
+`@bld/bld-compaction-basic` 原先把最新的消息作为原始消息保留在检查点之后。这段尾部的大小由 `retainRatio`（上下文窗口减去输出预留后的比例）或 `retainTokens` 决定；两者同时设置，或尾部不小于压力阈值，都会报错。压力仍高于阈值时，压缩最多再执行 `compactionRetries` 次。
 
 现在，压缩把截至最后一条助手消息及其工具结果的全部历史替换为一个检查点。还没有助手消息跟在后面的工具结果，连同发起这些调用的助手消息，留在检查点之后；溢出恢复会把它们一并替换。`</compacted-summary>` 之后的 `<recent-messages>` 块以文本形式引用最新的消息与工具步骤：长工具参数与长工具结果会被截去中段，结果为错误的工具调用和推理不会被引用。新增的 `quoteRatio`（整个上下文窗口的比例，默认 `0.16`）与 `quoteTokens`（默认 `32768`）同时限制引用的大小，较小的一个生效。
 
@@ -19,12 +19,12 @@ description: "@deepseek-ai/dsh-compaction-basic 拒绝 compactionRetries；默�
 
 ## 迁移
 
-1. 从 `@deepseek-ai/dsh-compaction-basic` 行和每个 `modelPolicies` 项中删除 `compactionRetries`。否则插件加载会失败，并报告 `BasicCompactionConfig: unknown key "compactionRetries"`。
+1. 从 `@bld/bld-compaction-basic` 行和每个 `modelPolicies` 项中删除 `compactionRetries`。否则插件加载会失败，并报告 `BasicCompactionConfig: unknown key "compactionRetries"`。
 
 2. 选择保留形式。要在检查点之后保留原始消息，加上 `retainTail: true`；已有的 `retainRatio` 或 `retainTokens` 随后照原样生效。
 
    ```yaml
-   - name: '@deepseek-ai/dsh-compaction-basic'
+   - name: '@bld/bld-compaction-basic'
      config:
        retainTail: true
        retainRatio: 0.16

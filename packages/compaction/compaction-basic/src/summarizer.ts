@@ -1,19 +1,19 @@
 /**
  * Default one-shot summarization and durable checkpoint framing.
  *
- * @module @deepseek-ai/dsh-compaction-basic/summarizer
+ * @module @bld/bld-compaction-basic/summarizer
  */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import {
   contentHasImage, BlockAssembler, CONTEXT_WINDOW_EXCEEDED_CODE, HarnessError, IMAGE_OFFLOAD_REQUIRED_CODE, LlmError,
-} from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-llm'
+import { deepFreeze } from '@bld/bld-util-values'
 import type {
   ContentBlock, FinishReason, GenerateOptions, RequestMessage, RequestUserInput, TokenUsage, ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { estimateContent, ROLE_OVERHEAD } from '@deepseek-ai/dsh-token-meter/estimate'
+} from '@bld/bld-llm'
+import type { Agent } from '@bld/bld-agent'
+import { estimateContent, ROLE_OVERHEAD } from '@bld/bld-token-meter/estimate'
 import { fittedOutputCap, inputBudget } from './output-cap.ts'
 
 interface SummaryConfig {

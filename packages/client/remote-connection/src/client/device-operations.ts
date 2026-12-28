@@ -1,9 +1,9 @@
 /** Immediate sign-out requests and their notices in the browser shell. */
-import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { RemoteResult, TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-device-hub/remote'
-import type { DeviceId, DeviceLogoutResult } from '@deepseek-ai/dsh-device-hub/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { createSnapshotStore, type ObservableSnapshot } from '@bld/bld-client-store'
+import type { RemoteResult, TypertClientRemote } from '@bld/bld-typert-protocol'
+import type {} from '@bld/bld-device-hub/remote'
+import type { DeviceId, DeviceLogoutResult } from '@bld/bld-device-hub/types'
+import { assertNever } from '@bld/bld-util-values'
 
 type Outcome = Extract<DeviceLogoutResult, { status: 'rejected' }>['reason']
   | 'completed' | 'partial' | 'failed' | 'unknown' | 'current-device' | 'device-required'

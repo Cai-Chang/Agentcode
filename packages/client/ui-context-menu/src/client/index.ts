@@ -1,12 +1,12 @@
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
 /** Window-local menu capability and its Web overlay. */
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { SyncedConfig } from '@deepseek-ai/dsh-client-config/types'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { Context } from '@bld/cordis'
+import type {} from '@bld/bld-client-ui-layout/client'
+import type {} from '@bld/bld-client-locale/client'
+import type { SyncedConfig } from '@bld/bld-client-config/types'
 import type { ContextMenuConfig } from '../types.ts'
-import { MENU_TRANSITION_MS } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MENU_TRANSITION_MS } from '@bld/bld-client-ui-primitives/client'
 import { menuTargetKey } from './target-key.ts'
 import { MenuRegistry } from './registry.ts'
 import { createMenuStore } from './store.ts'
@@ -24,10 +24,10 @@ export type { ContextMenuBindings, ContextMenuTriggerProps, UseContextMenu } fro
 export type { ContextMenuIcon, ContextMenuButtonProps } from './types.ts'
 export { createMenuStore } from './store.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context { /** Extensible context menus for explicit clicked objects. */ contextMenus: ContextMenus }
 }
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface GlobalStandardProps {
     /** Menu bindings for explicit objects, available in every Slot scope. */
     useContextMenu: UseContextMenu

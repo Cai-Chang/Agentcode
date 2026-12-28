@@ -1,6 +1,6 @@
 /** Admission and device-wide revocation of Token's own signed browser credentials. */
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DeviceId, DeviceRevokeResult } from '@deepseek-ai/dsh-device-hub/types'
+import { brandString } from '@bld/bld-brand'
+import type { DeviceId, DeviceRevokeResult } from '@bld/bld-device-hub/types'
 import type { BrowserLoginAdmission, BrowserLoginLedger, BrowserSessionCredential } from './browser-auth.ts'
 import type { CredentialBinding, LoginStore } from './login-store.ts'
 

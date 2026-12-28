@@ -1,16 +1,16 @@
 /** Remote connection settings registration; invitation credentials stay in this plugin's memory. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import remoteConnectionRemote from '@deepseek-ai/dsh-client-remote-connection/remote'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import { writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-device-hub/client'
+import type { Context } from '@bld/cordis'
+import type { ConnectionHandle } from '@bld/bld-client-connection/client'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
+import remoteConnectionRemote from '@bld/bld-client-remote-connection/remote'
+import type {} from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-api-remote-access/client'
+import type {} from '@bld/bld-client-locale/client'
+import type {} from '@bld/bld-client-ui-settings/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-layout/client'
+import { writeClipboard } from '@bld/bld-client-ui-primitives/client'
+import type {} from '@bld/bld-device-hub/client'
 import { deviceLocales } from './device-locales.ts'
 import { DeviceSection } from './DeviceSection.tsx'
 import { DeviceOperations } from './device-operations.ts'
@@ -28,7 +28,7 @@ import { en, zh, ja, es, fr, de, ru, pt, type RemoteConnectionLocaleKey } from '
 export type { RemoteConnectionContentProps, RemoteConnectionExtensionProps } from './slots.ts'
 export type { RemoteConnectionState } from './remote-connection-controller.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Remote connection settings copy. */
     remoteConnection: RemoteConnectionLocaleKey

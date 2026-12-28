@@ -3,7 +3,7 @@
  * label and FILE_DELETE_CHILD denial together. Without the denial a parent could authorize deletion across
  * granted roots.
  * @see [Mechanism](../README.md#mechanism)
- * @module @deepseek-ai/dsh-sandbox-windows-acl/acl
+ * @module @bld/bld-sandbox-windows-acl/acl
  */
 
 import { createHash } from 'node:crypto'

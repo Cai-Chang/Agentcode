@@ -3,33 +3,33 @@
  * metadata-only listing, Agent-free history reads, subagent ownership
  * isolation, and prompt failure mapping.
  */
-import { AgentModel, modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { AgentModel, modelSelectionProjectionDefinition } from '@bld/bld-agent'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
 
-import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@bld/bld-session'
 import { describe, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { subagentIdentityProjectionDefinition } from '@deepseek-ai/dsh-subagent/src/projection.ts'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import { createUserMessage, type MessageId } from '@deepseek-ai/dsh-llm'
-import { snapshotSubagentDescriptor } from '@deepseek-ai/dsh-subagent'
+import { brandString } from '@bld/bld-brand'
+import { Context } from '@bld/cordis'
+import SessionStore from '@bld/bld-session-store'
+import AgentRegistry from '@bld/bld-agent'
+import { subagentIdentityProjectionDefinition } from '@bld/bld-subagent/src/projection.ts'
+import TypertRegistry from '@bld/bld-typert-registry'
+import { createUserMessage, type MessageId } from '@bld/bld-llm'
+import { snapshotSubagentDescriptor } from '@bld/bld-subagent'
 import {
   createInboxStub, createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
   registerTestAgent,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Agent, Inbox } from '@deepseek-ai/dsh-agent'
-import type { Session, SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import AttachmentStore from '@deepseek-ai/dsh-attachment'
+} from '@bld/bld-agent-loop-testkit'
+import type { Agent, Inbox } from '@bld/bld-agent'
+import type { Session, SessionEvent, SessionHeader, SessionId } from '@bld/bld-session'
+import AttachmentStore from '@bld/bld-attachment'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
 import {
   type SessionPersistenceRevision,
   type SessionPersistenceSnapshot,
   type SessionHandle, SessionAccess,
-} from '@deepseek-ai/dsh-session-persistence'
+} from '@bld/bld-session-persistence'
 import {
   createSessionTestRemote,
   mountTestPersistence,
@@ -445,7 +445,7 @@ describe('Remote Agent and Session lookup policy', () => {
       list: () => Promise.resolve([meta]),
       inspect,
     })
-    const resumedSession = { id: sessionId, header: meta, events: [] } as unknown as import('@deepseek-ai/dsh-session').Session
+    const resumedSession = { id: sessionId, header: meta, events: [] } as unknown as import('@bld/bld-session').Session
     const resumedAgent = { id: sessionId, session: resumedSession, status: 'idle', ctx } as Agent
     const release = Promise.withResolvers<undefined>()
     const resume = vi.spyOn(ctx.agents, 'resume').mockImplementation(async () => {

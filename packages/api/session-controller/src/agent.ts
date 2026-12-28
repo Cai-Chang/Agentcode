@@ -1,18 +1,18 @@
 /** Agent activation, composition, and initial model route owned by API Session. */
 
-import type {} from '@deepseek-ai/dsh-fs'
+import type {} from '@bld/bld-fs'
 import { randomUUID } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentOptions, AgentSetup } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import type { Context } from '@bld/cordis'
+import type { Agent, AgentOptions, AgentSetup } from '@bld/bld-agent'
+import type {} from '@bld/bld-agent-default-model'
+import { installModelSelection } from '@bld/bld-agent'
+import type {} from '@bld/bld-agent-preset-registry'
+import { brandString } from '@bld/bld-brand'
+import type { Session, SessionId } from '@bld/bld-session'
+import { SessionQueryError, type SessionObservation } from '@bld/bld-session-query'
+import { RemoteError, remoteErrorOf } from '@bld/bld-typert-protocol'
+import type {} from '@bld/bld-typert-registry'
 
 /** Cold Session identity absent from persistence. */
 export class ApiSessionNotFound extends Error {}

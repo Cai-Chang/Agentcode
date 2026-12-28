@@ -1,4 +1,4 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import { implementationFromExecutable, parseShellProbeOutput, probeShell } from '../src/probe.ts'
 import { FakeSubprocess, probeHandle } from './execution-environment-fakes.ts'

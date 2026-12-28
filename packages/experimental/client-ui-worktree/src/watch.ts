@@ -1,11 +1,11 @@
 /** Live worktree state of one followed Session, shared by all of its followers. */
 
 import { isDeepStrictEqual } from 'node:util'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-experimental-worktree'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@bld/cordis'
+import type {} from '@bld/bld-experimental-worktree'
+import type {} from '@bld/bld-sandbox-policy'
+import type { Session, SessionEvent } from '@bld/bld-session'
+import type {} from '@bld/bld-working-directory'
 import type { WorktreeUiBlocker, WorktreeUiCheckout, WorktreeUiState, WorktreeUiWorktree } from './types.ts'
 
 /** What one inspection found about the checkout a new worktree would start from. */

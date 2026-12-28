@@ -2,23 +2,23 @@
  * Opt-in request clock context. Eligible steps add durable,
  * source-attributed time readings to the request history.
  *
- * @module @deepseek-ai/dsh-time-context
+ * @module @bld/bld-time-context
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
 import { z as zod } from 'zod'
-import type { PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import type { PreStepDecision } from '@bld/bld-agent'
+import { createUserMessage } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'time-context': { kind: 'time-context' } & ContextFormed
   }
 }
 
-import { Duration } from '@deepseek-ai/dsh-util-time'
-import type {} from '@deepseek-ai/dsh-session-projection'
+import { Duration } from '@bld/bld-util-time'
+import type {} from '@bld/bld-session-projection'
 import {
   deriveBrowserTimeZoneContext,
   reportedBrowserTimeZone,

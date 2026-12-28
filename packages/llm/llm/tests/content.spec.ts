@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment/types'
-import type { AttachmentStore, ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { AttachmentId, ImageVariantId } from '@bld/bld-attachment/types'
+import type { AttachmentStore, ImageMediaType } from '@bld/bld-attachment'
+import { brandString } from '@bld/bld-brand'
 import {
   type ToolCallId,
   contentHasFile,

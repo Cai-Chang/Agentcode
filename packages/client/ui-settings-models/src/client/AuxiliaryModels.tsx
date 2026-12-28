@@ -1,8 +1,8 @@
 /** Auxiliary model and reasoning choices for the active tasks in Settings. */
 import { useCallback, useId, useState } from 'react'
-import { IconChevronDownOutlineRegular, Menu, type MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ModelCatalog, ModelCatalogModel } from '@deepseek-ai/dsh-api-settings-controller/types'
-import type { SettingsNamespaceView, SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
+import { IconChevronDownOutlineRegular, Menu, type MenuEntry } from '@bld/bld-client-ui-primitives/client'
+import type { ModelCatalog, ModelCatalogModel } from '@bld/bld-api-settings-controller/types'
+import type { SettingsNamespaceView, SettingsPathOpView } from '@bld/bld-api-remotes/client'
 import type { SettingsSchemaOperations } from './schema-operations.ts'
 import type { ModelsSectionInjected } from './ModelsSection.tsx'
 import type { ModelsOperations, SettingsWriteOutcome } from './operations.ts'

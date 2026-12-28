@@ -13,7 +13,7 @@
     - listitem:
       - text: 自動認可レビュー 「自動認可レビュー」アクセスモードを追加します。各ツール呼び出しの前に、モデルがその呼び出しをあなたの依頼内容と照らし合わせて確認し、許可された呼び出しは即座に実行され、拒否された呼び出しはあなたの承認を待ちます。
       - code: auto-review
-      - code: "@deepseek-ai/dsh-experimental-auto-review"
+      - code: "@bld/bld-experimental-auto-review"
       - text: オフ
 - complementary:
   - heading "バージョン情報" [level=4]
@@ -23,4 +23,4 @@
   - definition: 組み込み
   - term: パッケージ名
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-auto-review"
+    - code: "@bld/bld-experimental-auto-review"

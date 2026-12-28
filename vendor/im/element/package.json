@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/satori-element",
+  "name": "@bld/satori-element",
   "description": "Element Manipulation",
   "version": "4.0.3-alpha.3",
   "type": "module",
@@ -45,8 +45,8 @@
     "utilities"
   ],
   "dependencies": {
-    "@deepseek-ai/cordis-element": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~"
+    "@bld/cordis-element": "workspace:~",
+    "@bld/cosmokit": "workspace:~"
   },
   "publishConfig": {
     "access": "public"

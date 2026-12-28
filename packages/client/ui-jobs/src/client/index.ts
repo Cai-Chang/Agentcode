@@ -6,20 +6,20 @@
  * state of its own.
  */
 import { createElement, type ReactNode } from 'react'
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { JobView } from '@deepseek-ai/dsh-api-job-controller/client'
-import { IconTerminalOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SessionPanelActivityItem } from '@deepseek-ai/dsh-client-ui-session-panel/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type { JobView } from '@bld/bld-api-job-controller/client'
+import { IconTerminalOutlineRegular } from '@bld/bld-client-ui-primitives/client'
+import type { SessionPanelActivityItem } from '@bld/bld-client-ui-session-panel/client'
 import {
   jobActivities, JobHoverCommand, JobOutputPanel,
   type JobHoverCommandInjected, type JobOutputPanelInjected,
 } from './JobActivityViews.tsx'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+import type {} from '@bld/bld-client-locale/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-session/client'
 import { en, ja, es, fr, de, ru, pt, NS, zh, type JobKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Background-job list copy. */
     'job': JobKey

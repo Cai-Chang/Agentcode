@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DESKTOP_ONLY_BUNDLES, HIDDEN_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
+import { DESKTOP_ONLY_BUNDLES, HIDDEN_BUNDLES } from '@bld/bld-official-bundles'
 import { listedInPlugins } from '../src/catalog.ts'
 import type { BundleInfo } from '../src/types.ts'
 

@@ -5,8 +5,8 @@ import { join } from 'node:path'
 import { isMap, isSeq, parseDocument, type Document, type YAMLSeq } from 'yaml'
 import type { ProfileManifest } from './profile.ts'
 
-const retired = '@deepseek-ai/dsh-cua-bundle'
-const web = '@deepseek-ai/dsh-web-app'
+const retired = '@bld/bld-cua-bundle'
+const web = '@bld/bld-web-app'
 
 function replaceFile(path: string, contents: string): void {
   const target = existsSync(path) ? realpathSync(path) : path
@@ -55,7 +55,7 @@ export function migrateCuaBundle(dir: string, manifest: ProfileManifest, webDire
       rows.items.unshift(...sequence(readFileSync(source, 'utf8'), source).rows.items)
     }
     const overrides = rows.items.findLast(item => isMap(item) && item.get('id') === 'ui-cua'
-      && (!item.has('name') || item.get('name') === '@deepseek-ai/dsh-cua') && item.has('config'))
+      && (!item.has('name') || item.get('name') === '@bld/bld-cua') && item.has('config'))
     if (isMap(overrides)) {
       const config = overrides.get('config')
       if (!isMap(config)) {
@@ -63,7 +63,7 @@ export function migrateCuaBundle(dir: string, manifest: ProfileManifest, webDire
       }
       if (!config.has('enabled')) config.set('enabled', true)
     } else {
-      rows.add(document.createNode({ id: 'ui-cua', name: '@deepseek-ai/dsh-cua', config: { enabled: true } }))
+      rows.add(document.createNode({ id: 'ui-cua', name: '@bld/bld-cua', config: { enabled: true } }))
     }
     replaceFile(path, String(document))
   }

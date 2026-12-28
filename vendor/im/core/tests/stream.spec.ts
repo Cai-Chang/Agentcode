@@ -7,7 +7,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Element, Fragment } from '@deepseek-ai/satori-element'
+import type { Element, Fragment } from '@bld/satori-element'
 import type { Bot, MessageHandle, SendOptions, SendResult, SentPart } from '../src/bot.ts'
 import { type LimitViolation, PlatformError, StreamLimitError } from '../src/errors.ts'
 import type { RenderReport } from '../src/fallback.ts'

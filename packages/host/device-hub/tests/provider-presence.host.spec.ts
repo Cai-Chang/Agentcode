@@ -1,6 +1,6 @@
 /** Independent provider streams on real device bindings and Cordis scopes. */
 import { once } from 'node:events'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { browserProfileId, newDeviceId } from '../src/identity.ts'
 import { fixture, gateway, reportProfile } from './host-fixture.ts'

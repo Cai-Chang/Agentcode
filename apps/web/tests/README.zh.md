@@ -7,7 +7,7 @@
 安装工作区依赖后，在仓库根目录安装浏览器及其系统依赖：
 
 ```sh
-pnpm --filter @deepseek-ai/dsh-web-frontend exec playwright install --with-deps chromium webkit
+pnpm --filter @bld/bld-web-frontend exec playwright install --with-deps chromium webkit
 ```
 
 在 Linux 上，`--with-deps` 会通过系统包管理器安装依赖。持久化 CI VM 必须通过镜像维护提供这些依赖，CI 只安装浏览器程序，遵循[故障切换手册](../../../.agents/notes/implemented/process/2026-07-26-ci-failover-runbook.zh.md)的要求。
@@ -46,7 +46,7 @@ pnpm --filter @deepseek-ai/dsh-web-frontend exec playwright install --with-deps 
 
 两个程序通过文件名 glob 而不是逐文件清单来划分 `apps/web/tests/`：`tsconfig.host.json` 包含 `apps/web/tests/**/*.ts` 与 `apps/web/tests/**/*.tsx` 并排除 `apps/web/tests/**/*.client.*`，而 `apps/web/tsconfig.json` 只包含 `tests/**/*.client.*`。普通的 Host 面浏览器场景会自动归入 `tsconfig.host.json`，无需编辑 tsconfig；Client 面的测试与 harness 使用 `*.client.*` 后缀以归入 `apps/web/tsconfig.json`。
 
-## 不要在此 import `@deepseek-ai/dsh-client-*`
+## 不要在此 import `@bld/bld-client-*`
 
 import 一个 Client 包——无论值还是类型——都会把它的 TypeScript 工程及其引用的工程拉进 Host 构建图。生成的 Remote 声明在包编译之前就绪，但这并不使 Host 与 Client 的 Cordis `Context` 声明兼容。保留这些测试的 Host face 归属，只使用下文明确的 built-client harness 例外。
 

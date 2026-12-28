@@ -3,15 +3,15 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   type SessionId, TOOL_OUTCOME_UNKNOWN, interruptedTurnClosers,
   type SessionEvent,
-} from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import * as JsonlSessionPersistence from '@bld/bld-session-persistence-jsonl'
+import { brandString } from '@bld/bld-brand'
 
 const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
 const childScript = fileURLToPath(new URL('./fixtures/crash-child.ts', import.meta.url))

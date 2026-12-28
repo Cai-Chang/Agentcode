@@ -1,9 +1,9 @@
 /** Chat-owned conversion from durable Session events to Chat view data. */
 
-import type { ContentBlock } from '@deepseek-ai/dsh-llm/types'
+import type { ContentBlock } from '@bld/bld-llm/types'
 import type {
   AssistantBlock, ContextProducerView, KnownContextForm,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@bld/bld-client-ui-conversation/client'
 
 /* jscpd:ignore-start -- Chat and Trajectory own independent event-to-view projections. */
 

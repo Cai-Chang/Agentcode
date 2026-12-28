@@ -1,5 +1,5 @@
 /** Origin-local browser profile key used by authenticated device presence. */
-import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
+import { randomUUID } from '@bld/bld-util-crypto'
 
 const DATABASE = 'dsh.device-hub'
 const STORE = 'profile'

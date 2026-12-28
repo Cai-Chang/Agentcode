@@ -1,13 +1,13 @@
 /** Developer surface positions and admission remain distinct from unknown ignorable records. */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService, replaySessionFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { type SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import { SessionFormatEventCollector } from '@deepseek-ai/dsh-session-format'
-import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatJsonValue } from '@deepseek-ai/dsh-session-format'
+import { Context } from '@bld/cordis'
+import { MemorySessionDataService, replaySessionFixture } from '@bld/bld-agent-loop-testkit'
+import { type SessionId, SessionLogOffset } from '@bld/bld-session'
+import type { SessionEvent, SessionHeader } from '@bld/bld-session'
+import { SessionFormatEventCollector } from '@bld/bld-session-format'
+import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatJsonValue } from '@bld/bld-session-format'
 import { assertV4RowAdmission, releasedV4SessionFormatCodec as codec, restoreReleasedV4Artifact } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 type Row = {
   type: string

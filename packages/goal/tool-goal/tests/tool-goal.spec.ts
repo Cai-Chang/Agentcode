@@ -1,44 +1,44 @@
-import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { ToolExecutionPipeline } from '@bld/bld-tools/pipeline'
+import { executeToolFixture } from '@bld/bld-tool-testkit'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
 import { afterAll, afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus, Inbox } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import GoalService from '@deepseek-ai/dsh-goal'
-import type { GoalRef } from '@deepseek-ai/dsh-goal'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { MessageSource } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import { Context, FiberState } from '@bld/cordis'
+import Loader from '@bld/cordis-plugin-loader'
+import AgentRegistry, { agentEvents } from '@bld/bld-agent'
+import type { Agent, AgentStatus, Inbox } from '@bld/bld-agent'
+import { brandString } from '@bld/bld-brand'
+import type { GoalId } from '@bld/bld-goal/types'
+import GoalService from '@bld/bld-goal'
+import type { GoalRef } from '@bld/bld-goal'
+import type { ToolCallId } from '@bld/bld-llm/types'
+import { createUserMessage } from '@bld/bld-llm'
+import type { MessageSource } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
 import {
   buildSessionHeader,
   SESSION_FORMAT_VERSION,
   type SessionEvent,
   type SessionId,
   SessionLogOffset,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import * as toolGoal from '@deepseek-ai/dsh-tool-goal'
-import { goalToolTurnProjectionDefinition } from '@deepseek-ai/dsh-tool-goal/src/projection.ts'
+} from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore, { type Session } from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
+import type { ToolExecutionResult } from '@bld/bld-tools'
+import * as toolGoal from '@bld/bld-tool-goal'
+import { goalToolTurnProjectionDefinition } from '@bld/bld-tool-goal/src/projection.ts'
 import {
   checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession,
   unsupportedModel, createInboxStub,
   registerTestAgent,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@bld/bld-agent-loop-testkit'
+import type { CheckpointRows } from '@bld/bld-agent-loop-testkit'
 import { z } from 'zod'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

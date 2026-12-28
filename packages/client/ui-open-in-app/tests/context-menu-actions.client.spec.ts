@@ -1,21 +1,21 @@
 // @vitest-environment jsdom
 /** Original-byte actions and feedback survive the menu that initiated them. */
 import { Blob as NodeBlob } from 'node:buffer'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { MenuRegistry } from '@deepseek-ai/dsh-client-ui-context-menu/src/client/registry.ts'
-import type { ContextMenus, ContextMenuTarget } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import type { NativeFileApplication } from '@deepseek-ai/dsh-api-remotes/client'
-import type { FileActionSource, FileSaveResult } from '@deepseek-ai/dsh-client-ui-file-actions/client'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { SessionId } from '@bld/bld-session'
+import { MenuRegistry } from '@bld/bld-client-ui-context-menu/src/client/registry.ts'
+import type { ContextMenus, ContextMenuTarget } from '@bld/bld-client-ui-context-menu/client'
+import type { RemoteResult } from '@bld/bld-api-remotes/client'
+import type { NativeFileApplication } from '@bld/bld-api-remotes/client'
+import type { FileActionSource, FileSaveResult } from '@bld/bld-client-ui-file-actions/client'
 import { OpenInAppPathController } from '../src/client/open-path.ts'
 import { OpenInAppController } from '../src/client/controller.ts'
-import { registerFileMenus } from '@deepseek-ai/dsh-client-ui-file-actions/src/client/context-menus.tsx'
+import { registerFileMenus } from '@bld/bld-client-ui-file-actions/src/client/context-menus.tsx'
 import { registerContextMenus } from '../src/client/context-menus.tsx'
 import type { OpenInAppToastSource } from '../src/client/open-toast.tsx'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 const sessionId = brandString<SessionId>('menu-actions')
 type Applications = readonly NativeFileApplication[]

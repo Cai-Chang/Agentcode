@@ -4,17 +4,17 @@
  * cancellation, and the pages a platform may hand the browser.
  */
 import { afterAll, afterEach, expect, it } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
-import { createTextMode, FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { ImService } from '@deepseek-ai/dsh-im'
-import { Config as ImConfig } from '@deepseek-ai/dsh-im/src/config.ts'
+import type { Context } from '@bld/cordis'
+import { Satori, Status } from '@bld/cordis-plugin-im-core'
+import { createTextMode, FakeAdapter } from '@bld/cordis-plugin-im-core/src/testing.ts'
+import { ImService } from '@bld/bld-im'
+import { Config as ImConfig } from '@bld/bld-im/src/config.ts'
 import {
   ImConnector, type ImConnectorPlatform, type ImProvisioned, type ImProvisionSession,
-} from '@deepseek-ai/dsh-im-connector'
-import { botCredentialKey } from '@deepseek-ai/dsh-im-connector/src/keys.ts'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import z from '@deepseek-ai/schemastery'
+} from '@bld/bld-im-connector'
+import { botCredentialKey } from '@bld/bld-im-connector/src/keys.ts'
+import { remoteErrorOf } from '@bld/bld-typert-protocol'
+import z from '@bld/schemastery'
 import { MemoryCredentials } from '../../../credentials/credentials/tests/memory.ts'
 import { boot, cleanRoots, COMPOSITION } from '../../im/tests/support/sessions-harness.ts'
 import ImConnectorController from '../src/index.ts'

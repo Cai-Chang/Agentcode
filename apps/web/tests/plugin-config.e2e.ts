@@ -9,7 +9,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
-import { DESKTOP_ONLY_BUNDLES, HIDDEN_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
+import { DESKTOP_ONLY_BUNDLES, HIDDEN_BUNDLES } from '@bld/bld-official-bundles'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { join } from 'node:path'
 import {
@@ -120,11 +120,11 @@ describe('web e2e: plugin configuration pages', () => {
     expect(await extensions.locator('[data-plugin-package]').count())
       .toBe(bundles.filter(bundle => !HIDDEN_BUNDLES.has(bundle.name)
         && !DESKTOP_ONLY_BUNDLES.has(bundle.name)
-        && bundle.name !== '@deepseek-ai/dsh-experimental-liveshare'
+        && bundle.name !== '@bld/bld-experimental-liveshare'
         && bundle.official && (bundle.listedByDefault !== false || bundle.enabled || bundle.installed)).length)
     expect(await basic.count()).toBe(1)
     await panel.getByRole('button', { name: '开发者工具', exact: true }).click()
-    await panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-inspector-profile"]').waitFor()
+    await panel.locator('[data-plugin-detail="@bld/bld-experimental-inspector-profile"]').waitFor()
     await expand.focus()
     await page.keyboard.press('Space')
     expect(await expand.getAttribute('aria-expanded')).toBe('false')

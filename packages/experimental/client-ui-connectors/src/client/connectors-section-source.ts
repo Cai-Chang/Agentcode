@@ -1,7 +1,7 @@
 /** Reactive `PluginSectionSnapshot` source combining official connectors and custom MCP servers for the Installed sidebar. */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { PluginSectionEntry, PluginSectionSnapshot } from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
+import type { PluginSectionEntry, PluginSectionSnapshot } from '@bld/bld-client-ui-plugin-manager/client'
 import { CONNECTOR_ICONS } from './connector-icons.ts'
 import { CONNECTORS } from './connectors.ts'
 import type { ConnectorsController } from './connectors-store.ts'

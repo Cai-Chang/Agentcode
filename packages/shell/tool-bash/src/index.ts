@@ -3,26 +3,26 @@
  * returns the running job ID when a registry exists and kills the command otherwise.
  * TODO(permissions): Move deployment policy to tools/pre-execute and sandboxing executors.
  * @see [Running a command](../README.md#running-a-command)
- * @module @deepseek-ai/dsh-tool-bash
+ * @module @bld/bld-tool-bash
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { FiberState } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type {} from '@bld/bld-working-directory'
+import { FiberState } from '@bld/cordis'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
 import { isAbsolute, sep } from 'node:path'
-import { defineTool, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, TerminalCallView, ToolDefinition, ToolHostTarget, ToolExecution, ToolResult, ToolResultView } from '@deepseek-ai/dsh-tools'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { JobId, JobRegistry, JobSpec, JobView } from '@deepseek-ai/dsh-jobs'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-shell-env'
-import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { ESCALATION_SCHEMA_FIELDS, ESCALATION_TARGETS, approveEscalation, validateEscalationArgs } from '@deepseek-ai/dsh-sandbox'
-import { subprocessSpawnFailure } from '@deepseek-ai/dsh-subprocess'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import { DSH_ENV_PREFIX } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@deepseek-ai/dsh-shell'
+import { defineTool, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError } from '@bld/bld-tools'
+import type { GenericCallView, TerminalCallView, ToolDefinition, ToolHostTarget, ToolExecution, ToolResult, ToolResultView } from '@bld/bld-tools'
+import { HarnessError } from '@bld/bld-llm'
+import type { JobId, JobRegistry, JobSpec, JobView } from '@bld/bld-jobs'
+import type {} from '@bld/bld-user-approval'
+import type {} from '@bld/bld-shell-env'
+import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@bld/bld-sandbox'
+import { ESCALATION_SCHEMA_FIELDS, ESCALATION_TARGETS, approveEscalation, validateEscalationArgs } from '@bld/bld-sandbox'
+import { subprocessSpawnFailure } from '@bld/bld-subprocess'
+import type { SandboxPolicyService } from '@bld/bld-sandbox-policy'
+import { DSH_ENV_PREFIX } from '@bld/bld-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@bld/bld-shell'
 import { processJob, processOutcome, processSources, ringDelta } from './background.ts'
 import type { ProcessJobHooks } from './background.ts'
 import { parseExitStatus, renderJobRead, renderPromoted, renderResult } from './render.ts'
@@ -228,7 +228,7 @@ function launchFailure(error: unknown, signal: AbortSignal): unknown {
 }
 
 /** The failure of a background call in a composition without a job registry. */
-const BACKGROUND_UNAVAILABLE = 'background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs'
+const BACKGROUND_UNAVAILABLE = 'background jobs unavailable: load @bld/bld-jobs and @bld/bld-tool-jobs'
 
 /**
  * The registration fields of a call's job, local or on an exec host: the command as its label, the call that created

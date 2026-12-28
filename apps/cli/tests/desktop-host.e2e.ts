@@ -14,13 +14,13 @@ const hostDirectory = fileURLToPath(new URL('../../desktop-host/', import.meta.u
 /**
  * Lay out the built Host entry in `root` beside its real dependencies, with profile loading and startup replaced.
  * @param root - Empty directory that becomes the Host's package.
- * @param profileBoot - Source of the module standing in for `@deepseek-ai/dsh/profile-boot`.
+ * @param profileBoot - Source of the module standing in for `@bld/bld/profile-boot`.
  * @returns Path of the Host entry to fork.
  */
 function installHost(root: string, profileBoot: string): string {
-  const modules = join(root, 'node_modules', '@deepseek-ai')
+  const modules = join(root, 'node_modules', '@bld')
   const manifest = JSON.parse(readFileSync(join(hostDirectory, 'package.json'), 'utf8')) as { dependencies: Record<string, string> }
-  const stubbed = new Set(['@deepseek-ai/dsh-app-boot', '@deepseek-ai/dsh'])
+  const stubbed = new Set(['@bld/bld-app-boot', '@bld/bld'])
   for (const name of Object.keys(manifest.dependencies)) {
     const destination = join(root, 'node_modules', name)
     mkdirSync(dirname(destination), { recursive: true })
@@ -154,7 +154,7 @@ it('names the rejected credentials document in the fatal event of a failed start
   // Startup fails the way the required-entry audit fails it: the provider's own bundle rejects the document and the
   // rejection is a cause of the startup error. The Host identifies it through another module of the provider package.
   const entry = installHost(root, `
-    import { parseCredentialsDocument } from '@deepseek-ai/dsh-credentials-local';
+    import { parseCredentialsDocument } from '@bld/bld-credentials-local';
     export async function runProfile() {
       try {
         parseCredentialsDocument('version: 1\\nrefs:\\n  1key: sk-fixture-value\\n', ${JSON.stringify(document)});

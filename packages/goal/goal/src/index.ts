@@ -1,23 +1,23 @@
 /**
  * Same-session goal domain: event-sourced state, compare-and-set mutations,
  * and process-local continuation activation.
- * @module @deepseek-ai/dsh-goal
+ * @module @bld/bld-goal
  */
 
 import { randomUUID } from 'node:crypto'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 import type { GoalId } from './types.ts'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { agentEvents } from '@bld/bld-agent'
+import type { Agent } from '@bld/bld-agent'
+import { SessionSeq } from '@bld/bld-session'
+import type { Session, SessionEvent, SessionLogOffset } from '@bld/bld-session'
+import { TypertRemoteService, Remote } from '@bld/bld-typert-protocol'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
+import type { ProjectionDefinition } from '@bld/bld-session-projection'
 import {
   applyGoalEvent,
   goalChangeRef,
@@ -53,7 +53,7 @@ export type * from './domain.ts'
 export { GOAL_CHANGE_VERSION, GoalError, GoalId } from './runtime.ts'
 export { decodeGoalChange, foldGoal, goalChangeRef } from './fold.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     goals: GoalService
   }

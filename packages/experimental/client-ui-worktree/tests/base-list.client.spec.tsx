@@ -2,8 +2,8 @@
 /** The base branch listing of the worktree menu: when it reads, which read it keeps, and the status shown instead of rows. */
 import { act, cleanup, fireEvent, render, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { RemoteError, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { makeTranslate } from '@bld/bld-client-test-runtime'
+import { RemoteError, type RemoteResult } from '@bld/bld-typert-protocol'
 import { BaseListStatus, useBaseList } from '../src/client/base-list.tsx'
 import { en } from '../src/client/locales.ts'
 

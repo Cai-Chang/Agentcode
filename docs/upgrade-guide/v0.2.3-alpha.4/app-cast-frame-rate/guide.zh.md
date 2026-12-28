@@ -9,7 +9,7 @@ description: "app-cast 的 frameRate 默认值由 30 降为 15，实时窗口预
 
 ## 变更
 
-`@deepseek-ai/dsh-app-cast` 的 `frameRate` 默认值由 `30` 改为 `15`。CUA 窗口预览可见时，helper 在 macOS 与 Windows 上每秒最多采集并转发 15 帧：macOS 用这个值设置采集流的最小帧间隔，Windows 11 24H2 及以后由采集会话自身按这个间隔产帧，更早的 Windows 版本由 helper 循环丢弃多余的帧。因此每个预览里运动内容的更新频率最多只有原来的一半，换来更低的采集、GPU 与窗口合成开销。
+`@bld/bld-app-cast` 的 `frameRate` 默认值由 `30` 改为 `15`。CUA 窗口预览可见时，helper 在 macOS 与 Windows 上每秒最多采集并转发 15 帧：macOS 用这个值设置采集流的最小帧间隔，Windows 11 24H2 及以后由采集会话自身按这个间隔产帧，更早的 Windows 版本由 helper 循环丢弃多余的帧。因此每个预览里运动内容的更新频率最多只有原来的一半，换来更低的采集、GPU 与窗口合成开销。
 
 受影响的是启用了应用投屏组合包却没有设置 `frameRate` 的 profile：该组合包插入 `app-cast` 条目时不带 `config`。已经在 profile 或部署中设置过 `frameRate` 的保持原值。模型截图与转发帧的像素尺寸不受影响。
 

@@ -1,14 +1,14 @@
-import { AuxiliaryModel } from '@deepseek-ai/dsh-auxiliary-model'
-import * as ModelSlot from '@deepseek-ai/dsh-auxiliary-model/slot'
+import { AuxiliaryModel } from '@bld/bld-auxiliary-model'
+import * as ModelSlot from '@bld/bld-auxiliary-model/slot'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { Context } from '@deepseek-ai/cordis'
+import AgentRegistry from '@bld/bld-agent'
+import { Context } from '@bld/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import LlmRuntime, { createUserMessage, LlmAdapter, type ReasoningEffortId, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ReasoningEffortId, type ToolCallId } from '@bld/bld-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@bld/bld-llm'
+import { type SessionId } from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
 
 /** A fresh Memory-backed provider owned by the calling test. */
 async function memoryFixtureContext(): Promise<Context> {
@@ -17,15 +17,15 @@ async function memoryFixtureContext(): Promise<Context> {
   await fixtureCtx.plugin(MemorySessionDataService)
   return fixtureCtx
 }
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
+import SessionStore from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { brandString } from '@bld/bld-brand'
+import type { SessionTitleProviderId } from '@bld/bld-session-title/types'
 import SessionTitleService, {
   type SessionTitleUserMessage,
-} from '@deepseek-ai/dsh-session-title'
-import * as providerPlugin from '@deepseek-ai/dsh-session-title-all-prompts-llm'
+} from '@bld/bld-session-title'
+import * as providerPlugin from '@bld/bld-session-title-all-prompts-llm'
 
 class RecordingAdapter extends LlmAdapter {
   readonly requests: GenerateOptions[] = []

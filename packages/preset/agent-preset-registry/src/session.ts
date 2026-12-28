@@ -2,13 +2,13 @@
  * Read the agentPreset projection to recover changes after creation. The frozen header describes only the
  * starting preset. Selection stays open until a turn runs under a recorded preset.
  * @see [Preset selection](../README.md#preset-selection)
- * @module @deepseek-ai/dsh-agent-preset-registry/session
+ * @module @bld/bld-agent-preset-registry/session
  */
 
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import type { ProjectionDefinition } from '@bld/bld-session-projection'
 import { z } from 'zod'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface SessionEventMap {
     /**
      * The session's agent preset was recorded after creation: chosen before a

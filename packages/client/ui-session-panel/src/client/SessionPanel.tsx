@@ -5,9 +5,9 @@ import {
 import {
   IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconDragHandleOutlineRegular,
   isBehindModal, observeComposition, useRowDragPreview,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@bld/bld-client-ui-primitives/client'
 // Type-only: the `useMediaQuery` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@bld/bld-client-ui-responsive/client'
 import type { SessionPanelActivityItem } from './activities.ts'
 import { ActivitySection, selectAutoCollapsedSections } from './ActivitySection.tsx'
 import { panelElementId, toggleElementId } from './element-ids.ts'

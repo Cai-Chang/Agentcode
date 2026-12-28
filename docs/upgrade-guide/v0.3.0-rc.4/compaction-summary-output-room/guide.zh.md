@@ -1,15 +1,15 @@
 ---
 kind: upgrade-guide
-description: "@deepseek-ai/dsh-compaction-basic 不再发送输入在摘要模型上下文窗口中留给输出的空间不足 minSummaryTokens 的摘要请求；maxTokens 几乎占满窗口的小窗口策略必须调低它，或设置 minSummaryTokens。"
+description: "@bld/bld-compaction-basic 不再发送输入在摘要模型上下文窗口中留给输出的空间不足 minSummaryTokens 的摘要请求；maxTokens 几乎占满窗口的小窗口策略必须调低它，或设置 minSummaryTokens。"
 ---
 
-# `@deepseek-ai/dsh-compaction-basic` 按摘要模型的上下文窗口检查摘要请求
+# `@bld/bld-compaction-basic` 按摘要模型的上下文窗口检查摘要请求
 
 [English](guide.md) | 中文
 
 ## 变更
 
-`@deepseek-ai/dsh-compaction-basic` 以前发送每个摘要请求时，都把已配置的 `maxTokens` 作为输出上限，不考虑输入有多大。
+`@bld/bld-compaction-basic` 以前发送每个摘要请求时，都把已配置的 `maxTokens` 作为输出上限，不考虑输入有多大。
 
 现在它先估算输入。设 `W` 为撰写摘要的模型的上下文窗口，输出上限为 `min(maxTokens, room − margin)`，其中 `room = W − input`，`margin = min(32768, room ÷ 4)`。这个上限低于新增的 `minSummaryTokens` 配置项时，请求不会发出：压缩先在请求中截去长工具结果的中段，再从请求中去掉最旧的消息；只剩最新的消息仍放不下时，压缩失败。`minSummaryTokens` 默认为 `16384`，`maxTokens` 更小时取 `maxTokens`。适配器没有声明上下文窗口的模型不做检查。
 
@@ -19,10 +19,10 @@ description: "@deepseek-ai/dsh-compaction-basic 不再发送输入在摘要模�
 
 ## 迁移
 
-1. 对 `@deepseek-ai/dsh-compaction-basic` 这一行所服务的每个小窗口模型，比较 `ceil(minSummaryTokens × 4 ÷ 3)` 与压力阈值处剩余的空间 `W − threshold`。前者更大时，调低该 `modelPolicies` 条目的 `maxTokens`，或添加窗口放得下的 `minSummaryTokens`：
+1. 对 `@bld/bld-compaction-basic` 这一行所服务的每个小窗口模型，比较 `ceil(minSummaryTokens × 4 ÷ 3)` 与压力阈值处剩余的空间 `W − threshold`。前者更大时，调低该 `modelPolicies` 条目的 `maxTokens`，或添加窗口放得下的 `minSummaryTokens`：
 
    ```yaml
-   - name: '@deepseek-ai/dsh-compaction-basic'
+   - name: '@bld/bld-compaction-basic'
      config:
        modelPolicies:
          - provider: local

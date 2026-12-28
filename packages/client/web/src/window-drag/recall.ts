@@ -3,7 +3,7 @@
  * app-region change (electron/electron#32341). Clear the mark once geometry stabilizes to capture the
  * final layout.
  * @see [Source map](../../README.md#source-map)
- * @module @deepseek-ai/dsh-client-web/src/window-drag/recall
+ * @module @bld/bld-client-web/src/window-drag/recall
  */
 import { DRAG_MARK, RECALL_MARK } from './regions.ts'
 

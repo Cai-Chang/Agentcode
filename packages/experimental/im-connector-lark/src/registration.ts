@@ -3,7 +3,7 @@
  * most once. Bind issued credentials to that product.
  * @see [Create a bot by scanning](../README.md#create-a-bot-by-scanning)
  */
-import type { LarkPlatform } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
+import type { LarkPlatform } from '@bld/cordis-plugin-im-adapter-lark'
 import { z } from 'zod'
 import { encodeAddons, LARK_HOSTS, type LarkRequirements } from './manifest.ts'
 

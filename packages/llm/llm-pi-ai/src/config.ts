@@ -4,16 +4,16 @@
  * @see [Configure provider routes](../README.md#configure-provider-routes)
  * @module dsh-llm-pi-ai/config
  */
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@bld/cordis'
 
 import type { CacheRetention, ModelThinkingLevel, Provider, ThinkingBudgets, Transport } from '@earendil-works/pi-ai'
-import z from '@deepseek-ai/schemastery'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { resolveRetryPolicy, RetryPolicySchema } from '@deepseek-ai/dsh-llm'
-import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@deepseek-ai/dsh-llm'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import z from '@bld/schemastery'
+import { credentialRef } from '@bld/bld-credentials'
+import type { CredentialRef } from '@bld/bld-credentials'
+import { MAX_TIMER_DELAY_MS } from '@bld/bld-timeout'
+import { resolveRetryPolicy, RetryPolicySchema } from '@bld/bld-llm'
+import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@bld/bld-llm'
+import { deepEqualJson } from '@bld/bld-util-values'
 import {
   CACHE_CONTROL_FORMATS,
   CHAT_TEMPLATE_VARS,

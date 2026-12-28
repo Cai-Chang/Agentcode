@@ -3,7 +3,7 @@
  * invalidations until stat provides the Host's absolute path, then match normalized separators.
  * @see [The change feed](../../README.md#the-change-feed)
  */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@bld/bld-session/types'
 import type { WorkspaceFileChange, WorkspaceFileWatchFrame } from '../types.ts'
 import type { SupervisedStream, WorkspaceFilesRemote } from './remote.ts'
 import type { WorkspaceFileEdit, WorkspaceFileNotice } from './types.ts'

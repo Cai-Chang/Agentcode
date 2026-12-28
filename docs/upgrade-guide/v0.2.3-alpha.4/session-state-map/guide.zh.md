@@ -13,7 +13,7 @@ description: "注册的 Session 状态从投影注册表迁入 `ctx.sessionData`
 
 `SessionProjectionRegistry` 注入 `sessionData`，没有 provider 时不会激活；`register(definition)` 在同一个 effect 内把状态注册到 `ctx.sessionData`，自身只保留 view、推送与 snapshot。它的 `checkpoint`、`restore`、`restoreFloor`、`viewCheckpoint`、`hydrate` 与已弃用的 `cachedSnapshot` 方法以及 `ProjectionCheckpoint`、`ProjectionCheckpointRow` 类型被删除。`getProjections(subject, keys?)` 是热读；`snapshot` 与 `snapshotData` 已弃用并转调它。`getProjectionsFromCache(header, keys?, { acceptLowerFormatVersion? })` 是零 I/O 读取（`checkSchemaVersion` 字段会被忽略：只接受当前格式）：它把 `ctx.sessionData.getStatesFromCache(header, keys?, options?)` 从存储行解码出的状态映射为 view；其 `meta` 覆盖每个已解码的 key，含 host-only key。State Map 接受的存储行（`stateVersion` 与 `stateSchema` 匹配、折叠到日志末尾）不再用该单元的 `viewSchema` 检查：拒绝它的 view 在读取时抛出。
 
-`SessionProjectionCache` 注入 `['storageDomain', 'sessionData', 'sessions']`，从 `getStates()` 写出行，并通过 `checkpointRowsFor(data)` 与 `checkpointRowsForHeader(header, options?)` 提供身份匹配后的行；它的读取门面被删除。`PersistedSessionDataService` 以读模式打开时把这些行恢复进 State Map，实现 `getStatesFromCache`，并把 `@deepseek-ai/dsh-session-projection-cache` 声明为 peer。
+`SessionProjectionCache` 注入 `['storageDomain', 'sessionData', 'sessions']`，从 `getStates()` 写出行，并通过 `checkpointRowsFor(data)` 与 `checkpointRowsForHeader(header, options?)` 提供身份匹配后的行；它的读取门面被删除。`PersistedSessionDataService` 以读模式打开时把这些行恢复进 State Map，实现 `getStatesFromCache`，并把 `@bld/bld-session-projection-cache` 声明为 peer。
 
 Session Store 把内核状态注册到 `sessionData`。对 Store 卸载后创建的 Session，`Session.requestHeader()` 与 `requestContext()` 返回 `undefined`，`toolHistory()` 抛出 `session "<id>" has no registered "toolHistory" state`。
 
@@ -21,7 +21,7 @@ Session Store 把内核状态注册到 `sessionData`。对 Store 卸载后创建
 
 ## 迁移
 
-1. 在每个 `cordis.yml`、patch 或测试 harness 中，把 `sessionData` provider 挂载在 `@deepseek-ai/dsh-session-projection` 之前；随发行的 bundle 已经如此。用 `ctx.plugin` 时先加载 `PersistedSessionDataService` 或 testkit 的 `MemorySessionDataService`。
+1. 在每个 `cordis.yml`、patch 或测试 harness 中，把 `sessionData` provider 挂载在 `@bld/bld-session-projection` 之前；随发行的 bundle 已经如此。用 `ctx.plugin` 时先加载 `PersistedSessionDataService` 或 testkit 的 `MemorySessionDataService`。
 2. 把 `data.evaluateState(definition)` 改为一次 `await ctx.sessionData.register(definition)`，之后用 `handle.stateOf(session)`，或读 `data.getState(definition.key)?.value`。
 3. 把 `sessionProjections.checkpoint(session)` 改为 `session.readonlyView().getStates()`，并对每个 `meta.stateVersion` 已定义的 key 编码 `{ ver: meta.stateVersion, seq: meta.seq, val }`；testkit 的 `checkpointRowsOf(ctx, subject)` 与 `restoreCheckpoint(ctx, rows, log)` 为等价测试做了这件事。
 4. 把 `cache.cachedSnapshot(header, keys, options)` 改为 `sessionProjections.getProjectionsFromCache(header, keys, options)`，把 `sessionProjectionCache` 替身改为 `vi.spyOn(ctx.sessionProjections, 'getProjectionsFromCache')`。

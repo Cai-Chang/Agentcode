@@ -3,7 +3,7 @@ description: "面向包作者的会话数据层：单个 Session 的头部、继
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-session-data
+# @bld/bld-session-data
 
 [English](README.md) | 中文
 
@@ -31,8 +31,8 @@ kind: "package-library"
 ### 入口
 
 ```ts
-import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@deepseek-ai/dsh-session-data'
-import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@bld/bld-session-data'
+import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@bld/bld-session-data'
 ```
 
 `ctx.sessionData.create(id, meta?, options?)` 从 id 与 metadata 构建并校验新 Session 的头部与 seed；`create(header, options?)` 接受完整头部，返回尚未构建任何 Session 的可写 `SessionData`。`ctx.sessionData.open(id, { mode: 'write' })` 对以写入方式恢复的已存储 Session 返回可写数据；`open(id, { mode: 'read' })` 返回 `ReadonlySessionData` 快照，其 `persistedEventCount` 只统计已存储事件。
@@ -52,9 +52,9 @@ import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@
 `SessionStateDefinition` 由一个 key、空日志的状态与一个纯转移函数组成。`ctx.sessionData.register(registration)` 把它安装到调用方上下文的 fiber 上，返回该注册的 effect disposer，它同时可 await 得到 `SessionStateHandle`（`stateOf(subject)`、`readerFor(subject)`、`dispose()`）；`SessionStateRegistration` 可以附带 `stateVersion` 与 `stateSchema`，即投影缓存存储、读打开时恢复的持久形态；两者必须同时给出，且 `stateVersion` 须为非负整数，否则 `register` 同步抛错。服务持有 State Map：每个已注册 key 在每个数据视图上一个 cell，由前置的 `session/event` 监听与读取推进。`data.getState(key)` 返回日志末尾处的 `{ value, meta, error? }`；`getStates(keys?)` 把多个 key 作为一份带 `asOfSeq` 的 `SessionStateSnapshot` 读出。`meta` 携带 `seq`、`stateVersion`、`registered` 与 `error`：转移函数抛错时，该 key 在这份数据上停在已接受的前缀，把抛出的值报告为 `error`，不再折叠，其它 key 照常推进。共享同一 key 的注册方共享第一个定义；最后一次释放后，该代的 cell 仍以 `registered: false` 可读，直到该 key 再次从 `init` 注册。
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import type { Context } from '@bld/cordis'
+import type { Session } from '@bld/bld-session'
+import type { SessionStateDefinition } from '@bld/bld-session-data'
 
 declare const ctx: Context
 declare const session: Session

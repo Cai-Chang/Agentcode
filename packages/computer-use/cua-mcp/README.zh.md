@@ -3,7 +3,7 @@ description: "通过 cua-mcp profile 以 stdio 向 Codex、Claude Code 等 MCP �
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-cua-mcp
+# @bld/bld-cua-mcp
 
 [English](README.md) | 中文
 

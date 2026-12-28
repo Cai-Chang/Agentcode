@@ -1,8 +1,8 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
+import { Context } from '@bld/cordis'
+import AgentRegistry, { agentEvents } from '@bld/bld-agent'
+import type { Agent, PreStepDecision } from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
 import {
   checkpointRowsOf,
   createUnpublishedSession,
@@ -11,20 +11,20 @@ import {
   restoreCheckpoint,
   unsupportedInbox,
   unsupportedModel,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
-import { buildSessionHeader, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { Session } from '@deepseek-ai/dsh-session-store'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as ToolTodo from '@deepseek-ai/dsh-tool-todo'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+} from '@bld/bld-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@bld/bld-agent-loop-testkit'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { createAssistantMessage, createUserMessage } from '@bld/bld-llm'
+import type { GenerateOptions } from '@bld/bld-llm'
+import { buildSessionHeader, SessionId, SessionLogOffset } from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import { Session } from '@bld/bld-session-store'
+import type { SessionEvent } from '@bld/bld-session'
+import SystemPrompt from '@bld/bld-system-prompt'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
+import * as ToolTodo from '@bld/bld-tool-todo'
+import ToolRuntime from '@bld/bld-tools'
+import { defineContentToolFixture } from '@bld/bld-tool-testkit'
 import {
   MockAdapter,
   textResponse,

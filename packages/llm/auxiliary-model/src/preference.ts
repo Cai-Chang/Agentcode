@@ -1,5 +1,5 @@
 /** Shared field definitions for the profile default and its independent task rows. */
-import z from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
 
 /** A task's preference row appends its declared name to this prefix. */
 export const SLOT_PREFIX = 'auxiliary-model-'

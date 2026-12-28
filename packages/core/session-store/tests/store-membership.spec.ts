@@ -1,19 +1,19 @@
 import { fixtureLive, fixturePrepared, fixtureRestored, fixtureSession } from './fixtures.ts'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { Context } from '@bld/cordis'
+import { deepFreeze } from '@bld/bld-util-values'
 import {
   type SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@bld/bld-session'
+import type { SessionEvent } from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore, { appendPluginRecord } from '@bld/bld-session-store'
+import { brandString } from '@bld/bld-brand'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface PluginRecordMap {
     'plugin:test/store-membership': { value: number }
   }

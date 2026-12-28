@@ -2,8 +2,8 @@
 /** App-wide notice of worktree actions: a success confirmation or a failure warning that fades by itself. */
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import toastCss from '@deepseek-ai/dsh-client-ui-primitives/src/client/Toast.module.css'
+import { bindSnapshotSelector, makeTranslate } from '@bld/bld-client-test-runtime'
+import toastCss from '@bld/bld-client-ui-primitives/src/client/Toast.module.css'
 import { en } from '../src/client/locales.ts'
 import { createWorktreeNotices } from '../src/client/notices.ts'
 import { WorktreeToast } from '../src/client/WorktreeToast.tsx'

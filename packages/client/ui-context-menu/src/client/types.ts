@@ -1,8 +1,8 @@
 /** Client menu contributions and explicit gesture targets. */
-import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { PaneId, TabRecord } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { ShortcutCommandId } from '@bld/bld-client-shortcuts/client'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
+import type { SessionId } from '@bld/bld-session/types'
+import type { PaneId, TabRecord } from '@bld/bld-client-ui-dockkit/client'
 import type { HTMLAttributes } from 'react'
 
 /** DOM handlers bound to an explicit object; existing handlers can prevent menu activation. */

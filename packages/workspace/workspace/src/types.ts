@@ -3,12 +3,12 @@
  * `EnvironmentId` brands, the `Workspace` consumer interface, and the
  * environment a project owns. Types only — the `WorkspaceId` factory lives
  * in `index.ts` (this file carries no runtime code).
- * @module @deepseek-ai/dsh-workspace/src/types
+ * @module @bld/bld-workspace/src/types
  */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TypertResource } from '@deepseek-ai/dsh-typert-protocol'
+import type { Branded } from '@bld/bld-brand'
+import type { SessionHeader, SessionId } from '@bld/bld-session/types'
+import type { TypertResource } from '@bld/bld-typert-protocol'
 
 /**
  * Identifies one workspace record. A generated uuid, never a directory: the
@@ -126,7 +126,7 @@ export interface EnvironmentStore {
   unavailable(resources: readonly EnvironmentResource[]): Promise<EnvironmentResource[]>
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface TypertResourceMap {
     /** One Workspace; the Workspace Controller registers its default `workspaceId` wire field. */
     workspace: TypertResource<WorkspaceId>

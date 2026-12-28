@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { PluginDetailShellProps } from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+import { bindSnapshotSelector } from '@bld/bld-client-test-runtime'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { PluginDetailShellProps } from '@bld/bld-client-ui-plugin-manager/client'
 import { ConnectorDetail, type ConnectorDetailProps } from '../src/client/ConnectorDetail.tsx'
 import type { ConnectorsState } from '../src/client/connectors-store.ts'
 import type { CustomServersOwnerProps } from '../src/client/CustomServersSection.tsx'
@@ -98,7 +98,7 @@ function renderDetail(entryId: string, state: DetailState, version: string | und
 }
 
 it('renders an uninstalled official connector through the plugins.detail.shell factory with preview and install action', () => {
-  const { actions } = renderDetail('official:linear', { status: 'ready', connectors: { '@deepseek-ai/dsh-linear': 'missing' } }, '1.2.3')
+  const { actions } = renderDetail('official:linear', { status: 'ready', connectors: { '@bld/bld-linear': 'missing' } }, '1.2.3')
   expect(actions.ensure).toHaveBeenCalledOnce()
   expect(document.querySelector('[data-connector-detail="linear"]')).not.toBeNull()
   expect(screen.getByRole('heading', { name: en['linear.title'] })).toBeTruthy()
@@ -110,11 +110,11 @@ it('renders an uninstalled official connector through the plugins.detail.shell f
   const installButton = screen.getByRole('button', { name: 'Install Linear' })
   expect(installButton.getAttribute('data-icon-kind')).toBe('install')
   fireEvent.click(installButton)
-  expect(actions.install).toHaveBeenCalledExactlyOnceWith({ spec: '@deepseek-ai/dsh-linear@1.2.3', title: 'Linear', version: '1.2.3' })
+  expect(actions.install).toHaveBeenCalledExactlyOnceWith({ spec: '@bld/bld-linear@1.2.3', title: 'Linear', version: '1.2.3' })
 })
 
 it('shows a connector\'s Chinese preview in Chinese and its English preview in every other language', () => {
-  const { setLanguage } = renderDetail('official:feishu', { status: 'ready', connectors: { '@deepseek-ai/dsh-feishu': 'missing' } }, '1.2.3', 'ja')
+  const { setLanguage } = renderDetail('official:feishu', { status: 'ready', connectors: { '@bld/bld-feishu': 'missing' } }, '1.2.3', 'ja')
   const preview = screen.getByRole('img', { name: 'Preview of Feishu' })
   expect(preview.getAttribute('src')).toMatch(/previews\/feishu\.svg/)
   setLanguage('zh')
@@ -122,7 +122,7 @@ it('shows a connector\'s Chinese preview in Chinese and its English preview in e
 })
 
 it('omits Install when no client release version is embedded', () => {
-  renderDetail('official:linear', { status: 'ready', connectors: { '@deepseek-ai/dsh-linear': 'missing' } }, undefined)
+  renderDetail('official:linear', { status: 'ready', connectors: { '@bld/bld-linear': 'missing' } }, undefined)
   expect(screen.queryByRole('button')).toBeNull()
   expect(screen.queryByRole('region')).toBeNull()
   expect(screen.getByRole('img', { name: 'Preview of Linear' })).toBeTruthy()

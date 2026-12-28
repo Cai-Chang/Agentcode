@@ -1,6 +1,6 @@
-import { Context } from '@deepseek-ai/cordis'
-import type { BundleInfo, ChangeResult } from '@deepseek-ai/dsh-api-remotes/client'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
+import { Context } from '@bld/cordis'
+import type { BundleInfo, ChangeResult } from '@bld/bld-api-remotes/client'
+import { TestRemote } from '@bld/bld-client-test-runtime'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { ConnectorsController } from '../src/client/connectors-store.ts'
 
@@ -8,8 +8,8 @@ type Refused = { ok: false; error: { code: string; message: string } }
 type ListAnswer = { ok: true; value: BundleInfo[] } | Refused
 type SwitchAnswer = { ok: true; value: ChangeResult } | Refused
 
-const NOTION = '@deepseek-ai/dsh-notion'
-const TENCENT_DOCS = '@deepseek-ai/dsh-tencent-docs'
+const NOTION = '@bld/bld-notion'
+const TENCENT_DOCS = '@bld/bld-tencent-docs'
 
 function bundle(name: string, installed: boolean, enabled: boolean): BundleInfo {
   return {
@@ -50,9 +50,9 @@ it('reads each connector as missing, installed, or on, once, and only after the 
   face.ensure()
   await vi.waitFor(() => { expect(face.hooks.connectors.getSnapshot().status).toBe('ready') })
   const expected = {
-    '@deepseek-ai/dsh-feishu': 'missing', '@deepseek-ai/dsh-wecom': 'missing', '@deepseek-ai/dsh-dingtalk': 'missing',
-    '@deepseek-ai/dsh-tencent-meeting': 'missing', [NOTION]: 'enabled', [TENCENT_DOCS]: 'installed',
-    '@deepseek-ai/dsh-linear': 'missing',
+    '@bld/bld-feishu': 'missing', '@bld/bld-wecom': 'missing', '@bld/bld-dingtalk': 'missing',
+    '@bld/bld-tencent-meeting': 'missing', [NOTION]: 'enabled', [TENCENT_DOCS]: 'installed',
+    '@bld/bld-linear': 'missing',
   }
   expect(listBundles).toHaveBeenCalledExactlyOnceWith({ names: Object.keys(expected) })
   expect(face.hooks.connectors.getSnapshot().connectors).toEqual(expected)

@@ -1,10 +1,10 @@
 /** Attribute conflicts when an admitted browser identifies its existing profile. */
-import type { DeviceId, DeviceInfo } from '@deepseek-ai/dsh-device-hub/types'
+import type { DeviceId, DeviceInfo } from '@bld/bld-device-hub/types'
 import { expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
 import { browserProfileId, newDeviceId } from '../src/identity.ts'
 import { fixture, gateway, reportProfile } from './host-fixture.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceAttributeMap {
     'merge/lastAccessAt': string
     'merge/tags': string[]

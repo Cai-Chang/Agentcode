@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-device-info",
+  "name": "@bld/bld-client-ui-device-info",
   "description": "On-demand browser device information from User-Agent and browser APIs",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -49,12 +49,12 @@
     "src"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/bld-util-values": "workspace:*",
     "playwright": "^1.49.0"
   }
 }

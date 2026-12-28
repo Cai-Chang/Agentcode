@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-slot-inspector",
+  "name": "@bld/bld-client-ui-slot-inspector",
   "description": "Experimental Slot and Factory tree inspector tab in the Developer tools bottom panel",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -29,12 +29,12 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-primitives",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-experimental-inspector"
+        "@bld/bld-client-locale",
+        "@bld/bld-client-ui-layout",
+        "@bld/bld-client-ui-primitives",
+        "@bld/bld-client-ui-renderer",
+        "@bld/bld-client-ui-slots",
+        "@bld/bld-experimental-inspector"
       ],
       "platform": "web"
     }
@@ -54,17 +54,17 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-experimental-inspector": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-client-locale": "workspace:*",
+    "@bld/bld-client-test-runtime": "workspace:*",
+    "@bld/bld-client-ui-layout": "workspace:*",
+    "@bld/bld-client-ui-primitives": "workspace:*",
+    "@bld/bld-client-ui-renderer": "workspace:*",
+    "@bld/bld-client-ui-slots": "workspace:*",
+    "@bld/bld-experimental-inspector": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

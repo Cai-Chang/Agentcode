@@ -2,27 +2,27 @@
  * Commits plan selections only on accepted steps. Retries reuse the same assembly. Leaving plan mode keeps
  * the exit tool available and never changes sandbox or approval policy.
  * @see [Durable state and step-boundary appends](../README.md#durable-state-and-step-boundary-appends)
- * @module @deepseek-ai/dsh-plan-mode
+ * @module @bld/bld-plan-mode
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context, Service } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { UserQuestionError, type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
-import type { CommandDefinitionId, CommandId } from '@deepseek-ai/dsh-commands'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { Agent, PreStepDecision } from '@bld/bld-agent'
+import { createUserMessage } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+import type { Session, UserMessage } from '@bld/bld-session'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@bld/bld-tools'
+import { AgentToolRegistry } from '@bld/bld-tools/pipeline'
+import { UserQuestionError, type AskUserQuestionAnswer } from '@bld/bld-user-questions'
+import type { CommandDefinitionId, CommandId } from '@bld/bld-commands'
+import type {} from '@bld/bld-agent-preset-registry'
+import type {} from '@bld/bld-session-projection'
+import type { ProjectionDefinition, ProjectionHandle } from '@bld/bld-session-projection'
 import type { PlanProjection, PlanUnitState } from './types.ts'
 import { PlanModeError } from './error.ts'
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'plan-mode': { kind: 'plan-mode' } & ContextFormed
   }
@@ -30,7 +30,7 @@ declare module '@deepseek-ai/dsh-llm' {
 export type * from './types.ts'
 export { PlanModeError, type PlanModeErrorCode } from './error.ts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface SessionEventMap {
     /**
      * Whether plan mode is in force from this point on: log-only, non-surface,
@@ -41,7 +41,7 @@ declare module '@deepseek-ai/dsh-session/types' {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     planMode: PlanModeController
   }
@@ -244,7 +244,7 @@ export class PlanModeController extends Service {
     // The command child activates only when a command registry is composed.
     ctx.inject(['commands'], (commandCtx) => {
       commandCtx.commands.register({
-        definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-plan-mode'),
+        definitionId: brandString<CommandDefinitionId>('@bld/bld-plan-mode'),
         name: 'plan',
         description: 'Enter or leave plan mode',
         input: { hint: '[off|message]', attachments: true },

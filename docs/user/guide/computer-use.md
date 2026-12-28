@@ -88,7 +88,7 @@ If Smart App Control blocks the locally compiled helper, you have three options:
    ```yaml
    - id: cua-windows
      config:
-       helperPath: 'C:\DSH\resources\app.asar.unpacked\dsh\node_modules\@deepseek-ai\dsh-cua-windows\native\bin\win-x64\dsh-cua-windows.exe'
+       helperPath: 'C:\DSH\resources\app.asar.unpacked\dsh\node_modules\@bld\dsh-cua-windows\native\bin\win-x64\dsh-cua-windows.exe'
    ```
 
 4. Restart DSH. It uses the helper at `helperPath` and skips local compilation.

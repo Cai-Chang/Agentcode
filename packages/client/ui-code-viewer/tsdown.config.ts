@@ -20,11 +20,11 @@ const unusedGrammar = '\0dsh-unused-grammar'
  */
 async function unusedGrammars(fromSource: boolean): Promise<ReadonlySet<string>> {
   const { languages } = await import('@codemirror/language-data')
-  let codeLanguage: typeof import('@deepseek-ai/dsh-util-code-language')
+  let codeLanguage: typeof import('@bld/bld-util-code-language')
   if (fromSource) {
-    codeLanguage = await import('@deepseek-ai/dsh-util-code-language/src/index.ts')
+    codeLanguage = await import('@bld/bld-util-code-language/src/index.ts')
   } else {
-    codeLanguage = await import('@deepseek-ai/dsh-util-code-language')
+    codeLanguage = await import('@bld/bld-util-code-language')
   }
   const grammarModule = join(import.meta.dirname, fromSource ? 'src/client/grammar.ts' : 'lib/types/client/grammar.js')
   const { grammarFor } = await import(pathToFileURL(grammarModule).href) as typeof import('./src/client/grammar.ts')

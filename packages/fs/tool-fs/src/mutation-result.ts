@@ -1,8 +1,8 @@
 /** Shared observation and result fields for successful file mutations. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { FsTarget, FsVersion } from '@deepseek-ai/dsh-fs'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@bld/cordis'
+import type { FsTarget, FsVersion } from '@bld/bld-fs'
+import type { ToolExecution } from '@bld/bld-tools'
 import type { FileOperations } from './exec-host.ts'
 
 /**

@@ -1,11 +1,11 @@
 /** Session-header action that opens the Liveshare owner-side share dialog. */
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { IconShareOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+import { IconShareOutlineRegular } from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import type { SessionId } from '@bld/bld-session/types'
+import type {} from '@bld/bld-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-session/client'
 import { LiveshareManageSharesDialog } from './ManageSharesDialog.tsx'
 import { openManagedSession, rememberManagedShare, takeManagedShare } from './share-navigation.ts'
 import { LiveshareShareDialog } from './ShareDialog.tsx'

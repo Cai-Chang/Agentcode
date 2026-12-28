@@ -3,7 +3,7 @@
  * fixed entry snapshot. Synchronous package resolution must leave that snapshot valid. Rebuilds outside
  * entry restarts arrive through {@link ClientModuleRegistry.rebuilt}.
  * @see [Incremental composition](../README.md#incremental-composition)
- * @module @deepseek-ai/dsh-client-modules
+ * @module @bld/bld-client-modules
  */
 
 import { createHash } from 'node:crypto'
@@ -14,11 +14,11 @@ import { dirname, isAbsolute, join } from 'node:path'
 import { Readable } from 'node:stream'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
-import { Service } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
-import type { IndexInjection } from '@deepseek-ai/dsh-host-webserver'
-import type { Principal } from '@deepseek-ai/dsh-typert-protocol'
+import { Service } from '@bld/cordis'
+import type { Context } from '@bld/cordis'
+import type { Entry } from '@bld/cordis-plugin-loader'
+import type { IndexInjection } from '@bld/bld-host-webserver'
+import type { Principal } from '@bld/bld-typert-protocol'
 import { PACKAGE_ASSET_SEGMENT, packageAssetMediaType } from './assets.ts'
 import { CLIENT_CHUNK_FILE } from './chunks.ts'
 import { exactPackageSpecifier, parseClientIsolation, parseDshClient, stripClientSuffix } from './protocol.ts'
@@ -32,14 +32,14 @@ export type {
   BootManifest, BootModuleRow, BootPluginRow, ClientIsolation, WebBootBatch, WebBootBatchPhase, WebBootEntry, WebBootGraph, WebBootRelease,
 } from './protocol.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** The web plugin table (provided by the client-modules node half). */
     clientModules: ClientModuleRegistry
   }
 }
 
-declare module '@deepseek-ai/cordis-plugin-loader' {
+declare module '@bld/cordis-plugin-loader' {
   interface EntryOptions {
     /**
      * Test this Client package with script isolation in an iframe (`script`), scoped stylesheets (`style`),
@@ -580,7 +580,7 @@ export function orderByModuleGraph(entries: readonly WebBootEntry[]): WebBootEnt
 }
 
 /** Bootstrap package whose ordinary client bundle supplies the module-system implementation. */
-const CLIENT_MODULES_ID = '@deepseek-ai/dsh-client-modules'
+const CLIENT_MODULES_ID = '@bld/bld-client-modules'
 
 /** Dynamic bundles grouped into the parser bootstrap batch before the Vite shell. */
 const PARSER_PRELOAD_IDS = [CLIENT_MODULES_ID] as const

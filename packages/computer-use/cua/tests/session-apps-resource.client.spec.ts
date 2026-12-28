@@ -1,6 +1,6 @@
 /** The `cua-session-apps` provider streams live Session applications and reconnects after a refresh. */
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { RemoteError } from '@bld/bld-typert-protocol'
+import type { SessionId } from '@bld/bld-session/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import type { CuaApplicationId, CuaSessionApp } from '../src/access-types.ts'
 import { sessionAppsAddress, sessionAppsResource } from '../src/client/session-apps-resource.ts'

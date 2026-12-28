@@ -1,7 +1,7 @@
 /** Host-only: find the plugin that registered a Connection RPC channel from Cordis effect metadata. */
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
+import { Context } from '@bld/cordis'
+import { ConnectionAuthentication, HostConnectionService } from '@bld/bld-client-connection'
 import { channelPluginLookup, pluginNameOfChannel } from '../src/host/rpc-channel-plugin.ts'
 
 const roots: Context[] = []

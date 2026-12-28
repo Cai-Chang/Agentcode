@@ -1,7 +1,7 @@
 /** Routing publication errors and platform-specific durable publication. @module */
-import { Context } from '@deepseek-ai/cordis'
-import type { SessionHeader } from '@deepseek-ai/dsh-session'
-import { SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { Context } from '@bld/cordis'
+import type { SessionHeader } from '@bld/bld-session'
+import { SessionId, SESSION_FORMAT_VERSION } from '@bld/bld-session'
 import { SqliteSessionPersistence } from '../src/persistence.ts'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'

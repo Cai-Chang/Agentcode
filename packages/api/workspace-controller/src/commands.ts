@@ -1,10 +1,10 @@
 /** Workspace command implementation and stable Remote failure mapping. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { EnvironmentId, WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import type { SessionId } from '@bld/bld-session/types'
+import type { EnvironmentId, WorkspaceId } from '@bld/bld-workspace/types'
+import type { Workspace } from '@bld/bld-workspace'
 import {
   EnvironmentResourcesInvalidError,
   EnvironmentUnknownError,
@@ -14,9 +14,9 @@ import {
   WorkspaceMoveInvalidError,
   WorkspaceOrderInvalidError,
   WorkspaceUnknownSessionError,
-} from '@deepseek-ai/dsh-workspace'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+} from '@bld/bld-workspace'
+import { errorMessage } from '@bld/bld-error'
+import { RemoteError, remoteErrorOf } from '@bld/bld-typert-protocol'
 import { environmentView, workspaceView } from './feed.ts'
 import type {
   EnvironmentResourcesCheckRequest,

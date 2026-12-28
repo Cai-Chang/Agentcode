@@ -1,12 +1,12 @@
 /** Per-user freedesktop integration for a directly launched AppImage. */
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
+import { scrubbedParentEnv } from '@bld/bld-subprocess'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
 import { access, lstat, mkdir, readFile, readlink, rename, symlink, unlink } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
-import { writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { writeFileAtomic } from '@bld/bld-atomic-write'
 
 const owned = 'X-DeepSeek-Harness-Managed=true'
 

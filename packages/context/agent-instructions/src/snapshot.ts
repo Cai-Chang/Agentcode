@@ -2,12 +2,12 @@
  * Single-RPC execution-host instruction snapshot of a project checkout and home files, and its in-memory filesystem
  * adapter.
  *
- * @module @deepseek-ai/dsh-agent-instructions/snapshot
+ * @module @bld/bld-agent-instructions/snapshot
  */
 
 import type * as nodePath from 'node:path'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { FsError, FsTargetKey, FsVersion, type FsTarget } from '@deepseek-ai/dsh-fs'
+import type { ExecHostRegistry, ExecHostRunner } from '@bld/bld-exec-host'
+import { FsError, FsTargetKey, FsVersion, type FsTarget } from '@bld/bld-fs'
 import { z } from 'zod'
 import type { InstructionFileSystem } from './files.ts'
 

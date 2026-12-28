@@ -2,7 +2,7 @@
  * Maps extensions to shared highlighting hints. Preserve recorded short language IDs when deriving the
  * read tool's persisted hint.
  * @see [Language selection](../README.md#language-selection)
- * @module @deepseek-ai/dsh-util-code-language
+ * @module @bld/bld-util-code-language
  */
 
 /**

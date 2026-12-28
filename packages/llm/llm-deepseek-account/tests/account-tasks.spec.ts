@@ -1,6 +1,6 @@
 /** Account cancellation and running-task reports follow logged routes and the owning plugin lifetime. */
-import { Context } from '@deepseek-ai/cordis'
-import { LlmError } from '@deepseek-ai/dsh-llm'
+import { Context } from '@bld/cordis'
+import { LlmError } from '@bld/bld-llm'
 import { expect, it, vi } from 'vitest'
 import { installAccountTaskCancellation } from '../src/account-tasks.ts'
 

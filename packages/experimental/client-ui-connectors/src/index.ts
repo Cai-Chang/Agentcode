@@ -7,19 +7,19 @@
 import { createHash, createHmac, randomBytes } from 'node:crypto'
 import { homedir } from 'node:os'
 import { isDeepStrictEqual } from 'node:util'
-import { FiberState, type Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-app-boot'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import { credentialKey, type CredentialKey, type CredentialProvider, type CredentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-launch-environment'
-import type {} from '@deepseek-ai/dsh-mcp-account'
-import type McpServerManager from '@deepseek-ai/dsh-mcp-manager'
-import { Config as ServerRowConfig } from '@deepseek-ai/dsh-mcp-manager/server'
-import type { ChangeResult, PluginEntryId, PluginManager } from '@deepseek-ai/dsh-plugin-manager'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import { FiberState, type Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type {} from '@bld/bld-app-boot'
+import { brandString } from '@bld/bld-brand'
+import type ConfigEditor from '@bld/bld-config-editor'
+import { credentialKey, type CredentialKey, type CredentialProvider, type CredentialRef } from '@bld/bld-credentials'
+import type {} from '@bld/bld-launch-environment'
+import type {} from '@bld/bld-mcp-account'
+import type McpServerManager from '@bld/bld-mcp-manager'
+import { Config as ServerRowConfig } from '@bld/bld-mcp-manager/server'
+import type { ChangeResult, PluginEntryId, PluginManager } from '@bld/bld-plugin-manager'
+import { Remote, RemoteError, TypertRemoteService } from '@bld/bld-typert-protocol'
+import { assertNever, type JsonValue } from '@bld/bld-util-values'
 import { directoriesAmong, readSources, type ImportCandidate } from './import/index.ts'
 import { serverCopy } from './server-copy.ts'
 import { credentialRef, draftFromEntry, entryFromDraft, entryRefs, holdsExpression, ownedRefs, validateDraft } from './server-form.ts'
@@ -30,7 +30,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** The Connectors tab's custom MCP servers; present while the Connectors bundle is enabled. */
     connectors: Connectors
@@ -38,7 +38,7 @@ declare module '@deepseek-ai/cordis' {
 }
 
 /** The module name of the MCP manager's server row plugin. */
-const SERVER_ROW = '@deepseek-ai/dsh-mcp-manager/server'
+const SERVER_ROW = '@bld/bld-mcp-manager/server'
 
 type Row = ReturnType<ConfigEditor['configuration']>[number]
 type RowConfig = Readonly<Record<string, JsonValue>>

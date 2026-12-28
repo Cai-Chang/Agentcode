@@ -15,7 +15,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { z } from 'zod'
 import {
   checkSessionLog,
@@ -24,31 +24,31 @@ import {
   SessionLogOffset,
   SessionSeq,
   type SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { ReadonlyArraySessionData } from '@deepseek-ai/dsh-session-data'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionKeySelection, ProjectionStateMeta } from '@deepseek-ai/dsh-session-projection'
-import type { SessionProjectionSummaryExcluded } from '@deepseek-ai/dsh-session-projection/types'
-import Storage from '@deepseek-ai/dsh-storage'
+} from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import { ReadonlyArraySessionData } from '@bld/bld-session-data'
+import SessionStore, { type Session } from '@bld/bld-session-store'
+import type { SessionEvent, SessionHeader } from '@bld/bld-session'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import type { ProjectionDefinition, ProjectionKeySelection, ProjectionStateMeta } from '@bld/bld-session-projection'
+import type { SessionProjectionSummaryExcluded } from '@bld/bld-session-projection/types'
+import Storage from '@bld/bld-storage'
 import {
   apply as storageJsonApply, Config as storageJsonConfig, inject as storageJsonInject, name as storageJsonName,
-} from '@deepseek-ai/dsh-storage-json'
+} from '@bld/bld-storage-json'
 import {
   apply as storageDomainApply, Config as storageDomainConfig, inject as storageDomainInject, name as storageDomainName,
-} from '@deepseek-ai/dsh-storage-domain'
+} from '@bld/bld-storage-domain'
 import SessionProjectionCache from '../src/index.ts'
 import { checkpointRecord, projectionCacheDomainSpec } from '../src/spec.ts'
 import type { CheckpointRecord } from '../src/spec.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import type {} from '@bld/bld-session-persistence'
+import * as JsonlPersistence from '@bld/bld-session-persistence-jsonl'
+import { createLiveSession } from '@bld/bld-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@bld/bld-session-projection/types' {
   interface SessionProjectionMap {
     'cache-test/marks': { marks: string[] }
     'cache-test/secondary-marks': { marks: string[] }
@@ -58,7 +58,7 @@ declare module '@deepseek-ai/dsh-session-projection/types' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface SessionEventMap {
     'cache-test/mark': { marks: string[] }
   }

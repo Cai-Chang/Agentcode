@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-progress-updates",
+  "name": "@bld/bld-progress-updates",
   "description": "Prompt the agent to report progress at natural checkpoints.",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,13 +32,13 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { FactoryComponentPropsOf } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { FactoryComponentPropsOf } from '@bld/bld-client-ui-slots/client'
 import { PluginDetailShell } from '../src/client/PluginDetailShell.tsx'
 import { en, type PluginManagerLocaleKey } from '../src/client/locales.ts'
 import type { PluginDetailShellProps } from '../src/client/slot-contract.ts'
@@ -37,7 +37,7 @@ it('renders the hero, status tag, install action, 16:9 preview, notice, and fact
     facts: {
       title: 'Version information',
       items: [
-        { label: 'Package name', value: '@deepseek-ai/dsh-linear', mono: true, packageName: true },
+        { label: 'Package name', value: '@bld/bld-linear', mono: true, packageName: true },
         { label: 'Channel', value: 'Official' },
         { label: 'Spec', value: 'npm', mono: true },
       ],
@@ -64,7 +64,7 @@ it('renders the hero, status tag, install action, 16:9 preview, notice, and fact
   expect(preview.closest('[data-preview-loading]')).toBeNull()
 
   const region = screen.getByRole('region', { name: 'Version information' })
-  expect(within(region).getByText('@deepseek-ai/dsh-linear').hasAttribute('data-plugin-name')).toBe(true)
+  expect(within(region).getByText('@bld/bld-linear').hasAttribute('data-plugin-name')).toBe(true)
   expect(within(region).getByText('Official').closest('code')).toBeNull()
   expect(within(region).getByText('npm').hasAttribute('data-plugin-name')).toBe(false)
 })

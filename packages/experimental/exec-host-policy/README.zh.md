@@ -3,7 +3,7 @@ description: "在 Session 可以使用的执行主机上运行其工具调用，
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-policy
+# @bld/bld-exec-host-policy
 
 [English](README.md) | 中文
 
@@ -30,15 +30,15 @@ kind: "package-reference"
 ```yaml
 - insert:
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@bld/bld-exec-host'
     - id: exec-host-ssh
-      name: '@deepseek-ai/dsh-exec-host-ssh'
+      name: '@bld/bld-exec-host-ssh'
       config:
         handle: build
         displayName: Build machine
         host: build-box
     - id: exec-host-policy
-      name: '@deepseek-ai/dsh-exec-host-policy'
+      name: '@bld/bld-exec-host-policy'
 ```
 
 在 PTC 根之上，插件在选中的主机上提供 `run_code`，每个程序的调用都继承其 `run_code` 调用的主机和目录。插件像解析其他任何已绑定条目一样解析 `run_code`，因此允许主机的检查适用于这次调用，而程序发起的工具调用继承这次调用的目标。这些检查不限制程序自身的代码：它在本机的 PTC 运行时中运行，在 Session 沙箱模式的约束下，Node 代码仍然可以访问本机的文件、网络和子进程，而把这次调用移到另一台主机只会移动它的工具调用。这一访问范围归 [PTC 运行时](../../ptc-runtime/ptc-runtime-node/README.zh.md)所有：`disableNodeApi` 把 API 面限制为 ECMAScript 内建对象、定时器、`console`、`inspect`、`Image` 和宿主绑定，其默认值 `false` 则使 Node 全局对象、`import` 以及直接的文件系统、网络和子进程操作保持可用。可以使用多台机器的 Session，其程序在 `switch` 风格下可以调用 `list_host` 和 `change_host`；选择从下一次 `run_code` 调用起生效。`prefix` 风格搭配 PTC 根会在加载时失败，因为带前缀的 `run_code` 会失去程序入口的作用。卸载插件会移除该执行主机注册表，根的条目重新在本地运行。

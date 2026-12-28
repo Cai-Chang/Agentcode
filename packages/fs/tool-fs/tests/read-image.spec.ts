@@ -5,34 +5,34 @@
  * commit + image-block rendering, attachment admission failures, and the
  * regression that `read` keeps its text-only contract.
  */
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture, executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import { ToolExecutionPipeline } from '@bld/bld-tools/pipeline'
+import { executeToolFixture, executeModelToolFixture } from '@bld/bld-tool-testkit'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
+import * as PtcToolRegistry from '@bld/bld-tool-registry-ptc'
+import { provideWorkingDirectoryFixture } from '@bld/bld-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { PtcImage, PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import { type ToolCallId, LlmAdapter, LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, Message, StreamChunk } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { RUN_CODE_NAME } from '@deepseek-ai/dsh-tools'
-import type { PostToolDecision } from '@deepseek-ai/dsh-tools'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import { AttachmentError, type AttachmentId, AttachmentStore } from '@deepseek-ai/dsh-attachment'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@deepseek-ai/dsh-attachment'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@bld/cordis'
+import { PtcImage, PtcRuntime } from '@bld/bld-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@bld/bld-ptc-runtime'
+import { type ToolCallId, LlmAdapter, LlmRuntime } from '@bld/bld-llm'
+import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, Message, StreamChunk } from '@bld/bld-llm'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime, { RUN_CODE_NAME } from '@bld/bld-tools'
+import type { PostToolDecision } from '@bld/bld-tools'
+import LocalFileSystem from '@bld/bld-fs-local'
+import * as FsPolicy from '@bld/bld-fs-observation-policy'
+import LocalAttachmentStore from '@bld/bld-attachment-local'
+import { AttachmentError, type AttachmentId, AttachmentStore } from '@bld/bld-attachment'
+import { FsError } from '@bld/bld-fs'
+import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@bld/bld-attachment'
+import * as ToolFs from '@bld/bld-tool-fs'
+import { brandString } from '@bld/bld-brand'
 import { buildHost, callIn, mountExecHost } from './exec-host-daemon.ts'
 import { CallFileSelection } from '../src/exec-host.ts'
 import {
@@ -82,7 +82,7 @@ class CatalogAdapter extends LlmAdapter {
 
 /** In-process PTC mode seam fake that invokes the real registry bindings. */
 class FakeRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@bld/bld-ptc-runtime').PtcRunRequest): import('@bld/bld-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language = 'typescript'
   readonly isolation = 'fake'

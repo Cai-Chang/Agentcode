@@ -1,8 +1,8 @@
 /** Normalize HTTP and in-band Messages errors into provider-neutral failures. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { isContextWindowExceededError, isQuotaExceededError, LlmError, type ProviderRequestId, type ProviderTraceId } from '@deepseek-ai/dsh-llm'
-import type { BuiltinLlmFailureCode, LlmFailure } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@bld/bld-brand'
+import { isContextWindowExceededError, isQuotaExceededError, LlmError, type ProviderRequestId, type ProviderTraceId } from '@bld/bld-llm'
+import type { BuiltinLlmFailureCode, LlmFailure } from '@bld/bld-llm'
 
 /** Read only provider error fields used by bounded Files recovery.
  * @param raw - decoded HTTP error response.

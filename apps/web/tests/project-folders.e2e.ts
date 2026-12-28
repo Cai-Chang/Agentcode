@@ -14,12 +14,12 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { abbreviateHomePath } from '@deepseek-ai/dsh-util-workspace-path'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
-import type { DirectoryResource } from '@deepseek-ai/dsh-workspace/types'
+import { brandString } from '@bld/bld-brand'
+import { Peer } from '@bld/bld-client-connection'
+import type { SessionId } from '@bld/bld-session'
+import { abbreviateHomePath } from '@bld/bld-util-workspace-path'
+import type { Workspace } from '@bld/bld-workspace'
+import type { DirectoryResource } from '@bld/bld-workspace/types'
 import {
   acknowledgeReloadConnectionLoss, captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents,
   seedSession, selectedSessionFixture, watchConsole, webSnapshotMode, workspaceMainDirectory, type WebConsoleTripwire,

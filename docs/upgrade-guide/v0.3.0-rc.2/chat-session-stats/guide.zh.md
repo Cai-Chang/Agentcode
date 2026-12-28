@@ -8,7 +8,7 @@ description: "Chat 移除 ChatSnapshot.legacy，并在 sessionStats 不可用时
 
 ## 变更
 
-`@deepseek-ai/dsh-client-ui-chat/client` 移除 `ChatSnapshot.legacy` 和导出的 `LegacyConversationSlice` 类型。Chat 还从 `AssistantChatData.finalNode` 和 `FinalAssistantChatData.finalNode` 移除 `timing`。共享的 `AssistantMessageNode` 类型仍支持 Trajectory 计时。
+`@bld/bld-client-ui-chat/client` 移除 `ChatSnapshot.legacy` 和导出的 `LegacyConversationSlice` 类型。Chat 还从 `AssistantChatData.finalNode` 和 `FinalAssistantChatData.finalNode` 移除 `timing`。共享的 `AssistantMessageNode` 类型仍支持 Trajectory 计时。
 
 输入框不再用已加载消息估算活动数据。两种模式都等到首个步骤结束后才显示活动统计。随附的 Web 已提供 `sessionStats`。缺少该投影的自定义组合仍会显示可用的 token 用量。已有会话和检查点无需转换。
 

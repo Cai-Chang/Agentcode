@@ -1,14 +1,14 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
+import { executeToolFixture } from '@bld/bld-tool-testkit'
+import * as PtcToolRegistry from '@bld/bld-tool-registry-ptc'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import { type ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import type { ToolCallId } from '@bld/bld-llm'
+import type { SessionId } from '@bld/bld-session'
+import { createScope } from '@bld/bld-scope'
+import { renderPrompt } from '@bld/bld-system-prompt'
+import { type ToolExecutionToken } from '@bld/bld-tools'
+import { ToolStep } from '@bld/bld-tools/pipeline'
 import ScheduleService, {
   DEFAULT_LIST_LIMIT,
   MAX_LIST_LIMIT,
@@ -17,13 +17,13 @@ import ScheduleService, {
   ScheduleInputError,
   createAfterScheduleRecord,
   formatScheduleLocalTime,
-} from '@deepseek-ai/dsh-schedule'
-import type { ScheduleId } from '@deepseek-ai/dsh-schedule/client'
-import type { ScheduleCatalogEntry, ScheduleRecord } from '@deepseek-ai/dsh-schedule'
+} from '@bld/bld-schedule'
+import type { ScheduleId } from '@bld/bld-schedule/client'
+import type { ScheduleCatalogEntry, ScheduleRecord } from '@bld/bld-schedule'
 import * as ToolSchedule from '../src/index.ts'
 import { agentFor, boundTask, harness, mountToolSchedule, PromptRuntime, seedTasks } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import { registerTestAgent } from '@bld/bld-agent-loop-testkit'
 
 const TOOL_NAMES = ['schedule_create', 'schedule_edit', 'schedule_list', 'schedule_view']
 const AUTHORIZATION = 'Only create or modify scheduled tasks at the user\'s explicit request; '

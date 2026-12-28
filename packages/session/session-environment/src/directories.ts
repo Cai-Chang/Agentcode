@@ -5,7 +5,7 @@
  */
 
 import { isAbsolute, relative, sep } from 'node:path'
-import type { FileSystem } from '@deepseek-ai/dsh-fs'
+import type { FileSystem } from '@bld/bld-fs'
 
 /**
  * Whether physical `path` is physical `root` or lies below it; the test is lexical.

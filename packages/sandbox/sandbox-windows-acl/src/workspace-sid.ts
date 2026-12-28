@@ -2,7 +2,7 @@
  * Derive the reusable workspace SID from the canonical path so aliases share one grant. A rename changes
  * the SID. Always derive a separate SID per private temp directory to isolate sibling Sessions.
  * @see [Mechanism](../README.md#mechanism)
- * @module @deepseek-ai/dsh-sandbox-windows-acl/workspace-sid
+ * @module @bld/bld-sandbox-windows-acl/workspace-sid
  */
 
 import { createHash } from 'node:crypto'

@@ -1,5 +1,5 @@
 /** Device descriptions derived from User-Agent and Client Hint request headers. */
-import { readBrowserModel, readBrowserUserAgent } from '@deepseek-ai/dsh-util-values'
+import { readBrowserModel, readBrowserUserAgent } from '@bld/bld-util-values'
 
 type UserAgentInfo = ReturnType<typeof readBrowserUserAgent>
 

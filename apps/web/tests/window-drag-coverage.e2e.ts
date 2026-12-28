@@ -19,13 +19,13 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { initialShortcutConfig } from '@deepseek-ai/dsh-client-shortcuts/protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
+import { initialShortcutConfig } from '@bld/bld-client-shortcuts/protocol'
+import { brandString } from '@bld/bld-brand'
+import { type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage } from '@bld/bld-llm'
+import type { Session } from '@bld/bld-session'
 import {
   INTERACTIVE_SELECTOR, RECALL_MARK, isDraggableAt, type RegionRect,
-} from '@deepseek-ai/dsh-client-web/src/window-drag/regions.ts'
+} from '@bld/bld-client-web/src/window-drag/regions.ts'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import {
   collectWindowSurface, connectFreshWorkspace, expandOwningTurnProcess, newEnglishPage, saveFailureShot,
@@ -514,7 +514,7 @@ describe('web e2e: macOS window drag coverage', () => {
       await page.getByRole('button', { name: 'Plugins', exact: true }).click()
       await page.locator('[data-plugin-package]').first().waitFor()
       await page.getByRole('button', { name: 'Change requests & worktrees', exact: true }).click()
-      const forge = page.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]')
+      const forge = page.locator('[data-plugin-detail="@bld/bld-experimental-forge-bundle"]')
       await forge.waitFor()
       await forge.locator('[data-plugin-preview] img').waitFor()
       const bar = page.locator('[data-plugin-bar]')
@@ -552,7 +552,7 @@ describe('web e2e: macOS window drag coverage', () => {
     ['darwin', false], ['darwin', true], ['win32', false], ['win32', true],
   ] as const)('%s scopes compact spacing with tabs=%s to the collapsed macOS header at every width', async (platform, hasTabs) => {
     const host = hasTabs ? await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-experimental-plugin-market-bundle'] },
+      profile: { packages: [], bundles: ['@bld/bld-experimental-plugin-market-bundle'] },
     }) : scaffold
     try {
       const { page, tripwire } = await desktopPage(platform, host)
@@ -561,7 +561,7 @@ describe('web e2e: macOS window drag coverage', () => {
         await page.getByRole('button', { name: 'Plugins', exact: true }).click()
         await page.locator('[data-plugin-package]').first().waitFor()
         await page.getByRole('button', { name: 'Change requests & worktrees', exact: true }).click()
-        const forge = page.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]')
+        const forge = page.locator('[data-plugin-detail="@bld/bld-experimental-forge-bundle"]')
         await forge.waitFor()
         await forge.locator('[data-plugin-preview] img').waitFor()
         const bar = page.locator('[data-plugin-bar]')
@@ -889,7 +889,7 @@ describe('web e2e: macOS window drag coverage', () => {
     const host = await launchWebScaffold({
       profile: {
         packages: [{ dir: join(FIXTURE_PLUGINS, 'fixture-live-client') }],
-        bundles: ['@deepseek-ai/dsh-client-ui-connectors'],
+        bundles: ['@bld/bld-client-ui-connectors'],
       },
     })
     try {

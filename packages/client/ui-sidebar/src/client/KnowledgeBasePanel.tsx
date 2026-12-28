@@ -1,7 +1,7 @@
 /** Native Enterprise Knowledge Base & Scalable Organization/Permission Admin Console inside Beiliande Desktop. */
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import clsx from 'clsx'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
 import {
   enterpriseApi,
   openEnterpriseLoginModal,

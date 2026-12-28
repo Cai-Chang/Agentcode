@@ -4,11 +4,11 @@ import { chmod, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { Context } from '@deepseek-ai/cordis'
-import CliAccounts from '@deepseek-ai/dsh-cli-account'
-import type { ConnectorAccountRegistration } from '@deepseek-ai/dsh-client-ui-connector-account/types'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { Context } from '@bld/cordis'
+import CliAccounts from '@bld/bld-cli-account'
+import type { ConnectorAccountRegistration } from '@bld/bld-client-ui-connector-account/types'
+import SkillRegistry from '@bld/bld-skill'
+import { SubprocessRuntime } from '@bld/bld-subprocess'
 import type {
   SubprocessCollectedOutputs,
   SubprocessHandle,
@@ -16,10 +16,10 @@ import type {
   SubprocessOutputReader,
   SubprocessSpawnSpec,
   SubprocessTerminalEnvironment,
-} from '@deepseek-ai/dsh-subprocess'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+} from '@bld/bld-subprocess'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import SystemPrompt from '@bld/bld-system-prompt'
 import { executableFileName } from '../src/cli.ts'
 import type { FeishuState } from '../src/types.ts'
 

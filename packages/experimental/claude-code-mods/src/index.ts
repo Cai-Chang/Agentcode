@@ -2,27 +2,27 @@
  * Adapts mod registrations to Harness events and commands. Hooks access the composed Host services through
  * {@link createHostOps}.
  * @see [Which events your mod receives](../README.md#which-events-your-mod-receives)
- * @module @deepseek-ai/dsh-experimental-claude-code-mods
+ * @module @bld/bld-experimental-claude-code-mods
  */
 
-import { FiberState, type Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import z from '@deepseek-ai/schemastery'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import type { AssistantMessage, ContentBlock, TokenUsage } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import { validateJsonSchemaValue } from '@deepseek-ai/dsh-tools'
-import type { PostToolDecision, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+import { FiberState, type Context } from '@bld/cordis'
+import type {} from '@bld/bld-working-directory'
+import z from '@bld/schemastery'
+import type { Agent, PreStepDecision } from '@bld/bld-agent'
+import { Remote, TypertRemoteService } from '@bld/bld-typert-protocol'
+import { extractTextContent } from '@bld/bld-llm/message'
+import type { AssistantMessage, ContentBlock, TokenUsage } from '@bld/bld-llm'
+import { brandString } from '@bld/bld-brand'
+import type { SessionId } from '@bld/bld-session/types'
+import type { UserMessage } from '@bld/bld-session'
+import { validateJsonSchemaValue } from '@bld/bld-tools'
+import type { PostToolDecision, ToolExecutionResult, ToolExecutionToken } from '@bld/bld-tools'
 import type { LoadedMod } from './chain.ts'
 import { RewriteRefusedError } from './chain.ts'
 import { ModsEngine } from './engine.ts'
 import { createHostOps, toolCallResultOf } from './host-ops.ts'
 import type { AgentBinding } from './host-ops.ts'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@bld/bld-util-values'
 import { SurfaceTable } from './surfaces.ts'
 import { createToolNameAliases } from './tool-names.ts'
 import { messageOf, record, stringify } from './values.ts'
@@ -32,7 +32,7 @@ import type {
   SurfaceSnapshot, TurnStartResult, TurnUsage, UiRenderInput, UiRenderResult,
 } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     claudeCodeMods: ClaudeCodeMods
   }

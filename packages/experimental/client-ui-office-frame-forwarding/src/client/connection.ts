@@ -1,8 +1,8 @@
 /** Ordered Office operations over the `officePreview` Remote namespace and the documents' shared views. */
-import { remoteErrorOf, type RemoteResult, type TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-client-ui-office-frame-forwarding/remote'
-import type { FrameForwardingClient } from '@deepseek-ai/dsh-frame-forwarding/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { remoteErrorOf, type RemoteResult, type TypertClientRemote } from '@bld/bld-typert-protocol'
+import type {} from '@bld/bld-client-ui-office-frame-forwarding/remote'
+import type { FrameForwardingClient } from '@bld/bld-frame-forwarding/client'
+import type { SessionId } from '@bld/bld-session/types'
 import type {
   OfficeDocumentGeometry, OfficeDocumentEvent, OfficeDocumentInfo, OfficeFrameReply, OfficeDocumentId, OfficeDocumentStatus,
   OfficeHeaderQuery, OfficeLoadingStage,

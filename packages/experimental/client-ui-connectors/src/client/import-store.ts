@@ -1,6 +1,6 @@
 /** The import dialog's state: the scan of other tools' configuration files, and the outcomes of an import. */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { Context as ClientContext } from '@bld/cordis'
+import { createSnapshotStore, type SnapshotStore } from '@bld/bld-client-store'
 import type { ImportPick, ImportResult, ImportSource } from '../types.ts'
 import type { CustomServersState } from './custom-servers-store.ts'
 

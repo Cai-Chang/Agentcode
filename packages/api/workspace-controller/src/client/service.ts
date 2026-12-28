@@ -1,10 +1,10 @@
 /** React-free Client Workspace service and command facade. */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteFailure } from '@deepseek-ai/dsh-typert-protocol'
-import type { EnvironmentId, EnvironmentResource, WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+import { Service, type Context } from '@bld/cordis'
+import { HarnessError } from '@bld/bld-error'
+import type { SessionId } from '@bld/bld-session/types'
+import type { RemoteFailure } from '@bld/bld-typert-protocol'
+import type { EnvironmentId, EnvironmentResource, WorkspaceId } from '@bld/bld-workspace/types'
 import type { EnvironmentView, WorkspaceView } from '../types.ts'
 import type { ClientWorkspaceModel, WorkspaceSnapshot } from './model.ts'
 

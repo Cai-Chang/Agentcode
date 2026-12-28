@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-util-file-drag",
+  "name": "@bld/bld-util-file-drag",
   "description": "Shared file drag names and native transfer requests",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -30,11 +30,11 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-brand": "workspace:*"
   },
   "dependencies": {
     "mime": "^4.1.1"

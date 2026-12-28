@@ -1,6 +1,6 @@
 /** Decorative occupant for the task-manager sidebar entry. */
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import type { PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-sidebar/client'
 
 /**
  * Render the Beiliande automation bolt-loop glyph at the size the sidebar asks for.

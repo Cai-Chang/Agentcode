@@ -1,12 +1,12 @@
 /** Deletion capability refusal of the SQLite backend. @module */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { SessionId, SessionSeq, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
+import { SessionId, SessionSeq, SESSION_FORMAT_VERSION } from '@bld/bld-session'
+import type { SessionEvent, SessionHeader } from '@bld/bld-session'
+import type { SessionPersistence } from '@bld/bld-session-persistence'
 import * as plugin from '../src/index.ts'
 
 const header = (id: string): SessionHeader => ({ version: SESSION_FORMAT_VERSION, id: SessionId(id), createdAt: 1, cwd: '/work', isSeeded: false })

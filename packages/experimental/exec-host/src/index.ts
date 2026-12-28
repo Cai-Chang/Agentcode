@@ -7,12 +7,12 @@
  * execution hosts; each run of a definition names the handle it runs in.
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import schema from '@deepseek-ai/schemastery'
+import { Context, Service } from '@bld/cordis'
+import schema from '@bld/schemastery'
 import { isAbsolute } from 'node:path'
 import { z } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
+import { HarnessError } from '@bld/bld-llm'
+import type { SandboxExecutionPolicy } from '@bld/bld-sandbox'
 import { ExecHostError, SANDBOX_UNAVAILABLE } from './errors.ts'
 import { ExecHostHandle } from './handle.ts'
 import { copyOnPeer } from './copy.ts'
@@ -199,7 +199,7 @@ interface ActiveRun {
   readonly signal: AbortSignal
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context { execHosts: ExecHostRegistry }
 
   interface Events {

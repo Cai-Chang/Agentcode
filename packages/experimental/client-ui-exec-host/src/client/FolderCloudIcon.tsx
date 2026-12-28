@@ -1,7 +1,7 @@
 /** Glyph of the header action that adds a folder on another machine. */
 
 import type { ReactNode } from 'react'
-import { ICON_REGULAR_STROKE } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { ICON_REGULAR_STROKE } from '@bld/bld-client-ui-primitives/client'
 
 /**
  * Draw the 16px outline of a folder that is open at its lower right, with a cloud in that corner.

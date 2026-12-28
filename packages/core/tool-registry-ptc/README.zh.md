@@ -3,7 +3,7 @@ description: "基于程序的工具执行、生成 SDK 与嵌套调用限制。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-registry-ptc
+# @bld/bld-tool-registry-ptc
 
 [English](README.md) | 中文
 
@@ -28,7 +28,7 @@ kind: "package-reference"
 将此行加入已经挂载 `dsh-tools` 的组合。插件在挂载作用域中安装一个 PTC 根注册表：其唯一条目 `run_code` 运行的程序可以调用该作用域中 Agent 看到的每个工具，系统提示词则把这些工具声明为生成的 SDK。Agent 使用最近的根注册表，每个作用域只允许一个；根注册表的选择与不可用的根注册表由 [tools 包](../tools/README.zh.md#compose-registries)负责。
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-registry-ptc'
+- name: '@bld/bld-tool-registry-ptc'
   config:
     maxSubCallsPerMinute: 1024
     maxParallelSubCalls: 10
@@ -44,7 +44,7 @@ kind: "package-reference"
 
 根注册表插件需要 `ctx.tools`、`ctx.systemPrompt` 和 `ctx.ptcRuntime`。为 Agent 运行的程序还需要 `ctx.workingDirectory`。缺少运行时时，基础组合包中已启用的 `tool-registry-ptc` 配置项会[阻止应用启动](../../boot/app-boot/README.zh.md#startup-and-reload-failures)。在 [preset](../../preset/agent-preset-registry/README.zh.md) 中，该配置项会保持等待状态，导致激活失败。宿主提供运行时后，请再次激活 preset。若运行时在激活后卸载，新批次和提示词组装都会以 `TOOL_REGISTRY_UNAVAILABLE` 失败，直至运行时恢复。Agent 无法回退到原生调用。
 
-共享分派事件与 `ptc-mode` 消息来源声明位于 `@deepseek-ai/dsh-tool-registry-ptc/types`；Client 代码通过 `@deepseek-ai/dsh-tool-registry-ptc/client` 导入同一组声明。两个入口都不引入 Host 服务声明。Host 策略扩展通过包主入口的 `import type` 获取 `PtcDispatchLog` 与 `tools/ptc-dispatch-log`，无需挂载该插件。
+共享分派事件与 `ptc-mode` 消息来源声明位于 `@bld/bld-tool-registry-ptc/types`；Client 代码通过 `@bld/bld-tool-registry-ptc/client` 导入同一组声明。两个入口都不引入 Host 服务声明。Host 策略扩展通过包主入口的 `import type` 获取 `PtcDispatchLog` 与 `tools/ptc-dispatch-log`，无需挂载该插件。
 
 要在 Agent 直接调用的工具旁提供一个具名程序工具，构造 `new PtcToolRegistry(ctx, { name, description?, runtime?, host?, config? })`，注册其程序调用的工具，再用 `ctx.tools.include()` 引入该注册表。它的唯一条目是名为 `name` 的程序工具。它的注册与引入就是其程序调用的绑定：即使 Agent 能调用其他工具，程序也只能调用这些绑定，而且这些绑定绝不会进入引入方作用域的工具。嵌套调用保留正常审批、guard、派发日志、截图、延后上下文和轮次结束行为。`config` 接受与本插件相同的调用额度与并发设置，由 `PtcToolRegistry.Config` 校验。`host` 是该条目的 `ToolDefinition.host`；本插件的 `run_code` 声明 `'bound'`，而绑定只作用于本主机的条目省略它。
 

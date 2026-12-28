@@ -1,18 +1,18 @@
 /**
  * Sandbox negotiation and enforcement for the executing daemon: which runners this host can select, what one run's
  * policy becomes on that host, how a command's wrap is built and classified, and the coded failures a refusal carries.
- * Every bwrap argv comes from `@deepseek-ai/dsh-util-bwrap`, which `@deepseek-ai/dsh-sandbox-local` also builds its bwrap
+ * Every bwrap argv comes from `@bld/bld-util-bwrap`, which `@bld/bld-sandbox-local` also builds its bwrap
  * rung from, so a remote run confines a command exactly as a local one.
  *
  * @module
  */
 
 import { spawnSync } from 'node:child_process'
-import { classifyRunnerFailure, matchesSignature, writableRoots } from '@deepseek-ai/dsh-sandbox'
+import { classifyRunnerFailure, matchesSignature, writableRoots } from '@bld/bld-sandbox'
 import type {
   ConfinedArgv, ConfinedSandboxMode, SandboxExecutionPolicy, SandboxPolicy,
-} from '@deepseek-ai/dsh-sandbox'
-import { BWRAP_DENIAL_SIGNATURES, BWRAP_RUNNER_FAILURE_RULES, bwrapProfileArgs, bwrapRunnerArgv } from '@deepseek-ai/dsh-util-bwrap'
+} from '@bld/bld-sandbox'
+import { BWRAP_DENIAL_SIGNATURES, BWRAP_RUNNER_FAILURE_RULES, bwrapProfileArgs, bwrapRunnerArgv } from '@bld/bld-util-bwrap'
 import type {
   ExecHostExecSandbox, ExecHostSandboxCapability, ExecHostSandboxEnforcement, ExecHostSandboxRunner,
 } from './types.ts'
@@ -37,14 +37,14 @@ export const SANDBOX_DENIED = 'SANDBOX_DENIED'
 
 /**
  * Code of a command a confined run started that the execution host could not confine, so it did not run. Equal to
- * `@deepseek-ai/dsh-sandbox`'s
+ * `@bld/bld-sandbox`'s
  * code of the same name: a caller that catches either package's failure routes on one string.
  */
 export const SANDBOX_UNAVAILABLE = 'SANDBOX_UNAVAILABLE'
 
 /**
  * A sandbox failure this daemon raises. The daemon ships as one file copied outside any package tree, so it cannot load
- * the harness error base: `@deepseek-ai/dsh-llm`'s entry reads its own `package.json` when imported. Only an error's
+ * the harness error base: `@bld/bld-llm`'s entry reads its own `package.json` when imported. Only an error's
  * `name`, `message` and `code` cross the connection, so this carries the same facts a host observes.
  */
 export class SandboxError extends Error {

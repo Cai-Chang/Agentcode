@@ -8,9 +8,9 @@ import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { SandboxInvalidRootError, canonicalPath } from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedSandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { bwrapProfileArgs } from '@deepseek-ai/dsh-util-bwrap'
+import { SandboxInvalidRootError, canonicalPath } from '@bld/bld-sandbox'
+import type { ConfinedSandboxMode } from '@bld/bld-sandbox'
+import { bwrapProfileArgs } from '@bld/bld-util-bwrap'
 import { SANDBOX_UNAVAILABLE } from '../src/errors.ts'
 import {
   confinedExec, daemonCapability, execFacts, probeRunner, runSandbox, runnerFailure, sandboxCapability, spawnFailure,

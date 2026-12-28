@@ -9,7 +9,7 @@ description: "`session.fork` 不再接受 `origin`；侧边对话通过 `sidecha
 
 ## 变更
 
-在 0.3.0-rc.2 中，`session.fork` Remote 方法接受 `origin: 'side'`。此时子会话记录 `origin: 'side'` 并把来源记录为 `parentSession`，但保留来源已排队的输入、todo 列表、plan 模式和目标。可选插件 `@deepseek-ai/dsh-client-ui-sidechat` 的 `sidechat.fork` 方法创建同一种子会话，并清除这四项。
+在 0.3.0-rc.2 中，`session.fork` Remote 方法接受 `origin: 'side'`。此时子会话记录 `origin: 'side'` 并把来源记录为 `parentSession`，但保留来源已排队的输入、todo 列表、plan 模式和目标。可选插件 `@bld/bld-client-ui-sidechat` 的 `sidechat.fork` 方法创建同一种子会话，并清除这四项。
 
 下一个版本移除该字段：
 
@@ -25,7 +25,7 @@ description: "`session.fork` 不再接受 `origin`；侧边对话通过 `sidecha
 ## 迁移
 
 1. 找出向 `session.fork` 发送 `origin` 的调用方，包括 `ctx.remote.session.fork({ ..., origin: 'side' })` 和 `ctx.sessions.fork({ ..., origin: 'side' })`。
-2. 要创建侧边对话，安装 `@deepseek-ai/dsh-client-ui-sidechat` 并调用 `sidechat.fork({ sessionId })`。它切在来源最近的已存储事件处，因此去掉 `atSeq`；用 `titlePrefix` 设置初始标题。
+2. 要创建侧边对话，安装 `@bld/bld-client-ui-sidechat` 并调用 `sidechat.fork({ sessionId })`。它切在来源最近的已存储事件处，因此去掉 `atSeq`；用 `titlePrefix` 设置初始标题。
 3. 要创建普通 fork，删除 `origin` 字段，保留请求的其余部分。
 4. 在需要侧边对话但不使用该插件 Client 部分的 Host 插件中，调用 `ctx.sessionController.forkSession` 并传入 `meta: { origin: 'side', parentSession: sessionId }`，在 plan 的 setup 钩子里清除你的功能不应继续的继承状态。
 5. 确认结果：`session.fork` 创建的普通 Session 的 header 不带 `origin` 与 `parentSession`，通过 `sidechat.fork` 创建的子会话的 header 带有 `origin: 'side'` 并以来源作为 `parentSession`。

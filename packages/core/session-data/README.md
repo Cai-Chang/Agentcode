@@ -3,7 +3,7 @@ description: "Session data layer for package authors: the read-only and writable
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-session-data
+# @bld/bld-session-data
 
 English | [中文](README.zh.md)
 
@@ -31,8 +31,8 @@ Reach for this package when code implements Session storage or reads Session dat
 ### Entry point
 
 ```ts
-import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@deepseek-ai/dsh-session-data'
-import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@bld/bld-session-data'
+import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@bld/bld-session-data'
 ```
 
 `ctx.sessionData.create(id, meta?, options?)` builds and validates a new Session's header and seed; `create(header, options?)` accepts a complete header instead and returns writable `SessionData` that no Session has been built from yet. `ctx.sessionData.open(id, { mode: 'write' })` returns writable data for a stored Session resumed for writing; `open(id, { mode: 'read' })` returns a `ReadonlySessionData` snapshot whose `persistedEventCount` counts only stored events.
@@ -52,9 +52,9 @@ After a successful call, close the data yourself or pass it to [`ctx.agents.crea
 A `SessionStateDefinition` is a key, the state of the empty log, and a pure transition. `ctx.sessionData.register(registration)` installs it on the calling context's fiber and returns the registration's effect disposer, which also awaits to a `SessionStateHandle` (`stateOf(subject)`, `readerFor(subject)`, `dispose()`); a `SessionStateRegistration` may add `stateVersion` and `stateSchema`, the persisted form the projection cache stores and a read open restores; the two come together, and `stateVersion` is a non-negative integer, or `register` throws synchronously. The service holds the State Map: one cell per registered key and data view, advanced by a prepended `session/event` listener and by reads. `data.getState(key)` returns `{ value, meta, error? }` at the log end; `getStates(keys?)` reads several keys as one `SessionStateSnapshot` with `asOfSeq`. `meta` carries `seq`, `stateVersion`, `registered`, and `error`: a transition that throws stops its key at the accepted prefix for that data, reports the thrown value as `error`, and folds nothing more, while other keys keep advancing. Registrants sharing a key share the first definition; the last release keeps the generation's cells readable with `registered: false` until the key registers again from `init`.
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import type { Context } from '@bld/cordis'
+import type { Session } from '@bld/bld-session'
+import type { SessionStateDefinition } from '@bld/bld-session-data'
 
 declare const ctx: Context
 declare const session: Session

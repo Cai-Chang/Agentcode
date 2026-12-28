@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { AttachmentStore } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment/types'
+import { Context } from '@bld/cordis'
+import { AttachmentStore } from '@bld/bld-attachment'
+import type { AttachmentId, ImageVariantId } from '@bld/bld-attachment/types'
 import type {
   ImageAttachmentLimits,
   ImageAttachmentRef,
@@ -10,11 +10,11 @@ import type {
   RequestImageAttachment,
   SaveImageAttachment,
   StoredImageAttachment,
-} from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createToolResultMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Message, ToolSchema } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
+} from '@bld/bld-attachment'
+import { brandString } from '@bld/bld-brand'
+import LlmRuntime, { createToolResultMessage, createUserMessage, type ToolCallId } from '@bld/bld-llm'
+import type { Message, ToolSchema } from '@bld/bld-llm'
+import * as LlmPiAi from '@bld/bld-llm-pi-ai'
 import type { PiAiReplayResponse } from '../src/replay.ts'
 import { assemble, type AssembledResult } from './assemble.ts'
 

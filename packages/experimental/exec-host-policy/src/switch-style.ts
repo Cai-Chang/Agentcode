@@ -3,7 +3,7 @@
  * Session's allowed hosts hold.
  * @module
  */
-import type { ToolDefinition, ToolExecutionInput, ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import type { ToolDefinition, ToolExecutionInput, ToolHostTarget } from '@bld/bld-tools'
 import { EntryStyle } from './style.ts'
 
 /**

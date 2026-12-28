@@ -1,7 +1,7 @@
 /** Compile-time checks for single and multiple event admission. */
 import { expectTypeOf } from 'vitest'
-import type { Session, SessionEvent, SessionEventInput } from '@deepseek-ai/dsh-session'
-import type { UserMessage } from '@deepseek-ai/dsh-llm'
+import type { Session, SessionEvent, SessionEventInput } from '@bld/bld-session'
+import type { UserMessage } from '@bld/bld-llm'
 
 /**
  * Check result cardinality and event-specific payload and surface requirements.

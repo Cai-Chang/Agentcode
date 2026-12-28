@@ -25,5 +25,5 @@ description: "`SessionPersistence.create` 以 `parentSource.continuation` 接收
 
 1. 在以 `parentSource` 调用 `SessionPersistence.create` 的代码中，把 `events: log` 替换为 `continuation: log.slice(endSeq)`。
 2. 在以 `parentSource` 调用 `ctx.agents.create` 或 `SessionDataService.create` 的代码中，传入等于 `parentSource.endSeq` 的 `inheritedEventCount`，并选择不大于父会话已存储事件数量的 `endSeq`。对未恢复而读取的父会话，该数量是 `persistedEventCount`。
-3. 在自定义 `SessionPersistence` 后端中，读取 `parentSource.continuation`，在任何存储访问之前调用 `@deepseek-ai/dsh-session-persistence` 的 `checkForkSource`，并以错误码 `SESSION_FORK_INHERITED_COUNT_MISMATCH` 抛出它返回的消息，等待打开的父写者，并以上述两种错误拒绝不存在或过短的父会话。
+3. 在自定义 `SessionPersistence` 后端中，读取 `parentSource.continuation`，在任何存储访问之前调用 `@bld/bld-session-persistence` 的 `checkForkSource`，并以错误码 `SESSION_FORK_INHERITED_COUNT_MISMATCH` 抛出它返回的消息，等待打开的父写者，并以上述两种错误拒绝不存在或过短的父会话。
 4. 确认迁移：创建一个 fork，以读取方式重新打开子会话，检查其前 `endSeq` 个事件等于父会话的事件，其后的事件等于 continuation。然后指定一个不存在的父会话，检查创建被拒绝且没有存储子会话。

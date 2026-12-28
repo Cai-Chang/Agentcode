@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-review-workbench",
+  "name": "@bld/bld-review-workbench",
   "version": "0.1.0",
   "description": "Turn a DeepSeek Harness PR or stack into a self-contained review page.",
   "private": true,

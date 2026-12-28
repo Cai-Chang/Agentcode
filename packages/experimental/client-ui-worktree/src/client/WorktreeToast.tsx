@@ -1,8 +1,8 @@
 /** App-wide notice for worktree actions, rendered outside the surfaces so it outlives them. */
 
 import type { ReactNode } from 'react'
-import { IconWarningOutlineRegular, Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { IconWarningOutlineRegular, Toast } from '@bld/bld-client-ui-primitives/client'
+import type { InjectFace, PropsLocale } from '@bld/bld-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import type { WorktreeNotices } from './notices.ts'
 

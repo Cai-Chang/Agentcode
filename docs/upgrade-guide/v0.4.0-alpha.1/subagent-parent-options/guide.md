@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`@deepseek-ai/dsh-subagent` no longer exports `parentAgentOptionsForDelegation`. Plugins that read the parent’s model or prepare local child options can use the existing Agent and subagent APIs.
+`@bld/bld-subagent` no longer exports `parentAgentOptionsForDelegation`. Plugins that read the parent’s model or prepare local child options can use the existing Agent and subagent APIs.
 
 ## Migration
 

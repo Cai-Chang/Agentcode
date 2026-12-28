@@ -5,13 +5,13 @@
  * replays the original reply instead of recomputing against mutated session state.
  */
 import { z } from 'zod'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Fragment } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-commands'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineDomain, domainTable, type Domain } from '@deepseek-ai/dsh-storage-domain'
-import type { ImMessage, ImMessageEvent, ImMessageKey, ImOutcome, ImSessionRecord } from '@deepseek-ai/dsh-im'
+import type { Context } from '@bld/cordis'
+import type { Fragment } from '@bld/cordis-plugin-im-core'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-commands'
+import type { SessionId } from '@bld/bld-session'
+import { defineDomain, domainTable, type Domain } from '@bld/bld-storage-domain'
+import type { ImMessage, ImMessageEvent, ImMessageKey, ImOutcome, ImSessionRecord } from '@bld/bld-im'
 import type { SessionCommandsConfig } from './config.ts'
 import {
   describeAge, fill, stringsOf, type BuiltinCommandName, type SessionCommandStrings,
@@ -23,7 +23,7 @@ export const BUILTIN_ORDER: readonly BuiltinCommandName[] = ['stop', 'clear', 'n
 export const BY = 'session-commands'
 
 const BUILTINS: ReadonlySet<string> = new Set<string>(BUILTIN_ORDER)
-/** Owner and key prefix of a source's shared dispatcher session (`@deepseek-ai/dsh-im`). */
+/** Owner and key prefix of a source's shared dispatcher session (`@bld/bld-im`). */
 const DISPATCHER_OWNER = 'dispatcher'
 const DISPATCHER_KEY_PREFIX = 'im:dispatcher:'
 

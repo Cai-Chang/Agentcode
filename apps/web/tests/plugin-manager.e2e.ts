@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
-import { FiberState } from '@deepseek-ai/cordis'
-import { readProfileManifest } from '@deepseek-ai/dsh-app-boot'
-import { HIDDEN_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
+import { FiberState } from '@bld/cordis'
+import { readProfileManifest } from '@bld/bld-app-boot'
+import { HIDDEN_BUNDLES } from '@bld/bld-official-bundles'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished, vi } from 'vitest'
 import { join } from 'node:path'
 import {
@@ -35,7 +35,7 @@ const { version: badgeVersion } = JSON.parse(await readFile(
 )) as { version: string }
 const MODE = webSnapshotMode()
 /** The profile manifest's bundles as the scaffold initializes them. */
-const SCAFFOLD_BUNDLES = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', SCAFFOLD_DEFAULTS_BUNDLE]
+const SCAFFOLD_BUNDLES = ['@bld/bld-base', '@bld/bld-web-app', SCAFFOLD_DEFAULTS_BUNDLE]
 
 describe('web e2e: plugin manager', () => {
   let scaffold: WebScaffold
@@ -433,9 +433,9 @@ describe('web e2e: plugin manager', () => {
             facts.push(`${width}px: Version information gap = ${await gap()}px`)
           }
           await probe.setViewportSize({ width: 1440, height: 900 })
-          const autoReviewRow = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-auto-review"]')
+          const autoReviewRow = panel.locator('[data-plugin-package="@bld/bld-experimental-auto-review"]')
           await autoReviewRow.getByRole('button').first().click()
-          const singleTab = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]')
+          const singleTab = panel.locator('[data-plugin-detail="@bld/bld-experimental-auto-review"]')
           await singleTab.locator('[data-plugin-preview] img').waitFor({ state: 'visible' })
           await expect.poll(() => singleTab.locator('[data-tabs]').getAttribute('data-tabs')).toBe('visible')
           expect(await singleTab.getByRole('tab').allTextContents()).toEqual(['设置'])
@@ -718,7 +718,7 @@ describe('web e2e: plugin manager', () => {
 
   it('uses icon actions before shrinking tabs and wraps only when both still cannot fit', async () => {
     const compactScaffold = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-experimental-plugin-market-bundle'] },
+      profile: { packages: [], bundles: ['@bld/bld-experimental-plugin-market-bundle'] },
     })
     const context = await browser.newContext({ viewport: { width: 1280, height: 480 }, locale: 'en-US', reducedMotion: 'reduce' })
     try {
@@ -732,7 +732,7 @@ describe('web e2e: plugin manager', () => {
       await panel.locator('[data-plugin-package]').first().waitFor()
       await panel.locator('[data-mine-group="experimental"] button[aria-expanded]').click()
       await panel.getByRole('button', { name: 'Change requests & worktrees', exact: true }).click()
-      const forge = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]')
+      const forge = panel.locator('[data-plugin-detail="@bld/bld-experimental-forge-bundle"]')
       await forge.waitFor()
       await forge.locator('[data-plugin-preview] img').waitFor()
       await bar.getByRole('tablist').waitFor()
@@ -1301,36 +1301,36 @@ describe('web e2e: plugin manager', () => {
     // Profile bundles stay in Installed; configuration pages and offered bundles have their own groups.
     expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package]').count()).toBe(2)
     expect(await panel.locator('[data-mine-group="builtin"] [data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-inspector"]').count()).toBe(0)
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]').getByRole('switch').count()).toBe(0)
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-plugin-market-bundle"]').getByRole('switch').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@bld/bld-experimental-inspector"]').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@bld/bld-experimental-voice-input-bundle"]').getByRole('switch').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@bld/bld-experimental-plugin-market-bundle"]').getByRole('switch').count()).toBe(0)
     expect(await panel.getByRole('switch', { name: '启用 开发者工具', exact: true }).count()).toBe(0)
     expect(await panel.getByText(/Cordis|Chrome DevTools/).count()).toBe(0)
     // A bundle the installation ships but the profile runs no row of stays out of both lists: the
     // LiveShare card appears only once its own plugins run (covered by the visibility scenario below).
     const experimental = panel.locator('[data-mine-group="experimental"]')
-    expect(await experimental.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-liveshare"]').count()).toBe(0)
+    expect(await experimental.locator('[data-plugin-package="@bld/bld-experimental-liveshare"]').count()).toBe(0)
     const expand = experimental.locator('button[aria-expanded]')
     await expand.click()
     await panel.getByRole('button', { name: '开发者工具', exact: true }).click()
     await panel.getByText(experimentalBundleDescription('inspector-profile', 'zh'), { exact: true }).waitFor()
     const bundles = await scaffold.ctx.pluginManager.listBundles()
-    expect(bundles.some(bundle => bundle.name === '@deepseek-ai/dsh-experimental-terminal-bundle')).toBe(true)
-    expect(await experimental.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-terminal-bundle"]').getByRole('switch').count()).toBe(0)
+    expect(bundles.some(bundle => bundle.name === '@bld/bld-experimental-terminal-bundle')).toBe(true)
+    expect(await experimental.locator('[data-plugin-package="@bld/bld-experimental-terminal-bundle"]').getByRole('switch').count()).toBe(0)
     await compareOrRefreshGolden(TERMINAL_EXPECTED, await captureStableAria(
-      page, '[data-mine-group="experimental"] [data-plugin-package="@deepseek-ai/dsh-experimental-terminal-bundle"]', scaffold.workspaceCwd,
+      page, '[data-mine-group="experimental"] [data-plugin-package="@bld/bld-experimental-terminal-bundle"]', scaffold.workspaceCwd,
     ), MODE)
     // Web omits Desktop Office preview even when its Host ships the bundle, and omits LiveShare until its rows run.
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-office-frame-forwarding-bundle"]').count()).toBe(0)
-    expect(await experimental.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-liveshare"]').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@bld/bld-office-frame-forwarding-bundle"]').count()).toBe(0)
+    expect(await experimental.locator('[data-plugin-package="@bld/bld-experimental-liveshare"]').count()).toBe(0)
     expect(await experimental.locator('[data-plugin-package]').count())
       .toBe(bundles.filter(bundle => !HIDDEN_BUNDLES.has(bundle.name)
-        && bundle.name !== '@deepseek-ai/dsh-experimental-liveshare' && bundle.name !== '@deepseek-ai/dsh-office-frame-forwarding-bundle'
+        && bundle.name !== '@bld/bld-experimental-liveshare' && bundle.name !== '@bld/bld-office-frame-forwarding-bundle'
         && bundle.official && (bundle.listedByDefault !== false || bundle.enabled || bundle.installed)).length)
-    expect(bundles.find(bundle => bundle.name === '@deepseek-ai/dsh-cua-bundle'))
+    expect(bundles.find(bundle => bundle.name === '@bld/bld-cua-bundle'))
       .toBeUndefined()
     expect(await experimental.locator('[data-plugin-item="ui-cua"]').count()).toBe(0)
-    const search = '@deepseek-ai/dsh-experimental-session-search'
+    const search = '@bld/bld-experimental-session-search'
     expect(bundles.find(bundle => bundle.name === search))
       .toMatchObject({ enabled: false, optional: true, availability: 'installation', listedByDefault: false })
     expect(await panel.locator(`[data-plugin-package="${search}"]`).count()).toBe(0)
@@ -1339,21 +1339,21 @@ describe('web e2e: plugin manager', () => {
       await row.getAttribute('data-plugin-package'),
       await row.getAttribute('data-enabled'),
     ]))).toEqual([
-      ['@deepseek-ai/dsh-experimental-voice-input-bundle', 'false'],
-      ['@deepseek-ai/dsh-read-aloud-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-plugin-market-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-auto-review', 'false'],
-      ['@deepseek-ai/dsh-experimental-forge-bundle', 'false'],
-      ['@deepseek-ai/dsh-client-ui-connectors', 'false'],
-      ['@deepseek-ai/dsh-experimental-inspector-profile', 'false'],
-      ['@deepseek-ai/dsh-timeline', 'false'],
-      ['@deepseek-ai/dsh-experimental-terminal-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-cot-translation-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-session-titles-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-badge-skill-bundle', 'false'],
-      ['@deepseek-ai/dsh-session-auto-resume', 'false'],
-      ['@deepseek-ai/dsh-subagent-codex', 'false'],
-      ['@deepseek-ai/dsh-subagent-claude-code', 'false'],
+      ['@bld/bld-experimental-voice-input-bundle', 'false'],
+      ['@bld/bld-read-aloud-bundle', 'false'],
+      ['@bld/bld-experimental-plugin-market-bundle', 'false'],
+      ['@bld/bld-experimental-auto-review', 'false'],
+      ['@bld/bld-experimental-forge-bundle', 'false'],
+      ['@bld/bld-client-ui-connectors', 'false'],
+      ['@bld/bld-experimental-inspector-profile', 'false'],
+      ['@bld/bld-timeline', 'false'],
+      ['@bld/bld-experimental-terminal-bundle', 'false'],
+      ['@bld/bld-experimental-cot-translation-bundle', 'false'],
+      ['@bld/bld-experimental-session-titles-bundle', 'false'],
+      ['@bld/bld-experimental-badge-skill-bundle', 'false'],
+      ['@bld/bld-session-auto-resume', 'false'],
+      ['@bld/bld-subagent-codex', 'false'],
+      ['@bld/bld-subagent-claude-code', 'false'],
     ])
     expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package]').count()).toBe(2)
     await expand.click()
@@ -1442,7 +1442,7 @@ describe('web e2e: plugin manager', () => {
 
   it('authenticates Timeline edits and withdraws the channel when the plugin unloads', async () => {
     const timeline = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-timeline'] },
+      profile: { packages: [], bundles: ['@bld/bld-timeline'] },
     })
     try {
       const request = (method: string, payload: object | string): RequestInit => ({
@@ -1491,7 +1491,7 @@ describe('web e2e: plugin manager', () => {
 
   it('shows the automatic Timeline sidebar setting and saves an opt-out', async () => {
     const timeline = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-timeline'] },
+      profile: { packages: [], bundles: ['@bld/bld-timeline'] },
     })
     try {
       const probe = await newEnglishPage(browser)
@@ -1530,7 +1530,7 @@ describe('web e2e: plugin manager', () => {
       'utf8',
     )
     const timeline = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-timeline'] },
+      profile: { packages: [], bundles: ['@bld/bld-timeline'] },
     })
     try {
       const source = await seedSession(timeline, fixture, 'timeline-fork-source')
@@ -1568,7 +1568,7 @@ describe('web e2e: plugin manager', () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-bundled-enable'))
     const profileDir = join(scaffold.harnessHome, 'profiles', 'scaffold')
     const before = readProfileManifest('dsh', profileDir).dependencies
-    const name = '@deepseek-ai/dsh-experimental-session-search'
+    const name = '@bld/bld-experimental-session-search'
     const panel = await openPluginsPanel()
     expect(await panel.locator(`[data-plugin-package="${name}"]`).count()).toBe(0)
     await panel.getByRole('button', { name: '添加插件', exact: true }).click()
@@ -1593,7 +1593,7 @@ describe('web e2e: plugin manager', () => {
 
   it('lists no row for the Execution Host bundle, disabled or enabled', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-exec-host-hidden'))
-    const name = '@deepseek-ai/dsh-client-ui-exec-host'
+    const name = '@bld/bld-client-ui-exec-host'
     const enabled = async (): Promise<boolean | undefined> =>
       (await scaffold.ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled
     expect(await enabled()).toBe(false)
@@ -1623,7 +1623,7 @@ describe('web e2e: plugin manager', () => {
   }, 60_000)
 
   it('offers Enable now after installing disabled Codex and Claude Code catalog entries', async () => {
-    const names = ['@deepseek-ai/dsh-subagent-codex', '@deepseek-ai/dsh-subagent-claude-code']
+    const names = ['@bld/bld-subagent-codex', '@bld/bld-subagent-claude-code']
     const originalBundles = scaffold.ctx.pluginManager.listBundles.bind(scaffold.ctx.pluginManager)
     const bundlesSpy = vi.spyOn(scaffold.ctx.pluginManager, 'listBundles').mockImplementation(async () =>
       (await originalBundles()).map((bundle): typeof bundle => {
@@ -1713,9 +1713,9 @@ describe('web e2e: plugin manager', () => {
       images.push(`${label}: image, ${size.width}×${size.height}, decoded`)
     }
     await checkImage('[data-plugin-package="@fixture/bundle"]', fixtureIcon, 'Third-party bundle card')
-    const team = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]')
+    const team = panel.locator('[data-plugin-package="@bld/bld-experimental-voice-input-bundle"]')
     expect(await team.getByRole('switch').count()).toBe(0)
-    await checkImage('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]', voiceIcon, 'Disabled Voice Input card')
+    await checkImage('[data-plugin-package="@bld/bld-experimental-voice-input-bundle"]', voiceIcon, 'Disabled Voice Input card')
     try {
       for (const colorScheme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme })
@@ -1881,14 +1881,14 @@ describe('web e2e: plugin manager', () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-locale'))
     const panel = await openPluginsPanel()
     await panel.getByRole('button', { name: '语音输入', exact: true }).click()
-    const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-voice-input-bundle"]')
+    const detail = panel.locator('[data-plugin-detail="@bld/bld-experimental-voice-input-bundle"]')
     const packageName = panel.locator('[data-plugin-name]')
-    expect(await packageName.textContent()).toBe('@deepseek-ai/dsh-experimental-voice-input-bundle')
+    expect(await packageName.textContent()).toBe('@bld/bld-experimental-voice-input-bundle')
     expect(await panel.getByText('登录 DeepSeek 账号或配置 API Key 后使用云端识别转写录音，也可以下载本地 SenseVoice 模型。').count()).toBe(1)
     try {
       await setLanguage('en')
       await panel.getByRole('heading', { name: 'Voice input', exact: true }).waitFor()
-      expect(await packageName.textContent()).toBe('@deepseek-ai/dsh-experimental-voice-input-bundle')
+      expect(await packageName.textContent()).toBe('@bld/bld-experimental-voice-input-bundle')
       expect(await panel.getByText('Dictate with DeepSeek cloud recognition through a DeepSeek account or API key, or download the local SenseVoice model').count()).toBe(1)
       await panel.getByRole('button', { name: 'Voice input', exact: true }).waitFor()
       expect(await detail.getByRole('switch', { name: 'Enable Voice input', exact: true }).count()).toBe(1)
@@ -1910,7 +1910,7 @@ describe('web e2e: plugin manager', () => {
     onTestFinished(closeSettings)
     const panel = await openPluginsPanel()
     expect(await panel.getByRole('switch', { name: '启用 智能体团队', exact: true }).count()).toBe(0)
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-agent-team-profile"]').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@bld/bld-experimental-agent-team-profile"]').count()).toBe(0)
     expect([...scaffold.ctx.loader.entries()].filter(entry =>
       ['agent-team', 'tool-agent-team', 'ui-agent-team'].includes(entry.options.id)
         && entry.fiber?.state === FiberState.ACTIVE)).toHaveLength(3)
@@ -2209,7 +2209,7 @@ describe('web e2e: plugin manager', () => {
       await probe.getByRole('button', { name: '插件', exact: true }).click()
       const panel = probe.locator('[data-plugin-panel]')
       await panel.getByRole('heading', { name: '插件', exact: true }).waitFor({ timeout: 20_000 })
-      const liveShare = '@deepseek-ai/dsh-experimental-liveshare'
+      const liveShare = '@bld/bld-experimental-liveshare'
       const card = panel.locator(`[data-plugin-package="${liveShare}"]`)
       // The profile is a managed one (the plugin manager lists its bundles) whose base bundle keeps HMR
       // on, so writing the patch file recomposes the running loader; each step first waits for that
@@ -2235,7 +2235,7 @@ describe('web e2e: plugin manager', () => {
       await writeFile(patchFile, [
         '- insert:',
         '    - id: liveshare-share-host',
-        "      name: '@deepseek-ai/dsh-experimental-liveshare'",
+        "      name: '@bld/bld-experimental-liveshare'",
         '',
       ].join('\n'))
       await expect.poll(shareHostRow, {
@@ -2280,7 +2280,7 @@ describe('web e2e: plugin manager', () => {
 
       // Searching auto-expands collapsed experimental entries and matches by packageName as well as title.
       await search.fill('terminal-bundle')
-      const terminalRow = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-terminal-bundle"]')
+      const terminalRow = panel.locator('[data-plugin-package="@bld/bld-experimental-terminal-bundle"]')
       await terminalRow.waitFor()
       expect(await panel.locator('[data-plugin-package="@fixture/bundle"]').count()).toBe(0)
 

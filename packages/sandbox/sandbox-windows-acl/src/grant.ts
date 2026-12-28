@@ -2,7 +2,7 @@
  * Reuse standing workspace grants and revoke private temp grants on disposal. Dispose even after a partial
  * grant failure and report every cleanup failure.
  * @see [Mechanism](../README.md#mechanism)
- * @module @deepseek-ai/dsh-sandbox-windows-acl/grant
+ * @module @bld/bld-sandbox-windows-acl/grant
  */
 
 import { grantWrite, revokeWrite } from './acl.ts'

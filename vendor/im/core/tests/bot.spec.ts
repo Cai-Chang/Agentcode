@@ -7,15 +7,15 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { Http } from '@deepseek-ai/cordis-plugin-http'
-import { type ButtonEvent, type Child, type Element, h, toText } from '@deepseek-ai/satori-element'
+import { Context } from '@bld/cordis'
+import { Http } from '@bld/cordis-plugin-http'
+import { type ButtonEvent, type Child, type Element, h, toText } from '@bld/satori-element'
 import {
   Adapter, defineMode, ElementRegistry, type MessageHandle, type Mode, PlatformError,
   PartialSendError, type Prepared, type PrepareContext, type ResolvedResource, type ResourceKind, type ResourceRef,
   Satori, type SendContext, type SendResult, type SentPart, type SerializeContext, Status, type StreamDriver,
   StrictRenderError, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+} from '@bld/cordis-plugin-im-core'
 
 // ---- a tiny mode ---------------------------------------------------------------------------------------------------
 

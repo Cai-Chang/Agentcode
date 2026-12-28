@@ -3,21 +3,21 @@
  * the derived LLM message history. Persistence is a plugin concern (subscribe
  * to `session/event`, drain on `session/flush`).
  *
- * @module @deepseek-ai/dsh-session-store
+ * @module @bld/bld-session-store
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import { deepFreeze, snapshotJsonValue } from '@deepseek-ai/dsh-util-values'
-import { scopeOf, scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { Message, ToolHistory } from '@deepseek-ai/dsh-llm'
+import { Context, Service } from '@bld/cordis'
+import { deepFreeze, snapshotJsonValue } from '@bld/bld-util-values'
+import { scopeOf, scopeTarget } from '@bld/bld-scope'
+import type { Scoped } from '@bld/bld-scope'
+import { HarnessError } from '@bld/bld-error'
+import type { Message, ToolHistory } from '@bld/bld-llm'
 import {
   needsInheritedSeedMarker,
   SessionLogOffset,
   SessionSeq,
   validateSessionEventData,
-} from '@deepseek-ai/dsh-session'
+} from '@bld/bld-session'
 import type {
   EpochHeader,
   PluginRecord,
@@ -35,10 +35,10 @@ import type {
   SessionSurface,
   SurfaceEventType,
   SurfaceIntent,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface, SessionStore as SessionStoreInterface } from '@deepseek-ai/dsh-session'
-import { SESSION_STATE_UNREGISTERED } from '@deepseek-ai/dsh-session-data'
-import type { ReadonlySessionData, SessionData } from '@deepseek-ai/dsh-session-data'
+} from '@bld/bld-session'
+import type { Session as SessionInterface, SessionStore as SessionStoreInterface } from '@bld/bld-session'
+import { SESSION_STATE_UNREGISTERED } from '@bld/bld-session-data'
+import type { ReadonlySessionData, SessionData } from '@bld/bld-session-data'
 import { SurfaceManager } from './surface.ts'
 import { requestContextStateDefinition, requestHeaderStateDefinition } from './request-header.ts'
 import { snapshotToolHistory, toolHistoryStateDefinition } from './tool-history.ts'
@@ -640,8 +640,8 @@ export class SessionStore extends Service implements SessionStoreInterface {
         parameter: 'session',
         wire: 'sessionId',
         resource: 'session',
-        hostTypeSymbol: '@deepseek-ai/dsh-session#Session',
-        wireTypeSymbol: '@deepseek-ai/dsh-session/types#SessionId',
+        hostTypeSymbol: '@bld/bld-session#Session',
+        wireTypeSymbol: '@bld/bld-session/types#SessionId',
         resolve: sessionId => this.get(sessionId),
       })
     })

@@ -1,7 +1,7 @@
 /** Browser-supplied details in the Host's authenticated device directory. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { BrowserDetailsReport, DeviceObservation } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@bld/cordis'
+import type { BrowserDetailsReport, DeviceObservation } from '@bld/bld-device-hub/types'
+import type { PeerScope } from '@bld/bld-typert-protocol'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { browserProfileId, newDeviceId } from '../src/identity.ts'
 import { caller, fixture, gateway, reportProfile } from './host-fixture.ts'

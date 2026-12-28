@@ -1,8 +1,8 @@
 /** Composer model selection injection and inline label extension. */
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ModelCatalogModel, ModelProviderGroup } from '@deepseek-ai/dsh-api-settings-controller/types'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
+import type { ModelSelection } from '@bld/bld-api-remotes/client'
+import type { ModelCatalogModel, ModelProviderGroup } from '@bld/bld-api-settings-controller/types'
+import type { SnapshotStore } from '@bld/bld-client-store'
 import type { ModelDirectoryState } from './directory.ts'
 
 /** Square size the model seat reserves for the Team icon. */
@@ -50,7 +50,7 @@ export type ModelMenuOptions = ModelMenuControls & {
   openPane: (pane: ModelMenuPaneRef) => void
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface SlotMap {
     /**
      * Session options appended after model and reasoning controls in the root menu.

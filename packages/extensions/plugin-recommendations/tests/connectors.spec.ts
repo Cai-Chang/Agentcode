@@ -1,16 +1,16 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import type { ActionCardFields } from '@deepseek-ai/dsh-action-cards'
-import type { BundleInfo, ChangeResult, ListBundlesOptions, PluginInstallFailureKind } from '@deepseek-ai/dsh-plugin-manager/types'
-import { HIDDEN_BUNDLES, OFFICIAL_CONNECTOR_CATALOG } from '@deepseek-ai/dsh-official-bundles'
+import { getDshRuntimeVersion } from '@bld/bld-app-boot'
+import type { ActionCardFields } from '@bld/bld-action-cards'
+import type { BundleInfo, ChangeResult, ListBundlesOptions, PluginInstallFailureKind } from '@bld/bld-plugin-manager/types'
+import { HIDDEN_BUNDLES, OFFICIAL_CONNECTOR_CATALOG } from '@bld/bld-official-bundles'
 import { CONNECTORS_TAB_BUNDLE } from '../src/connectors.ts'
 import * as PluginRecommendations from '../src/index.ts'
 import { ACTION, bundle, cardId, fixture } from './fixture.ts'
 
-const FEISHU = '@deepseek-ai/dsh-feishu'
-const NOTION = '@deepseek-ai/dsh-notion'
-const LINEAR = '@deepseek-ai/dsh-linear'
+const FEISHU = '@bld/bld-feishu'
+const NOTION = '@bld/bld-notion'
+const LINEAR = '@bld/bld-linear'
 const BUILDS = ['@larksuite/cli@1.0.97']
 const version = getDshRuntimeVersion()
 const install = { saveExact: true, expected: { name: FEISHU, version } }
@@ -87,7 +87,7 @@ describe('official connector cards', () => {
     const catalog = JSON.parse(skill!.content.split('## Official plugins\n\n')[1]!) as { name: string }[]
     const connectors = new Set(OFFICIAL_CONNECTOR_CATALOG.map(entry => entry.packageName))
     expect(catalog.map(entry => entry.name).filter(name => !connectors.has(name))).toEqual([bundle.name])
-    const card = f.propose('card-hidden', { title: 'Execution host', brief: 'Run tool calls elsewhere.', details: { name: '@deepseek-ai/dsh-client-ui-exec-host' } })
+    const card = f.propose('card-hidden', { title: 'Execution host', brief: 'Run tool calls elsewhere.', details: { name: '@bld/bld-client-ui-exec-host' } })
     expect(await f.ctx.pluginRecommendations.describe(f.agent, card)).toEqual({ status: 'refused', reason: 'unavailable' })
   })
 

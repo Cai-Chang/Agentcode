@@ -8,30 +8,30 @@
  * The owner's own turns keep the deployment's tools until the layer is released.
  */
 
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Context } from '@deepseek-ai/cordis'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import type { FsTarget } from '@deepseek-ai/dsh-fs'
+import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@bld/bld-agent-loop-testkit'
+import { Context } from '@bld/cordis'
+import { createScope, type Scope } from '@bld/bld-scope'
+import type { Agent } from '@bld/bld-agent'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@bld/bld-session'
+import { brandString } from '@bld/bld-brand'
+import type { ToolCallId } from '@bld/bld-llm'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
+import LocalFileSystem from '@bld/bld-fs-local'
+import * as ToolFs from '@bld/bld-tool-fs'
+import type { FsTarget } from '@bld/bld-fs'
 import {
   installSourceSessionAccess,
   type SourceSessionAccessInstallation,
 } from '../src/host/fork-enforcement.ts'
 import type { ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { executeOneTool } from './tool-call.ts'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
 
 const testToolSignal = new AbortController().signal
 const session = 'session-shared'

@@ -2,9 +2,9 @@
 /** The mark of the New Session workspace control: the execution host a Session's tool calls run on. */
 import { act, cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { bindSnapshotSelector } from '@bld/bld-client-test-runtime'
+import type { SessionId } from '@bld/bld-session'
 import { ExecHostMark, type ExecHostMarkProps } from '../src/client/ExecHostMark.tsx'
 import type { ExecHostListStatus } from '../src/client/hosts.ts'
 import { en, zh, type ExecHostLocaleKey } from '../src/client/locales.ts'

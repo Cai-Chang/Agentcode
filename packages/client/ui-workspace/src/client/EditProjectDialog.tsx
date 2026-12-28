@@ -10,12 +10,12 @@ import {
 import {
   Button, IconCloseOutlineRegular, IconFolderCloseRegular, IconPlusOutlineRegular, IconWarningTriangleOutlineRegular,
   Modal, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@bld/bld-client-ui-primitives/client'
 import type {
   EnvironmentResource, WorkspaceCommandError, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { workspaceDisplayTitle } from '@deepseek-ai/dsh-api-workspace-controller/default-workspace'
-import { abbreviateHomePath, pathPartsOf } from '@deepseek-ai/dsh-util-workspace-path'
+} from '@bld/bld-api-workspace-controller/client'
+import { workspaceDisplayTitle } from '@bld/bld-api-workspace-controller/default-workspace'
+import { abbreviateHomePath, pathPartsOf } from '@bld/bld-util-workspace-path'
 import type { DirectoryFlowOwnerProps, EditProjectDialogProps } from './contract/slots.ts'
 import css from './EditProjectDialog.module.css'
 

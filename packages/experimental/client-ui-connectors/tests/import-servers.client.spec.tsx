@@ -6,8 +6,8 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { bindSnapshotSelector } from '@bld/bld-client-test-runtime'
+import { createSnapshotStore } from '@bld/bld-client-store'
 import type { CustomServersState } from '../src/client/custom-servers-store.ts'
 import type { ImportPreview, ImportState, OpenImportState } from '../src/client/import-store.ts'
 import { ImportServersOverlay, type ImportServersOverlayProps } from '../src/client/ImportServersAction.tsx'

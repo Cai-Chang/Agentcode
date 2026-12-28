@@ -3,14 +3,14 @@
  * for mounted code viewers.
  * @see [Use this package](../../README.md#use-this-package)
  */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { ShortcutCatalogEntry, ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { modalSelector, observeComposition } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-theme/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type {} from '@bld/bld-client-locale/client'
+import type { ShortcutCatalogEntry, ShortcutCommandId } from '@bld/bld-client-shortcuts/client'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import { modalSelector, observeComposition } from '@bld/bld-client-ui-primitives/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-theme/client'
 import { CodeViewer } from './CodeViewer.tsx'
 import type { CodeViewerInjected, CodeViewerInput, FindShortcut } from './CodeViewer.tsx'
 import { codeKeyAction } from './keys.ts'
@@ -26,7 +26,7 @@ export type { CodeViewerLocaleKey } from './locales.ts'
 const NS = 'codeViewer'
 const FIND = { code: 'KeyF', modifiers: ['primary'] } as const
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Code viewer controls, status notices, and search panel phrases. */
     codeViewer: CodeViewerLocaleKey

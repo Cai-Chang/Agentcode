@@ -3,7 +3,7 @@ description: "Validate the Session's working directory and control when the mode
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-working-directory-context
+# @bld/bld-working-directory-context
 
 English | [中文](README.zh.md)
 
@@ -25,10 +25,10 @@ English | [中文](README.zh.md)
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount this plugin in a composition with `@deepseek-ai/dsh-working-directory` and `@deepseek-ai/dsh-system-prompt`, the two services it injects. The [`required` setting](../../../docs/config-catalog.md#deepseek-aidsh-working-directory-context) defaults to `true`.
+Mount this plugin in a composition with `@bld/bld-working-directory` and `@bld/bld-system-prompt`, the two services it injects. The [`required` setting](../../../docs/config-catalog.md#deepseek-aidsh-working-directory-context) defaults to `true`.
 
 ```yaml
-- name: '@deepseek-ai/dsh-working-directory-context'
+- name: '@bld/bld-working-directory-context'
 ```
 
 To omit the line in one preset, keep the Host row and mount this plugin in that preset with `required: false` and the persona’s `includeRuntimeContext: false`. The [Chat preset](../../bundle/web-app/presets/chat.patch.yml) uses both settings. With optional runtime context enabled, the line remains visible. Directory changes and recovery still queue separate notices.

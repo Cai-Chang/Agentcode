@@ -2,12 +2,12 @@
  * Keeps per-node costs and attachment details for route-specific measurement. All fallible work belongs in
  * the read-only plan so failed events can be retried without changing the committed total.
  * @see [Fold flow](../README.md#fold-flow)
- * @module @deepseek-ai/dsh-token-meter/surface-fold
+ * @module @bld/bld-token-meter/surface-fold
  */
 
-import { deriveEventMessage } from '@deepseek-ai/dsh-session'
-import type { SessionSeq, SurfaceEvent } from '@deepseek-ai/dsh-session'
-import type { ContentBlock, ImageBlock, Message } from '@deepseek-ai/dsh-llm'
+import { deriveEventMessage } from '@bld/bld-session'
+import type { SessionSeq, SurfaceEvent } from '@bld/bld-session'
+import type { ContentBlock, ImageBlock, Message } from '@bld/bld-llm'
 import { estimateMessage, estimateStructuralBlock } from './estimate.ts'
 
 type FileAttachmentRef = Extract<ContentBlock, { type: 'file' }>['attachment']

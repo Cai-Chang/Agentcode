@@ -29,7 +29,7 @@ describe('isValidCordisServiceKey', () => {
 describe('findInvalidCordisServiceKeys', () => {
   it('detects dots, hyphens, slashes, and malformed colons across all Cordis declaration and access forms', () => {
     const source = `
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     'connection.authentication': unknown
     'bad-key': unknown
@@ -111,7 +111,7 @@ const plugin = { inject: ['remote.obj', 'bad-obj'], apply() {} }
 
   it('ignores valid colon-joined identifiers, template expressions, HTTP route intercepts, dsh.client manifests, UI slots, and non-Context maps', () => {
     const source = `
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     'connection:authentication': unknown
     [Context.session]: unknown
@@ -125,7 +125,7 @@ function apply(ctx: Context, slots: any, agent: any, map: Map<string, string>) {
   const b = ctx.connection.authentication
   ctx.provide(\`remote:\${name}\`, {})
   ctx.connection.rpc.intercept('/api', endpoint => endpoint, async () => ({ ok: true }))
-  const clientManifest = { platform: 'web', inject: ['@deepseek-ai/dsh-client-ui-primitives'] }
+  const clientManifest = { platform: 'web', inject: ['@bld/bld-client-ui-primitives'] }
   const roster = [{ name: '@x/a', inject: ['@x/b'] }]
   slots.inject('conversation.chat.node', () => slots.register({ name: 'conversation.chat.node' }))
   agent.inject({ content: 'hello', source: { kind: 'a.b' } })
@@ -168,7 +168,7 @@ describe('findInvalidYamlServiceKeys', () => {
       name: '@deepseek-ai/demo'
       inject: ['remote.goals']
 - id: preset
-  name: '@deepseek-ai/dsh-bundle-web-app'
+  name: '@bld/bld-bundle-web-app'
   config:
     plugins:
       - id: preset-row
@@ -176,7 +176,7 @@ describe('findInvalidYamlServiceKeys', () => {
         isolate:
           connection.authentication: true
 - id: include
-  name: '@deepseek-ai/cordis-plugin-include'
+  name: '@bld/cordis-plugin-include'
   config:
     patches:
       - id: patch-row

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-linear",
+  "name": "@bld/bld-linear",
   "description": "Linear plugin: Linear's hosted MCP server, authorized through the shared MCP manager",
   "version": "0.4.0-alpha.1",
   "icon": "./icon.svg",
@@ -46,22 +46,22 @@
     "watch": "tsdown --watch"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-mcp-account": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*",
-    "@deepseek-ai/dsh-mcp-resources": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent": "workspace:*",
+    "@bld/bld-client-ui-connector-account": "workspace:*",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-mcp-account": "workspace:*",
+    "@bld/bld-mcp-manager": "workspace:*",
+    "@bld/bld-mcp-resources": "workspace:*",
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-system-prompt": "workspace:*",
+    "@bld/bld-tool-testkit": "workspace:*"
   }
 }

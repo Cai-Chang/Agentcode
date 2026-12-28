@@ -3,7 +3,7 @@
  * embedder interprets tab kinds and the kit keeps pane, split and tab IDs distinct.
  * @see [The two layers](../../../README.md#the-two-layers)
  */
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@bld/bld-brand'
 
 /** Identity of a pane node in `LayoutState.nodes`. */
 export type PaneId = Branded<'PaneId'>

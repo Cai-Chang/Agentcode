@@ -1,11 +1,11 @@
 /** The animator process as this Host runs it: a child process that reads instructions on standard input. */
 import assert from 'node:assert/strict'
 import { dirname, resolve } from 'node:path'
-import type { AppCastOverlayData, AppCastTarget } from '@deepseek-ai/dsh-app-cast'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { CuaOperationInput } from '@deepseek-ai/dsh-cua'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { SubprocessHandle, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { AppCastOverlayData, AppCastTarget } from '@bld/bld-app-cast'
+import type { SessionId } from '@bld/bld-session'
+import type { CuaOperationInput } from '@bld/bld-cua'
+import { HarnessError } from '@bld/bld-error'
+import type { SubprocessHandle, SubprocessRuntime } from '@bld/bld-subprocess'
 import { z } from 'zod'
 import { PointerCue } from './cue.ts'
 

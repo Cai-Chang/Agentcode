@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-speech-to-text-deepseek",
+  "name": "@bld/bld-speech-to-text-deepseek",
   "description": "DeepSeek speech recognition through the /v1/tools/asr API, authenticated by the DeepSeek account or API key",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,22 +32,22 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@bld/schemastery": "workspace:~",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/bld-util-values": "workspace:*",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*",
-    "@deepseek-ai/dsh-experimental-speech-to-text": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-deepseek-auth": "workspace:*",
+    "@bld/bld-experimental-speech-to-text": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*",
-    "@deepseek-ai/dsh-experimental-speech-to-text": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-deepseek-account": "workspace:*",
+    "@bld/bld-deepseek-auth": "workspace:*",
+    "@bld/bld-experimental-speech-to-text": "workspace:*"
   }
 }

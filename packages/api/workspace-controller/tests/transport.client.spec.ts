@@ -5,11 +5,11 @@
  */
 
 import { describe, expect, onTestFinished, vi } from 'vitest'
-import { RemoteStreamCarrierError, type ClientRemote } from '@deepseek-ai/dsh-api-gateway/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { frames, openStream, type RemoteMock, type StreamScript } from '@deepseek-ai/dsh-remote-mock'
-import { createClientTest, type TestClient, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
+import { RemoteStreamCarrierError, type ClientRemote } from '@bld/bld-api-gateway/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { RemoteError } from '@bld/bld-typert-protocol'
+import { frames, openStream, type RemoteMock, type StreamScript } from '@bld/bld-remote-mock'
+import { createClientTest, type TestClient, webApp } from '@bld/bld-client-test-runtime/src/assembly/index.ts'
 import {
   ClientWorkspaceModel,
   createWorkspaceStateStream,
@@ -20,17 +20,17 @@ import {
 } from '../src/client/index.ts'
 import type { EnvironmentId, WorkspaceFollowFrame, WorkspaceId } from '../src/types.ts'
 import { FOLLOW, baseline, environment, err, followGenerations, workspace, workspaceWorld } from './remote/workspace.client.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DirectoryResource } from '@deepseek-ai/dsh-workspace/types'
+import { brandString } from '@bld/bld-brand'
+import type { DirectoryResource } from '@bld/bld-workspace/types'
 
 /** Directory resources of the given paths, in order. */
 const dirs = (...paths: string[]): DirectoryResource[] => paths.map(path => ({ kind: 'dir', path }))
 
-const SELF = '@deepseek-ai/dsh-api-workspace-controller'
+const SELF = '@bld/bld-api-workspace-controller'
 /** The plugin as the web bundle composes it: itself plus the Gateway client, the Connection, and the Typert registry. */
 const PLUGIN_ROSTER = webApp.closure([SELF])
 /** A stream or model built by hand talks through the Gateway client alone. */
-const API_ROSTER = webApp.closure(['@deepseek-ai/dsh-api-gateway'])
+const API_ROSTER = webApp.closure(['@bld/bld-api-gateway'])
 const pluginTest = createClientTest({ roster: PLUGIN_ROSTER })
 const it = createClientTest({ roster: API_ROSTER })
 /** The first client boot pays the cold module transform of the plugin cone. */
@@ -586,7 +586,7 @@ describe('WorkspaceController', () => {
 })
 
 // The wire relays whatever families the Host's providers report; this suite merges its own.
-declare module '@deepseek-ai/dsh-workspace/types' {
+declare module '@bld/bld-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
     'probe-items': true

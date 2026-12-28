@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-settings",
+  "name": "@bld/bld-settings",
   "description": "Abstract user-settings seam (ctx.settings) for the Beiliande",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,27 +37,27 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-hmr": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/schemastery": "workspace:~",
+    "@bld/cordis-plugin-timer": "workspace:~",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/bld-hmr": "workspace:*",
+    "@bld/bld-agent-default-model": "workspace:*",
     "yaml": "^2.8.1"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-config-editor": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~",
+    "@bld/bld-util-values": "workspace:*",
+    "@bld/bld-config-editor": "workspace:*",
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/cosmokit": "workspace:~",
     "yaml": "^2.8.1"
   }
 }

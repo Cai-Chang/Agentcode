@@ -3,7 +3,7 @@ description: "验证 Session 的工作目录，并控制何时在运行时上下
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-working-directory-context
+# @bld/bld-working-directory-context
 
 [English](README.md) | 中文
 
@@ -25,10 +25,10 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-在包含 `@deepseek-ai/dsh-working-directory` 与 `@deepseek-ai/dsh-system-prompt` 的组合中挂载此插件；它注入的正是这两个服务。[`required` 配置项](../../../docs/config-catalog.zh.md#deepseek-aidsh-working-directory-context)默认为 `true`。
+在包含 `@bld/bld-working-directory` 与 `@bld/bld-system-prompt` 的组合中挂载此插件；它注入的正是这两个服务。[`required` 配置项](../../../docs/config-catalog.zh.md#deepseek-aidsh-working-directory-context)默认为 `true`。
 
 ```yaml
-- name: '@deepseek-ai/dsh-working-directory-context'
+- name: '@bld/bld-working-directory-context'
 ```
 
 若要在某个预设中省略目录行，保留 Host 配置项，在该预设中挂载本插件并设置 `required: false`，同时将 persona 的 `includeRuntimeContext` 设为 `false`。[聊天预设](../../bundle/web-app/presets/chat.patch.yml)使用这两项设置。若启用可选运行时上下文，目录行仍然可见。目录变更和恢复仍会单独排入通知。

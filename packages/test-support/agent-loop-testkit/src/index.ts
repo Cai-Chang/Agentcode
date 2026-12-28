@@ -2,26 +2,26 @@
  * Shared service mounting, real AgentLoop drivers, and structural Agent stubs
  * for agent-loop tests. Callers retain ownership of their contexts, adapters,
  * optional plugins, agents, and teardown.
- * @module @deepseek-ai/dsh-agent-loop-testkit
+ * @module @bld/bld-agent-loop-testkit
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentOptions, Inbox, InboxTarget } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionHeader, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import * as WorkingDirectoryContext from '@deepseek-ai/dsh-working-directory-context'
+import type { Context } from '@bld/cordis'
+import AgentRegistry from '@bld/bld-agent'
+import type { Agent, AgentOptions, Inbox, InboxTarget } from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
+import LlmRuntime from '@bld/bld-llm'
+import { createScope } from '@bld/bld-scope'
+import SessionStore from '@bld/bld-session-store'
+import type { Session, SessionHeader, SessionId, UserMessage } from '@bld/bld-session'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
+import * as PtcToolRegistry from '@bld/bld-tool-registry-ptc'
+import FsLocal from '@bld/bld-fs-local'
+import WorkingDirectory from '@bld/bld-working-directory'
+import * as WorkingDirectoryContext from '@bld/bld-working-directory-context'
 
 import { unsupportedInbox } from './inbox.ts'
 import { unsupportedModel } from './model.ts'

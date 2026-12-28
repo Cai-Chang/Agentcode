@@ -2,7 +2,7 @@
  * Parses launcher flags only up to the first unrecognized token. Forward the remainder verbatim so the
  * selected app owns its flags, help text and parse errors.
  * @see [App arguments](../README.md#app-arguments)
- * @module @deepseek-ai/dsh/args
+ * @module @bld/bld/args
  */
 
 import { Command, CommanderError, InvalidArgumentError } from 'commander'

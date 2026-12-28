@@ -24,9 +24,9 @@ Affected: callers of these reads and checkpoint readers.
 1. Where a `snapshot`, `snapshotData`, or cached read must still fail when any unit failed, rethrow the field after the call:
 
    ```ts
-   import type { Context } from '@deepseek-ai/cordis'
-   import type { Session } from '@deepseek-ai/dsh-session'
-   import type {} from '@deepseek-ai/dsh-session-projection'
+   import type { Context } from '@bld/cordis'
+   import type { Session } from '@bld/bld-session'
+   import type {} from '@bld/bld-session-projection'
 
    declare const ctx: Context
    declare const session: Session

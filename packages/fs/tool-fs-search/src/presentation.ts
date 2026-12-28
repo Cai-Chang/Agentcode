@@ -3,15 +3,15 @@
  * metadata survive serialization. Enforce the separate metadata byte limit and mark omissions because the
  * spill policy shrinks only text.
  * @see [How a search runs](../README.md#how-a-search-runs)
- * @module @deepseek-ai/dsh-tool-fs-search/presentation
+ * @module @bld/bld-tool-fs-search/presentation
  */
 
 import type {
   SearchFileMatches,
   SearchLineMatch,
   SearchResultView,
-} from '@deepseek-ai/dsh-tools'
-import type { RetainedItems } from '@deepseek-ai/dsh-output-retention'
+} from '@bld/bld-tools'
+import type { RetainedItems } from '@bld/bld-output-retention'
 import type { GrepMatch } from './search-core.ts'
 
 /**
@@ -51,7 +51,7 @@ type MetaFileMatches = { path: string; matches: MetaLineMatch[] }
  * Group flat matches by file (first-seen order) into the structured by-file shape
  * a UI renders as expandable per-file groups. The grouping matches the
  * model-facing text grouping
- * ({@link module:@deepseek-ai/dsh-tool-fs-search/grep} `formatGrepMatches`), so
+ * ({@link module:@bld/bld-tool-fs-search/grep} `formatGrepMatches`), so
  * card and text agree about file order and membership.
  *
  * @param matches - the retained matches to group, in output order.

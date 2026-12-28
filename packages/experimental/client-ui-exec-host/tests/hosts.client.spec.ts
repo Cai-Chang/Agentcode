@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** The browser half's execution-host list, followed through the Remote's stream. */
-import { Context } from '@deepseek-ai/cordis'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
+import { Context } from '@bld/cordis'
+import { TestRemote } from '@bld/bld-client-test-runtime'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { ExecHostList } from '../src/client/hosts.ts'
 import { hostStream } from './fixtures/host-stream.client.ts'

@@ -1,21 +1,21 @@
-import { imageOffloadProjection } from '@deepseek-ai/dsh-compaction-image-offload/projection'
+import { imageOffloadProjection } from '@bld/bld-compaction-image-offload/projection'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import { BasicCompactionEngine } from '@deepseek-ai/dsh-compaction-basic'
-import type { BasicCompactionConfig } from '@deepseek-ai/dsh-compaction-basic'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { isCompactCheckpointSource, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
+import { Context } from '@bld/cordis'
+import AgentLoop from '@bld/bld-agent-loop'
+import { createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import type { CommandId } from '@bld/bld-commands/types'
+import { BasicCompactionEngine } from '@bld/bld-compaction-basic'
+import type { BasicCompactionConfig } from '@bld/bld-compaction-basic'
+import type { CompactionId } from '@bld/bld-compaction/types'
+import { isCompactCheckpointSource, ManualCompactionError } from '@bld/bld-compaction'
+import type { CompactionResult } from '@bld/bld-compaction'
 import {
   createAssistantMessage,
   createToolResultMessage,
   createUserMessage,
   LlmAdapter,
-} from '@deepseek-ai/dsh-llm'
+} from '@bld/bld-llm'
 import type {
   ContentBlock,
   LlmResolvedModelInfo,
@@ -24,22 +24,22 @@ import type {
   StreamChunk,
   TokenUsage,
   ToolCallId,
-} from '@deepseek-ai/dsh-llm'
-import { buildForkSeed, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@bld/bld-llm'
+import { buildForkSeed, type SessionId, type SessionEvent } from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore, { type Session } from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import LlmRuntime from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+import TokenMeter from '@bld/bld-token-meter'
+import type { Agent } from '@bld/bld-agent'
 import type {
   SummarizationInput,
   SummaryResult,
-} from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
+} from '@bld/bld-compaction-basic/src/summarizer.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'listener': { kind: 'listener' } & ContextFormed
     'rival': { kind: 'rival' } & ContextFormed

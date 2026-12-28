@@ -3,7 +3,7 @@ description: "Contribute a local execution host backed by a managed Node process
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-local
+# @bld/bld-exec-host-local
 
 English | [中文](README.zh.md)
 
@@ -28,8 +28,8 @@ Run execution-host functions in a local Node process while origin callbacks stay
 Mount the registry and provider, then pass the contributed handle to the runners that `ctx.execHosts.define` returns. Multiple provider instances may contribute distinct local execution hosts.
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-local'
+- name: '@bld/bld-exec-host'
+- name: '@bld/bld-exec-host-local'
   config:
     handle: local
     displayName: Local workspace

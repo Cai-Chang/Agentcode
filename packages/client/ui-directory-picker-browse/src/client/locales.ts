@@ -3,7 +3,7 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'directory-browser'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Select folder dialog copy. */
     'directory-browser': DirectoryBrowserLocaleKey

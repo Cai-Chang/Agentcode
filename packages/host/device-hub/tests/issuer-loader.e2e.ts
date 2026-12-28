@@ -4,17 +4,17 @@ import { copyFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import type { DeviceId, DeviceLifecycleEvent } from '@deepseek-ai/dsh-device-hub/types'
-import WebServer from '@deepseek-ai/dsh-host-webserver'
+import { Context } from '@bld/cordis'
+import Include from '@bld/cordis-plugin-include'
+import Loader from '@bld/cordis-plugin-loader'
+import { brandString } from '@bld/bld-brand'
+import * as Connection from '@bld/bld-client-connection'
+import type { DeviceId, DeviceLifecycleEvent } from '@bld/bld-device-hub/types'
+import WebServer from '@bld/bld-host-webserver'
 import { expect, it, onTestFinished } from 'vitest'
 import DeviceHub from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceKindMap {
     sensor: true
   }

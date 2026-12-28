@@ -19,7 +19,7 @@ Cordis 现在使用 `:` 而非 `.` 解析关联子服务，与上游 [cordiverse
 
 影响范围：在 `inject`、`ctx.inject()`、`ctx.get()`、`ctx.set()`、`ctx.provide()`、`ctx.isolate()`、`ctx.intercept()` 或 Loader `isolate` / `intercept` 配置键中引用关联服务键名的下游插件、扩展、测试与 `cordis.yml` / 补丁项，以及使用 `Service.tracker.associate` 定义自定义关联服务的插件。
 
-当前版本中，内嵌的 `@deepseek-ai/cordis` 与 `@deepseek-ai/cordis-plugin-loader` 在上述服务键名位置提供不输出告警的 `.` → `:` 规范化兼容（补丁 P19），使用旧 `.` 键名的下游插件仍可正常运行。该兼容层为过渡方案，将在后续破坏性发布窗口中移除，建议尽快迁移到 `:`。
+当前版本中，内嵌的 `@bld/cordis` 与 `@bld/cordis-plugin-loader` 在上述服务键名位置提供不输出告警的 `.` → `:` 规范化兼容（补丁 P19），使用旧 `.` 键名的下游插件仍可正常运行。该兼容层为过渡方案，将在后续破坏性发布窗口中移除，建议尽快迁移到 `:`。
 
 `pnpm run verify-cordis-service-keys` 要求 DSH 第一方源码与其随附的 Cordis YAML 配置中的服务键名由一个或多个以 `:` 连接的 JavaScript 标识符组成，不允许出现其他字符。运行时并不校验这条语法：它只把 `.` 规范化为 `:`，因此 `foo-bar`、`foo/bar` 这类既有服务键名仍然可用，无需改名。
 

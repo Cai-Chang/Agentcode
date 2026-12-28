@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
-import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@deepseek-ai/dsh-ptc-runtime'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SystemPrompt, { renderContextSnapshot, renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { Context } from '@bld/cordis'
+import AgentRegistry from '@bld/bld-agent'
+import FsLocal from '@bld/bld-fs-local'
+import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@bld/bld-ptc-runtime'
+import { createUserMessage } from '@bld/bld-llm'
+import { type SessionId, SessionSeq } from '@bld/bld-session'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import SessionStore from '@bld/bld-session-store'
+import SystemPrompt, { renderContextSnapshot, renderPrompt } from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
 import {
   checkpointRowsOf,
   createInboxStub,
@@ -24,7 +24,7 @@ import {
   unsupportedInbox,
   unsupportedModel,
 } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 
 function message(text: string) {
   return createUserMessage({ content: [{ type: 'text', text }], source: { kind: 'user' } })

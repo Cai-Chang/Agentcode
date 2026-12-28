@@ -27,8 +27,8 @@ description: "定时任务和 webhook 的会话请求改用 `workspaceId` 指定
 2. 代码里为了让创建的会话出现在某个工作区而传 `create.cwd` 的地方，改传工作区的 id：
 
    ```ts
-   import type { ScheduleTargetRequest } from '@deepseek-ai/dsh-schedule'
-   import type { Workspace } from '@deepseek-ai/dsh-workspace'
+   import type { ScheduleTargetRequest } from '@bld/bld-schedule'
+   import type { Workspace } from '@bld/bld-workspace'
 
    declare const workspace: Workspace
 

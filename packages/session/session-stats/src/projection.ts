@@ -8,12 +8,12 @@
  * runs from that delta to the message on steps reporting output tokens.
  * Tool time pairs tool/call and tool/result by callId.
  *
- * @module @deepseek-ai/dsh-session-stats/projection
+ * @module @bld/bld-session-stats/projection
  */
 
 import { z } from 'zod'
-import { assistantStreamFirstTokenTime } from '@deepseek-ai/dsh-llm'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { assistantStreamFirstTokenTime } from '@bld/bld-llm'
+import type { ProjectionDefinition } from '@bld/bld-session-projection'
 
 
 /** Accumulated whole-log figures (the view is exactly these totals). */

@@ -3,15 +3,15 @@
  * the hidden button mounted during the slide so the title width stays stable.
  * @see [The expand button](../../../README.md#the-expand-button)
  */
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { InjectFace, HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ShortcutCatalogEntry } from '@bld/bld-client-shortcuts/client'
+import type { InjectFace, HostObservable } from '@bld/bld-client-ui-slots/client'
 import { useCallback, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { Button, IconPanelLeftOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import { Button, IconPanelLeftOutlineRegular, Tooltip } from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@bld/bld-client-ui-slots/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
 // Type-only: the `useMobile` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@bld/bld-client-ui-responsive/client'
 import type { createSidebarRightStore } from '../stores.ts'
 import css from './ExpandButton.module.css'
 

@@ -1,12 +1,12 @@
 /** Model Remote catalog projection and account default-model initialization. */
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { AuxiliaryModel } from '@deepseek-ai/dsh-auxiliary-model'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@bld/cordis'
+import { AuxiliaryModel } from '@bld/bld-auxiliary-model'
+import { brandString } from '@bld/bld-brand'
+import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@bld/bld-llm'
 import type {
   GenerateOptions, LlmModelInfo, LlmModelReasoningInfo, LlmProviderInfo, LlmResolvedModelInfo, StreamChunk,
-} from '@deepseek-ai/dsh-llm'
+} from '@bld/bld-llm'
 import { ModelController } from '../src/models.ts'
 import { configurationFixture } from '../../../settings/settings/tests/configuration-fixture.ts'
 import type { ModelCatalogSelection } from '../src/types.ts'

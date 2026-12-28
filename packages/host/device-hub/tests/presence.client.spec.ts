@@ -1,7 +1,7 @@
 /** Each browser holds one presence stream without opening Settings. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { RemoteStream, RemoteStreamCarrierError, type RemoteStreamOptions } from '@deepseek-ai/dsh-api-gateway/client'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteStream, RemoteStreamCarrierError, type RemoteStreamOptions } from '@bld/bld-api-gateway/client'
+import { RemoteError } from '@bld/bld-typert-protocol'
 import type { DeviceId, DevicePresence } from '../src/types.ts'
 import { followPresence } from '../src/client/presence.ts'
 import { pollInterval } from '../src/timing.ts'

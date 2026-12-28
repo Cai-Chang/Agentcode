@@ -33,13 +33,13 @@
     - listitem:
       - text: 翻译服务 提供机器翻译，并复用会话中已保存的翻译结果。
       - code: translator
-      - code: "@deepseek-ai/dsh-experimental-translator"
+      - code: "@bld/bld-experimental-translator"
       - text: 运行中
       - switch "启用组件 翻译服务" [checked]
     - listitem:
       - text: 思考过程机器翻译 将展开的思考内容机器翻译为其他语言。
       - code: cot-translation
-      - code: "@deepseek-ai/dsh-experimental-client-ui-cot-translation"
+      - code: "@bld/bld-experimental-client-ui-cot-translation"
       - text: 运行中
       - switch "启用组件 思考过程机器翻译" [checked]
 - complementary:
@@ -50,4 +50,4 @@
   - definition: 内置
   - term: 包名
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-cot-translation-bundle"
+    - code: "@bld/bld-experimental-cot-translation-bundle"

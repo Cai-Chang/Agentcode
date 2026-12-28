@@ -1,20 +1,20 @@
 /** Ordinary Session references owned by Sidebar resource occurrences. */
-import type { ISessions, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { UiConversation } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { ISessions, SessionReference } from '@bld/bld-api-session-controller/client'
+import type { ResourceProvider } from '@bld/bld-client-resources/client'
+import type { UiConversation } from '@bld/bld-client-ui-conversation/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { RemoteError, remoteErrorOf } from '@bld/bld-typert-protocol'
 
 /** Resource prefix for a side conversation; the remainder is the encoded child Session identity. */
 export const SIDECHAT_ADDRESS = 'dsh-resource://sidechat/session/'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@bld/bld-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     sidechat: unknown
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface ResourceProtocolMap {
     sidechat: SessionReference
   }

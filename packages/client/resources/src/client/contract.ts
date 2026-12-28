@@ -3,18 +3,18 @@
  * Session. Other URI schemes identify navigation targets only.
  * @see [Provide a protocol](../../README.md#provide-a-protocol)
  */
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { ResourceProtocolMap } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { RemoteFailure, RemoteResult } from '@bld/bld-typert-protocol'
+import type { ObservableSnapshot } from '@bld/bld-client-store'
+import type { ResourceProtocolMap } from '@bld/bld-client-ui-slots/client'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface GlobalStandardProps {
     /** Live value of one address, resolved through the provider registered for its protocol. */
     useResource: UseResource
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Resource model: protocol providers, pins, and per-address live sources. */
     resources: Resources

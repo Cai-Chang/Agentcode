@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-The `@deepseek-ai/dsh-subagent` package removes `SubagentProvider.prepareContinuable()`, `ContinuableCreateRequest`, and `ContinuableCreateSpec`. A local provider sets `continuable: true`, and the subagent manager creates its children. With `inheritsParentContext: true`, the manager forks the parent's completed turns into each child. A provider can no longer return its own `seed`. `childSessionMeta()` no longer takes an `isSeeded` argument; the manager marks a child as seeded when it passes the inherited prefix to `ctx.agents.create()`.
+The `@bld/bld-subagent` package removes `SubagentProvider.prepareContinuable()`, `ContinuableCreateRequest`, and `ContinuableCreateSpec`. A local provider sets `continuable: true`, and the subagent manager creates its children. With `inheritsParentContext: true`, the manager forks the parent's completed turns into each child. A provider can no longer return its own `seed`. `childSessionMeta()` no longer takes an `isSeeded` argument; the manager marks a child as seeded when it passes the inherited prefix to `ctx.agents.create()`.
 
 Plugins that register local subagent providers or call `childSessionMeta()` are affected.
 

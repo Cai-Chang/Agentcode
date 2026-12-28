@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, expect, it } from 'vitest'
-import { themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import { themeHooks } from '@bld/bld-client-test-runtime'
 import { PixelWhale } from '../src/client/home-whale/PixelWhale.tsx'
 
 afterEach(cleanup)

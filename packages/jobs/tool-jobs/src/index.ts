@@ -2,24 +2,24 @@
  * Registers job controls and delivers uncollected completions to the owning agent. Reading output
  * withdraws a pending notice. Only wake idle owners within their configured wake limit.
  * @see [Completion notices](../README.md#completion-notices)
- * @module @deepseek-ai/dsh-tool-jobs
+ * @module @bld/bld-tool-jobs
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { boundContextSummary, createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, MessageId } from '@deepseek-ai/dsh-llm'
-import { TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, ToolDefinition, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { JobId } from '@deepseek-ai/dsh-jobs'
-import type { JobEvent, JobView, JobRead } from '@deepseek-ai/dsh-jobs'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { boundContextSummary, createUserMessage, type ContentBlock } from '@bld/bld-llm'
+import type { ContextFormed, MessageId } from '@bld/bld-llm'
+import { TextRetainer } from '@bld/bld-output-retention'
+import { defineTool, ToolArgsError } from '@bld/bld-tools'
+import type { GenericCallView, ToolDefinition, ToolExecution } from '@bld/bld-tools'
+import type { JobId } from '@bld/bld-jobs'
+import type { JobEvent, JobView, JobRead } from '@bld/bld-jobs'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-agent'
 import { publicJob, renderModelDelta, statusLine } from './render.ts'
 import type { PublicJobSnapshot } from './render.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-declare module '@deepseek-ai/dsh-llm' {
+import { brandString } from '@bld/bld-brand'
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'tool-jobs': { kind: 'tool-jobs' } & ContextFormed
   }

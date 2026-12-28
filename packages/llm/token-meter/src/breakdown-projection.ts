@@ -7,12 +7,12 @@
  */
 
 import { z } from 'zod'
-import { deriveEventMessage, isSurfaceEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SurfaceEvent } from '@deepseek-ai/dsh-session'
-import { canonicalHeader } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { deriveEventMessage, isSurfaceEvent, SessionSeq } from '@bld/bld-session'
+import type { SurfaceEvent } from '@bld/bld-session'
+import { canonicalHeader } from '@bld/bld-session-store'
+import type { ProjectionDefinition } from '@bld/bld-session-projection'
 // Type-only: the `compaction/*` SessionEventMap merges (shadow-price events).
-import type {} from '@deepseek-ai/dsh-compaction'
+import type {} from '@bld/bld-compaction'
 import { estimateMessage, estimateToolsTokens } from './estimate.ts'
 // Type-only: the client projection key and value declaration.
 import type {} from './projection.ts'

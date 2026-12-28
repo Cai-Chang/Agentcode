@@ -3,7 +3,7 @@ description: "展示 Session 创建的变更请求的 GUI 面板，以及为它�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-client-ui-forge
+# @bld/bld-experimental-client-ui-forge
 
 [English](README.md) | 中文
 

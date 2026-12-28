@@ -5,12 +5,12 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import type { TestContext } from 'vitest'
-import { parseEntryYaml, stringifyEntryYaml } from '@deepseek-ai/cordis-plugin-include'
+import { parseEntryYaml, stringifyEntryYaml } from '@bld/cordis-plugin-include'
 import { profileEnvironment } from './profile-environment.ts'
 
 const repo = fileURLToPath(new URL('../../../../../../', import.meta.url))
 /** Plugin name of an agent preset declaration row. */
-export const PRESET = '@deepseek-ai/dsh-agent-preset'
+export const PRESET = '@bld/bld-agent-preset'
 const GROUP = 'cordis:group'
 
 /** One plugin row of a composition dump. */

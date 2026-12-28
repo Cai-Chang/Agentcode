@@ -3,13 +3,13 @@ description: "Bounded static host environment metadata helpers shared across tel
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-host-environment
+# @bld/bld-host-environment
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`@deepseek-ai/dsh-host-environment` reads bounded static host metadata (OS name/version/build, native and binary architecture, CPU model/core counts, and physical memory) once per caller lifetime. It registers no Cordis service and caches nothing; each caller owns its snapshot lifetime and query bounds.
+`@bld/bld-host-environment` reads bounded static host metadata (OS name/version/build, native and binary architecture, CPU model/core counts, and physical memory) once per caller lifetime. It registers no Cordis service and caches nothing; each caller owns its snapshot lifetime and query bounds.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ English | [中文](README.zh.md)
 Call `collectEnvironment({ timeoutMillis, maxOutputBytes, signal })` once per reporting lifetime and reuse the snapshot. `environmentTelemetryFields(snapshot)` flattens available scalar attributes while keeping failure reasons on `missing_fields`.
 
 ```ts
-import { collectEnvironment, environmentTelemetryFields } from '@deepseek-ai/dsh-host-environment'
+import { collectEnvironment, environmentTelemetryFields } from '@bld/bld-host-environment'
 
 declare const lifetime: AbortController
 const snapshot = await collectEnvironment({ timeoutMillis: 5_000, maxOutputBytes: 16_384, signal: lifetime.signal })

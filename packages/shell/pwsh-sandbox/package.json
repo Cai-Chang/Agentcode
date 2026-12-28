@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-pwsh-sandbox",
+  "name": "@bld/bld-pwsh-sandbox",
   "description": "Sandbox-consuming implementation of the Beiliande PowerShell executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts)",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,21 +32,21 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-pwsh-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-shell": "workspace:*",
+    "@bld/bld-pwsh-local": "workspace:*",
+    "@bld/bld-sandbox": "workspace:*",
+    "@bld/bld-sandbox-policy": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-pwsh-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@bld/bld-shell": "workspace:*",
+    "@bld/bld-pwsh-local": "workspace:*",
+    "@bld/bld-sandbox": "workspace:*",
+    "@bld/bld-sandbox-local": "workspace:*",
+    "@bld/bld-sandbox-policy": "workspace:*",
+    "@bld/bld-session-projection": "workspace:*",
+    "@bld/bld-subprocess-local": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-session-data-persisted": "workspace:*"
   }
 }

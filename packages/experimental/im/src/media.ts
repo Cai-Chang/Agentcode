@@ -3,10 +3,10 @@
  * files byte for byte so callers can materialize them in their own filesystem.
  * @see [Outbound publication, formatting, and history](../README.md#outbound-publication-formatting-and-history)
  */
-import type { Context } from '@deepseek-ai/cordis'
-import { createResourceFetcher, ResourceTooLargeError, type Element, type PrepareContext } from '@deepseek-ai/cordis-plugin-im-core'
-import { AttachmentId, type AttachmentStore, type ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import type { FileBlock, ImageBlock } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@bld/cordis'
+import { createResourceFetcher, ResourceTooLargeError, type Element, type PrepareContext } from '@bld/cordis-plugin-im-core'
+import { AttachmentId, type AttachmentStore, type ImageMediaType } from '@bld/bld-attachment'
+import type { FileBlock, ImageBlock } from '@bld/bld-llm'
 import { z } from 'zod'
 import { splitKey, type ImApi, type ImChatKey, type ImConfig, type ImMessage, type ImMessageKey } from './api.ts'
 import { ImError } from './error.ts'

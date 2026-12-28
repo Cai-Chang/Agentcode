@@ -3,7 +3,7 @@ description: "The /side command forks the conversation at its latest event into 
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-client-ui-sidechat
+# @bld/bld-client-ui-sidechat
 
 English | [中文](README.zh.md)
 
@@ -28,10 +28,10 @@ Add the **/side** command, a **Side conversation** card on the right-Sidebar Sta
 Add the plugin to an initialized Web profile:
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-client-ui-sidechat
+dsh plugin --profile web add @bld/bld-client-ui-sidechat
 ```
 
-The [patch](cordis.patch.yml) adds the `ui-sidechat` row after the Web layers; it has no configuration. Remove it with `dsh plugin --profile web remove @deepseek-ai/dsh-client-ui-sidechat`; created Sessions remain available through ordinary history.
+The [patch](cordis.patch.yml) adds the `ui-sidechat` row after the Web layers; it has no configuration. Remove it with `dsh plugin --profile web remove @bld/bld-client-ui-sidechat`; created Sessions remain available through ordinary history.
 
 **/side** appears in the composer's command menu and is always consumed as a command, so a typed `/side` never reaches the model as a message. Selecting message text in a main conversation appends a **Side conversation** button after **Quote text** in the floating selection pill, forking a new side conversation with the selected text pre-inserted as a quote block in its composer draft. The right-Sidebar Start page offers a **Side conversation** card after Browser that replaces the Start tab with the new child tab, and the `sidechat.new` shortcut (`⌥ ⌘ S` on macOS, `Ctrl + Alt + S` on Windows) forks the on-screen conversation from page, editable, or terminal focus (replacing a focused Start tab or opening in the targeted docked pane while it remains open).
 

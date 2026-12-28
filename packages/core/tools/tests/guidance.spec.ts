@@ -1,16 +1,16 @@
 /** Tool guidance: the system prompt section `ctx.tools.register()` registers with a tool. */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import * as NativeRoot from '@bld/bld-tool-registry-native'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition, ToolGuidance } from '@deepseek-ai/dsh-tools'
+import { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import { brandString } from '@bld/bld-brand'
+import { createScope, type Scope } from '@bld/bld-scope'
+import { type SessionId } from '@bld/bld-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRuntime from '@bld/bld-tools'
+import type { ToolDefinition, ToolGuidance } from '@bld/bld-tools'
 
 const contexts: Context[] = []
 afterEach(async () => {

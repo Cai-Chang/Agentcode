@@ -1,20 +1,20 @@
 /** Isolated worker for cold Session phase, first-history, and Agent-resume benchmarks. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@bld/bld-brand'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionStore, { Session, SessionPreparation } from '@deepseek-ai/dsh-session-store'
-import AgentRegistry, { type AgentHandle } from '@deepseek-ai/dsh-agent'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
+import { Context } from '@bld/cordis'
+import AgentLoop from '@bld/bld-agent-loop'
+import { mountAgentLoopTestDependencies } from '@bld/bld-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@bld/bld-agent-preset-registry'
+import type { SessionId } from '@bld/bld-session'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionStore, { Session, SessionPreparation } from '@bld/bld-session-store'
+import AgentRegistry, { type AgentHandle } from '@bld/bld-agent'
+import * as JsonlSessionPersistence from '@bld/bld-session-persistence-jsonl'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import SessionQueryEngine from '@bld/bld-session-query'
+import type { SessionData } from '@bld/bld-session-data'
 import type {
   SessionEventSearchPage,
   SessionEventSearchRequest,
@@ -22,11 +22,11 @@ import type {
   SessionSearchHit,
   SessionSearchPage,
   SessionSearchRequest,
-} from '@deepseek-ai/dsh-session-query'
-import * as SessionStatsPlugin from '@deepseek-ai/dsh-session-stats'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+} from '@bld/bld-session-query'
+import * as SessionStatsPlugin from '@bld/bld-session-stats'
+import SessionTitleService from '@bld/bld-session-title'
+import * as SessionTurnOutlinePlugin from '@bld/bld-session-turn-outline'
+import TokenMeter from '@bld/bld-token-meter'
 // These Host-only adapters have no public Node export and are compiled into the benchmark worker.
 import { HistoryController } from '../../packages/api/session-controller/src/history/controller.ts'
 import { WebController } from '../../packages/api/session-controller/src/web/controller.ts'
@@ -277,7 +277,7 @@ class SessionBenchmarkHost {
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  '@deepseek-ai/dsh-session-persistence-jsonl': import.meta.resolve('@deepseek-ai/dsh-session-persistence-jsonl'),
+  '@bld/bld-session-persistence-jsonl': import.meta.resolve('@bld/bld-session-persistence-jsonl'),
 })
 
 const [root, scenarioValue] = process.argv.slice(2)

@@ -3,7 +3,7 @@
  * releases the lock on close or process death. Never expire a stalled writer or unlink a live POSIX lock
  * file.
  * @see [Cross-process Session write lease](../../../../.agents/notes/implemented/feature/2026-08-31-cross-process-session-write-lease.md)
- * @module @deepseek-ai/dsh-session-persistence-sqlite/lease
+ * @module @bld/bld-session-persistence-sqlite/lease
  */
 // JSONL retains a separate copy so the two backends need no shared helper exports.
 /* jscpd:ignore-start */
@@ -11,9 +11,9 @@
 import { mkdir, open, stat } from 'node:fs/promises'
 import type { FileHandle } from 'node:fs/promises'
 import { join } from 'node:path'
-import { tryLockExclusive } from '@deepseek-ai/node-addon-system/flock'
-import { SessionAlreadyOwnedError } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { tryLockExclusive } from '@bld/node-addon-system/flock'
+import { SessionAlreadyOwnedError } from '@bld/bld-session-persistence'
+import type { SessionId } from '@bld/bld-session'
 import { acquireLockHandleWin32, releaseLockHandleWin32 } from './win32.ts'
 
 /** Base name of the kernel lock file inside a session's directory. */

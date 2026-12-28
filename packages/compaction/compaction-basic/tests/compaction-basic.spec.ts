@@ -1,23 +1,23 @@
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import BasicCompactionEngine from '@deepseek-ai/dsh-compaction-basic'
-import type { BasicCompactionConfig } from '@deepseek-ai/dsh-compaction-basic'
-import { selectCompactableRange } from '@deepseek-ai/dsh-compaction-basic/src/region.ts'
-import { answeredRouteProjectionDefinition } from '@deepseek-ai/dsh-compaction-basic/src/answered-route.ts'
-import { frameSummary, OMISSION_NOTE_TOKENS, SummaryTooLargeError } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import type { SummarizationInput, SummaryResult } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
+import { Context } from '@bld/cordis'
+import type { AttachmentId } from '@bld/bld-attachment/types'
+import BasicCompactionEngine from '@bld/bld-compaction-basic'
+import type { BasicCompactionConfig } from '@bld/bld-compaction-basic'
+import { selectCompactableRange } from '@bld/bld-compaction-basic/src/region.ts'
+import { answeredRouteProjectionDefinition } from '@bld/bld-compaction-basic/src/answered-route.ts'
+import { frameSummary, OMISSION_NOTE_TOKENS, SummaryTooLargeError } from '@bld/bld-compaction-basic/src/summarizer.ts'
+import type { SummarizationInput, SummaryResult } from '@bld/bld-compaction-basic/src/summarizer.ts'
+import { brandString } from '@bld/bld-brand'
+import type { CompactionId } from '@bld/bld-compaction/types'
 import {
   resolveCompactSpec,
   resolveConfig,
   resolveQuoteTokens,
   resolveTargetPolicy,
-} from '@deepseek-ai/dsh-compaction-basic/src/config.ts'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
-import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage, LlmError } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, LlmAttemptId, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+} from '@bld/bld-compaction-basic/src/config.ts'
+import type { CompactionResult } from '@bld/bld-compaction'
+import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage, LlmError } from '@bld/bld-llm'
+import type { ContextFormed, LlmAttemptId, ReasoningEffortId } from '@bld/bld-llm'
 import type {
   ContentBlock,
   GenerateOptions,
@@ -27,21 +27,21 @@ import type {
   Message,
   StreamChunk,
   TokenUsage,
-} from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import { agentEvents, type Agent, type RequestFinishAction } from '@deepseek-ai/dsh-agent'
+} from '@bld/bld-llm'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore, { Session } from '@bld/bld-session-store'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import TokenMeter from '@bld/bld-token-meter'
+import { agentEvents, type Agent, type RequestFinishAction } from '@bld/bld-agent'
 import ToolResultPruner, {
   codePointLength, PRUNE_MARKER, resolveConfig as resolvePruneConfig,
-} from '@deepseek-ai/dsh-compaction-tool-result-pruner'
-import { checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@bld/bld-compaction-tool-result-pruner'
+import { checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import type { CheckpointRows } from '@bld/bld-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

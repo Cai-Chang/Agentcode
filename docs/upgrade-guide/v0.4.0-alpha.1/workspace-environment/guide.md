@@ -11,7 +11,7 @@ English | [中文](guide.zh.md)
 
 The `workspace` storage domain (`<DSH_HOME>/storages/workspace.json` by default) is now version 3. A workspace record holds `title`, `defaultEnvironmentId`, and `sessionIds`; its former `path` moves into a new `environments` table, where the record that `defaultEnvironmentId` names is the workspace's environment: an ordered list of `{ kind: 'dir', path }` resources, directories on this machine, the first being the main directory. At its first start the registry gives every version 2 record a new environment with one resource, keeps id, title, Sessions, and order, and stamps the file as version 3. An earlier release refuses that file with `version-mismatch`, so its Web application does not start the workspace registry. It also refuses a Session log that holds the new `environment/change` event, written at a workspace Session's first turn ([type acknowledgement](../../../persistence-changes/2026-12-10-environment-change-event.md)).
 
-In `@deepseek-ai/dsh-workspace`, `Workspace.path` and `Workspace.status()` no longer exist. `Workspace.defaultEnvironmentId` names the environment the workspace owns, where its new Sessions start. On `ctx.workspaceRegistry.environments`, `mainDirectory(id)` reads its main directory and `setResources(id, resources)` replaces its resources. `registry.create(path)` and `registry.resolveByPath(path)` return the first workspace in registry order whose main directory it is; several workspaces may share one. `attachSession` no longer compares the Session header `cwd` with a directory: it accepts any existing Session and rejects one that another workspace accounts with `WorkspaceSessionOwnedError`.
+In `@bld/bld-workspace`, `Workspace.path` and `Workspace.status()` no longer exist. `Workspace.defaultEnvironmentId` names the environment the workspace owns, where its new Sessions start. On `ctx.workspaceRegistry.environments`, `mainDirectory(id)` reads its main directory and `setResources(id, resources)` replaces its resources. `registry.create(path)` and `registry.resolveByPath(path)` return the first workspace in registry order whose main directory it is; several workspaces may share one. `attachSession` no longer compares the Session header `cwd` with a directory: it accepts any existing Session and rejects one that another workspace accounts with `WorkspaceSessionOwnedError`.
 
 The wire value `WorkspaceView.path` and the `path` of the `list_workspace` tool keep their name and now carry the main directory of the workspace's default environment. Web application users need no action. Plugins and scripts that read a `Workspace`, and anyone who returns to an earlier release, are affected.
 
@@ -21,8 +21,8 @@ The wire value `WorkspaceView.path` and the `path` of the `list_workspace` tool 
 2. Replace each read of `workspace.path` with the main directory of its default environment:
 
    ```ts
-   import type { Context } from '@deepseek-ai/cordis'
-   import type { Workspace } from '@deepseek-ai/dsh-workspace'
+   import type { Context } from '@bld/cordis'
+   import type { Workspace } from '@bld/bld-workspace'
 
    declare const ctx: Context
    declare const workspace: Workspace

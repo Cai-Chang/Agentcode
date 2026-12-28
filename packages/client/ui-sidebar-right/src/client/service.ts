@@ -5,12 +5,12 @@
  * @see [State](../../README.md#state)
  */
 import { sidebarTargetFromElement, type SidebarRightTarget } from './focus.ts'
-import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
-import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { FloatRect, LayoutState, PaneId, TabId, TabRecord } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import { activeDockPaneId, canSplit, findContentTab, findPaneContentTab, dockPaneIds, findTabPane, getPane } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { BoundActions } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { randomUUID } from '@bld/bld-util-crypto'
+import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@bld/bld-client-store'
+import type { FloatRect, LayoutState, PaneId, TabId, TabRecord } from '@bld/bld-client-ui-dockkit/client'
+import { activeDockPaneId, canSplit, findContentTab, findPaneContentTab, dockPaneIds, findTabPane, getPane } from '@bld/bld-client-ui-dockkit/client'
+import type { BoundActions } from '@bld/bld-client-ui-slots/client'
+import type { SessionId } from '@bld/bld-session/types'
 import type { SidebarRightNavigationParams, SidebarRightResourceParams, SidebarRightTabParamsFor, SidebarRightTabParamsMap } from './contract/params.ts'
 import { contentPrefix, pageAddress } from './contract/seed.ts'
 import type { SidebarRightDestination } from './contract/slots.ts'

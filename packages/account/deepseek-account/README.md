@@ -3,7 +3,7 @@ description: "Sign in through the system browser and keep the account credential
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-deepseek-account
+# @bld/bld-deepseek-account
 
 English | [中文](README.zh.md)
 
@@ -15,7 +15,7 @@ getPlatformSession exports the stored grant only when its issuer matches platfor
 
 Profile and balance HTTP 401 responses or top-level response code `40003` (invalid authorization) clear the rejected local grant and emit the live `deepseek-account/session-expired` notification. Concurrent responses share one removal; responses from an invalidated credential generation cannot clear its replacement. Other HTTP failures retain the grant. `resolveRequestCredential(url)` releases the credential for one allowed destination as the request headers, a `reject()` that removes the stored grant after an HTTP 401 while it still matches that token, containing storage failures, and a `revoked` signal; the removal runs on the account service mounted when `reject()` is called, so a reload between the request and the destination's answer still removes the grant. [`ctx.deepseekAuth`](../deepseek-auth/README.md) calls it for the account model route and the DeepSeek web providers, which end the request that carries the token when `revoked` aborts.
 
-For DSH account-token requests, `resolveRequestCredential()` returns ready-to-send `headers` containing `x-dsh-auth-token`, `x-client-platform`, and `x-client-version`, plus `credentialHeaders` containing only `x-dsh-auth-token`. The platform follows `desktopPlatform`. Token requests can run without a UI, so they use the version of `@deepseek-ai/dsh-deepseek-account` installed on the Host; Platform HTTP requests use the UI-supplied `client.version`. API-key requests do not use this credential.
+For DSH account-token requests, `resolveRequestCredential()` returns ready-to-send `headers` containing `x-dsh-auth-token`, `x-client-platform`, and `x-client-version`, plus `credentialHeaders` containing only `x-dsh-auth-token`. The platform follows `desktopPlatform`. Token requests can run without a UI, so they use the version of `@bld/bld-deepseek-account` installed on the Host; Platform HTTP requests use the UI-supplied `client.version`. API-key requests do not use this credential.
 
 ## Summary
 

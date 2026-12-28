@@ -3,17 +3,17 @@
  * the live tree root and honors the header depth and historical composition. Current model choice comes
  * from selection events. On resume, the route supplies its default output budget.
  * @see [Subagent](../../../../docs/subsystems/subagent.md)
- * @module @deepseek-ai/dsh-subagent/descriptor
+ * @module @bld/bld-subagent/descriptor
  */
 
 import { z } from 'zod'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { ToolRestriction } from '@deepseek-ai/dsh-tools'
+import { brandString } from '@bld/bld-brand'
+import type { SessionEvent } from '@bld/bld-session'
+import type { ReasoningEffortId } from '@bld/bld-llm'
+import type { ToolRestriction } from '@bld/bld-tools'
 import { SubagentError } from './error.ts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@bld/bld-session/types' {
   interface SessionEventMap {
     /**
      * Durable identity and lifecycle mode of a session-backed subagent child,

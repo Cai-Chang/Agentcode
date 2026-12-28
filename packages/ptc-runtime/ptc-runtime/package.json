@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-ptc-runtime",
+  "name": "@bld/bld-ptc-runtime",
   "description": "Abstract PTC execution seam (ctx.ptcRuntime) for the Beiliande",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -30,15 +30,15 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-sandbox": "workspace:*",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-error": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-sandbox": "workspace:*",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-error": "workspace:*"
   }
 }

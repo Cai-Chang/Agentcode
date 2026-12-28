@@ -25,9 +25,9 @@ description: "Session 只能使用为它添加的执行主机，exec-host-policy
 2. 添加每个 Session 可以使用的主机。[执行主机 bundle](../../../../packages/experimental/client-ui-exec-host/README.zh.md) 会添加人选择的主机；否则由 Host 插件在 Session 启动时调用 [exec-host-policy 服务](../../../../packages/experimental/exec-host-policy/README.zh.md)：
 
    ```ts
-   import type { Context } from '@deepseek-ai/cordis'
-   import type {} from '@deepseek-ai/dsh-agent'
-   import type {} from '@deepseek-ai/dsh-exec-host-policy'
+   import type { Context } from '@bld/cordis'
+   import type {} from '@bld/bld-agent'
+   import type {} from '@bld/bld-exec-host-policy'
 
    export const inject = ['execHostPolicy']
 

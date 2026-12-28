@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-shared-texture",
+  "name": "@bld/bld-shared-texture",
   "description": "Host and Client shared-texture Cordis services (ctx.sharedTexture) and renderer bridge types",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -49,9 +49,9 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   }
 }

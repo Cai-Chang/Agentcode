@@ -1,13 +1,13 @@
 /**
- * Public types of `@deepseek-ai/dsh-im-connector`: bot records, platform registrations and bot states.
+ * Public types of `@bld/bld-im-connector`: bot records, platform registrations and bot states.
  * Runtime code lives in `index.ts`.
  */
-import type { Plugin } from '@deepseek-ai/cordis'
-import type { Status } from '@deepseek-ai/cordis-plugin-im-core'
-import type { AuthorizationNotice, AuthorizationPrompt } from '@deepseek-ai/dsh-authorization/types'
-import type { ImSourceDispatchInput } from '@deepseek-ai/dsh-im'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type z from '@deepseek-ai/schemastery'
+import type { Plugin } from '@bld/cordis'
+import type { Status } from '@bld/cordis-plugin-im-core'
+import type { AuthorizationNotice, AuthorizationPrompt } from '@bld/bld-authorization/types'
+import type { ImSourceDispatchInput } from '@bld/bld-im'
+import type { Branded } from '@bld/bld-brand'
+import type z from '@bld/schemastery'
 
 /** Local id of one connector bot (`bot-<hex>`); independent of the platform application id. */
 export type ImBotId = Branded<'ImBotId'>

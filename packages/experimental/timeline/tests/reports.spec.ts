@@ -1,16 +1,16 @@
-import { AuxiliaryModel } from '@deepseek-ai/dsh-auxiliary-model'
-import * as ModelSlot from '@deepseek-ai/dsh-auxiliary-model/slot'
+import { AuxiliaryModel } from '@bld/bld-auxiliary-model'
+import * as ModelSlot from '@bld/bld-auxiliary-model/slot'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import { bindScopeParent, createScope } from '@deepseek-ai/dsh-scope'
-import { createUserMessage, type GenerateOptions, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { updateVolatile } from '@deepseek-ai/cosmokit'
+import { Context } from '@bld/cordis'
+import { SessionId, SessionLogOffset } from '@bld/bld-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
+import { agentEvents } from '@bld/bld-agent'
+import { bindScopeParent, createScope } from '@bld/bld-scope'
+import { createUserMessage, type GenerateOptions, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@bld/bld-llm'
+import { updateVolatile } from '@bld/cosmokit'
 import { textOutput } from './fixture.ts'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { executeToolFixture } from '@bld/bld-tool-testkit'
+import { defineTool } from '@bld/bld-tools'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 import { Config } from '../src/config.ts'
 import * as Timeline from '../src/index.ts'
@@ -18,14 +18,14 @@ import type { PluginConfig } from '../src/config.ts'
 import { Adapter, setup, summary, settle, untilReleased } from './fixture.ts'
 import { reportSchema, requestRecordSchema, treeSchema } from '../src/records.ts'
 import { languageText, outputLanguages } from '../src/policy.ts'
-import * as Cordis from '@deepseek-ai/cordis'
-import * as DshError from '@deepseek-ai/dsh-error'
-import * as Llm from '@deepseek-ai/dsh-llm'
-import * as Scope from '@deepseek-ai/dsh-scope'
-import * as SessionPackage from '@deepseek-ai/dsh-session-store'
-import * as Tools from '@deepseek-ai/dsh-tools'
-import * as UtilCrypto from '@deepseek-ai/dsh-util-crypto'
-import * as Schemastery from '@deepseek-ai/schemastery'
+import * as Cordis from '@bld/cordis'
+import * as DshError from '@bld/bld-error'
+import * as Llm from '@bld/bld-llm'
+import * as Scope from '@bld/bld-scope'
+import * as SessionPackage from '@bld/bld-session-store'
+import * as Tools from '@bld/bld-tools'
+import * as UtilCrypto from '@bld/bld-util-crypto'
+import * as Schemastery from '@bld/schemastery'
 import * as Zod from 'zod'
 
 const reportModel = { ...ModelSlot, name: 'auxiliary-model-timeline-report' }
@@ -365,9 +365,9 @@ describe('background summaries through a real agent loop', () => {
     async (main) => {
       const f = await running()
       const namespace: unknown = await import(
-        /* @vite-ignore */ `${import.meta.resolve('@deepseek-ai/dsh-llm/src/call-config.ts')}?timeline-independent-runtime`,
+        /* @vite-ignore */ `${import.meta.resolve('@bld/bld-llm/src/call-config.ts')}?timeline-independent-runtime`,
       )
-      const independent = namespace as typeof import('@deepseek-ai/dsh-llm/src/call-config.ts')
+      const independent = namespace as typeof import('@bld/bld-llm/src/call-config.ts')
       const previous = f.adapter.main.at(-1)
       if (previous?.signal === undefined) throw new Error('The main request signal is missing')
       const request = independent.markAgentLoopRequest({
@@ -1324,9 +1324,9 @@ describe('background summaries through a real agent loop', () => {
  */
 async function secondTimelineCopy(): Promise<typeof Timeline> {
   const shared = new Map<string, object>([
-    ['@deepseek-ai/cordis', Cordis], ['@deepseek-ai/dsh-error', DshError], ['@deepseek-ai/dsh-llm', Llm],
-    ['@deepseek-ai/dsh-scope', Scope], ['@deepseek-ai/dsh-session-store', SessionPackage], ['@deepseek-ai/dsh-tools', Tools],
-    ['@deepseek-ai/dsh-util-crypto', UtilCrypto], ['@deepseek-ai/schemastery', Schemastery], ['zod', Zod],
+    ['@bld/cordis', Cordis], ['@bld/bld-error', DshError], ['@bld/bld-llm', Llm],
+    ['@bld/bld-scope', Scope], ['@bld/bld-session-store', SessionPackage], ['@bld/bld-tools', Tools],
+    ['@bld/bld-util-crypto', UtilCrypto], ['@bld/schemastery', Schemastery], ['zod', Zod],
   ])
   for (const [id, namespace] of shared) vi.doMock(id, () => namespace)
   vi.resetModules()

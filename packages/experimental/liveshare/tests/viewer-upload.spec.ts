@@ -4,7 +4,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { ShareRpcActor } from '@bld/bld-experimental-liveshare-protocol'
 import {
   createViewerUploadSink,
   createViewerUploads,

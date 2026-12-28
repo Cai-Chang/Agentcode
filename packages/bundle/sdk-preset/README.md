@@ -3,7 +3,7 @@ description: "SDK profile whose Agents mount the agent presets the Web app ships
 kind: "package-bundle"
 ---
 
-# `@deepseek-ai/dsh-sdk-preset`
+# `@bld/bld-sdk-preset`
 
 English | [中文](README.zh.md)
 

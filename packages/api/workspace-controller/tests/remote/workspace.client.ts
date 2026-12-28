@@ -5,8 +5,8 @@
  * each physical generation of that stream to its own script. The stream's
  * boot-time opening baseline lives in `remoteDefaultResponses`.
  */
-import { ok, type RemoteTable, type StreamScript } from '@deepseek-ai/dsh-remote-mock'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { ok, type RemoteTable, type StreamScript } from '@bld/bld-remote-mock'
+import type { RemoteFailure, RemoteResult } from '@bld/bld-typert-protocol'
 import type {
   EnvironmentId,
   EnvironmentResourcesCheckRequest,

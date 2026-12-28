@@ -1,8 +1,8 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SandboxBackendDescription, SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { ShellProgram } from '@deepseek-ai/dsh-shell'
-import type { SubprocessOutcome } from '@deepseek-ai/dsh-subprocess'
+import type { SandboxBackendDescription, SandboxExecutionPolicy, SandboxMode } from '@bld/bld-sandbox'
+import type { ShellProgram } from '@bld/bld-shell'
+import type { SubprocessOutcome } from '@bld/bld-subprocess'
 import OTel, { type Config } from '../src/index.ts'
 import { FakePolicy, FakeSandbox, FakeShell, FakeSubprocess, FakeWorkingDirectory, makeSession, probeHandle } from './execution-environment-fakes.ts'
 

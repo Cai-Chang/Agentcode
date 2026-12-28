@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-session",
-  "description": "Session definitions for the Beiliande: types, constants, type guards, and validators; @deepseek-ai/dsh-session-store provides ctx.sessions",
+  "name": "@bld/bld-session",
+  "description": "Session definitions for the Beiliande: types, constants, type guards, and validators; @bld/bld-session-store provides ctx.sessions",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
     "access": "public"
@@ -35,17 +35,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-llm": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-util-values": "workspace:*"
   }
 }

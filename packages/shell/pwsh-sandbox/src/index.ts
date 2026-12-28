@@ -2,12 +2,12 @@
  * Wraps local PowerShell commands with sandbox enforcement. Only positive evidence of runner failure
  * warrants SANDBOX_UNAVAILABLE or runnerFailed. The tool owns escalation.
  * @see [Failures and recovery](../README.md#failures-and-recovery)
- * @module @deepseek-ai/dsh-pwsh-sandbox
+ * @module @bld/bld-pwsh-sandbox
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@deepseek-ai/dsh-shell'
-import { SandboxUnavailableError } from '@deepseek-ai/dsh-sandbox'
+import { Context } from '@bld/cordis'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@bld/bld-shell'
+import { SandboxUnavailableError } from '@bld/bld-sandbox'
 import type {
   ConfinedArgv,
   ConfinedSandboxMode,
@@ -16,16 +16,16 @@ import type {
   SandboxExecutionPolicy,
   SandboxMode,
   SandboxPolicy,
-} from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import { PwshLocalExecutor } from '@deepseek-ai/dsh-pwsh-local'
-import type { Config as LocalConfig } from '@deepseek-ai/dsh-pwsh-local'
+} from '@bld/bld-sandbox'
+import type {} from '@bld/bld-sandbox-policy'
+import { PwshLocalExecutor } from '@bld/bld-pwsh-local'
+import type { Config as LocalConfig } from '@bld/bld-pwsh-local'
 import { classifyDenial, classifyRunnerFailure, isRunnerSpawnFailure, matchesSignature } from './helpers.ts'
 
 /**
  * Plugin config: the local executor's knobs, verbatim. The sandbox policy —
  * the default mode and fallback `workspace-write` root — is NOT here: it lives
- * on `ctx.sandboxPolicy` (`@deepseek-ai/dsh-sandbox-policy`), which resolves
+ * on `ctx.sandboxPolicy` (`@bld/bld-sandbox-policy`), which resolves
  * each calling session's mode and cwd for every enforcing capability. The
  * runner choice is likewise the `ctx.sandbox` provider's config, not this
  * executor's.

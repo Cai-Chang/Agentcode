@@ -3,7 +3,7 @@ description: "Run a Session's tool calls on the execution hosts it may use, and 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-policy
+# @bld/bld-exec-host-policy
 
 English | [中文](README.zh.md)
 
@@ -30,15 +30,15 @@ Insert the execution-host registry, at least one execution-host provider, and th
 ```yaml
 - insert:
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@bld/bld-exec-host'
     - id: exec-host-ssh
-      name: '@deepseek-ai/dsh-exec-host-ssh'
+      name: '@bld/bld-exec-host-ssh'
       config:
         handle: build
         displayName: Build machine
         host: build-box
     - id: exec-host-policy
-      name: '@deepseek-ai/dsh-exec-host-policy'
+      name: '@bld/bld-exec-host-policy'
 ```
 
 Over a PTC root, the plugin offers `run_code` on the selected host, and the calls of each program inherit the host and directory of their `run_code` call. The plugin resolves `run_code` like any other bound entry, so the allowed-hosts checks apply to the call, and the tool calls the program makes inherit its target. They do not limit the program's own code: it runs in the PTC runtime on this machine, whose files, network, and child processes stay reachable from Node code subject to the Session's sandbox mode, and moving the call to another host moves only its tool calls. The [PTC runtime](../../ptc-runtime/ptc-runtime-node/README.md) owns that reach: `disableNodeApi` restricts the API surface to ECMAScript built-ins, timers, `console`, `inspect`, `Image`, and host bindings, and its default `false` leaves Node globals, `import`, and direct filesystem, network, and subprocess operations available. A program of a Session that may use several machines can call `list_host` and `change_host` in the `switch` style; a selection applies from the next `run_code` call. The `prefix` style over a PTC root fails at load, since a prefixed `run_code` would lose its program-entry role. Unloading the plugin removes the execution-host registry, and the root's entries run locally again.

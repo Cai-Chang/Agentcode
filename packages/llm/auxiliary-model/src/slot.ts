@@ -1,12 +1,12 @@
 /**
  * Live preferences for one task. The Loader row id is auxiliary-model-<task>.
- * @module @deepseek-ai/dsh-auxiliary-model/slot
+ * @module @bld/bld-auxiliary-model/slot
  */
-import type { Context, Volatile } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-settings'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import z from '@deepseek-ai/schemastery'
+import type { Context, Volatile } from '@bld/cordis'
+import type {} from '@bld/cordis-plugin-loader'
+import type {} from '@bld/bld-settings'
+import { HarnessError } from '@bld/bld-llm'
+import z from '@bld/schemastery'
 import type {} from './index.ts'
 import type { AuxiliaryTaskPreference } from './types.ts'
 import { exact, reasoningEffort, SLOT_PREFIX } from './preference.ts'

@@ -13,7 +13,7 @@
     - listitem:
       - text: DSH 提供官方 powered-by-DSH 徽章技能。
       - code: skill-badge
-      - code: "@deepseek-ai/dsh-skill-badge"
+      - code: "@bld/bld-skill-badge"
       - text: 已关闭
 - complementary:
   - heading "版本信息" [level=4]
@@ -23,4 +23,4 @@
   - definition: 内置
   - term: 包名
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-badge-skill-bundle"
+    - code: "@bld/bld-experimental-badge-skill-bundle"

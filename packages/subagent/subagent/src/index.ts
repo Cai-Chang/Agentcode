@@ -3,22 +3,22 @@
  * start fulfills. The activation manager owns execution, result delivery and cleanup. Treat in-process
  * descriptors, requests and results as borrowed immutable values.
  * @see [Subagent](../../../../docs/subsystems/subagent.md)
- * @module @deepseek-ai/dsh-subagent
+ * @module @bld/bld-subagent
  */
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@bld/cordis'
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import type { ContentBlock, MessageId, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { Agent, ModelSelection } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@deepseek-ai/dsh-typert-protocol'
+import { Context, Service } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type {} from '@bld/bld-working-directory'
+import type {} from '@bld/bld-attachment'
+import { brandString } from '@bld/bld-brand'
+import { scopeTarget } from '@bld/bld-scope'
+import type { Scoped } from '@bld/bld-scope'
+import type { ContentBlock, MessageId, ReasoningEffortId } from '@bld/bld-llm'
+import type { Agent, ModelSelection } from '@bld/bld-agent'
+import type { SessionId } from '@bld/bld-session'
+import { canonicalClientTimeZone } from '@bld/bld-util-time'
+import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@bld/bld-typert-protocol'
 import {
   rejectModelSelection, rejectPrompt, validateControlRequest,
 } from './control.ts'
@@ -105,7 +105,7 @@ export type { SubagentDescendantListEntry } from './list-children.ts'
 export type { SubagentRunEndInfo, SubagentRunInfo } from './types.ts'
 export type { SubagentCatalogEntry, SubagentIdentityProjection, SubagentTimingProjection } from './projection-types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     subagents: SubagentRuntime
   }

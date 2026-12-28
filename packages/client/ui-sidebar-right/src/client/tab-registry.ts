@@ -4,11 +4,11 @@
  * no registration.
  * @see [Extension seats](../../README.md#extension-seats)
  */
-import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
+import type { ShortcutCommandId } from '@bld/bld-client-shortcuts/client'
 import type { ComponentType } from 'react'
-import type { Context } from '@deepseek-ai/cordis'
-import type { IconProps } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { notifySubscribers } from '@deepseek-ai/dsh-client-store'
+import type { Context } from '@bld/cordis'
+import type { IconProps } from '@bld/bld-client-ui-primitives/client'
+import { notifySubscribers } from '@bld/bld-client-store'
 // The POSIX build: the browser bundle must not reach for node's `path`, and
 // addresses are `/`-separated regardless of the host platform.
 import picomatch from 'picomatch/posix'

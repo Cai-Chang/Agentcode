@@ -9,25 +9,25 @@ export interface ProfileTemplate {
 /** The shipped profile templates auto-initialized on first use, by name. */
 export const PROFILE_TEMPLATES = {
   acp: {
-    bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-acp-app'],
+    bundles: ['@bld/bld-base', '@bld/bld-acp-app'],
   },
   web: {
-    bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'],
+    bundles: ['@bld/bld-base', '@bld/bld-web-app'],
   },
   headless: {
-    bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless'],
+    bundles: ['@bld/bld-base', '@bld/bld-headless'],
   },
   sdk: {
-    bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-sdk-app'],
+    bundles: ['@bld/bld-base', '@bld/bld-sdk-app'],
   },
   'sdk-preset': {
-    bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-sdk-app', '@deepseek-ai/dsh-sdk-preset'],
+    bundles: ['@bld/bld-base', '@bld/bld-sdk-app', '@bld/bld-sdk-preset'],
   },
   'sdk-minimal': {
-    bundles: ['@deepseek-ai/dsh-sdk-minimal'],
+    bundles: ['@bld/bld-sdk-minimal'],
   },
   'cua-mcp': {
-    bundles: ['@deepseek-ai/dsh-cua-mcp'],
+    bundles: ['@bld/bld-cua-mcp'],
   },
 } as const satisfies Record<string, ProfileTemplate>
 
@@ -36,26 +36,26 @@ export const PROFILE_TEMPLATES = {
  * match with the {@link PROFILE_TEMPLATES} entry of the same name and leaves every other list untouched.
  */
 export const INSTALLATION_OWNED_PROFILE_TUPLES: Readonly<Record<string, readonly string[]>> = {
-  headless: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-headless'],
+  headless: ['@bld/bld-base', '@bld/bld-web-app', '@bld/bld-headless'],
 }
 
 /** Bundles an earlier release shipped and the installation no longer carries; app-boot removes them from profiles. */
 export const RETIRED_BUNDLES: ReadonlySet<string> = new Set([
   // The Web composition mounts Schedule itself
   // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.0-rc.2/schedule-bundle-retired/guide.md)).
-  '@deepseek-ai/dsh-experimental-schedule-bundle',
-  '@deepseek-ai/dsh-experimental-agent-team-profile',
-  '@deepseek-ai/dsh-experimental-ralph-bundle',
+  '@bld/bld-experimental-schedule-bundle',
+  '@bld/bld-experimental-agent-team-profile',
+  '@bld/bld-experimental-ralph-bundle',
   // The Web composition mounts personalized recommendations itself
   // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.2-rc.5/personalized-recommendations-bundle-retired/guide.md)).
-  '@deepseek-ai/dsh-personalized-recommendations',
+  '@bld/bld-personalized-recommendations',
   // The Web composition mounts the DeepSeek chat import row itself; the package stays installed as its plugin
   // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md)).
-  '@deepseek-ai/dsh-deepseek-chat-import',
+  '@bld/bld-deepseek-chat-import',
 ])
 
 /** The bundle list a `dsh plugin` init uses for a name with no shipped template. */
-export const DEFAULT_PROFILE_BUNDLES: readonly string[] = ['@deepseek-ai/dsh-base']
+export const DEFAULT_PROFILE_BUNDLES: readonly string[] = ['@bld/bld-base']
 
 /**
  * The bundles the dsh installation ships for a person to switch on: each a
@@ -66,30 +66,30 @@ export const DEFAULT_PROFILE_BUNDLES: readonly string[] = ['@deepseek-ai/dsh-bas
  * [admission](../../../../.agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.md)).
  */
 export const OPTIONAL_BUNDLES = [
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-read-aloud-bundle',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-experimental-liveshare',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-experimental-forge-bundle',
-  '@deepseek-ai/dsh-session-auto-resume',
-  '@deepseek-ai/dsh-client-ui-connectors',
-  '@deepseek-ai/dsh-client-ui-exec-host',
+  '@bld/bld-timeline',
+  '@bld/bld-office-frame-forwarding-bundle',
+  '@bld/bld-experimental-session-search',
+  '@bld/bld-experimental-terminal-bundle',
+  '@bld/bld-experimental-badge-skill-bundle',
+  '@bld/bld-experimental-session-titles-bundle',
+  '@bld/bld-experimental-voice-input-bundle',
+  '@bld/bld-read-aloud-bundle',
+  '@bld/bld-experimental-cot-translation-bundle',
+  '@bld/bld-experimental-auto-review',
+  '@bld/bld-experimental-inspector-profile',
+  '@bld/bld-experimental-liveshare',
+  '@bld/bld-experimental-plugin-market-bundle',
+  '@bld/bld-experimental-tool-worktree',
+  '@bld/bld-experimental-forge-bundle',
+  '@bld/bld-session-auto-resume',
+  '@bld/bld-client-ui-connectors',
+  '@bld/bld-client-ui-exec-host',
 ] as const satisfies readonly string[]
 
 /** Public DSH release members available through the ordinary on-demand bundle installer. */
 export const ON_DEMAND_BUNDLES = [
-  '@deepseek-ai/dsh-subagent-claude-code',
-  '@deepseek-ai/dsh-subagent-codex',
+  '@bld/bld-subagent-claude-code',
+  '@bld/bld-subagent-codex',
 ] as const satisfies readonly string[]
 
 /**
@@ -98,11 +98,11 @@ export const ON_DEMAND_BUNDLES = [
  * `OFFICIAL_CONNECTOR_CATALOG` embeds their metadata in this order.
  */
 export const CONNECTOR_BUNDLES = [
-  '@deepseek-ai/dsh-feishu',
-  '@deepseek-ai/dsh-wecom',
-  '@deepseek-ai/dsh-dingtalk',
-  '@deepseek-ai/dsh-tencent-meeting',
-  '@deepseek-ai/dsh-notion',
-  '@deepseek-ai/dsh-tencent-docs',
-  '@deepseek-ai/dsh-linear',
+  '@bld/bld-feishu',
+  '@bld/bld-wecom',
+  '@bld/bld-dingtalk',
+  '@bld/bld-tencent-meeting',
+  '@bld/bld-notion',
+  '@bld/bld-tencent-docs',
+  '@bld/bld-linear',
 ] as const satisfies readonly string[]

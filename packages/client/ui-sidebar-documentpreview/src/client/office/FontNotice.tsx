@@ -1,6 +1,6 @@
 /** Toolbar warning and non-modal details for the current preview’s missing fonts. */
 import type { ReactNode } from 'react'
-import type { GlobalStandardProps, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { GlobalStandardProps, PropsLocale } from '@bld/bld-client-ui-slots/client'
 import { WarningNotice } from '../WarningNotice.tsx'
 
 /** Notice inputs supplied by the document owner and Office locale registration. */

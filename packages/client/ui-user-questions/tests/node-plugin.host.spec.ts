@@ -1,11 +1,11 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
+import { Context } from '@bld/cordis'
+import { MemorySessionDataService } from '@bld/bld-agent-loop-testkit'
 import { afterEach, describe, expect, it } from 'vitest'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import UserQuestionService from '@deepseek-ai/dsh-user-questions'
+import ToolRuntime from '@bld/bld-tools'
+import SystemPrompt from '@bld/bld-system-prompt'
+import UserQuestionService from '@bld/bld-user-questions'
 import { apply } from '../src/index.ts'
 
 let ctx: Context | undefined

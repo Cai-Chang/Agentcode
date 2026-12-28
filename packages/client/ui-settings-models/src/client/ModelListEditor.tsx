@@ -7,9 +7,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { LlmDiscoveredModel } from '@deepseek-ai/dsh-api-remotes/client'
-import { AnimatedRows, Button, IconPlusOutlineRegular, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import type { LlmDiscoveredModel } from '@bld/bld-api-remotes/client'
+import { AnimatedRows, Button, IconPlusOutlineRegular, Modal } from '@bld/bld-client-ui-primitives/client'
+import { TextSearchIndex } from '@bld/bld-util-text-search'
 import { formatCapacity, modelRowFailures, parseCapacity } from './DeepSeekModelsEditor.tsx'
 import type { ModelsOperations } from './operations.ts'
 import type { DeepSeekModelDraft, ModelRowFailures } from './DeepSeekModelsEditor.tsx'

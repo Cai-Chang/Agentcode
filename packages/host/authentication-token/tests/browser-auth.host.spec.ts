@@ -2,8 +2,8 @@
 
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { CredentialProvider } from '@deepseek-ai/dsh-credentials'
-import type { PeerId } from '@deepseek-ai/dsh-typert-protocol'
+import type { CredentialProvider } from '@bld/bld-credentials'
+import type { PeerId } from '@bld/bld-typert-protocol'
 import { BrowserAuth, browserDeviceIdentity } from '../src/browser-auth.ts'
 import type { BrowserLoginLedger, BrowserLoginAdmission } from '../src/browser-auth.ts'
 import type { ConnectionIndexRequest, ConnectionIndexResponse } from '../src/types.ts'

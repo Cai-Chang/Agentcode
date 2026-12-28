@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-projection",
+  "name": "@bld/bld-session-projection",
   "description": "Session-projection seam: the merge-extensible projection type table, the provider contract, and the ctx.sessionProjections registry serving whole current values of log-derived per-session state",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -40,19 +40,19 @@
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-app-boot": "workspace:*",
+    "@bld/bld-loader-smoke": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/bld-session-data-persisted": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-agent-loop-testkit": "workspace:*"
   }
 }

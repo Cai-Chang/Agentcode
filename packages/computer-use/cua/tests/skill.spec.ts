@@ -1,11 +1,11 @@
 /** A native CUA provider registers the packaged computer-use skill in a mounted skill registry while `offerSkill` is on. */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
+import { Context, FiberState } from '@bld/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@bld/bld-agent-loop-testkit'
+import ComputerUseRegistry from '@bld/bld-computer-use'
+import SkillRegistry from '@bld/bld-skill'
+import Subprocess from '@bld/bld-subprocess'
 import { expect, it, onTestFinished } from 'vitest'
 import * as Cua from '../src/index.ts'
 

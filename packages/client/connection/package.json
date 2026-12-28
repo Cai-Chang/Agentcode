@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-connection",
+  "name": "@bld/bld-client-connection",
   "description": "Authenticated RPC transport and generation lifecycle",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -37,8 +37,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "files": [
@@ -52,19 +52,19 @@
     "src"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-scope": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-scope": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-authentication-token": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-client-config": "workspace:*"
+    "@bld/bld-credentials": "workspace:*",
+    "@bld/bld-host-authentication-token": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-attachment": "workspace:*",
+    "@bld/bld-host-webserver": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-scope": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
+    "@bld/bld-client-config": "workspace:*"
   }
 }

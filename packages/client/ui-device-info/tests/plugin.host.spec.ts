@@ -1,6 +1,6 @@
 /** Host entry registers the client plugin without exposing any Host device collection. */
 import { createRequire } from 'node:module'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import { expect, it, onTestFinished } from 'vitest'
 import * as hostEntry from '../src/index.ts'
 
@@ -13,6 +13,6 @@ it('does not provide a Host deviceInfo service when loaded on the Host', async (
 
 it('does not expose a standalone browser package entry', () => {
   const { resolve } = createRequire(import.meta.url)
-  expect(() => resolve('@deepseek-ai/dsh-client-ui-device-info/browser'))
+  expect(() => resolve('@bld/bld-client-ui-device-info/browser'))
     .toThrow(expect.objectContaining({ code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' }))
 })

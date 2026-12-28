@@ -1,9 +1,9 @@
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { createAssistantMessage } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, SessionSeq, type SessionEvent } from '@deepseek-ai/dsh-session'
-import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@deepseek-ai/dsh-llm-replay'
-import { scrubSessionSnapshot } from '@deepseek-ai/dsh-session-snapshot'
+import { createAssistantMessage } from '@bld/bld-llm'
+import { SESSION_FORMAT_VERSION, SessionSeq, type SessionEvent } from '@bld/bld-session'
+import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@bld/bld-llm-replay'
+import { scrubSessionSnapshot } from '@bld/bld-session-snapshot'
 import {
   canonicalSessionFixture,
   inspectSessionFixtureLayouts,

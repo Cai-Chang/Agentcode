@@ -1,9 +1,9 @@
 /** In-composer first-use notice shown once before the initial Computer Use application selection. */
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ComposerChainProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { QuestionComposerProps } from '@deepseek-ai/dsh-client-ui-user-questions/client'
+import { Button } from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime } from '@bld/bld-client-ui-slots/client'
+import type { ComposerChainProps } from '@bld/bld-client-ui-conversation/client'
+import type { QuestionComposerProps } from '@bld/bld-client-ui-user-questions/client'
 import { CUA_FIRST_USE_ACK, CUA_FIRST_USE_MACOS_DETAIL, CUA_FIRST_USE_QUESTION_ID, isCuaFirstUseQuestion } from '../first-use.ts'
 // A copy of the package's icon.svg: the client bundle serves only files under ./assets.
 import pluginIcon from './assets/icon.svg'

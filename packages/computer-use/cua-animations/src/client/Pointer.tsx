@@ -1,7 +1,7 @@
 /** Animate the preview locally from window coordinates and the latest pointer action. */
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import type { z } from 'zod'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsRuntime } from '@bld/bld-client-ui-slots/client'
 import { PointerCue } from '../cue.ts'
 import css from './Pointer.module.css'
 

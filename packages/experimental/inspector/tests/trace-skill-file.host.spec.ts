@@ -1,8 +1,8 @@
 /** Packaged `inspector-trace` skill file and its catalog registration. */
 import { access } from 'node:fs/promises'
 import { isAbsolute, join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
+import { Context } from '@bld/cordis'
+import SkillRegistry from '@bld/bld-skill'
 import { describe, expect, it } from 'vitest'
 import { parseTraceSkill, registerTraceSkill, TRACE_SKILL_NAME } from '../src/skill/index.ts'
 

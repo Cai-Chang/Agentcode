@@ -4,9 +4,9 @@ import { spawn } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import { projectionCacheDomainSpec } from '@deepseek-ai/dsh-session-projection-cache'
-import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
+import { SESSION_FORMAT_VERSION } from '@bld/bld-session'
+import { projectionCacheDomainSpec } from '@bld/bld-session-projection-cache'
+import { startMockLlmServer } from '@bld/bld-llm-mock-server'
 import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { syntheticRecord } from './projection-cache-shape.ts'
@@ -130,8 +130,8 @@ async function launch(home: string): Promise<LaunchReport> {
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@deepseek-ai/dsh-session',
-  '@deepseek-ai/dsh-session-projection-cache',
+  '@bld/bld-session',
+  '@bld/bld-session-projection-cache',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: web-startup.worker.js <home> <seed records|launch>'

@@ -3,15 +3,15 @@
 /* jscpd:ignore-start */
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { CuaBackend, CuaWindowRead } from '@deepseek-ai/dsh-cua'
-import { NativeClient, type NativeChannelFactory } from '@deepseek-ai/dsh-cua/native-client'
+import type { Context } from '@bld/cordis'
+import { createUserMessage } from '@bld/bld-llm'
+import type { CuaBackend, CuaWindowRead } from '@bld/bld-cua'
+import { NativeClient, type NativeChannelFactory } from '@bld/bld-cua/native-client'
 import { z } from 'zod'
 import type { WindowsNativeRuntime } from './native-runtime.ts'
 import type { Config } from './index.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     /** Activity detected since the Agent last used a window. */
     'cua-activity': { kind: 'cua-activity'; form: 'notice'; summary: string }

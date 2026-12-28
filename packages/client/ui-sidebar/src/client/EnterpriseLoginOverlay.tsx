@@ -1,8 +1,8 @@
 /** Root-level frameless full-screen enterprise login gate (mounted in shell.overlay, impossible to bypass by resizing). */
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import clsx from 'clsx'
-import { FishLogo } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { FishLogo } from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
 import {
   closeEnterpriseLoginModal,
   loginEnterprise,

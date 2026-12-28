@@ -2,11 +2,11 @@
  * Shared-frame routing, channel states, and failure containment over the Client `sharedTexture` service and the
  * `frameForwarding` Remote.
  */
-import type { SharedTextureClientExport, SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/client'
-import type { TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
+import type { SharedTextureClientExport, SharedTextureLease } from '@bld/bld-shared-texture/client'
+import type { TypertClientRemote } from '@bld/bld-typert-protocol'
 // Merges the generated `frameForwarding` namespace into the Remote face.
-import type {} from '@deepseek-ai/dsh-frame-forwarding/remote'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type {} from '@bld/bld-frame-forwarding/remote'
+import { assertNever } from '@bld/bld-util-values'
 import type { FrameChannelSnapshot, FrameConnectionId, FrameForwardingFrameMetadata, FrameRxId } from '../types.ts'
 import type { FrameChannelReceiver, FrameForwardingBridge, FrameRxEvent } from './api.ts'
 

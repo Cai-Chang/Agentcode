@@ -94,8 +94,8 @@ Follow [GitHub’s instructions](https://docs.github.com/en/pull-requests/how-to
 
 ```sh
 pnpm exec vitest run scripts/review-workbench
-pnpm --filter @deepseek-ai/dsh-review-workbench exec playwright install chromium
-pnpm --filter @deepseek-ai/dsh-review-workbench run test:browser
+pnpm --filter @bld/bld-review-workbench exec playwright install chromium
+pnpm --filter @bld/bld-review-workbench run test:browser
 ```
 
 The tests use temporary repositories and synthetic GitHub responses. The HTML includes the license for its Lucide icons. This private workspace is repository tooling and has its own version outside the DSH release series.

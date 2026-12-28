@@ -3,7 +3,7 @@ description: "让 Session 在 Git 工作树中开始的新会话选项，连同�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-worktree
+# @bld/bld-client-ui-worktree
 
 [English](README.md) | 中文
 

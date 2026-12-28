@@ -3,7 +3,7 @@ description: "面向模型的 bash 工具，供选择、配置或排查一次性
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-bash
+# @bld/bld-tool-bash
 
 [English](README.md) | 中文
 
@@ -34,13 +34,13 @@ kind: "package-reference"
 常用路径是执行器提供方、环境注册表与本工具；当 agent 需要后台运行命令时，再添加任务运行时。
 
 ```yaml
-- name: '@deepseek-ai/dsh-bash-local'
-- name: '@deepseek-ai/dsh-shell-env'
-- name: '@deepseek-ai/dsh-tool-bash'
+- name: '@bld/bld-bash-local'
+- name: '@bld/bld-shell-env'
+- name: '@bld/bld-tool-bash'
 
 # Optional: background jobs
-- name: '@deepseek-ai/dsh-jobs-local'
-- name: '@deepseek-ai/dsh-tool-jobs'
+- name: '@bld/bld-jobs-local'
+- name: '@bld/bld-tool-jobs'
 ```
 
 配置字段决定后台能力面。
@@ -72,7 +72,7 @@ kind: "package-reference"
 <a id="running-on-a-remote-execution-host"></a>
 ### 在远程执行主机上运行
 
-`bash` 声明 `host: 'bound'`，因此当调用的 `exec.host` 指向非本地执行主机（例如用 `change_host` 选中的执行主机）时，调用经 `@deepseek-ai/dsh-exec-host`（仅以类型导入的开发依赖，由提供远程执行主机的组合加载）在该执行主机上运行。一次远程函数运行以空设备作为 stdin 执行 `/usr/bin/env bash -c <command>`。工作目录是相对目标 `cwd` 解析的 `workdir`；目标没有 `cwd` 时使用 daemon 的工作目录；目录不存在时以 `invalid arguments: workdir "<path>" is not a directory on host "<id>"` 失败。命令继承 daemon 的环境变量；受管 `DSH_*` 变量描述本地 harness，不会设置。执行器解析出的 `timeoutMs` 与 `maxOutputBytes` 仍然生效：无论命令输出多少，它都会运行到退出；每条流保留最后 `maxOutputBytes` 字节，并进一步受限以使结果放进执行主机的 `maxMessageBytes`；由于没有 spill 文件，截断通知报告 `(unavailable)`。前台调用的结果值与文本和本地运行相同，都是 `foreground` 结果；挂载了沙箱策略的组合还会带上同样的 `sandbox` 事实。远程调用有以下限制：
+`bash` 声明 `host: 'bound'`，因此当调用的 `exec.host` 指向非本地执行主机（例如用 `change_host` 选中的执行主机）时，调用经 `@bld/bld-exec-host`（仅以类型导入的开发依赖，由提供远程执行主机的组合加载）在该执行主机上运行。一次远程函数运行以空设备作为 stdin 执行 `/usr/bin/env bash -c <command>`。工作目录是相对目标 `cwd` 解析的 `workdir`；目标没有 `cwd` 时使用 daemon 的工作目录；目录不存在时以 `invalid arguments: workdir "<path>" is not a directory on host "<id>"` 失败。命令继承 daemon 的环境变量；受管 `DSH_*` 变量描述本地 harness，不会设置。执行器解析出的 `timeoutMs` 与 `maxOutputBytes` 仍然生效：无论命令输出多少，它都会运行到退出；每条流保留最后 `maxOutputBytes` 字节，并进一步受限以使结果放进执行主机的 `maxMessageBytes`；由于没有 spill 文件，截断通知报告 `(unavailable)`。前台调用的结果值与文本和本地运行相同，都是 `foreground` 结果；挂载了沙箱策略的组合还会带上同样的 `sandbox` 事实。远程调用有以下限制：
 
 - **没有流式或部分输出。** 输出只在命令退出后到达。到达超时的前台命令会被杀掉，结果为 `[output truncated; full output: (unavailable)]`、`[timed out after <timeoutMs>ms]` 与 `[exit code: null]`；超时从不把命令转为任务。
 - **只返回输出的尾部。** 超出所保留尾部的输出会被丢弃，不会保存；需要完整输出时，请把输出重定向到文件并分段读取。
@@ -81,7 +81,7 @@ kind: "package-reference"
 <a id="remote-background-commands"></a>
 ### 远程后台命令
 
-组合了任务注册表时，远程调用传入 `run_in_background: true` 会注册一个任务并立即返回 `started background job <jobId>`；结果值的 `cwd` 是拼接到目标目录上的 `workdir`。没有注册表时，调用与本地调用一样以 `background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs` 失败。任务在发起调用所指向的执行主机与目录中运行，因此之后切换主机（例如用 `change_host`）不会移动它。与本地后台任务一样，它没有超时。
+组合了任务注册表时，远程调用传入 `run_in_background: true` 会注册一个任务并立即返回 `started background job <jobId>`；结果值的 `cwd` 是拼接到目标目录上的 `workdir`。没有注册表时，调用与本地调用一样以 `background jobs unavailable: load @bld/bld-jobs and @bld/bld-tool-jobs` 失败。任务在发起调用所指向的执行主机与目录中运行，因此之后切换主机（例如用 `change_host`）不会移动它。与本地后台任务一样，它没有超时。
 
 命令退出前任务没有输出：在此之前 `job_output` 报告 `[status: running]`，之后报告 stdout 与 stderr 的尾部以及 `exit code: <N>`；某条流超过 `maxOutputBytes` 或执行主机保留的尾部时还带有输出被丢弃的通知。命令在那边被信号结束时，任务以 `killed` 结束，详情为 `signal: <signal>`。前台调用会作为错误报告的失败——`workdir` 不存在、Windows 执行主机、执行主机不可达、目标无法约束该命令——会让任务以 `failed` 结束，消息相同。
 
@@ -100,7 +100,7 @@ kind: "package-reference"
 
 ### 可能出什么问题
 
-没有执行器提供方的组合永远不会激活该工具。没有任务运行时的后台调用会以 `background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs` 失败；没有沙箱执行器时传入 `sandbox_permissions` 或 `justification` 会以 `invalid arguments: sandbox_permissions and justification are not available in this composition (no sandboxing executor to escalate)` 失败。`enableRunInBackground: false` 会移除该参数，并在执行时拒绝强制后台调用。
+没有执行器提供方的组合永远不会激活该工具。没有任务运行时的后台调用会以 `background jobs unavailable: load @bld/bld-jobs and @bld/bld-tool-jobs` 失败；没有沙箱执行器时传入 `sandbox_permissions` 或 `justification` 会以 `invalid arguments: sandbox_permissions and justification are not available in this composition (no sandboxing executor to escalate)` 失败。`enableRunInBackground: false` 会移除该参数，并在执行时拒绝强制后台调用。
 
 -----
 
@@ -225,7 +225,7 @@ renderer 输出依数据而定的 stdout 尾部，再输出可选的 `[stderr]` 
 
 #### 模型看到什么
 
-验证与策略失败统一为 `Error: <message>`。本包的稳定消息包括 `invalid arguments: invalid command: expected a non-empty string`、`invalid arguments: invalid description: expected a non-empty string`、`invalid arguments: invalid timeoutMs: expected a positive number, got <value>`、升权配对失败、`invalid arguments: run_in_background is disabled for this deployment (enableRunInBackground: false)`、`background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs`、`invalid arguments: sandbox_permissions and justification are not available in this composition (no sandboxing executor to escalate)`、审批不可用／拒绝／取消变体、“在远程执行主机上运行”一节列出的远程主机消息、`host "<id>" is unavailable: no execution host registry is loaded`，以及 `tool call aborted`。每个失败还会在 `tool/result` 上记录 `error.name` 与 `error.code`：参数违规（包括 schema 未公开时传入的 `sandbox_permissions`、`justification` 或 `run_in_background`）为 `ToolArgsError`（`INVALID_ARGS`，消息前缀为 `invalid arguments: `），升权失败为 `SandboxEscalationError`（`SANDBOX_ESCALATION_INVALID_ARGUMENT`、`_UNAVAILABLE`、`_REJECTED`、`_CANCELLED`），缺少任务运行时为 `ToolContextUnavailableError`（`TOOL_CONTEXT_UNAVAILABLE`），没有执行主机注册表的远程调用为 `HostUnavailableError` (`HOST_UNAVAILABLE`)，处于 Windows 执行主机的远程调用为 `HarnessError`（`REMOTE_SHELL_UNSUPPORTED`），无法施加已解析策略的执行主机则以它自己的 `SANDBOX_UNAVAILABLE` 使调用失败，`EXEC_HOST_UNREACHABLE` 或 `EXEC_HOST_OUTCOME_UNKNOWN` 等执行主机失败原样传递，取消为 `AbortError`（`ABORTED`）。启动或准备阶段的失败保留其抛出时的类与 code（例如 `SandboxUnavailableError` 或 `SandboxPreparationError`），无论调用是否在 job 上等待；按 errno `code` 识别的平台 spawn 错误转为 `SubprocessError`（`ENOENT` 为 `SUBPROCESS_SPAWN_NOT_FOUND`，其余为 `SUBPROCESS_SPAWN_FAILED`），在调用取消后才出现时也是如此。
+验证与策略失败统一为 `Error: <message>`。本包的稳定消息包括 `invalid arguments: invalid command: expected a non-empty string`、`invalid arguments: invalid description: expected a non-empty string`、`invalid arguments: invalid timeoutMs: expected a positive number, got <value>`、升权配对失败、`invalid arguments: run_in_background is disabled for this deployment (enableRunInBackground: false)`、`background jobs unavailable: load @bld/bld-jobs and @bld/bld-tool-jobs`、`invalid arguments: sandbox_permissions and justification are not available in this composition (no sandboxing executor to escalate)`、审批不可用／拒绝／取消变体、“在远程执行主机上运行”一节列出的远程主机消息、`host "<id>" is unavailable: no execution host registry is loaded`，以及 `tool call aborted`。每个失败还会在 `tool/result` 上记录 `error.name` 与 `error.code`：参数违规（包括 schema 未公开时传入的 `sandbox_permissions`、`justification` 或 `run_in_background`）为 `ToolArgsError`（`INVALID_ARGS`，消息前缀为 `invalid arguments: `），升权失败为 `SandboxEscalationError`（`SANDBOX_ESCALATION_INVALID_ARGUMENT`、`_UNAVAILABLE`、`_REJECTED`、`_CANCELLED`），缺少任务运行时为 `ToolContextUnavailableError`（`TOOL_CONTEXT_UNAVAILABLE`），没有执行主机注册表的远程调用为 `HostUnavailableError` (`HOST_UNAVAILABLE`)，处于 Windows 执行主机的远程调用为 `HarnessError`（`REMOTE_SHELL_UNSUPPORTED`），无法施加已解析策略的执行主机则以它自己的 `SANDBOX_UNAVAILABLE` 使调用失败，`EXEC_HOST_UNREACHABLE` 或 `EXEC_HOST_OUTCOME_UNKNOWN` 等执行主机失败原样传递，取消为 `AbortError`（`ABORTED`）。启动或准备阶段的失败保留其抛出时的类与 code（例如 `SandboxUnavailableError` 或 `SandboxPreparationError`），无论调用是否在 job 上等待；按 errno `code` 识别的平台 spawn 错误转为 `SubprocessError`（`ENOENT` 为 `SUBPROCESS_SPAWN_NOT_FOUND`，其余为 `SUBPROCESS_SPAWN_FAILED`），在调用取消后才出现时也是如此。
 
 #### Token 影响
 

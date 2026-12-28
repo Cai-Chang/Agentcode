@@ -7,14 +7,14 @@ import { Socket } from 'node:net'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import type { CredentialKey, CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import DeviceHub from '@deepseek-ai/dsh-device-hub'
-import { newDeviceId } from '@deepseek-ai/dsh-device-hub/identity'
-import * as Token from '@deepseek-ai/dsh-host-authentication-token'
-import WebServer, { type WebEntryUrl, type WebResourceRoute, type WebRoute } from '@deepseek-ai/dsh-host-webserver'
-import type { Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@bld/cordis'
+import type { CredentialKey, CredentialRecord } from '@bld/bld-credentials'
+import * as Connection from '@bld/bld-client-connection'
+import DeviceHub from '@bld/bld-device-hub'
+import { newDeviceId } from '@bld/bld-device-hub/identity'
+import * as Token from '@bld/bld-host-authentication-token'
+import WebServer, { type WebEntryUrl, type WebResourceRoute, type WebRoute } from '@bld/bld-host-webserver'
+import type { Principal, RemoteInvocation } from '@bld/bld-typert-protocol'
 import { afterEach, expect, it, vi } from 'vitest'
 import { MemoryCredentials } from '../../../credentials/credentials/tests/memory.ts'
 import { materializeTlsFixture } from '../../../host/webserver/tests/tls-fixture.ts'
@@ -25,7 +25,7 @@ import { renderPairingScript } from '../src/anonymous/index.ts'
 import { RemoteBrowserAuth } from '../src/remote-auth.ts'
 import { PairingRequests } from '../src/pairing-requests.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface PrincipalMap {
     /** Non-owner used to check approval independently of Gateway grants. */
     'pairing-test-guest': { readonly kind: 'pairing-test-guest' }

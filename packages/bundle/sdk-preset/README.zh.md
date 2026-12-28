@@ -3,7 +3,7 @@ description: "SDK profile：Agent 挂载 Web 应用随发行版交付的 agent p
 kind: "package-bundle"
 ---
 
-# `@deepseek-ai/dsh-sdk-preset`
+# `@bld/bld-sdk-preset`
 
 [English](README.md) | 中文
 

@@ -1,20 +1,20 @@
 - insert:
     - id: office-kit
-      name: '@deepseek-ai/dsh-office-kit'
+      name: '@bld/bld-office-kit'
       config:
         outputDirectory: !!js dshHomePath('office-kit', 'outputs')
 
     - id: tool-document
-      name: '@deepseek-ai/dsh-tool-document'
+      name: '@bld/bld-tool-document'
 
     - id: workspace-dependencies
-      name: '@deepseek-ai/dsh-tool-workspace-dependencies'
+      name: '@bld/bld-tool-workspace-dependencies'
       config:
         source: !!js process.cwd() + '/runtime-source'
         root: !!js process.cwd() + '/runtime-installed'
 
     - id: skill-office
-      name: '@deepseek-ai/dsh-skill-office'
+      name: '@bld/bld-skill-office'
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
 

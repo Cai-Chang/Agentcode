@@ -1,13 +1,13 @@
 /** Browser-safe panel state, Remote error codes, and Host configuration of the forge panel. */
 
-import type {} from '@deepseek-ai/dsh-typert-protocol'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type {} from '@bld/bld-typert-protocol'
+import type { Branded } from '@bld/bld-brand'
 import type {
   ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestState, ChangeRequestSummary, ChangeRequestUpdate, ForgeCommit, ForgeDescription,
   ForgeFailure, ForgeReadiness, ForgeRepository, ForgeViewerFilter, ForgeViewerOrder,
-} from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session/types'
-import type { MissingSessionWorktree, SessionWorktree, SessionWorktreeRestoration } from '@deepseek-ai/dsh-experimental-worktree/types'
+} from '@bld/bld-experimental-forge/types'
+import type { SessionChangeRequest } from '@bld/bld-experimental-forge-session/types'
+import type { MissingSessionWorktree, SessionWorktree, SessionWorktreeRestoration } from '@bld/bld-experimental-worktree/types'
 
 /** Git facts for the checkout that contains the Session's current directory. */
 export interface ForgeCheckout {
@@ -597,7 +597,7 @@ export interface Config {
   reviewPageSize?: number
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** No registered provider serves the change request URL. */
     'forgePanel/unrecognized-url': Record<string, never>

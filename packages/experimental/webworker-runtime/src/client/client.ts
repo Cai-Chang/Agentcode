@@ -7,7 +7,7 @@
  */
 
 import { packageAssetResolver } from '../package-assets.ts'
-import type { IndexInjection } from '@deepseek-ai/dsh-host-webserver/types'
+import type { IndexInjection } from '@bld/bld-host-webserver/types'
 import type {
   TunnelAbortFrame as AbortFrame,
   TunnelOutboundFrame as ResponseFrame,

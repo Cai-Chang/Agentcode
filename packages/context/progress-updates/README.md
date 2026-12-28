@@ -3,7 +3,7 @@ description: "Ask the agent to tell the user what it just found or finished and 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-progress-updates
+# @bld/bld-progress-updates
 
 English | [中文](README.zh.md)
 
@@ -27,7 +27,7 @@ Mount this row in a preset or profile. Set the row’s `disabled` field to `true
 
 ```yaml
 - id: progress-updates
-  name: '@deepseek-ai/dsh-progress-updates'
+  name: '@bld/bld-progress-updates'
 ```
 
 <a id="understand-the-implementation"></a>

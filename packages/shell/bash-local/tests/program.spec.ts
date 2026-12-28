@@ -2,10 +2,10 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import type { ShellProgram } from '@deepseek-ai/dsh-shell'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
+import { Context } from '@bld/cordis'
+import { LocalBashExecutor } from '@bld/bld-bash-local'
+import type { ShellProgram } from '@bld/bld-shell'
+import LocalSubprocessRuntime from '@bld/bld-subprocess-local'
 
 describe('LocalBashExecutor.program', () => {
   it('identifies the PATH-resolved bash dialect', async () => {

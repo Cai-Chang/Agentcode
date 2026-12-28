@@ -1,6 +1,6 @@
 /** One capture's floating preview panel: the picture moves it, a corner resizes it, and a round button closes it. */
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import { IconCloseOutlineRegular, IconLoadingOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconCloseOutlineRegular, IconLoadingOutlineRegular } from '@bld/bld-client-ui-primitives/client'
 import type { AppCastOverlay, AppCastMedia, AppCastState, AppCastWindow } from '../types.ts'
 import type { AttachDisplay } from './display.ts'
 import type { FloatLayerProps } from './FloatLayer.tsx'

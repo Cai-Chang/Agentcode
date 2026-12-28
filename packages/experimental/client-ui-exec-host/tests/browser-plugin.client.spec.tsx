@@ -3,12 +3,12 @@
  * The browser half: the sidebar header action it holds while the Host lists a host, the mark of the workspace
  * control and the Session panel row over the same host list, and the Remote that carries them.
  */
-import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError, type TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@bld/cordis'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import { SlotRegistry } from '@bld/bld-client-ui-renderer/client'
+import { TestRemote } from '@bld/bld-client-test-runtime'
+import type { SessionId } from '@bld/bld-session/types'
+import { RemoteError, type TypertRemoteContribution } from '@bld/bld-typert-protocol'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { inject, mountExecHost } from '../src/client/mount.ts'
 import { AddRemoteWorkspace, type AddRemoteWorkspaceFace } from '../src/client/AddRemoteWorkspace.tsx'
@@ -18,7 +18,7 @@ import type { ExecHostListFace } from '../src/client/hosts.ts'
 import type { ExecHostOptionConnectProgress, ExecHostOptionHost } from '../src/types.ts'
 import { hostStream } from './fixtures/host-stream.client.ts'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-client-ui-exec-host', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@bld/bld-client-ui-exec-host', descriptors: [] }
 const BUILD: ExecHostOptionHost = { handle: 'build', displayName: 'Build host' }
 const SESSION = 'session-one' as SessionId
 const OTHER = 'session-two' as SessionId
@@ -234,8 +234,8 @@ it('withdraws the Remote when the row cannot register', async () => {
 })
 
 it('loads the browser entry through its generated Remote contribution', async () => {
-  vi.doMock('@deepseek-ai/dsh-client-ui-exec-host/remote', () => ({ default: contribution }))
-  onTestFinished(() => { vi.doUnmock('@deepseek-ai/dsh-client-ui-exec-host/remote') })
+  vi.doMock('@bld/bld-client-ui-exec-host/remote', () => ({ default: contribution }))
+  onTestFinished(() => { vi.doUnmock('@bld/bld-client-ui-exec-host/remote') })
   const browser = await import('../src/client/index.ts')
   expect(browser.inject).toEqual(inject)
   const ctx = new Context()

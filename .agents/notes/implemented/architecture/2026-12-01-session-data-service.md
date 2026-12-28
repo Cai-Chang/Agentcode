@@ -6,7 +6,7 @@ English | [中文](2026-12-01-session-data-service.zh.md)
 
 ## Problem
 
-The [Session Store split](../../../../packages/core/session/README.md) left `@deepseek-ai/dsh-session` as definitions only and moved `Session` and `SessionStore` into `@deepseek-ai/dsh-session-store`, which provides `ctx.sessions`. The class still held three responsibilities at once: it owned one Session's durable log and write handle, it folded the message surface, and it kept hand-written incremental caches for request state (`headerFold` and `contextFold`).
+The [Session Store split](../../../../packages/core/session/README.md) left `@bld/bld-session` as definitions only and moved `Session` and `SessionStore` into `@bld/bld-session-store`, which provides `ctx.sessions`. The class still held three responsibilities at once: it owned one Session's durable log and write handle, it folded the message surface, and it kept hand-written incremental caches for request state (`headerFold` and `contextFold`).
 
 - **Data had no independent existence.** Creating a Session validated the seed, opened storage, and constructed the object in one step. Resume read the stored log, repaired an interrupted final turn, and wrote the closers inside that same path. A fork built the child seed from the parent's private log. Nothing could hand writable data to the agent factory, and no test could exercise data behaviour without the store.
 - **Storage was not swappable.** The only implementation was embedded in the class.
@@ -17,9 +17,9 @@ The [Session Store split](../../../../packages/core/session/README.md) left `@de
 
 A Session's data is a first-class service seam, and the Session Store is its first consumer.
 
-- **`@deepseek-ai/dsh-session-data`** owns `SessionDataService` (`ctx.sessionData`), the in-memory implementation, fork construction, state registration and state reads. It accepts state schemas without depending on a particular projection or storage backend.
-- **`@deepseek-ai/dsh-session-data-persisted`** uses `ctx.sessionPersistence` for storage and `ctx.sessionProjectionCache` for checkpoints when those services are mounted.
-- **`@deepseek-ai/dsh-session-store`** implements `Session` and `SessionStore` over the data service. It owns the surface fold and registers the kernel state definitions.
+- **`@bld/bld-session-data`** owns `SessionDataService` (`ctx.sessionData`), the in-memory implementation, fork construction, state registration and state reads. It accepts state schemas without depending on a particular projection or storage backend.
+- **`@bld/bld-session-data-persisted`** uses `ctx.sessionPersistence` for storage and `ctx.sessionProjectionCache` for checkpoints when those services are mounted.
+- **`@bld/bld-session-store`** implements `Session` and `SessionStore` over the data service. It owns the surface fold and registers the kernel state definitions.
 - **Dependency direction.** The Session Store consumes the data service, which uses the Session definitions. The registry contributes states to the service and publishes views of those states.
 
 ### Session data objects
@@ -46,7 +46,7 @@ Surface replay moved out of log validation: `checkSessionLog` in the definition 
 
 ### Members contributed by module augmentation
 
-The data package augments `@deepseek-ai/dsh-session` with `Session.readonlyView(): ReadonlySessionData` and `SessionStore.prepare(data, options): Session`. Classes in the Session Store implement both interfaces, and `Session.fromData(data, options)` is the class-level constructor over the same data and mode; `SessionConstructionOptions` carries the shared `{ mode: 'create' | 'restore' }`. The [Session Store](../../../../packages/core/session-store/README.md) defines who owns the data after construction, which failures release it and how forks select a mode.
+The data package augments `@bld/bld-session` with `Session.readonlyView(): ReadonlySessionData` and `SessionStore.prepare(data, options): Session`. Classes in the Session Store implement both interfaces, and `Session.fromData(data, options)` is the class-level constructor over the same data and mode; `SessionConstructionOptions` carries the shared `{ mode: 'create' | 'restore' }`. The [Session Store](../../../../packages/core/session-store/README.md) defines who owns the data after construction, which failures release it and how forks select a mode.
 
 ### Request state as definitions
 

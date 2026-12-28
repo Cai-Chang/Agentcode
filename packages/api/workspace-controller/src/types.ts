@@ -5,14 +5,14 @@
  * restated: a browser consumer reads the very declaration the backend answers.
  */
 
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { EnvironmentId, EnvironmentResource, SessionActivity, WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+import type { SessionId } from '@bld/bld-session/types'
+import type { EnvironmentId, EnvironmentResource, SessionActivity, WorkspaceId } from '@bld/bld-workspace/types'
 
-export type { DirectoryResource, EnvironmentId, EnvironmentResource, WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+export type { DirectoryResource, EnvironmentId, EnvironmentResource, WorkspaceId } from '@bld/bld-workspace/types'
 export type {
   SessionActivity, SessionActivityItem, SessionActivityKind, SessionActivityKindMap,
-} from '@deepseek-ai/dsh-workspace/types'
-export type { DirectoryEntry, DirectoryListing } from '@deepseek-ai/dsh-host-directory-picker/types'
+} from '@bld/bld-workspace/types'
+export type { DirectoryEntry, DirectoryListing } from '@bld/bld-host-directory-picker/types'
 
 /** One saved environment projected for browser consumers. */
 export interface EnvironmentView {
@@ -46,7 +46,7 @@ export interface WorkspaceView {
   readonly updatedAt: string
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The requested directory cannot back a Workspace. */
     'workspace/invalid-path': { readonly path: string }

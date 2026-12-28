@@ -3,7 +3,7 @@
  * bypass the route table. Only the owning page's private worker may retry refused API calls through direct
  * dispatch.
  * @see [Use this package](../../README.md#use-this-package)
- * @module @deepseek-ai/dsh-experimental-webworker-runtime/src/transport/tunnel
+ * @module @bld/bld-experimental-webworker-runtime/src/transport/tunnel
  */
 import {
   parseInboundFrame, type TunnelOutboundFrame, type TunnelRequestFrame, type TunnelRequestId,

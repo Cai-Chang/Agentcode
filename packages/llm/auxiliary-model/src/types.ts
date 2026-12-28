@@ -1,7 +1,7 @@
 /** Metadata for tasks that choose a model independently of the conversation. */
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { LocalizedText } from '@bld/bld-package-manifest'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Events {
     /**
      * Active auxiliary tasks changed. Read the current declarations with list().

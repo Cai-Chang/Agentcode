@@ -2,14 +2,14 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished } from 'vitest'
-import { boot, StartupError } from '@deepseek-ai/dsh-app-boot'
+import { boot, StartupError } from '@bld/bld-app-boot'
 import { formatFatalDiagnostic, formatFatalMessage, MAX_FATAL_DIAGNOSTIC_CHARS } from '../src/fatal-diagnostic.ts'
 import { renderCrashReport } from '../../desktop/src/crash-report.ts'
 import { DesktopFatalRecovery } from '../../desktop/src/fatal-recovery.ts'
 import { DesktopHostFatalError } from '../../desktop/src/host-process.ts'
 import { resolveDesktopLocale } from '../../desktop/src/locale.ts'
-import { credentialsDocumentFailureOf } from '@deepseek-ai/dsh-credentials-local/document-recovery'
-import { parseCredentialsDocument } from '@deepseek-ai/dsh-credentials-local'
+import { credentialsDocumentFailureOf } from '@bld/bld-credentials-local/document-recovery'
+import { parseCredentialsDocument } from '@bld/bld-credentials-local'
 
 it.each([
   ['import', 'throw new Error("qualification-import-failure")'],
@@ -39,7 +39,7 @@ it.each([
 
 it('includes non-enumerable startup entries without copying arbitrary startup logger arguments', () => {
   const error = new StartupError('required plugin did not activate', [{
-    id: 'agent-loop', module: '@deepseek-ai/dsh-agent-loop', required: true, fiberState: undefined,
+    id: 'agent-loop', module: '@bld/bld-agent-loop', required: true, fiberState: undefined,
     outcome: { kind: 'pending', missing: ['agents', 'sessions'] },
   }])
   error.startup = { configurationPath: '/profile/cordis.yml', messages: [{
@@ -47,7 +47,7 @@ it('includes non-enumerable startup entries without copying arbitrary startup lo
   }] }
   const report = formatFatalDiagnostic(new Error('Host startup failed', { cause: error }))
   expect(report).toContain('--- startup entries ---')
-  expect(report).toContain('@deepseek-ai/dsh-agent-loop')
+  expect(report).toContain('@bld/bld-agent-loop')
   expect(report).toContain("missing: [ 'agents', 'sessions' ]")
   expect(report).toContain('Configuration file: /profile/cordis.yml')
   expect(report).not.toContain('private-plugin-output')
@@ -144,9 +144,9 @@ it('finds the rejected credentials document among startup entries and keeps its 
     }
   })()
   const error = new StartupError('required plugin did not activate', [
-    { id: 'credentials', module: '@deepseek-ai/dsh-credentials-local', required: true, fiberState: undefined,
+    { id: 'credentials', module: '@bld/bld-credentials-local', required: true, fiberState: undefined,
       outcome: { kind: 'failed', error: rejection } },
-    { id: 'connection', module: '@deepseek-ai/dsh-client-connection', required: true, fiberState: undefined,
+    { id: 'connection', module: '@bld/bld-client-connection', required: true, fiberState: undefined,
       outcome: { kind: 'pending', missing: ['credentials'] } },
   ])
   expect(credentialsDocumentFailureOf(error)).toEqual({
@@ -194,7 +194,7 @@ it('lists failed entries without stacks, required last, and leaves other failure
   const optional = new Error('optional entry failed')
   const required = new Error('required entry failed\nsecond line')
   const startup = new StartupError('dsh: startup failed: 1 required plugin did not activate\n\nFailed plugins (2):\n  …', [
-    { id: 'webserver', module: '@deepseek-ai/dsh-host-webserver', required: true, fiberState: undefined, outcome: { kind: 'failed', error: required } },
+    { id: 'webserver', module: '@bld/bld-host-webserver', required: true, fiberState: undefined, outcome: { kind: 'failed', error: required } },
     { id: 'telemetry', module: './telemetry.mjs', required: false, fiberState: undefined, outcome: { kind: 'failed', error: optional } },
     { id: 'rejected', module: './rejected.mjs', required: false, fiberState: undefined, outcome: { kind: 'failed', error: 'failed to import' } },
     { id: 'waiting', module: './waiting.mjs', required: true, fiberState: undefined, outcome: { kind: 'pending', missing: ['webServer'] } },

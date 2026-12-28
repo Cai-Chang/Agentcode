@@ -3,12 +3,12 @@
  * scripted turn needs to stream reasoning, request real tool calls and answer: two registered tools, a model that
  * yields whole scripted steps, and an {@link ImActivityTracker} recording every `im/activity` emission.
  */
-import { Context } from '@deepseek-ai/cordis'
-import { h } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent, AgentStatus, AssistantStreamFrame } from '@deepseek-ai/dsh-agent'
-import { ToolCallId, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-tools'
+import { Context } from '@bld/cordis'
+import { h } from '@bld/cordis-plugin-im-core'
+import type { Agent, AgentStatus, AssistantStreamFrame } from '@bld/bld-agent'
+import { ToolCallId, type GenerateOptions, type StreamChunk } from '@bld/bld-llm'
+import type { Session, SessionEvent, SessionId } from '@bld/bld-session'
+import type {} from '@bld/bld-tools'
 import {
   ImChatKey, ImMessageKey, ImSourceId,
   type ImActivity, type ImActivityChange, type ImChat, type ImMessage, type ImSessionRecord, type ImSessionSpec,

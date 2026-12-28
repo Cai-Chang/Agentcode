@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-client-ui-claude-code-mods",
+  "name": "@bld/bld-experimental-client-ui-claude-code-mods",
   "description": "Web band above the prompt for Claude Code mods: draws each session's mod tree and sends button presses back to the bridge",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -29,11 +29,11 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-primitives"
+        "@bld/bld-api-remotes",
+        "@bld/bld-api-session-controller",
+        "@bld/bld-client-locale",
+        "@bld/bld-client-ui-conversation",
+        "@bld/bld-client-ui-primitives"
       ],
       "platform": "web"
     }
@@ -53,22 +53,22 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-experimental-claude-code-mods": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-api-remotes": "workspace:*",
+    "@bld/bld-api-session-controller": "workspace:*",
+    "@bld/bld-client-locale": "workspace:*",
+    "@bld/bld-client-test-runtime": "workspace:*",
+    "@bld/bld-client-ui-conversation": "workspace:*",
+    "@bld/bld-client-ui-primitives": "workspace:*",
+    "@bld/bld-client-ui-renderer": "workspace:*",
+    "@bld/bld-client-ui-session": "workspace:*",
+    "@bld/bld-client-ui-slots": "workspace:*",
+    "@bld/bld-experimental-claude-code-mods": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-typert-protocol": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -4,7 +4,7 @@
  * choices while its scope is retained, across hiding and showing the panel.
  */
 
-import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'
+import { defineStore, type EngineStoreHandle } from '@bld/bld-client-store'
 
 /** Card choices of one Session. */
 export interface ChangeRequestsSectionState {

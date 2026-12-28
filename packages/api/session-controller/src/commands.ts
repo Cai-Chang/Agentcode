@@ -1,31 +1,31 @@
 /** Session commands whose activation policy is explicit at each Remote method. */
 
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
 import { continuationProjectionDefinition, type ContinuationState } from './continuation.ts'
 
 import { modelAvailable } from './catalog.ts'
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, ModelSelection as AgentModelSelection } from '@deepseek-ai/dsh-agent'
-import { AttachmentError } from '@deepseek-ai/dsh-attachment'
+import type { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import type { Agent, ModelSelection as AgentModelSelection } from '@bld/bld-agent'
+import { AttachmentError } from '@bld/bld-attachment'
 import type {
   AttachmentAdmissionPart,
-} from '@deepseek-ai/dsh-attachment'
-import type { FileUploadReceiptId, StagedAttachment } from '@deepseek-ai/dsh-client-file-upload/types'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
+} from '@bld/bld-attachment'
+import type { FileUploadReceiptId, StagedAttachment } from '@bld/bld-client-file-upload/types'
+import type {} from '@bld/bld-client-file-upload'
 import {
   type ReasoningEffortId, createUserMessage, freezeMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { MessageId, MessageSource } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionHeader, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { SessionForkMeta } from '@deepseek-ai/dsh-session-data'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { SessionTitleInvalidError } from '@deepseek-ai/dsh-session-title'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
+} from '@bld/bld-llm'
+import type { MessageId, MessageSource } from '@bld/bld-llm'
+import { SessionLogOffset, SessionSeq } from '@bld/bld-session'
+import type { Session, SessionEvent, SessionHeader, SessionId, UserMessage } from '@bld/bld-session'
+import type { SessionForkMeta } from '@bld/bld-session-data'
+import { SessionQueryError, type SessionObservation } from '@bld/bld-session-query'
+import { SessionTitleInvalidError } from '@bld/bld-session-title'
+import { assertNever } from '@bld/bld-util-values'
+import { RemoteError, remoteErrorOf } from '@bld/bld-typert-protocol'
+import type { Workspace } from '@bld/bld-workspace'
 import {
   ApiSessionAgentController,
   ApiSessionCwdConflict,

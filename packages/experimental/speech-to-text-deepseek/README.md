@@ -3,7 +3,7 @@ description: "Recognize complete recordings with the DeepSeek speech recognition
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-speech-to-text-deepseek
+# @bld/bld-speech-to-text-deepseek
 
 English | [中文](README.zh.md)
 

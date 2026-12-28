@@ -4,13 +4,13 @@
  * The module imports neither Cordis nor the provider, so an application's
  * launcher process can identify the failure and move the document aside
  * without loading the plugin that raised it.
- * @module @deepseek-ai/dsh-credentials-local/document-recovery
+ * @module @bld/bld-credentials-local/document-recovery
  */
 
 import { existsSync } from 'node:fs'
 import { rename } from 'node:fs/promises'
-import { withFileLock } from '@deepseek-ai/dsh-atomic-write'
-import { errorMessage, HarnessError } from '@deepseek-ai/dsh-error'
+import { withFileLock } from '@bld/bld-atomic-write'
+import { errorMessage, HarnessError } from '@bld/bld-error'
 
 /**
  * Every machine-routable credentials document failure.
@@ -66,7 +66,7 @@ export const MAX_FAILURE_KEY_CHARS = 128
 
 /**
  * What an entry name must match to be shown after a process boundary. The patterns repeat the reference
- * and record-key grammars of `@deepseek-ai/dsh-credentials`, which this module cannot import without
+ * and record-key grammars of `@bld/bld-credentials`, which this module cannot import without
  * loading Cordis; a string outside them may be a secret written where a name belongs.
  */
 const ENTRY_NAME_PATTERNS = {

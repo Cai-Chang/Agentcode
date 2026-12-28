@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeSnapshot } from '@deepseek-ai/dsh-client-test-runtime'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
+import { contextMenuHook, responsiveHooks, themeSnapshot } from '@bld/bld-client-test-runtime'
+import { createDocumentPortal } from '@bld/bld-client-ui-renderer/src/client/document-portal.tsx'
 import type { ConfigPageForm } from '../src/client/slot-contract.ts'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import type { ChangeResult, PluginEntryId, PluginInstallRequestId, PluginUpdateResult, PluginVersion, RegistryAttempt } from '@deepseek-ai/dsh-api-remotes/client'
-import { allowAllAccess, bindSnapshotSelector, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ConfigForm, ConfigFormSnapshot, SettingsMirrorSnapshot, SettingsSectionOwnerProps, SettingsSectionViewProps } from '@deepseek-ai/dsh-client-ui-settings/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ClientEntryState } from '@deepseek-ai/dsh-client-modules/client'
-import { MenuItemButton } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Context } from '@bld/cordis'
+import { LocaleRuntime } from '@bld/bld-client-locale/client'
+import type { ChangeResult, PluginEntryId, PluginInstallRequestId, PluginUpdateResult, PluginVersion, RegistryAttempt } from '@bld/bld-api-remotes/client'
+import { allowAllAccess, bindSnapshotSelector, stubConfigForm } from '@bld/bld-client-test-runtime'
+import type { ConfigForm, ConfigFormSnapshot, SettingsMirrorSnapshot, SettingsSectionOwnerProps, SettingsSectionViewProps } from '@bld/bld-client-ui-settings/client'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { ClientEntryState } from '@bld/bld-client-modules/client'
+import { MenuItemButton } from '@bld/bld-client-ui-primitives/client'
 import { StrictMode, type ReactNode } from 'react'
-import type { LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
+import type { LocaleSnapshot } from '@bld/bld-client-locale/client'
 import { BundleDetailSection } from '../src/client/BundleDetailSection.tsx'
 import { bundleDetailKey, type BundleDetailsState } from '../src/client/detail-store.ts'
 import { createNavigationStore } from '../src/client/navigation-store.ts'
@@ -60,10 +60,10 @@ function row(overrides: Partial<PackageRow> = {}): PackageRow {
   return { entryId: 'include:sidebar' as PluginEntryId, rowId: 'sidebar', moduleName: 'dsh-better-sidebar', enabled: true, phase: 'active', ...overrides }
 }
 
-const INCOMPATIBLE = { name: 'dsh-late', version: '2.0.0', runtimeVersion: '0.1.0', requirements: { '@deepseek-ai/dsh': '^0.2.0', '@deepseek-ai/dsh-core': '^0.2.0' } }
+const INCOMPATIBLE = { name: 'dsh-late', version: '2.0.0', runtimeVersion: '0.1.0', requirements: { '@bld/bld': '^0.2.0', '@bld/bld-core': '^0.2.0' } }
 /** The English sentence an incompatibility of {@link INCOMPATIBLE}, optionally renamed, reads as. */
 const incompatibleText = (name = INCOMPATIBLE.name): string => en.reasonIncompatibleVersion
-  .replace('{plugin}', `${name}@2.0.0`).replace('{runtime}', '0.1.0').replace('{requirements}', '@deepseek-ai/dsh ^0.2.0, @deepseek-ai/dsh-core ^0.2.0')
+  .replace('{plugin}', `${name}@2.0.0`).replace('{runtime}', '0.1.0').replace('{requirements}', '@bld/bld ^0.2.0, @bld/bld-core ^0.2.0')
 const MIRROR = 'https://registry.npmmirror.com/'
 const OFFICIAL = 'https://registry.npmjs.org/'
 
@@ -315,7 +315,7 @@ describe('PluginManagerPage', () => {
     expect(within(detail).queryByRole('button', { name: dictionary.uninstallLabel.replace('{name}', name) })).toBeNull()
     expect(within(detail).queryByText(dictionary.reasonManagementRequired)).toBeNull()
     expect(detail.textContent).not.toContain(dictionary.reasonIncompatibleInstalled)
-    expect(detail.textContent).toContain('@deepseek-ai/dsh-core ^0.2.0')
+    expect(detail.textContent).toContain('@bld/bld-core ^0.2.0')
   })
 
   it.each([
@@ -448,8 +448,8 @@ describe('PluginManagerPage', () => {
   })
 
   it('keeps the Installed tab panel through loading and folded extensions inside the workspace, and returns a bundle opened from Discover to Discover', () => {
-    const pinned = '@deepseek-ai/dsh-experimental-voice-input-bundle'
-    const inspector = '@deepseek-ai/dsh-experimental-inspector-profile'
+    const pinned = '@bld/bld-experimental-voice-input-bundle'
+    const inspector = '@bld/bld-experimental-inspector-profile'
     const { navigation, set } = renderTab({ status: 'loading', packages: [] }, {}, {
       'plugins.tab:discover': (_view, owner) => (
         <button type="button" onClick={() => { (owner as PluginTabProps).openPackage(inspector) }}>Discover open</button>
@@ -749,10 +749,10 @@ describe('PluginManagerPage', () => {
 
   it('renders official convention hero previews synchronously without an enlargement modal and never lifts third-party images into the hero', () => {
     vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', {
-      '@deepseek-ai/dsh-experimental-forge-bundle': { default: true, zh: true },
+      '@bld/bld-experimental-forge-bundle': { default: true, zh: true },
     })
     try {
-      const official = pkg({ name: '@deepseek-ai/dsh-experimental-forge-bundle', official: true, installed: false })
+      const official = pkg({ name: '@bld/bld-experimental-forge-bundle', official: true, installed: false })
       const thirdParty = pkg({ name: 'dsh-third-party', official: false, installed: true })
       const b = renderTab({ packages: [thirdParty, official] })
       fireEvent.click(screen.getByRole('button', { name: 'dsh-third-party' }))
@@ -765,15 +765,15 @@ describe('PluginManagerPage', () => {
       expect(within(thirdDetail).getByRole('tab', { name: en.unifiedOverview })).toBeTruthy()
 
       // Official package renders its convention hero preview synchronously on first paint before DETAIL.md loads.
-      fireEvent.click(screen.getByRole('button', { name: '@deepseek-ai/dsh-experimental-forge-bundle' }))
-      const officialDetail = document.querySelector('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]') as HTMLElement
+      fireEvent.click(screen.getByRole('button', { name: '@bld/bld-experimental-forge-bundle' }))
+      const officialDetail = document.querySelector('[data-plugin-detail="@bld/bld-experimental-forge-bundle"]') as HTMLElement
       const stage = officialDetail.querySelector('[data-plugin-preview] > [aria-busy]') as HTMLElement
-      const initialImg = within(stage).getByRole('img', { name: en.unifiedPreviewFor.replace('{name}', '@deepseek-ai/dsh-experimental-forge-bundle') })
+      const initialImg = within(stage).getByRole('img', { name: en.unifiedPreviewFor.replace('{name}', '@bld/bld-experimental-forge-bundle') })
       expect(initialImg.getAttribute('src'))
-        .toBe('https://dsh.example/api/plugin-manager/detail-file?bundle=@deepseek-ai/dsh-experimental-forge-bundle&document=docs/DETAIL.md&path=preview.svg')
+        .toBe('https://dsh.example/api/plugin-manager/detail-file?bundle=@bld/bld-experimental-forge-bundle&document=docs/DETAIL.md&path=preview.svg')
 
       // When single-image DETAIL.md arrives for an official bundle, it supplies localized alt and hides the duplicate Overview tab.
-      const officialKey = bundleDetailKey('@deepseek-ai/dsh-experimental-forge-bundle', '0.16.0', 'en')
+      const officialKey = bundleDetailKey('@bld/bld-experimental-forge-bundle', '0.16.0', 'en')
       b.setDetails({ [officialKey]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'docs/DETAIL.md', markdown: '![Forge preview](preview.svg)' } } })
       expect(within(officialDetail).queryByRole('tab', { name: en.unifiedOverview })).toBeNull()
       const img = within(stage).getByRole('img', { name: 'Forge preview' })
@@ -802,13 +802,13 @@ describe('PluginManagerPage', () => {
 
   describe('installed connector hero previews', () => {
     it.each([
-      ['@deepseek-ai/dsh-feishu', 'Feishu'],
-      ['@deepseek-ai/dsh-wecom', 'WeCom'],
-      ['@deepseek-ai/dsh-dingtalk', 'DingTalk'],
-      ['@deepseek-ai/dsh-tencent-meeting', 'Tencent Meeting'],
-      ['@deepseek-ai/dsh-notion', 'Notion'],
-      ['@deepseek-ai/dsh-tencent-docs', 'Tencent Docs'],
-      ['@deepseek-ai/dsh-linear', 'Linear'],
+      ['@bld/bld-feishu', 'Feishu'],
+      ['@bld/bld-wecom', 'WeCom'],
+      ['@bld/bld-dingtalk', 'DingTalk'],
+      ['@bld/bld-tencent-meeting', 'Tencent Meeting'],
+      ['@bld/bld-notion', 'Notion'],
+      ['@bld/bld-tencent-docs', 'Tencent Docs'],
+      ['@bld/bld-linear', 'Linear'],
     ] as const)('shows %s above settings without reclassifying its installed identity', (name, title) => {
       vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
       try {
@@ -870,7 +870,7 @@ describe('PluginManagerPage', () => {
       '# Connector guide\n\n![Connector preview](preview.svg)',
       '![First preview](preview.svg)\n\n![Second preview](another.svg)',
     ])('keeps connector document content in Overview: %s', (markdown) => {
-      const name = '@deepseek-ai/dsh-feishu'
+      const name = '@bld/bld-feishu'
       vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true } })
       try {
         const fixture = renderTab({ packages: [pkg({ name, official: false, installed: true })] })
@@ -890,7 +890,7 @@ describe('PluginManagerPage', () => {
     })
 
     it.each(['missing artwork', 'unresolved hero URL'] as const)('keeps an image-only connector document in Overview with %s', (missing) => {
-      const name = '@deepseek-ai/dsh-feishu'
+      const name = '@bld/bld-feishu'
       vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', missing === 'missing artwork' ? {} : { [name]: { default: true } })
       try {
         const fixture = renderTab({ packages: [pkg({ name, official: false, installed: true })] })
@@ -916,7 +916,7 @@ describe('PluginManagerPage', () => {
   })
 
   describe('hero preview loading', () => {
-    const name = '@deepseek-ai/dsh-experimental-forge-bundle'
+    const name = '@bld/bld-experimental-forge-bundle'
     const key = bundleDetailKey(name, '0.16.0', 'en')
     const openPreview = () => {
       vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
@@ -1349,12 +1349,12 @@ describe('PluginManagerPage', () => {
       packages: [
         pkg({ meta: { description: { en: 'A sidebar.' } } }),
         pkg({ name: 'dsh-broken', enabled: false, error: { code: 'not-bundle' } }),
-        pkg({ name: '@deepseek-ai/dsh-web-app', installed: false, removable: false }),
+        pkg({ name: '@bld/bld-web-app', installed: false, removable: false }),
         pkg({ name: 'dsh-protected', readOnlyReason: 'management-required' }),
         pkg({ name: '@acme/dsh-tool', enabled: false }),
         // Selected by the profile but not a bundle: its layer is skipped, so it reads as not running.
         pkg({ name: 'dsh-selected', installed: false, error: { code: 'not-bundle' } }),
-        pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
+        pkg({ name: '@bld/bld-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
       ],
       busy: ['dsh-protected'],
     })
@@ -1367,7 +1367,7 @@ describe('PluginManagerPage', () => {
     ])
     expect(installedRows.map(row => row.getAttribute('data-enabled'))).toEqual(['true', 'false', 'true', 'false', 'true'])
     expect(experimentalRows.map(row => row.getAttribute('data-plugin-package'))).toEqual([
-      '@deepseek-ai/dsh-experimental-voice-input-bundle',
+      '@bld/bld-experimental-voice-input-bundle',
     ])
     expect(experimentalRows.map(row => row.getAttribute('data-enabled'))).toEqual(['false'])
     expect(within(installedGroup).getByRole('heading', { name: en.bundlesTitle })).toBeTruthy()
@@ -1399,7 +1399,7 @@ describe('PluginManagerPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'dsh-selected' }))
     expect(within(detail()).getByText(en.statusNotRunning)).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: '@deepseek-ai/dsh-experimental-voice-input-bundle' }))
+    fireEvent.click(screen.getByRole('button', { name: '@bld/bld-experimental-voice-input-bundle' }))
     expect(within(detail()).getByText(en.statusBeta)).toBeTruthy()
   })
 
@@ -1407,23 +1407,23 @@ describe('PluginManagerPage', () => {
     renderTab({
       packages: [
         ...[
-          '@deepseek-ai/dsh-base',
-          '@deepseek-ai/dsh-web-app',
-          '@deepseek-ai/dsh-desktop-host',
-          '@deepseek-ai/dsh-headless',
-          '@deepseek-ai/dsh-sdk-app',
-          '@deepseek-ai/dsh-sdk-preset',
-          '@deepseek-ai/dsh-acp-app',
-          '@deepseek-ai/dsh-sdk-minimal',
-          '@deepseek-ai/dsh-experimental-tool-worktree',
+          '@bld/bld-base',
+          '@bld/bld-web-app',
+          '@bld/bld-desktop-host',
+          '@bld/bld-headless',
+          '@bld/bld-sdk-app',
+          '@bld/bld-sdk-preset',
+          '@bld/bld-acp-app',
+          '@bld/bld-sdk-minimal',
+          '@bld/bld-experimental-tool-worktree',
         ].map(name => pkg({ name })),
         pkg({ name: '@acme/dsh-base', readOnlyReason: 'management-required' }),
         pkg({ name: 'dsh-better-sidebar' }),
-        pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, removable: false }),
+        pkg({ name: '@bld/bld-experimental-voice-input-bundle', installed: false, optional: true, removable: false }),
       ],
     })
     expect([...document.querySelectorAll('[data-mine-group] [data-plugin-package]')].map(card => card.getAttribute('data-plugin-package'))).toEqual([
-      '@acme/dsh-base', 'dsh-better-sidebar', '@deepseek-ai/dsh-experimental-voice-input-bundle',
+      '@acme/dsh-base', 'dsh-better-sidebar', '@bld/bld-experimental-voice-input-bundle',
     ])
     expect(document.querySelector('[data-plugin-count]')).toBeNull()
   })
@@ -1433,10 +1433,10 @@ describe('PluginManagerPage', () => {
       vi.stubGlobal('dshDesktop', {})
       onTestFinished(() => { vi.unstubAllGlobals() })
     }
-    const name = '@deepseek-ai/dsh-office-frame-forwarding-bundle'
+    const name = '@bld/bld-office-frame-forwarding-bundle'
     const b = renderTab({ packages: [
       pkg({ name, optional: true, enabled: true }),
-      pkg({ name: '@deepseek-ai/dsh-timeline', optional: true, enabled: false }),
+      pkg({ name: '@bld/bld-timeline', optional: true, enabled: false }),
     ] })
     const card = `[data-plugin-package="${name}"]`
     expect(document.querySelector(card) !== null).toBe(desktop)
@@ -1447,17 +1447,17 @@ describe('PluginManagerPage', () => {
   })
 
   it.each([false, true])('offers persistent terminals after Timeline with enabled=%s', (enabled) => {
-    const name = '@deepseek-ai/dsh-experimental-terminal-bundle'
+    const name = '@bld/bld-experimental-terminal-bundle'
     const b = renderTab({ packages: [
       pkg({ name, optional: true, installed: false, removable: false, enabled, rows: [row()] }),
-      pkg({ name: '@deepseek-ai/dsh-timeline', optional: true, installed: false, removable: false, enabled: false }),
-      pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', official: true }),
+      pkg({ name: '@bld/bld-timeline', optional: true, installed: false, removable: false, enabled: false }),
+      pkg({ name: '@bld/bld-experimental-voice-input-bundle', official: true }),
     ] })
     const experimental = document.querySelector('[data-mine-group="experimental"]') as HTMLElement
     expect(experimental.querySelectorAll(`[data-plugin-package="${name}"]`).length > 0).toBe(enabled)
     fireEvent.click(within(experimental).getByRole('button', { name: en.mineExpandMore.replace('{count}', enabled ? '1' : '2') }))
     expect(Array.from(experimental.querySelectorAll('[data-plugin-package]'), card => card.getAttribute('data-plugin-package'))).toEqual([
-      '@deepseek-ai/dsh-experimental-voice-input-bundle', '@deepseek-ai/dsh-timeline', name,
+      '@bld/bld-experimental-voice-input-bundle', '@bld/bld-timeline', name,
     ])
     const card = experimental.querySelector(`[data-plugin-package="${name}"]`) as HTMLElement
     expect(within(card).queryByRole('switch')).toBeNull()
@@ -1475,8 +1475,8 @@ describe('PluginManagerPage', () => {
   })
 
   it('keeps a shipped bundle out of both collapsed and expanded lists until one of its declared rows runs', () => {
-    const hidden = '@deepseek-ai/dsh-experimental-liveshare'
-    const shown = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+    const hidden = '@bld/bld-experimental-liveshare'
+    const shown = '@bld/bld-experimental-voice-input-bundle'
     const offer = (rows: readonly PackageRow[]): PackageView => pkg({
       name: hidden, official: true, installed: false, optional: true, removable: false, enabled: false, listedByDefault: false, rows,
     })
@@ -1511,7 +1511,7 @@ describe('PluginManagerPage', () => {
   })
 
   it('does not open a default-hidden bundle by id while its card is hidden', () => {
-    const hidden = '@deepseek-ai/dsh-experimental-liveshare'
+    const hidden = '@bld/bld-experimental-liveshare'
     const b = renderTab({
       packages: [pkg({
         name: hidden, official: true, installed: false, optional: true, removable: false, enabled: false,
@@ -1525,7 +1525,7 @@ describe('PluginManagerPage', () => {
 
   it.each([false, true])('shows an empty list for hidden bundles with errors and installed=%s', (installed) => {
     renderTab({
-      packages: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-experimental-tool-worktree'].map(name => pkg({
+      packages: ['@bld/bld-base', '@bld/bld-web-app', '@bld/bld-experimental-tool-worktree'].map(name => pkg({
         name, installed, error: { code: 'operation-error', diagnostic: 'Unreadable bundle' },
       })),
     })
@@ -1567,14 +1567,14 @@ describe('PluginManagerPage', () => {
   it('opens an official bundle\'s page with its beta tag and no uninstall, and switches it on', () => {
     const title = 'Voice input'
     const { actions } = renderTab({
-      packages: [pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', meta: { title }, installed: false, optional: true, removable: false, enabled: false })],
+      packages: [pkg({ name: '@bld/bld-experimental-voice-input-bundle', meta: { title }, installed: false, optional: true, removable: false, enabled: false })],
     })
     fireEvent.click(screen.getByRole('button', { name: title }))
     const detail = document.querySelector('[data-plugin-detail]') as HTMLElement
     expect(within(detail).getByText(en.statusBeta)).toBeTruthy()
     expect(within(detail).queryByRole('button', { name: en.uninstallLabel.replace('{name}', title) })).toBeNull()
     fireEvent.click(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', title) }))
-    expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith('@deepseek-ai/dsh-experimental-voice-input-bundle', true)
+    expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith('@bld/bld-experimental-voice-input-bundle', true)
   })
 
   it('keeps the persisted selection while marking a failed component as a problem', () => {
@@ -1632,9 +1632,9 @@ describe('PluginManagerPage', () => {
 
 
   it.each([
-    ['@deepseek-ai/dsh-experimental-voice-input-bundle', true],
-    ['@deepseek-ai/dsh-experimental-auto-review', true],
-    ['@deepseek-ai/dsh-experimental-fixture-input', false],
+    ['@bld/bld-experimental-voice-input-bundle', true],
+    ['@bld/bld-experimental-auto-review', true],
+    ['@bld/bld-experimental-fixture-input', false],
     ['@acme/dsh-local-tools', false],
   ] as const)('localizes Host metadata for %s across sidebar rows, details, switches, and uninstall confirmation', (name, experimental) => {
     const meta = {
@@ -2014,15 +2014,15 @@ describe('PluginManagerPage', () => {
     })
 
     it('groups installed bundles, built-in settings, and expandable official extensions in place', () => {
-      const team = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+      const team = '@bld/bld-experimental-voice-input-bundle'
       renderTab(
         { packages: [
-          pkg({ name: '@deepseek-ai/dsh-experimental-badge-skill-bundle', official: true, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-subagent-claude-code', official: true, availability: 'missing', installed: false, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-subagent-codex', official: true, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-experimental-tool-worktree', official: true, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-experimental-session-search', installed: false, optional: true, enabled: false, listedByDefault: false }),
+          pkg({ name: '@bld/bld-experimental-badge-skill-bundle', official: true, enabled: false }),
+          pkg({ name: '@bld/bld-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
+          pkg({ name: '@bld/bld-subagent-claude-code', official: true, availability: 'missing', installed: false, enabled: false }),
+          pkg({ name: '@bld/bld-subagent-codex', official: true, enabled: false }),
+          pkg({ name: '@bld/bld-experimental-tool-worktree', official: true, enabled: false }),
+          pkg({ name: '@bld/bld-experimental-session-search', installed: false, optional: true, enabled: false, listedByDefault: false }),
           pkg({ name: '@acme/new-official', official: true }),
           pkg(),
         ] },
@@ -2041,12 +2041,12 @@ describe('PluginManagerPage', () => {
       expect(within(builtin).queryByRole('switch', { name: en.enableToggle.replace('{name}', 'Shell') })).toBeNull()
       expect(within(experimental).getByRole('heading', { name: en.extensionsTitle })).toBeTruthy()
       expect([...experimental.querySelectorAll('[data-plugin-package]')].map(card => card.getAttribute('data-plugin-package')))
-        .toEqual(['@deepseek-ai/dsh-experimental-voice-input-bundle', '@acme/new-official'])
+        .toEqual(['@bld/bld-experimental-voice-input-bundle', '@acme/new-official'])
       expect(document.querySelector('[data-plugin-count]')).toBeNull()
 
       fireEvent.click(within(experimental).getByRole('button', { name: en.mineExpandMore.replace('{count}', '3') }))
       expect([...experimental.querySelectorAll('[data-plugin-package]')].map(card => card.getAttribute('data-plugin-package')))
-        .toEqual([team, '@acme/new-official', '@deepseek-ai/dsh-experimental-badge-skill-bundle', '@deepseek-ai/dsh-subagent-codex', '@deepseek-ai/dsh-subagent-claude-code'])
+        .toEqual([team, '@acme/new-official', '@bld/bld-experimental-badge-skill-bundle', '@bld/bld-subagent-codex', '@bld/bld-subagent-claude-code'])
       fireEvent.click(within(experimental).getByRole('button', { name: en.mineCollapse }))
       expect([...experimental.querySelectorAll('[data-plugin-package]')].map(card => card.getAttribute('data-plugin-package')))
         .toEqual([team, '@acme/new-official'])
@@ -2059,10 +2059,10 @@ describe('PluginManagerPage', () => {
     })
 
     it.each([false, true])('shows one forge entry and hides the standalone worktree entry when enabled is %s', (enabled) => {
-      const forge = '@deepseek-ai/dsh-experimental-forge-bundle'
-      const worktree = '@deepseek-ai/dsh-experimental-tool-worktree'
+      const forge = '@bld/bld-experimental-forge-bundle'
+      const worktree = '@bld/bld-experimental-tool-worktree'
       renderTab({ packages: [
-        pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', official: true }),
+        pkg({ name: '@bld/bld-experimental-voice-input-bundle', official: true }),
         pkg({ name: forge, official: true, enabled }),
         pkg({ name: worktree, official: true, enabled }),
       ] })
@@ -2071,11 +2071,11 @@ describe('PluginManagerPage', () => {
     })
 
     it.each([
-      '@deepseek-ai/dsh-experimental-session-search',
+      '@bld/bld-experimental-session-search',
       '@acme/shipped-exploration',
     ])('omits %s from default lists while retaining explicit profile selections and installations', (name) => {
       const entry = pkg({ name, installed: false, optional: true, removable: false, enabled: false, listedByDefault: false })
-      const other = pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, enabled: false })
+      const other = pkg({ name: '@bld/bld-experimental-voice-input-bundle', installed: false, optional: true, enabled: false })
       const { actions, set, setLanguage } = renderTab({ packages: [other, entry] })
       const row = () => document.querySelector(`[data-plugin-package="${name}"]`)
       for (const dict of [en, zh]) {
@@ -2098,9 +2098,9 @@ describe('PluginManagerPage', () => {
 
 
     it.each([
-      '@deepseek-ai/dsh-experimental-session-titles-bundle',
+      '@bld/bld-experimental-session-titles-bundle',
     ])('pins selected %s in its sidebar group and retains selection across React remounts', (name) => {
-      const voice = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+      const voice = '@bld/bld-experimental-voice-input-bundle'
       const b = renderTab({ packages: [pkg({ name: voice, official: true }), pkg({ name, official: true, enabled: false })] })
       const experimental = () => document.querySelector('[data-mine-group="experimental"]') as HTMLElement
       expect(document.querySelector(`[data-plugin-package="${name}"]`)).toBeNull()
@@ -2114,11 +2114,11 @@ describe('PluginManagerPage', () => {
     })
 
     it.each([
-      '@deepseek-ai/dsh-experimental-inspector-profile',
+      '@bld/bld-experimental-inspector-profile',
     ])('pins enabled %s onto the collapsed experimental group and folds it back when disabled', (first) => {
-      const team = '@deepseek-ai/dsh-experimental-voice-input-bundle'
-      const second = '@deepseek-ai/dsh-experimental-cot-translation-bundle'
-      const third = '@deepseek-ai/dsh-subagent-codex'
+      const team = '@bld/bld-experimental-voice-input-bundle'
+      const second = '@bld/bld-experimental-cot-translation-bundle'
+      const third = '@bld/bld-subagent-codex'
       const entry = (name: string, enabled: boolean): PackageView => pkg({ name, official: true, enabled })
       const b = renderTab({ packages: [entry(second, true), entry(team, true), entry(first, false), entry(third, false)] })
       const rows = (): (string | null)[] => {
@@ -2719,8 +2719,8 @@ describe('PluginManagerPage', () => {
   })
 
   it.each([
-    '@deepseek-ai/dsh-subagent-codex',
-    '@deepseek-ai/dsh-subagent-claude-code',
+    '@bld/bld-subagent-codex',
+    '@bld/bld-subagent-claude-code',
   ])('offers explicit enablement after installing a disabled catalog bundle: %s', (name) => {
     const spec = `link:/plugins/${name.split('/').at(-1)}`
     const { actions } = renderTab({ install: {
@@ -3196,7 +3196,7 @@ describe('PluginManagerPage', () => {
     const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollIntoView')
     Object.defineProperty(Element.prototype, 'scrollIntoView', { value: scrollIntoView, configurable: true })
     try {
-      const { actions, set } = renderTab({ packages: [pkg(), pkg({ name: '@deepseek-ai/dsh-experimental-session-titles-bundle', official: true })] })
+      const { actions, set } = renderTab({ packages: [pkg(), pkg({ name: '@bld/bld-experimental-session-titles-bundle', official: true })] })
       const navigation = screen.getByRole('navigation', { name: en.mineNavigation })
       const rail = navigation.querySelector('[data-plugin-scroll-list]') as HTMLDivElement
       const body = document.querySelector('[data-plugin-body]') as HTMLDivElement
@@ -3233,14 +3233,14 @@ describe('PluginManagerPage', () => {
 
   it('highlights only the visible list and does not extend the mark when navigating or refreshing', () => {
     vi.useFakeTimers()
-    const name = '@deepseek-ai/dsh-experimental-session-titles-bundle'
-    const voice = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+    const name = '@bld/bld-experimental-session-titles-bundle'
+    const voice = '@bld/bld-experimental-voice-input-bundle'
     const scrollTo = vi.fn()
     try {
       const { actions, set } = renderTab({ packages: [
         pkg({ name: voice, official: true }),
         pkg({ name, official: true, enabled: false }),
-        pkg({ name: '@deepseek-ai/dsh-subagent-codex', official: true, enabled: false }),
+        pkg({ name: '@bld/bld-subagent-codex', official: true, enabled: false }),
       ] })
       const navigation = screen.getByRole('navigation', { name: en.mineNavigation })
       const rail = navigation.querySelector('[data-plugin-scroll-list]') as HTMLDivElement
@@ -3496,7 +3496,7 @@ it.each([false, true])('shows progress only for the changing bundle and clears i
 })
 
 it.each([false, true])('opens activation guidance details in the settings tab (experimental: %s)', (experimental) => {
-  const name = experimental ? '@deepseek-ai/dsh-experimental-session-titles-bundle' : 'dsh-better-sidebar'
+  const name = experimental ? '@bld/bld-experimental-session-titles-bundle' : 'dsh-better-sidebar'
   const bundle = pkg({ name, official: experimental })
   const { set, setDetails, actions } = renderTab({ packages: [{ ...bundle, enabled: false }] }, { bundles: new Set([name]) }, {
     [`plugins.bundle.activation:${name}`]: (_view, owner) => <button onClick={(owner as PluginActivationOwnerProps).onOpenDetails}>Go to setup</button>,
@@ -3575,7 +3575,7 @@ it('supplies the accepted entry values and atomic mutation action to a custom pl
 })
 
 describe('on-demand Official bundles', () => {
-  const name = '@deepseek-ai/dsh-subagent-codex'
+  const name = '@bld/bld-subagent-codex'
   const title = 'Codex subagent'
   const openCatalog = () => {
     if (screen.queryByRole('button', { name: title }) === null) {
@@ -3666,8 +3666,8 @@ describe('on-demand Official bundles', () => {
   })
 
   it.each([
-    '@deepseek-ai/dsh-subagent-codex',
-    '@deepseek-ai/dsh-subagent-claude-code',
+    '@bld/bld-subagent-codex',
+    '@bld/bld-subagent-claude-code',
   ])('omits DSH target facts for %s regardless of target equality or installation state', (packageName) => {
     const source = `link:/plugins/${packageName.split('/').at(-1)}`
     const entry: PackageView = {
@@ -4004,7 +4004,7 @@ describe('registry versions and updates', () => {
   const v = (version: string, more: Partial<PluginVersion> = {}): PluginVersion => ({
     version, tags: [], prerelease: false, bundle: true, ...more,
   })
-  const incompatible = (version: string) => ({ name: 'dsh-better-sidebar', version, runtimeVersion: runtime, requirements: { '@deepseek-ai/dsh': '>=0.9.0' } })
+  const incompatible = (version: string) => ({ name: 'dsh-better-sidebar', version, runtimeVersion: runtime, requirements: { '@bld/bld': '>=0.9.0' } })
   const detail = (): HTMLElement => document.querySelector('[data-plugin-detail]') as HTMLElement
   const section = (): HTMLElement => document.querySelector('[data-plugin-versions]') as HTMLElement
   const open = (navigation: ReturnType<typeof renderTab>['navigation']) => {
@@ -4057,7 +4057,7 @@ describe('registry versions and updates', () => {
     const rows = [...section().querySelectorAll('[data-plugin-version]')].map(row => row.getAttribute('data-plugin-version'))
     expect(rows).toEqual(['2.0.0', '1.4.0', '1.3.2', '1.3.1', '0.16.0'])
     const row = (version: string) => section().querySelector(`[data-plugin-version="${version}"]`) as HTMLElement
-    expect(within(row('2.0.0')).getByText('Needs @deepseek-ai/dsh >=0.9.0')).toBeTruthy()
+    expect(within(row('2.0.0')).getByText('Needs @bld/bld >=0.9.0')).toBeTruthy()
     expect(within(row('2.0.0')).queryByRole('button')).toBeNull()
     expect(within(row('1.3.1')).getByText(en.versionsNotBundle)).toBeTruthy()
     expect(within(row('1.3.2')).getByText('use 1.4.0')).toBeTruthy()
@@ -4085,7 +4085,7 @@ describe('registry versions and updates', () => {
     open(navigation)
     expect(within(section()).getByText(title)).toBeTruthy()
     expect(within(detail()).queryByRole('button', { name: /^Update to / })).toBeNull()
-    if (title === en.versionsBlocked) expect(within(section()).getByText(`2.0.0 needs @deepseek-ai/dsh >=0.9.0; this DSH is ${runtime}`)).toBeTruthy()
+    if (title === en.versionsBlocked) expect(within(section()).getByText(`2.0.0 needs @bld/bld >=0.9.0; this DSH is ${runtime}`)).toBeTruthy()
   })
 
   it('reports a refused check with the registries asked and a retry', () => {
@@ -4350,19 +4350,19 @@ it('handles compact transitions across contributed tabs, hidden focus recovery, 
 
 it('renders contributed workspace sections before Experimental with header action, package deduplication, navigation, and detail callbacks', () => {
   const onToggleCustom = vi.fn()
-  const feishuPkg = pkg({ name: '@deepseek-ai/dsh-feishu', official: false, enabled: true, installed: true })
+  const feishuPkg = pkg({ name: '@bld/bld-feishu', official: false, enabled: true, installed: true })
   const expPkg = pkg({ name: 'dsh-exp', official: true, enabled: false, installed: false })
   const section: ContributedSection = {
     id: 'connectors',
     snapshot: {
       label: 'Connectors',
-      ownedPackages: ['@deepseek-ai/dsh-feishu', '@deepseek-ai/dsh-linear'],
+      ownedPackages: ['@bld/bld-feishu', '@bld/bld-linear'],
       initiallyVisibleCount: 2,
       action: { id: 'add-server', label: 'Add MCP server', entryId: 'new' },
       entries: [
-        { id: 'official:feishu', label: 'Feishu', packageName: '@deepseek-ai/dsh-feishu', enabled: true, iconSrc: '/feishu.svg' },
-        { id: 'official:linear', label: 'Linear', packageName: '@deepseek-ai/dsh-linear', enabled: false, iconSrc: '/linear.svg' },
-        { id: 'official:notion', label: 'Notion', packageName: '@deepseek-ai/dsh-notion', enabled: false, iconSrc: '/notion.svg' },
+        { id: 'official:feishu', label: 'Feishu', packageName: '@bld/bld-feishu', enabled: true, iconSrc: '/feishu.svg' },
+        { id: 'official:linear', label: 'Linear', packageName: '@bld/bld-linear', enabled: false, iconSrc: '/linear.svg' },
+        { id: 'official:notion', label: 'Notion', packageName: '@bld/bld-notion', enabled: false, iconSrc: '/notion.svg' },
         {
           id: 'server:mcp-server-docs',
           label: 'docs',
@@ -4385,7 +4385,7 @@ it('renders contributed workspace sections before Experimental with header actio
         }
         return (
           <div data-section-detail={detail.entryId}>
-            <button type="button" onClick={() => { detail.openPackage('@deepseek-ai/dsh-feishu') }}>open-feishu</button>
+            <button type="button" onClick={() => { detail.openPackage('@bld/bld-feishu') }}>open-feishu</button>
             <button type="button" onClick={() => { detail.selectEntry('server:mcp-server-docs') }}>select-docs</button>
             <button type="button" onClick={() => { detail.clearSelection() }}>clear-selection</button>
           </div>
@@ -4404,7 +4404,7 @@ it('renders contributed workspace sections before Experimental with header actio
   expect(document.querySelector('[data-section-detail]')).toBeNull()
   expect(screen.getByText(en.mineSelectTitle)).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Feishu' }))
-  expect(document.querySelector('[data-plugin-detail="@deepseek-ai/dsh-feishu"]')).not.toBeNull()
+  expect(document.querySelector('[data-plugin-detail="@bld/bld-feishu"]')).not.toBeNull()
   // Disabled entries fold past the cap; expanding reveals them, and selecting keeps Linear last when collapsed.
   expect(screen.queryByRole('button', { name: 'Linear' })).toBeNull()
   const connectorsGroup = document.querySelector('[data-mine-group="connectors"]') as HTMLElement
@@ -4420,7 +4420,7 @@ it('renders contributed workspace sections before Experimental with header actio
   fireEvent.click(screen.getByRole('button', { name: 'select-docs' }))
   expect(document.querySelector('[data-section-detail="server:mcp-server-docs"]')).not.toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'open-feishu' }))
-  expect(document.querySelector('[data-plugin-detail="@deepseek-ai/dsh-feishu"]')).not.toBeNull()
+  expect(document.querySelector('[data-plugin-detail="@bld/bld-feishu"]')).not.toBeNull()
 
   // Clicking the `+` header action selects the action entry id (also in compact mode).
   b.setMineCompact(true)

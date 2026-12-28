@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { JSDOM } from 'jsdom'
 import { chromium, type Page } from 'playwright'
 import { describe, expect, it } from 'vitest'
-import { CONNECTOR_BUNDLES, HIDDEN_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { readProfileManifest } from '@deepseek-ai/dsh-app-boot'
+import { CONNECTOR_BUNDLES, HIDDEN_BUNDLES } from '@bld/bld-official-bundles'
+import { readProfileManifest } from '@bld/bld-app-boot'
 import { compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { openSettings, REPO_ROOT } from './support.ts'
 
@@ -91,7 +91,7 @@ describe('web e2e: official feature previews', () => {
   it('checks every bilingual asset and explicitly separates bundles with no Plugin Manager page', async () => {
     expect(packages.length).toBeGreaterThan(0)
     expect(new Set(packages.map(pkg => pkg.name)).size).toBe(packages.length)
-    expect(excludedPackages.map(pkg => pkg.name)).toEqual(['@deepseek-ai/dsh-experimental-tool-worktree'])
+    expect(excludedPackages.map(pkg => pkg.name)).toEqual(['@bld/bld-experimental-tool-worktree'])
     const xml = new JSDOM('')
     try {
       const parser = new xml.window.DOMParser()
@@ -123,7 +123,7 @@ describe('web e2e: official feature previews', () => {
   })
 
   it('keeps hero content usable during a cold preview request and preserves the loaded stage when reopening zoom', async () => {
-    const name = '@deepseek-ai/dsh-read-aloud-bundle'
+    const name = '@bld/bld-read-aloud-bundle'
     const pkg = packages.find(candidate => candidate.name === name)
     if (pkg === undefined) throw new Error('Read-aloud preview is missing from the repository corpus')
     const scaffold = await launchWebScaffold({

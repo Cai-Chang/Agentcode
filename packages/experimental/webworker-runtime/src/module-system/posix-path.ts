@@ -2,7 +2,7 @@
  * Normalizes paths before splitting them for VFS lookup. For example, dirname('/a/b/..') yields '/' here
  * and '/a/b' in Node. Keep the lexical node:path implementation separate.
  * @see [Use this package](../../README.md#use-this-package)
- * @module @deepseek-ai/dsh-experimental-webworker-runtime/src/module-system/posix-path
+ * @module @bld/bld-experimental-webworker-runtime/src/module-system/posix-path
  */
 
 /** Path separator of the virtual filesystem. */

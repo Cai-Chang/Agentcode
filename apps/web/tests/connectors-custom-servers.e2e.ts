@@ -13,7 +13,7 @@ import { startHttpMcpFixture, type HttpMcpFixture } from '../../../packages/mcp/
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
 
-const BUNDLE = '@deepseek-ai/dsh-client-ui-connectors'
+const BUNDLE = '@bld/bld-client-ui-connectors'
 const ROW = 'mcp-server-fixture'
 
 /** One item of a profile patch: an override that names a row, or the rows the patch adds. */
@@ -101,7 +101,7 @@ it('opens the new server form from the Connectors section `+` button, adds a rem
   expect(await serverPage.locator('[data-connector-account]').count()).toBe(0)
   const added = {
     id: ROW,
-    name: '@deepseek-ai/dsh-mcp-manager/server',
+    name: '@bld/bld-mcp-manager/server',
     config: { serverName: 'fixture', transport: 'streamable-http', url: fixture.url, headers: { Authorization: 'Bearer ${credential:MCP_FIXTURE_TOKEN}' } },
   }
   expect(await patched()).toEqual([added])

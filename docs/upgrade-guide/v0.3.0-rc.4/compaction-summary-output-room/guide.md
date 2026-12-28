@@ -1,15 +1,15 @@
 ---
 kind: upgrade-guide
-description: "@deepseek-ai/dsh-compaction-basic no longer sends a summary request whose input leaves less than minSummaryTokens of output in the summary model's context window; a small-window policy whose maxTokens nearly fills the window must lower it or set minSummaryTokens."
+description: "@bld/bld-compaction-basic no longer sends a summary request whose input leaves less than minSummaryTokens of output in the summary model's context window; a small-window policy whose maxTokens nearly fills the window must lower it or set minSummaryTokens."
 ---
 
-# `@deepseek-ai/dsh-compaction-basic` checks a summary request against the summary model's context window
+# `@bld/bld-compaction-basic` checks a summary request against the summary model's context window
 
 English | [中文](guide.zh.md)
 
 ## Change
 
-`@deepseek-ai/dsh-compaction-basic` sent every summary request with the configured `maxTokens` as its output cap, whatever the size of its input.
+`@bld/bld-compaction-basic` sent every summary request with the configured `maxTokens` as its output cap, whatever the size of its input.
 
 It now estimates the input first. With `W` the context window of the model that writes the summary, the output cap is `min(maxTokens, room − margin)`, where `room = W − input` and `margin = min(32768, room ÷ 4)`. When that cap is below the new `minSummaryTokens` key, the request is not sent: compaction cuts the middle of long tool results in the request, then leaves the oldest messages out of it, and fails when the newest messages alone still do not fit. `minSummaryTokens` defaults to `16384`, or to `maxTokens` when that is lower. A model whose adapter declares no context window is not checked.
 
@@ -19,10 +19,10 @@ With the default settings the pressure threshold leaves at least 65,536 tokens o
 
 ## Migration
 
-1. For each small-window model served by the `@deepseek-ai/dsh-compaction-basic` row, compare `ceil(minSummaryTokens × 4 ÷ 3)` with the room its pressure threshold leaves, `W − threshold`. When the first is larger, lower `maxTokens` in that `modelPolicies` entry, or add a `minSummaryTokens` the window can hold:
+1. For each small-window model served by the `@bld/bld-compaction-basic` row, compare `ceil(minSummaryTokens × 4 ÷ 3)` with the room its pressure threshold leaves, `W − threshold`. When the first is larger, lower `maxTokens` in that `modelPolicies` entry, or add a `minSummaryTokens` the window can hold:
 
    ```yaml
-   - name: '@deepseek-ai/dsh-compaction-basic'
+   - name: '@bld/bld-compaction-basic'
      config:
        modelPolicies:
          - provider: local

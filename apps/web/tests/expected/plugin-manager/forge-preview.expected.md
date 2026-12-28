@@ -13,42 +13,42 @@
     - listitem:
       - text: 工作树服务 创建命名的 Git 工作树，并切换当前会话的工作目录。
       - code: worktree
-      - code: "@deepseek-ai/dsh-experimental-worktree"
+      - code: "@bld/bld-experimental-worktree"
       - text: 已关闭
     - listitem:
       - text: Git 工作树 要求在新分支上工作时，智能体会创建单独的 Git 工作树并在其中继续，你当前的工作树保持原样。
       - code: tool-worktree
-      - code: "@deepseek-ai/dsh-experimental-tool-worktree"
+      - code: "@bld/bld-experimental-tool-worktree"
       - text: 已关闭
     - listitem:
       - text: 工作树选项 让新会话可以在 Git 工作树中开始，在对话中显示工作树的创建与恢复，并提供工作树设置。
       - code: worktree-ui
-      - code: "@deepseek-ai/dsh-client-ui-worktree"
+      - code: "@bld/bld-client-ui-worktree"
       - text: 已关闭
     - listitem:
       - text: 变更请求 通过一个与提供方无关的服务注册代码托管提供方，并轮询变更请求状态。
       - code: forge
-      - code: "@deepseek-ai/dsh-experimental-forge"
+      - code: "@bld/bld-experimental-forge"
       - text: 已关闭
     - listitem:
       - text: GitHub 变更请求 通过宿主上的 GitHub CLI 为 forge 注册表读取 GitHub 变更请求。
       - code: forge-github
-      - code: "@deepseek-ai/dsh-experimental-forge-github"
+      - code: "@bld/bld-experimental-forge-github"
       - text: 已关闭
     - listitem:
       - text: GitLab 变更请求 通过宿主上的 GitLab CLI 为 forge 注册表读写 GitLab 合并请求。
       - code: forge-gitlab
-      - code: "@deepseek-ai/dsh-forge-gitlab"
+      - code: "@bld/bld-forge-gitlab"
       - text: 已关闭
     - listitem:
       - text: 会话变更请求 把变更请求绑定到创建、推送或跟踪它们的会话，并监听其状态。
       - code: forge-session
-      - code: "@deepseek-ai/dsh-experimental-forge-session"
+      - code: "@bld/bld-experimental-forge-session"
       - text: 已关闭
     - listitem:
       - text: 变更请求面板 在会话面板中显示会话的变更请求。
       - code: forge-panel
-      - code: "@deepseek-ai/dsh-experimental-client-ui-forge"
+      - code: "@bld/bld-experimental-client-ui-forge"
       - text: 已关闭
 - complementary:
   - heading "版本信息" [level=4]
@@ -58,4 +58,4 @@
   - definition: 内置
   - term: 包名
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-forge-bundle"
+    - code: "@bld/bld-experimental-forge-bundle"

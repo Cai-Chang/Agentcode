@@ -1,14 +1,14 @@
 /** Device lifecycle through real Cordis scopes and invocation-bound service receivers. */
-import { Context } from '@deepseek-ai/cordis'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import type { DeviceIdentity, DeviceInfo } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerScope, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@bld/cordis'
+import * as Connection from '@bld/bld-client-connection'
+import type { DeviceIdentity, DeviceInfo } from '@bld/bld-device-hub/types'
+import type { PeerScope, RemoteInvocation } from '@bld/bld-typert-protocol'
 import { afterEach, expect, expectTypeOf, it, vi } from 'vitest'
 import DeviceHub from '../src/index.ts'
 import { browserProfileId, newDeviceId } from '../src/identity.ts'
 import { reportProfile } from './host-fixture.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceKindMap {
     ssh: true
   }
@@ -23,7 +23,7 @@ declare module '@deepseek-ai/dsh-device-hub/types' {
   }
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@bld/bld-typert-protocol' {
   interface PrincipalMap {
     /** Restricted principal used to verify directory access. */
     'device-hub-guest': { readonly kind: 'device-hub-guest' }

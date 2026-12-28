@@ -2,12 +2,12 @@
  * The session permission, fork switch, and per-plugin endpoint selection shared by the create form
  * and the stored-share editor.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/SharePermissionFields
+ * @module @bld/bld-experimental-liveshare/src/client/SharePermissionFields
  */
 
 import type { ReactNode } from 'react'
-import { SegmentedControl, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { SegmentedControl, Switch } from '@bld/bld-client-ui-primitives/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import { ShareCapabilitiesPicker, type PluginAccess } from './ShareCapabilitiesPicker.tsx'
 import { sessionModeOptions } from './share-options.ts'

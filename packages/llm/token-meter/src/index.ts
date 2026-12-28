@@ -1,28 +1,28 @@
 /**
  * Single replay-aware token-meter service for request and surface pressure.
  *
- * @module @deepseek-ai/dsh-token-meter
+ * @module @bld/bld-token-meter
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-compaction-image-offload/projection'
-import z from '@deepseek-ai/schemastery'
-import type { LlmImageRequestPricing, LlmRuntime, Message, TokenUsage } from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { Context, Service } from '@bld/cordis'
+import type {} from '@bld/bld-compaction-image-offload/projection'
+import z from '@bld/schemastery'
+import type { LlmImageRequestPricing, LlmRuntime, Message, TokenUsage } from '@bld/bld-llm'
+import { deepFreeze } from '@bld/bld-util-values'
 import type {
   EpochHeader,
   Session,
   SessionEvent,
   SessionSeq as SessionSeqType,
   SessionLogOffset as SessionLogOffsetType,
-} from '@deepseek-ai/dsh-session'
+} from '@bld/bld-session'
 import {
   isSurfaceEvent,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+} from '@bld/bld-session'
+import { canonicalHeader, headerEquals } from '@bld/bld-session-store'
+import type { ProjectionHandle } from '@bld/bld-session-projection'
 import type {
   ContextPressureProjection,
   TokenMeasurement,
@@ -76,7 +76,7 @@ function validateConfigKeys(config: TokenMeterConfig): void {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     tokenMeter: TokenMeter
   }

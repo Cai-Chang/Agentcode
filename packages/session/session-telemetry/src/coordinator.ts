@@ -2,10 +2,10 @@
  * Routes live and replayed records through the same redaction waterfall. Contain synchronous backend
  * failures because a thrown Cordis listener would skip later subscribers.
  * @see [What gets captured](../README.md#what-gets-captured)
- * @module @deepseek-ai/dsh-session-telemetry/coordinator
+ * @module @bld/bld-session-telemetry/coordinator
  */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@bld/cordis'
 import {
   SessionSeq,
   SessionLogOffset,
@@ -13,9 +13,9 @@ import {
   type SessionEvent,
   type SessionSeq as SessionSeqType,
   type SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
+} from '@bld/bld-session'
+import type { Agent } from '@bld/bld-agent'
+import type {} from '@bld/bld-agent-preset-registry'
 import type { SessionTelemetrySink, SessionTelemetryRecord, SessionTelemetrySeverity } from './index.ts'
 
 /** Whether capture follows live events or reads the canonical log only when requested. */

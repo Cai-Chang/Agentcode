@@ -1,16 +1,16 @@
 /** First-human-message model provider for `ctx.sessionTitle`. */
 
 /* jscpd:ignore-start -- both shipped providers import the same shared packages. */
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import { extractTextContent } from '@bld/bld-llm/message'
+import { assertNever } from '@bld/bld-util-values'
+import { brandString } from '@bld/bld-brand'
+import type { SessionTitleProviderId } from '@bld/bld-session-title/types'
 import {
   normalizeSessionTitle,
   type SessionTitleUserMessage,
-} from '@deepseek-ai/dsh-session-title'
+} from '@bld/bld-session-title'
 import {
   bindSessionTitleModel,
   executeSessionTitleLlm,
@@ -19,7 +19,7 @@ import {
   type ResolvedSessionTitleLlmConfig,
   type SessionTitleLlmConfig,
   type SessionTitleLlmResponse,
-} from '@deepseek-ai/dsh-session-title-llm'
+} from '@bld/bld-session-title-llm'
 /* jscpd:ignore-end */
 
 export const name = brandString<SessionTitleProviderId>('session-title-first-prompt-llm')

@@ -1,7 +1,7 @@
 /** Localized failures shared by direct removal and inline shortcut editing. */
-import type { ShortcutConfigSnapshot, ShortcutRuntime, ShortcutSaveResult } from '@deepseek-ai/dsh-client-shortcuts/protocol'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ShortcutConfigSnapshot, ShortcutRuntime, ShortcutSaveResult } from '@bld/bld-client-shortcuts/protocol'
+import type { ShortcutCatalogEntry } from '@bld/bld-client-shortcuts/client'
+import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
 
 /**
  * Identify the unreadable preferences, their recovery path, and the bindings still in use.

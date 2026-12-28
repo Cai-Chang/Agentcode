@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { createThreadChat, PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { h } from '@deepseek-ai/satori-element'
-import { markdown } from '@deepseek-ai/cordis-plugin-im-markdown'
+import { createThreadChat, PlatformError } from '@bld/cordis-plugin-im-core'
+import { h } from '@bld/satori-element'
+import { markdown } from '@bld/cordis-plugin-im-markdown'
 import { tl } from '@mtcute/core'
 import { direct, group, image, mountTelegram, until } from './fixtures/fake.ts'
 

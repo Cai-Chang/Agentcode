@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
+import { parseEntryYaml } from '@bld/cordis-plugin-include'
 import { expect, it } from 'vitest'
 import { contextDifferences, contextFixture, names, runtimeLayers } from './fixtures/context-parity.ts'
 import { presetParityExceptions } from './parity-exceptions.ts'

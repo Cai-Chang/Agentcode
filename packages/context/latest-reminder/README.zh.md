@@ -3,7 +3,7 @@ description: "按 DeepSeek 聊天应用的 reminder 格式逐轮提供用户元�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-latest-reminder
+# @bld/bld-latest-reminder
 
 [English](README.md) | 中文
 
@@ -36,7 +36,7 @@ kind: "package-reference"
 最小挂载不需要任何配置。
 
 ```yaml
-- name: '@deepseek-ai/dsh-latest-reminder'
+- name: '@bld/bld-latest-reminder'
   config:
     language: zh
 ```

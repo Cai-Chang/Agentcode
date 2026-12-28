@@ -6,8 +6,8 @@
  */
 
 import { setTimeout as delay } from 'node:timers/promises'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-deepseek-account'
-import type { AccountClientMetadata, ChatHistoryExport } from '@deepseek-ai/dsh-deepseek-account/types'
+import type { DeepSeekAccount } from '@bld/bld-deepseek-account'
+import type { AccountClientMetadata, ChatHistoryExport } from '@bld/bld-deepseek-account/types'
 import { ExportSourceError } from './archive.ts'
 import { stageBody } from './staged-archive.ts'
 import type { StagedArchive } from './staged-archive.ts'

@@ -1,5 +1,5 @@
 /** Shared Host/Client identity and discriminator for the one-time Computer Use introduction notice. */
-import type { AskUserQuestionItem } from '@deepseek-ai/dsh-user-questions/types'
+import type { AskUserQuestionItem } from '@bld/bld-user-questions/types'
 
 /** Question identifier for the one-time Computer Use introduction before the first application selection. */
 export const CUA_FIRST_USE_QUESTION_ID = 'cua-first-use'

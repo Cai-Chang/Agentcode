@@ -18,7 +18,7 @@ import {
   sessionFixtureNames,
   type NamedSnapshotContent,
   type SnapshotManifest,
-} from '@deepseek-ai/dsh-session-snapshot'
+} from '@bld/bld-session-snapshot'
 import { assertSnapshotCorpusPolicy } from './session-snapshot-corpus-policy.ts'
 
 const repoRoot = resolve(import.meta.dirname, '..')

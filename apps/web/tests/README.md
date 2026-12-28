@@ -7,7 +7,7 @@ These tests boot the real web composition in-process and drive it with real brow
 After installing workspace dependencies, install the browsers and their system dependencies from the repository root:
 
 ```sh
-pnpm --filter @deepseek-ai/dsh-web-frontend exec playwright install --with-deps chromium webkit
+pnpm --filter @bld/bld-web-frontend exec playwright install --with-deps chromium webkit
 ```
 
 On Linux, `--with-deps` installs dependencies through the system package manager. The persistent CI VM must provide these dependencies through image maintenance; CI installs only the browser binaries, as required by the [failover runbook](../../../.agents/notes/implemented/process/2026-07-26-ci-failover-runbook.md).
@@ -46,7 +46,7 @@ They type-check in the root `tsconfig.host.json`, not in the Client aggregate, b
 
 Both programs partition `apps/web/tests/` by filename glob rather than per-file lists: `tsconfig.host.json` includes `apps/web/tests/**/*.ts` and `apps/web/tests/**/*.tsx` and excludes `apps/web/tests/**/*.client.*`, while `apps/web/tsconfig.json` includes only `tests/**/*.client.*`. Ordinary Host-face browser scenarios join `tsconfig.host.json` automatically with no tsconfig edits; Client-face tests and harnesses use the `*.client.*` suffix so they join `apps/web/tsconfig.json` instead.
 
-## Do not import `@deepseek-ai/dsh-client-*` here
+## Do not import `@bld/bld-client-*` here
 
 Importing a Client package — a value or a type — pulls its TypeScript project and referenced projects into the Host build graph. Generated Remote declarations are available before package compilation, but this does not make the Host and Client Cordis `Context` declarations compatible. Keep these tests on the Host face and use only the explicit built-client harness exception below.
 

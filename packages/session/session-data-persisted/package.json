@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-data-persisted",
+  "name": "@bld/bld-session-data-persisted",
   "description": "Persisted SessionData service (ctx.sessionData): in-memory Session logs stored through the mounted session persistence backend",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,24 +32,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/bld-session-persistence": "workspace:*",
+    "@bld/bld-session-projection-cache": "workspace:*",
+    "@bld/bld-session-store": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-data": "workspace:*",
+    "@bld/bld-session-persistence": "workspace:*",
+    "@bld/bld-session-persistence-jsonl": "workspace:*",
+    "@bld/bld-session-projection-cache": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
     "zod": "4.6.6"
   }
 }

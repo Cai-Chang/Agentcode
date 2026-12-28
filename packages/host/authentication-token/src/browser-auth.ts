@@ -1,14 +1,14 @@
 /** Browser-session authentication for the Host Connection carrier. */
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { BROWSER_DEVICE_HINTS, readBrowserDeviceDetails } from '@deepseek-ai/dsh-device-hub/identity'
-import type { BrowserDeviceKind, DeviceId, DeviceLogin } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerId } from '@deepseek-ai/dsh-typert-protocol'
-import { CONNECT_PATH } from '@deepseek-ai/dsh-client-connection'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { BROWSER_DEVICE_HINTS, readBrowserDeviceDetails } from '@bld/bld-device-hub/identity'
+import type { BrowserDeviceKind, DeviceId, DeviceLogin } from '@bld/bld-device-hub/types'
+import type { PeerId } from '@bld/bld-typert-protocol'
+import { CONNECT_PATH } from '@bld/bld-client-connection'
+import { HarnessError } from '@bld/bld-error'
 import type { ConnectionInteractions } from './types.ts'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { CredentialProvider, CredentialRecord } from '@deepseek-ai/dsh-credentials'
+import { credentialKey } from '@bld/bld-credentials'
+import type { CredentialProvider, CredentialRecord } from '@bld/bld-credentials'
 import type {
   ConnectionIndexRequest,
   ConnectionIndexResponse,

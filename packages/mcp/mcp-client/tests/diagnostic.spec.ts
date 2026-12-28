@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest'
 import { SdkErrorCode, SdkHttpError } from '@modelcontextprotocol/client'
 import {
   describeError, eventStreamRefused, McpLocalError, mcpRequestError, redactSecrets, sessionRejected,
-} from '@deepseek-ai/dsh-mcp-client/src/diagnostic.ts'
-import { withDeadline } from '@deepseek-ai/dsh-mcp-client/src/deadline.ts'
-import { MissingTemplateValue, resolveTemplateString } from '@deepseek-ai/dsh-mcp-client/src/templates.ts'
+} from '@bld/bld-mcp-client/src/diagnostic.ts'
+import { withDeadline } from '@bld/bld-mcp-client/src/deadline.ts'
+import { MissingTemplateValue, resolveTemplateString } from '@bld/bld-mcp-client/src/templates.ts'
 
 describe('describeError', () => {
   it('keeps a plain error as its own string', () => {

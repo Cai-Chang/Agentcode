@@ -65,12 +65,12 @@ it('omits development artifacts while preserving executable modules, assets and 
     '@deepseek-ai/libreoffice-kit-win32-x64/bin/dsoffice.exe',
     '@deepseek-ai/libreoffice-kit-win32-x64/sources/core-source.json',
     '@deepseek-ai/libreoffice-kit-win32-x64/licenses/MPL-2.0.txt',
-    '@deepseek-ai/dsh/lib/index.js', '@deepseek-ai/dsh/lib/bin.js',
-    '@deepseek-ai/dsh-session/lib/index.js',
-    '@deepseek-ai/dsh/src/bin.ts', '@deepseek-ai/dsh/docs/architecture.md',
-    '@deepseek-ai/dsh/docs/upgrade-guide/v0.2.0/example/guide.md',
-    '@deepseek-ai/dsh-session/src/index.ts',
-    '@deepseek-ai/dsh-client-ui-chat/src/client/Page.tsx',
+    '@bld/bld/lib/index.js', '@bld/bld/lib/bin.js',
+    '@bld/bld-session/lib/index.js',
+    '@bld/bld/src/bin.ts', '@bld/bld/docs/architecture.md',
+    '@bld/bld/docs/upgrade-guide/v0.2.0/example/guide.md',
+    '@bld/bld-session/src/index.ts',
+    '@bld/bld-client-ui-chat/src/client/Page.tsx',
   ]
   try {
     const runtime = runtimeFixture(source)
@@ -114,7 +114,7 @@ it.each(['arm64', 'x64'])('copies only the %s Computer Use helper from a dual-ar
   try {
     const source = join(root, 'source')
     const output = join(root, 'output')
-    const bin = '@deepseek-ai/dsh-cua-macos/native/bin'
+    const bin = '@bld/bld-cua-macos/native/bin'
     const files = ['current.json', 'generation/DSH Computer Use.app/Contents/MacOS/dsh-cua-native',
       'generation/DSH Computer Use.app/Contents/Helpers/dsh-app-cast-helper']
     for (const cpu of ['arm64', 'x64']) {

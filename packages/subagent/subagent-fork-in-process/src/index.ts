@@ -2,12 +2,12 @@
  * The in-process fork provider: a continuable provider whose children start
  * with the parent's completed turns. The subagent
  * manager selects and forks that history.
- * @module @deepseek-ai/dsh-subagent-fork-in-process
+ * @module @bld/bld-subagent-fork-in-process
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { SubagentCapabilities, SubagentProvider } from '@deepseek-ai/dsh-subagent'
+import type { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type { SubagentCapabilities, SubagentProvider } from '@bld/bld-subagent'
 
 export const name = 'subagent-fork-in-process'
 export const inject = ['subagents']

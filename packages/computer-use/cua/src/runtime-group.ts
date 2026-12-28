@@ -1,6 +1,6 @@
 /** Native Computer Use rows owned by the active profile. */
-import { Inject, type Context } from '@deepseek-ai/cordis'
-import { Group, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
+import { Inject, type Context } from '@bld/cordis'
+import { Group, type EntryOptions } from '@bld/cordis-plugin-loader'
 
 /** Keep platform and permission overrides on their original row IDs. An independent frame consumer can
  * remove the frame receiver's cuaEnabled requirement to keep that row mounted while Computer Use is off.

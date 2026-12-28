@@ -1,6 +1,6 @@
 /** Typed failures of Host stall capture. */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@bld/bld-error'
 
 /** Every machine-routable Inspector failure. */
 export const INSPECTOR_ERROR_CODES = [

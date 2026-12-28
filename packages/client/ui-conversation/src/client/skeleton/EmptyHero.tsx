@@ -5,8 +5,8 @@ import { useId } from 'react'
 import type { ReactNode, Ref } from 'react'
 import {
   FishLogo, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
+} from '@bld/bld-client-ui-primitives/client'
+import { workspaceTitleOf } from '@bld/bld-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
 import css from './HeroShell.module.css'
 

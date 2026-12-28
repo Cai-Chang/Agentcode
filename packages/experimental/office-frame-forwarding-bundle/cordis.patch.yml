@@ -2,4 +2,4 @@
   inject: []
 - insert:
     - id: office-preview
-      name: '@deepseek-ai/dsh-client-ui-office-frame-forwarding'
+      name: '@bld/bld-client-ui-office-frame-forwarding'

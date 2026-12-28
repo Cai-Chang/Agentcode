@@ -1,13 +1,13 @@
 /** The `cua-app-icon` resource: one selected application's native icon, read from the Host by address. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-cua/remote'
+import type { Context } from '@bld/cordis'
+import type { ResourceProvider } from '@bld/bld-client-resources/client'
+import type { SessionId } from '@bld/bld-session/types'
+import { RemoteError, remoteErrorOf } from '@bld/bld-typert-protocol'
+import type { RemoteResult } from '@bld/bld-typert-protocol'
+import type {} from '@bld/bld-cua/remote'
 import type { CuaApplicationId } from '../access-types.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /**
      * Native PNG data URL for a Session's Computer Use application, or null when unavailable. Use {@link appIconAddress} for its address.

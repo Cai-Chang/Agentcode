@@ -1,12 +1,12 @@
 /**
  * Shared path resolution and regular-file validation for model-facing read tools.
- * @module @deepseek-ai/dsh-tool-fs/src/read-target
+ * @module @bld/bld-tool-fs/src/read-target
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import type { FsInfo, FsTarget } from '@deepseek-ai/dsh-fs'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@bld/cordis'
+import { FsError } from '@bld/bld-fs'
+import type { FsInfo, FsTarget } from '@bld/bld-fs'
+import type { ToolExecution } from '@bld/bld-tools'
 import type { CallFiles } from './exec-host.ts'
 
 /**

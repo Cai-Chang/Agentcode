@@ -3,7 +3,7 @@ description: "Discover concrete OpenSSH aliases and contribute lazy SSH executio
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-ssh-config
+# @bld/bld-exec-host-ssh-config
 
 English | [中文](README.zh.md)
 
@@ -28,8 +28,8 @@ Make concrete aliases from a local OpenSSH configuration available as execution 
 Mount the registry and discovery provider. The [Execution host bundle](../client-ui-exec-host/README.md) mounts both, reading `~/.ssh/config` with default settings; a profile patch on its `exec-host-ssh-config` row changes them. Each selected destination needs an SSH server and a supported login shell. The [single SSH provider](../exec-host-ssh/README.md#node-runtime) uses a compatible Node on the destination's `PATH`, and installs Node for recognized targets when there is none. Set `ssh.node` to name another Node executable on the destination. Each remote user's default daemon path is `~/.cache/dsh/daemon/daemon-<protocol major>.js`, which is `daemon-1.js` for protocol major 1. Set `ssh.daemonPath` to override this with a common absolute path; the single-SSH provider owns verification and replacement rules.
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-ssh-config'
+- name: '@bld/bld-exec-host'
+- name: '@bld/bld-exec-host-ssh-config'
   config:
     file: ~/.ssh/config
     handlePrefix: ssh-

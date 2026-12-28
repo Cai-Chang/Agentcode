@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import { createThreadChat, h, normalize, type Element, type UserRef } from '@deepseek-ai/cordis-plugin-im-core'
+import type { Context } from '@bld/cordis'
+import { createThreadChat, h, normalize, type Element, type UserRef } from '@bld/cordis-plugin-im-core'
 import { ImChatKey, ImMessageKey, ImSourceId, type ImChat, type ImConfig, type ImMessage } from '../src/api.ts'
 import { ImError } from '../src/error.ts'
 import type { HostResolver } from '../src/media-source.ts'

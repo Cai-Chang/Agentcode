@@ -1,8 +1,8 @@
 /** Shared toolbar warning trigger and non-modal anchored details list. */
 import { useCallback, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { Button, IconCloseOutlineRegular, IconWarningTriangleOutlineRegular, Tooltip, useDismissOnOutsidePointer } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { GlobalStandardProps } from '@bld/bld-client-ui-slots/client'
+import { Button, IconCloseOutlineRegular, IconWarningTriangleOutlineRegular, Tooltip, useDismissOnOutsidePointer } from '@bld/bld-client-ui-primitives/client'
 import common from './TextPreview.module.css'
 import css from './WarningNotice.module.css'
 

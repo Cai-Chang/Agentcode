@@ -3,18 +3,18 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { prepareSessionSnapshotFixtureForComparison } from '@deepseek-ai/dsh-llm-replay'
-import type { Session } from '@deepseek-ai/dsh-session'
+import { createUserMessage } from '@bld/bld-llm'
+import { prepareSessionSnapshotFixtureForComparison } from '@bld/bld-llm-replay'
+import type { Session } from '@bld/bld-session'
 import {
   fixtureContext, formatSystemPromptSnapshot, normalizeSessionSnapshots,
   normalizedSystemPrompts, normalizedToolSchemas, parseToolSchemasSnapshot,
   redactSessionSnapshotIds, reconcileCatalogCreationTimes, refreshFixtureReplacements, scrubSessionSnapshot,
   stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd,
-} from '@deepseek-ai/dsh-session-snapshot'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type {} from '@deepseek-ai/dsh-client-ui-sidechat'
-import type {} from '@deepseek-ai/dsh-goal'
+} from '@bld/bld-session-snapshot'
+import type {} from '@bld/bld-api-session-controller'
+import type {} from '@bld/bld-client-ui-sidechat'
+import type {} from '@bld/bld-goal'
 import {
   launchWebScaffold, normalizeWebSessionVolatiles, rawSessionLog, readPersistedEvents,
   recordedSessionFixturePath, selectedSessionFixture, webSnapshotMode,

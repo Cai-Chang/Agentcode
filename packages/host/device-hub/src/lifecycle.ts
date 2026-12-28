@@ -1,6 +1,6 @@
 /** Ordered delivery of directory changes to scoped Host plugins. */
 import { isDeepStrictEqual } from 'node:util'
-import { FiberState, type Context } from '@deepseek-ai/cordis'
+import { FiberState, type Context } from '@bld/cordis'
 import type { DeviceDirectoryObservation, DeviceId, DeviceInfo, DeviceLifecycleEvent, DeviceObservation } from './types.ts'
 
 type Listener<T> = (value: T) => void | Promise<void>

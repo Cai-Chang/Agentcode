@@ -4,8 +4,8 @@
  * @module
  */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { EnvironmentId, WorkspaceRegistry } from '@deepseek-ai/dsh-workspace'
+import { brandString } from '@bld/bld-brand'
+import type { EnvironmentId, WorkspaceRegistry } from '@bld/bld-workspace'
 
 /** The registry reads the plugin makes. */
 export type EnvironmentSource = Pick<WorkspaceRegistry, 'environments' | 'resolveBySession'>

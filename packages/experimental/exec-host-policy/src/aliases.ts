@@ -1,8 +1,8 @@
 /** Model-visible names of the local and registered execution hosts. @module */
-import type { ExecHostRegistry } from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { ToolArgsError, type ToolHostId } from '@deepseek-ai/dsh-tools'
+import type { ExecHostRegistry } from '@bld/bld-exec-host'
+import { HarnessError } from '@bld/bld-llm'
+import { brandString } from '@bld/bld-brand'
+import { ToolArgsError, type ToolHostId } from '@bld/bld-tools'
 import { holdsMachine, type AllowedHost } from './selection.ts'
 
 /** One execution host as the model names it. */

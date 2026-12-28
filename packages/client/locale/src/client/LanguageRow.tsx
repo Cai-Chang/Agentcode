@@ -5,9 +5,9 @@
  * settings surface.
  */
 import { useCallback, useState } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { IconChevronDownOutlineRegular, Menu } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@bld/bld-client-ui-slots/client'
+import { IconChevronDownOutlineRegular, Menu } from '@bld/bld-client-ui-primitives/client'
+import type {} from '@bld/bld-client-ui-settings/client'
 import type { createLanguageRowStore } from './settings-store.ts'
 import css from './LanguageRow.module.css'
 

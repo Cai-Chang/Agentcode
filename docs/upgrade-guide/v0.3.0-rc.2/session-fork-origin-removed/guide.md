@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-In 0.3.0-rc.2, the `session.fork` Remote method accepted `origin: 'side'`. The child then recorded `origin: 'side'` and the source as `parentSession`, but kept the input its source had queued, its todo list, its plan mode, and its goal. The `sidechat.fork` method of the optional `@deepseek-ai/dsh-client-ui-sidechat` plugin created the same kind of child and cleared all four.
+In 0.3.0-rc.2, the `session.fork` Remote method accepted `origin: 'side'`. The child then recorded `origin: 'side'` and the source as `parentSession`, but kept the input its source had queued, its todo list, its plan mode, and its goal. The `sidechat.fork` method of the optional `@bld/bld-client-ui-sidechat` plugin created the same kind of child and cleared all four.
 
 The next release removes the field:
 
@@ -25,7 +25,7 @@ Existing Sessions are unaffected: a stored side conversation keeps its header an
 ## Migration
 
 1. Find callers that send `origin` to `session.fork`, including `ctx.remote.session.fork({ ..., origin: 'side' })` and `ctx.sessions.fork({ ..., origin: 'side' })`.
-2. For a side conversation, install `@deepseek-ai/dsh-client-ui-sidechat` and call `sidechat.fork({ sessionId })`. It cuts at the source's latest stored event, so remove `atSeq`; pass `titlePrefix` to set the initial title.
+2. For a side conversation, install `@bld/bld-client-ui-sidechat` and call `sidechat.fork({ sessionId })`. It cuts at the source's latest stored event, so remove `atSeq`; pass `titlePrefix` to set the initial title.
 3. For an ordinary fork, delete the `origin` field and keep the rest of the request.
 4. In a Host plugin that needs a side conversation without the plugin's Client half, call `ctx.sessionController.forkSession` with `meta: { origin: 'side', parentSession: sessionId }` and clear the inherited state your feature must not continue in the plan's setup hooks.
 5. Confirm the result: `session.fork` creates an ordinary Session whose header omits `origin` and `parentSession`, and the header of a child created through `sidechat.fork` has `origin: 'side'` and the source as `parentSession`.

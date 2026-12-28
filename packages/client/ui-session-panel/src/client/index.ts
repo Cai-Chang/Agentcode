@@ -8,17 +8,17 @@
  * Session's main folder row and, while the Workspace UI is loaded, the
  * environment row whose button opens the Edit workspace dialog.
  */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { EnvironmentView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type {} from '@deepseek-ai/dsh-client-connection/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@bld/bld-client-store'
+import type {} from '@bld/bld-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-chat/client'
+import type { RemoteHostFacts } from '@bld/bld-api-remotes/client'
+import type { EnvironmentView } from '@bld/bld-api-workspace-controller/client'
+import type {} from '@bld/bld-client-connection/client'
+import type {} from '@bld/bld-client-locale/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
 // Type-only: pulls the `uiWorkspace` service merge.
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type {} from '@bld/bld-client-ui-workspace/client'
 import { SessionPanelActivityHub, type SessionPanelActivities } from './activities.ts'
 import { EnvironmentSection } from './EnvironmentSection.tsx'
 import { islandSource } from './island.ts'
@@ -35,7 +35,7 @@ import type {
 import { SessionPanelState } from './visibility.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh, type SessionPanelKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Session panel copy. */
     sessionPanel: SessionPanelKey
@@ -53,7 +53,7 @@ export type {
   SessionPanelActivityItemDetails, SessionPanelActivityItemStatus, SessionPanelActivityItemUsage,
 } from './activities.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Where plugins report the work of Sessions; the Session panel and Session island read from it. */
     sessionPanelActivities: SessionPanelActivities

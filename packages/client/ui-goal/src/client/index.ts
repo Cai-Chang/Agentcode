@@ -3,25 +3,25 @@
  * read settles and await history before contacting the Host. Creation belongs to the optional command.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { Context as ClientContext } from '@bld/cordis'
+import type { SessionId } from '@bld/bld-session/types'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
 // Type-only: pulls the generated Remote API and ctx.remote merge through the Client assembly boundary.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
+import type {} from '@bld/bld-api-remotes/client'
 // Type-only: pulls the Session Controller service used for projected goal state.
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
+import type {} from '@bld/bld-api-session-controller/client'
 // Type-only: pulls the Chat node slot and its keyed data map.
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
+import type {} from '@bld/bld-client-ui-chat/client'
 // Type-only: pulls the Conversation service and input-dock slot.
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-conversation/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
+import type {} from '@bld/bld-client-locale/client'
 // Type-only: pulls the renderer-owned slots service.
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
 // Type-only: pulls the Session standard useProjection seat.
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+import type {} from '@bld/bld-client-ui-session/client'
 // Type-only: the `goal` SessionProjectionMap key merge (single source, the domain's pure outlet).
-import type { GoalProjection, GoalRef } from '@deepseek-ai/dsh-goal/client'
+import type { GoalProjection, GoalRef } from '@bld/bld-goal/client'
 import type { GoalActionResult, GoalBarInjected } from './slots.ts'
 import { createGoalActivationSource } from './activation-source.ts'
 import { GoalDock } from './GoalBar.tsx'
@@ -38,14 +38,14 @@ export type {
 } from './slots.ts'
 export type { GoalKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@bld/bld-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A live goal read waiting for initial history and its RPC result. */
     goalActivation: unknown
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@bld/bld-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** The goal strip's copy. */
     goal: GoalKey

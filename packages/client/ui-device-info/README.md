@@ -3,7 +3,7 @@ description: "Read available browser device information synchronously without an
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-device-info
+# @bld/bld-client-ui-device-info
 
 English | [中文](README.zh.md)
 
@@ -27,7 +27,7 @@ User-Agent rules interpret the fields the page can read. Browser features help i
 <a id="use-the-plugin"></a>
 ## Use the plugin
 
-The package root registers the Client plugin for Cordis Loader. The `/client` entry exposes `ctx.deviceInfo.getClientInfo()`, which reads the current page synchronously. Import the `DeviceInfoService` interface and result types from `@deepseek-ai/dsh-client-ui-device-info/types`.
+The package root registers the Client plugin for Cordis Loader. The `/client` entry exposes `ctx.deviceInfo.getClientInfo()`, which reads the current page synchronously. Import the `DeviceInfoService` interface and result types from `@bld/bld-client-ui-device-info/types`.
 
 The default Web app mounts the plugin alongside [Device Hub](../../host/device-hub/README.md#register-devices). Device Hub collects after browser login and uses the result to supplement its directory. Other consumers choose when to read, transmit, or display the result.
 

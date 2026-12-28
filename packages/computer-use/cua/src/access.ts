@@ -1,13 +1,13 @@
 /** Browser controls for the provider's application decisions and native permission work. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-config-editor'
-import type {} from '@deepseek-ai/dsh-ptc-runtime'
-import { resolvePersistentExecution } from '@deepseek-ai/dsh-ptc-runtime-node/configuration'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import type { SessionId } from '@bld/bld-session/types'
+import type {} from '@bld/bld-config-editor'
+import type {} from '@bld/bld-ptc-runtime'
+import { resolvePersistentExecution } from '@bld/bld-ptc-runtime-node/configuration'
+import { Remote, TypertRemoteService } from '@bld/bld-typert-protocol'
 import { ApplicationAccess, type AccessOptions } from './application-access.ts'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@bld/bld-util-values'
 import { z } from 'zod'
 import { ApplicationIcon } from './protocol.ts'
 import { NativeClient, type NativeClientConfig, type NativeChannelFactory } from './native-client.ts'
@@ -53,7 +53,7 @@ const systemPermissions = z.discriminatedUnion('platform', [z.object({
   elevated: z.boolean(), helper: permissionProcess,
 })])
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Native permission controls and executor-owned application consent. */
     cuaAccess: CuaAccess

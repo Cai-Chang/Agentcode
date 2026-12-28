@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { ManagementError } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ManagementError } from '@bld/bld-api-remotes/client'
 import { PackageErrorNotice } from '../src/client/PackageErrorNotice.tsx'
 import { en, zh, type PluginManagerLocaleKey } from '../src/client/locales.ts'
 import { managementText, type Translate } from '../src/client/presentation.ts'

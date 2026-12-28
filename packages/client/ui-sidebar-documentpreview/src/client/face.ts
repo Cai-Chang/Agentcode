@@ -3,13 +3,13 @@
  * disposal invalidate pending results so stale reads cannot refill a cleared tab.
  * @see [How it reads](../../README.md#how-it-reads)
  */
-import type { BoundActions } from '@deepseek-ai/dsh-client-store'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { BoundActions } from '@bld/bld-client-store'
+import type { TabId } from '@bld/bld-client-ui-dockkit/client'
+import type { SessionId } from '@bld/bld-session/types'
 import type { ReadDocumentBytes, ReadWorkspaceFilePage, SessionFile } from './rpc.ts'
 import type { TextStore } from './store.ts'
 import type { DocumentLoadMode } from './document/registry.ts'
-import type { Resources } from '@deepseek-ai/dsh-client-resources/client'
+import type { Resources } from '@bld/bld-client-resources/client'
 import { ResourceGroup } from './document/resource-group.ts'
 
 /** The preview's injected business face, as the body receives it. */

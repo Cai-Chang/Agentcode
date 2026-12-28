@@ -3,7 +3,7 @@ description: "Translate text with anonymous services or a selected model and reu
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-translator
+# @bld/bld-experimental-translator
 
 English | [中文](README.zh.md)
 

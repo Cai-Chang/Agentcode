@@ -1,7 +1,7 @@
 /** Shared account settings schema used by the Host plugin and Client tests. */
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@bld/cordis'
 import { type ContactConfig, ContactConfigFields } from './contact-config.ts'
-import z from '@deepseek-ai/schemastery'
+import z from '@bld/schemastery'
 import { OnboardingSettingsFields, type OnboardingStep, type OnboardingPurpose, type OnboardingProcess } from './onboarding-settings.ts'
 
 /** Public contact options and live device-local onboarding progress. */

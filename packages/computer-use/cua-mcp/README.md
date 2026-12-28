@@ -3,7 +3,7 @@ description: "Serve Computer Use to Codex, Claude Code, and other MCP clients fr
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-cua-mcp
+# @bld/bld-cua-mcp
 
 English | [中文](README.zh.md)
 

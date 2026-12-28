@@ -1,7 +1,7 @@
 /**
- * `@deepseek-ai/satori-element`: the Satori element vocabulary.
+ * `@bld/satori-element`: the Satori element vocabulary.
  *
- * Also the JSX runtime entry (`jsxImportSource: '@deepseek-ai/satori-element'`): `jsx`, `jsxs`, `jsxDEV`,
+ * Also the JSX runtime entry (`jsxImportSource: '@bld/satori-element'`): `jsx`, `jsxs`, `jsxDEV`,
  * `Fragment` and the `JSX` namespace.
  */
 
@@ -11,6 +11,6 @@ export { type Attrs, type BareTag, type Component, type ElementFactory, Fragment
 export * from './normalize.ts'
 export * from './variants.ts'
 export * from './text.ts'
-export { escape, unescape } from '@deepseek-ai/cordis-element'
+export { escape, unescape } from '@bld/cordis-element'
 
 export { h as default } from './factory.ts'

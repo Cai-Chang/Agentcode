@@ -8,14 +8,14 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { SandboxInvalidRootError } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
+import { SandboxInvalidRootError } from '@bld/bld-sandbox'
+import type { SandboxPolicy } from '@bld/bld-sandbox'
 import {
   BWRAP_DENIAL_SIGNATURES,
   BWRAP_RUNNER_FAILURE_RULES,
   bwrapProfileArgs,
   bwrapRunnerArgv,
-} from '@deepseek-ai/dsh-util-bwrap'
+} from '@bld/bld-util-bwrap'
 
 const RO: SandboxPolicy = { mode: 'read-only', workspaceRoot: '/ws' }
 const WW: SandboxPolicy = { mode: 'workspace-write', workspaceRoot: '/ws' }

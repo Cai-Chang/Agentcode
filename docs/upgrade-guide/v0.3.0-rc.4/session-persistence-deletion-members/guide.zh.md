@@ -9,7 +9,7 @@ description: "SessionPersistence 新增两个抽象成员，第三方持久化�
 
 ## 变更
 
-`@deepseek-ai/dsh-session-persistence` 中的抽象类 `SessionPersistence` 新增两个抽象成员，每个后端都需要实现：
+`@bld/bld-session-persistence` 中的抽象类 `SessionPersistence` 新增两个抽象成员，每个后端都需要实现：
 
 - `capabilities()` 返回 `{ delete: boolean }`，表示后端能否删除已存储会话。
 - `reserveDeletion(id, options?)` 获取并持有该会话的写锁，返回带 `delete()` 与 `release()` 的 `SessionDeletionReservation`。

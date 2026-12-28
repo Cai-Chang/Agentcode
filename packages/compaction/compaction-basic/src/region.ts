@@ -2,28 +2,28 @@
  * Surface retention selection and the shared log-recorded compaction
  * transaction for automatic open-turn and manual idle-session compaction.
  *
- * @module @deepseek-ai/dsh-compaction-basic/region
+ * @module @bld/bld-compaction-basic/region
  */
 
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
+import { brandString } from '@bld/bld-brand'
+import type { CompactionId } from '@bld/bld-compaction/types'
 import {
   ManualCompactionError,
   compactCheckpointSource,
   isCompactCheckpointSource,
   toolPairingBalancedAfter,
   toolPairingBalancedBefore,
-} from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError, createUserMessage, errorChain, freezeMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, Message, ToolResultMessage, UserMessage } from '@deepseek-ai/dsh-llm'
-import type { TokenMeasurement, TokenMeter } from '@deepseek-ai/dsh-token-meter'
-import { estimateToolsTokens } from '@deepseek-ai/dsh-token-meter/estimate'
-import { SessionSeq, type Session, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@bld/bld-compaction'
+import type { CompactionResult } from '@bld/bld-compaction'
+import type { CommandId } from '@bld/bld-commands/types'
+import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError, createUserMessage, errorChain, freezeMessage } from '@bld/bld-llm'
+import type { ContentBlock, Message, ToolResultMessage, UserMessage } from '@bld/bld-llm'
+import type { TokenMeasurement, TokenMeter } from '@bld/bld-token-meter'
+import { estimateToolsTokens } from '@bld/bld-token-meter/estimate'
+import { SessionSeq, type Session, type SessionEvent } from '@bld/bld-session'
+import type { Agent } from '@bld/bld-agent'
 import { recentMessages } from './recent-messages.ts'
 import type { FileText } from './recent-messages.ts'
 import { frameSummary, OMISSION_NOTE, OMISSION_NOTE_TOKENS, SummaryTooLargeError } from './summarizer.ts'

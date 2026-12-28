@@ -2,14 +2,14 @@
  * Shares a random UUID per harness home without deriving it from identifying data. Each process caches the
  * ID by resolved path, so deleting the file takes effect on the next launch.
  * @see [Observing and resetting the id](../README.md#observing-and-resetting-the-id)
- * @module @deepseek-ai/dsh-anonymous-user-id
+ * @module @bld/bld-anonymous-user-id
  */
 
 import { randomUUID } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import { resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import type { Branded } from '@bld/bld-brand'
+import { resolveDshHome } from '@bld/bld-home-paths'
 
 /** A harness-home-scoped anonymous user id (random UUID v4). */
 export type AnonymousUserId = Branded<'AnonymousUserId'>

@@ -6,11 +6,11 @@
 
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
-import { defineDomain } from '@deepseek-ai/dsh-storage-domain'
+import { defineDomain } from '@bld/bld-storage-domain'
 import type {
   ChangeRequestBrief, ChangeRequestBriefListener, ChangeRequestKnownState, ChangeRequestRef,
-} from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@bld/bld-experimental-forge/types'
+import type { SessionId } from '@bld/bld-session/types'
 import type { ForgeChangeRequestListState, ForgeChangeRequestStatesFrame } from './types.ts'
 
 const stateSchema: z.ZodType<ForgeChangeRequestListState> = z.object({

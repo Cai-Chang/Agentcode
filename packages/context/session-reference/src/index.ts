@@ -2,24 +2,24 @@
  * Cross-session snapshot preparation. Hosts adapt mentions into structured
  * references; this service owns exact reads, projection, budgets, and durable context.
  *
- * @module @deepseek-ai/dsh-session-reference
+ * @module @bld/bld-session-reference
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { TextSearchIndex, type SearchKeys } from '@deepseek-ai/dsh-util-text-search'
-import { createUserMessage, freezeMessage, LlmError } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, LlmCallConfig, LlmResolvedModelInfo, UserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@bld/cordis'
+import z from '@bld/schemastery'
+import type { Agent, PreStepDecision } from '@bld/bld-agent'
+import { Remote, TypertRemoteService } from '@bld/bld-typert-protocol'
+import { TextSearchIndex, type SearchKeys } from '@bld/bld-util-text-search'
+import { createUserMessage, freezeMessage, LlmError } from '@bld/bld-llm'
+import type { ContentBlock, LlmCallConfig, LlmResolvedModelInfo, UserMessage } from '@bld/bld-llm'
+import type { SessionId } from '@bld/bld-session'
 // Type-only: the `title` projection key plus the registry Context merge —
 // the live and zero-I/O projection faces discovery labels from.
-import type { ProjectionSnapshot } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type { SessionRecord, SessionSurfaceSnapshot } from '@deepseek-ai/dsh-session-query'
+import type { ProjectionSnapshot } from '@bld/bld-session-projection'
+import type {} from '@bld/bld-session-title'
+import type {} from '@bld/bld-subagent'
+import type {} from '@bld/bld-system-prompt'
+import type { SessionRecord, SessionSurfaceSnapshot } from '@bld/bld-session-query'
 import { prepareReferenceOmission, REFERENCE_WARNING } from './spill.ts'
 import {
   DEFAULT_CANDIDATE_LIMIT,
@@ -62,7 +62,7 @@ const PROMPT_SUFFIX = '\n</referenced-sessions>'
 /** Projection keys a discovery label is answered from. */
 const LABEL_KEYS = ['title', 'subagent'] as const
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     sessionReferenceResolver: SessionReferenceResolver
   }

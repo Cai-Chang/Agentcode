@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-remote-config",
+  "name": "@bld/bld-remote-config",
   "description": "Periodic remote configuration retrieval with persistent validated snapshots",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -32,25 +32,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-storage-domain": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-json": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-storage-domain": "workspace:*",
+    "@bld/bld-storage": "workspace:*",
+    "@bld/bld-storage-json": "workspace:*",
     "@types/js-yaml": "^4.0.9",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*"
+    "@bld/cordis-plugin-loader": "workspace:~",
+    "@bld/cordis-plugin-include": "workspace:~",
+    "@bld/bld-deepseek-account": "workspace:*",
+    "@bld/bld-http-proxy": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@bld/bld-timeout": "workspace:*",
+    "@bld/schemastery": "workspace:~",
     "js-yaml": "^4.3.2",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-anonymous-user-id": "workspace:*"
+    "@bld/bld-anonymous-user-id": "workspace:*"
   }
 }

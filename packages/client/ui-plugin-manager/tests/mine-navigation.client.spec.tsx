@@ -432,7 +432,7 @@ describe('Mine name search', () => {
       label: 'Built-in',
       entries: [
         { id: 'web', label: 'Recherche et récupération web', itemId: 'web-search' },
-        { id: 'compact', label: 'Compact summary', packageName: '@deepseek-ai/dsh-compact', searchTitles: ['上下文压缩'] },
+        { id: 'compact', label: 'Compact summary', packageName: '@bld/bld-compact', searchTitles: ['上下文压缩'] },
       ],
     }]
     render(

@@ -1,40 +1,40 @@
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type { ToolExecutionInput } from '@deepseek-ai/dsh-tools'
-import * as PtcRegistryPlugin from '@deepseek-ai/dsh-tool-registry-ptc'
+import type { ScopeKey } from '@bld/bld-scope'
+import type { ToolExecutionInput } from '@bld/bld-tools'
+import * as PtcRegistryPlugin from '@bld/bld-tool-registry-ptc'
 import { PtcToolRegistry, CodeRunFailedError, CodeResetFailedError } from '../src/index.ts'
 import { createRunCodeTransport } from '../src/ptc.ts'
 import { PtcCalls } from '../src/ptc-calls.ts'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tool-registry-native'
-import SandboxPolicy, { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import { ESCALATION_SCHEMA_FIELDS } from '@deepseek-ai/dsh-sandbox'
+import { NativeToolRegistry } from '@bld/bld-tool-registry-native'
+import SandboxPolicy, { setSandboxMode } from '@bld/bld-sandbox-policy'
+import { ESCALATION_SCHEMA_FIELDS } from '@bld/bld-sandbox'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, HarnessError, type ToolCallId  } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import SystemPrompt, { renderPrompt, type PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { PtcImage, PtcRuntime, PtcRuntimeError, PtcInspectableValue } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunFailure, PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH, defineTool, projectToolSchema, type ToolHostId, type ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import { AgentToolRegistry, ToolStep, ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { defineContentToolFixture, executeDefinitionFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { JsonSchemaNode, PostToolDecision, ToolDefinition, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { Agent, AgentCancelCause } from '@deepseek-ai/dsh-agent'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@deepseek-ai/dsh-user-approval'
-import type { SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import SessionProjections from '@deepseek-ai/dsh-session-projection'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService, provideWorkingDirectoryFixture } from '@bld/bld-agent-loop-testkit'
+import { Context } from '@bld/cordis'
+import { brandString } from '@bld/bld-brand'
+import { createUserMessage, HarnessError, type ToolCallId  } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+import type { AttachmentId } from '@bld/bld-attachment'
+import type { ToolSchema } from '@bld/bld-llm'
+import { createScope } from '@bld/bld-scope'
+import type { Scope } from '@bld/bld-scope'
+import SystemPrompt, { renderPrompt, type PromptAssembly } from '@bld/bld-system-prompt'
+import { PtcImage, PtcRuntime, PtcRuntimeError, PtcInspectableValue } from '@bld/bld-ptc-runtime'
+import type { PtcRunFailure, PtcRunRequest, PtcRunResult } from '@bld/bld-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH, defineTool, projectToolSchema, type ToolHostId, type ToolHostTarget } from '@bld/bld-tools'
+import ExecHostRegistry from '@bld/bld-exec-host'
+import { AgentToolRegistry, ToolStep, ToolExecutionPipeline } from '@bld/bld-tools/pipeline'
+import { defineContentToolFixture, executeDefinitionFixture } from '@bld/bld-tool-testkit'
+import type { JsonSchemaNode, PostToolDecision, ToolDefinition, ToolExecutionResult } from '@bld/bld-tools'
+import type { Agent, AgentCancelCause } from '@bld/bld-agent'
+import { type SessionId, SessionSeq } from '@bld/bld-session'
+import type { Session as SessionInterface } from '@bld/bld-session'
+import SessionStore from '@bld/bld-session-store'
+import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@bld/bld-user-approval'
+import type { SessionEvent, SessionEventMap } from '@bld/bld-session'
+import type { JsonValue } from '@bld/bld-util-values'
+import SessionProjections from '@bld/bld-session-projection'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'order-probe': { kind: 'order-probe' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed
@@ -53,7 +53,7 @@ const testToolSignal = new AbortController().signal
 
 /** A scriptable in-repo PtcRuntime: each test sets `behavior` to drive the bindings however it needs. */
 class FakeRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@bld/bld-ptc-runtime').PtcRunRequest): import('@bld/bld-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language: string
   readonly isolation = 'fake'
@@ -2963,7 +2963,7 @@ describe('per-agent presentation', () => {
   })
 
   it('inherits a STANDING preset scope\'s mode down the chain, agents beside it unaffected', async () => {
-    const { bindScopeParent } = await import('@deepseek-ai/dsh-scope')
+    const { bindScopeParent } = await import('@bld/bld-scope')
     const { ctx, systemPrompt } = await setup({ mode: 'native' })
     const calls = registerEcho(ctx)
     // The preset's standing scope declares once; the agent only PARENTS to it
@@ -3493,7 +3493,7 @@ describe('per-program execution controls', () => {
     const { ctx, agent, runtime, execute } = await controlledSetup()
     try {
       let observedParentMode: string | undefined
-      let observedParentToken: import('@deepseek-ai/dsh-tools').ToolExecutionToken | undefined
+      let observedParentToken: import('@bld/bld-tools').ToolExecutionToken | undefined
       let approvalCount = 0
       const observedSchemas: Record<string, unknown> = {}
       ctx.on('tools/pre-execute', (exec, next) => {
@@ -4580,6 +4580,6 @@ it('keeps the latest idle release tracked when a prior workspace-root release fa
   expect(release).toHaveBeenCalledTimes(1)
 })
 
-function admittedMessages(assembly: import('@deepseek-ai/dsh-system-prompt').PromptAssembly) {
+function admittedMessages(assembly: import('@bld/bld-system-prompt').PromptAssembly) {
   return assembly.systemUpdates(false).map(update => update.message)
 }

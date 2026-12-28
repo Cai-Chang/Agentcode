@@ -3,7 +3,7 @@ description: "The file-backed credentials provider for users and maintainers cho
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-credentials-local
+# @bld/bld-credentials-local
 
 English | [中文](README.zh.md)
 
@@ -34,7 +34,7 @@ Use it as the default local store: the product's base composition loads it, and 
 ### Setting it up
 
 ```yaml
-- name: '@deepseek-ai/dsh-credentials-local'
+- name: '@bld/bld-credentials-local'
   config:
     path: /absolute/path/to/.credentials.yaml
 ```
@@ -53,8 +53,8 @@ The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-a
 Save a key with `set`, remove it with `unset`, and check whether a key is configured with `describe` — the same operations the credential API provides:
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
+import type { Context } from '@bld/cordis'
+import { credentialRef } from '@bld/bld-credentials'
 
 declare const ctx: Context
 
@@ -163,7 +163,7 @@ The document carries `version: 1`, stamped on every write. A boot that recognize
 
 Every rejection of the document's content — YAML syntax, an unsupported `version`, an unrecognized layout, or an inadmissible `refs` or `records` entry — throws `CredentialsDocumentError` with code `CREDENTIALS_DOCUMENT_INVALID`, the document path, and an `issue` that classifies the reason by position, section, or entry name. A permission or read failure keeps its own error, because moving the file aside would not cure it.
 
-The `@deepseek-ai/dsh-credentials-local/document-recovery` entry serves a launcher process that cannot load the provider. `credentialsDocumentFailureOf` finds the rejection among a startup failure's causes, matching by `name` and `code` so a provider loaded from another copy of the package is recognized. `parseCredentialsDocumentFailure` validates that description after a process boundary. `resetCredentialsDocument` renames the document to `<path>.bak-<Unix milliseconds>` (with an ordinal on collision) under the writer lock, and requires the provider to have stopped; a failed rename throws `CREDENTIALS_DOCUMENT_RESET_FAILED` and leaves the document in place. The backup holds every stored value with its permission bits unchanged; nothing reads or removes it afterwards, so delete it by hand once it is no longer needed.
+The `@bld/bld-credentials-local/document-recovery` entry serves a launcher process that cannot load the provider. `credentialsDocumentFailureOf` finds the rejection among a startup failure's causes, matching by `name` and `code` so a provider loaded from another copy of the package is recognized. `parseCredentialsDocumentFailure` validates that description after a process boundary. `resetCredentialsDocument` renames the document to `<path>.bak-<Unix milliseconds>` (with an ordinal on collision) under the writer lock, and requires the provider to have stopped; a failed rename throws `CREDENTIALS_DOCUMENT_RESET_FAILED` and leaves the document in place. The backup holds every stored value with its permission bits unchanged; nothing reads or removes it afterwards, so delete it by hand once it is no longer needed.
 
 ### Diagnostics never quote a value
 

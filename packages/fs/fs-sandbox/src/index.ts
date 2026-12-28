@@ -3,17 +3,17 @@
  * before delegating to LocalFileSystem. This narrows the ancestor symlink race but cannot isolate
  * untrusted code. Reads pass through in every mode.
  * @see [Threat model](../README.md#threat-model)
- * @module @deepseek-ai/dsh-fs-sandbox
+ * @module @bld/bld-fs-sandbox
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import type { Config as LocalConfig } from '@deepseek-ai/dsh-fs-local'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import type { FsDeleteOutcome, FsMoveOutcome, FsEditOutcome, FsEditRequest, FsTarget, FsVersion, FsWriteIntent, FsWriteBytesOutcome, FsWriteOutcome } from '@deepseek-ai/dsh-fs'
-import { writableRoots } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
+import { Context } from '@bld/cordis'
+import { LocalFileSystem } from '@bld/bld-fs-local'
+import type { Config as LocalConfig } from '@bld/bld-fs-local'
+import { FsError } from '@bld/bld-fs'
+import type { FsDeleteOutcome, FsMoveOutcome, FsEditOutcome, FsEditRequest, FsTarget, FsVersion, FsWriteIntent, FsWriteBytesOutcome, FsWriteOutcome } from '@bld/bld-fs'
+import { writableRoots } from '@bld/bld-sandbox'
+import type { SandboxExecutionPolicy, SandboxMode } from '@bld/bld-sandbox'
+import type {} from '@bld/bld-sandbox-policy'
 import { isPathUnder } from './containment.ts'
 
 /**

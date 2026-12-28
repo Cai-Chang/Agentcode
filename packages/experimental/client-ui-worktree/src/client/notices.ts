@@ -1,7 +1,7 @@
 /** The store behind the notices of worktree actions. */
 
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { HostObservable } from '@bld/bld-client-ui-slots/client'
 import type { WorktreeUiKey } from './locales.ts'
 
 /** One notice; `seq` keys the toast so a repeated notice restarts it. */

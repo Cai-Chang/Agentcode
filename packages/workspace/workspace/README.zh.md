@@ -3,7 +3,7 @@ description: "面向选择、挂载或排查持久 workspace 记录、其会话�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-workspace
+# @bld/bld-workspace
 
 [English](README.md) | 中文
 
@@ -36,14 +36,14 @@ kind: "package-reference"
 此包需要会话存储、会话持久化后端，以及保存其记录的存储行。最小组合如下：
 
 ```yaml
-- name: '@deepseek-ai/dsh-session-store'
-- name: '@deepseek-ai/dsh-session-persistence-jsonl'
-- name: '@deepseek-ai/dsh-storage'
-- name: '@deepseek-ai/dsh-storage-json'
-- name: '@deepseek-ai/dsh-storage-domain'
+- name: '@bld/bld-session-store'
+- name: '@bld/bld-session-persistence-jsonl'
+- name: '@bld/bld-storage'
+- name: '@bld/bld-storage-json'
+- name: '@bld/bld-storage-domain'
   config:
     backend: json
-- name: '@deepseek-ai/dsh-workspace'
+- name: '@bld/bld-workspace'
 ```
 
 挂载这些行之后，创建项目会立即出现在列表中并在重启后保留；首次启动还会按会话运行的目录对既有会话分组。如果缺少某个必需依赖，workspace 功能会一直不可用，直到它被挂载。

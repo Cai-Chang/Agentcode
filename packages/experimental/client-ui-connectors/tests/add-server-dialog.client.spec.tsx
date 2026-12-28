@@ -2,8 +2,8 @@
 /** Creation overlays reuse the server form while keeping failed drafts available for retry. */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { bindSnapshotSelector } from '@bld/bld-client-test-runtime'
+import { createSnapshotStore } from '@bld/bld-client-store'
 import { AddServerDialog, type AddServerDialogProps } from '../src/client/AddServerDialog.tsx'
 import type { CustomServersState } from '../src/client/custom-servers-store.ts'
 import { en, type ConnectorsLocaleKey } from '../src/client/locales.ts'

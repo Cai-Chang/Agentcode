@@ -1,7 +1,7 @@
 /** Device recognition from deployment-owned evidence across independent authentication providers. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { DeviceLogoutProvider, DeviceRecognitionRegistration } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@bld/cordis'
+import type { DeviceLogoutProvider, DeviceRecognitionRegistration } from '@bld/bld-device-hub/types'
+import type { PeerScope } from '@bld/bld-typert-protocol'
 import { expect, it, vi } from 'vitest'
 import { browserProfileId, newDeviceId } from '../src/identity.ts'
 import { caller, fixture, gateway, reportProfile } from './host-fixture.ts'

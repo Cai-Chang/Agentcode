@@ -8,9 +8,9 @@ import {
 } from 'react'
 import {
   Button, Checkbox, Modal, RiskConfirmation, StateDot, Tag, Tooltip, focusWithoutRing, type StateDotState,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { Translate } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-client-ui-primitives/client'
+import type { Translate } from '@bld/bld-client-ui-slots/client'
+import { assertNever } from '@bld/bld-util-values'
 import type { ImportPreview, OpenImportState } from './import-store.ts'
 import type { ConnectorsLocaleKey } from './locales.ts'
 import { credentialRef } from '../server-form.ts'

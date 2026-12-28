@@ -4,7 +4,7 @@ import { vi } from 'vitest'
 import type { Mock } from 'vitest'
 import type {
   SessionWorktree, SessionWorktreeCreation, SessionWorktreeFailure,
-} from '@deepseek-ai/dsh-experimental-worktree/types'
+} from '@bld/bld-experimental-worktree/types'
 import type { WorktreeUiState, WorktreeUiWorktree } from '../src/types.ts'
 
 /** The checked-out branch and abbreviated commit of a ready checkout. */

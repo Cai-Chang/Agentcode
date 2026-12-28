@@ -9,7 +9,7 @@ description: "本地 subagent 提供方以 continuable 声明代替 prepareConti
 
 ## 变更
 
-`@deepseek-ai/dsh-subagent` 包移除了 `SubagentProvider.prepareContinuable()`、`ContinuableCreateRequest` 和 `ContinuableCreateSpec`。本地提供方设置 `continuable: true`，由 subagent 管理器创建其子级。设置 `inheritsParentContext: true` 时，管理器把父级已完成的轮次 fork 给每个子级。提供方不能再返回自己的 `seed`。`childSessionMeta()` 不再接受 `isSeeded` 参数；管理器在把继承前缀传给 `ctx.agents.create()` 时把子级标记为带 seed。
+`@bld/bld-subagent` 包移除了 `SubagentProvider.prepareContinuable()`、`ContinuableCreateRequest` 和 `ContinuableCreateSpec`。本地提供方设置 `continuable: true`，由 subagent 管理器创建其子级。设置 `inheritsParentContext: true` 时，管理器把父级已完成的轮次 fork 给每个子级。提供方不能再返回自己的 `seed`。`childSessionMeta()` 不再接受 `isSeeded` 参数；管理器在把继承前缀传给 `ctx.agents.create()` 时把子级标记为带 seed。
 
 注册本地 subagent 提供方或调用 `childSessionMeta()` 的插件会受到影响。
 

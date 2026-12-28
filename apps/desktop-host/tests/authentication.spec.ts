@@ -1,17 +1,17 @@
 /** Desktop credential delivery and provider lifetime through the private IPC channel. */
 import { EventEmitter, once } from 'node:events'
 import { randomBytes } from 'node:crypto'
-import { Context } from '@deepseek-ai/cordis'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import WebServer from '@deepseek-ai/dsh-host-webserver'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import TypertGateway from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccess from '@deepseek-ai/dsh-api-remote-access'
+import { Context } from '@bld/cordis'
+import * as Connection from '@bld/bld-client-connection'
+import WebServer from '@bld/bld-host-webserver'
+import TypertRegistry from '@bld/bld-typert-registry'
+import TypertGateway from '@bld/bld-api-gateway'
+import RemoteAccess from '@bld/bld-api-remote-access'
 import WebSocket from 'ws'
 import OperatorFixture from '../../../packages/api/gateway/tests/operator-connect-fixture.ts'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { DesktopAuthenticationEnd, receiveDesktopSecret } from '../src/authentication.ts'
-import * as DesktopAuthentication from '@deepseek-ai/dsh-host-authentication-desktop'
+import * as DesktopAuthentication from '@bld/bld-host-authentication-desktop'
 
 class Channel extends EventEmitter {
   connected = true

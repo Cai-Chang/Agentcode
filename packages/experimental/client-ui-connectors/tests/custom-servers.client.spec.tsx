@@ -5,9 +5,9 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { bindSnapshotSelector } from '@bld/bld-client-test-runtime'
+import { createSnapshotStore } from '@bld/bld-client-store'
+import type { JsonValue } from '@bld/bld-util-values'
 import { CustomServersFailureToast, type CustomServersFailureToastProps } from '../src/client/CustomServersFailureToast.tsx'
 import { CustomServersSection, type CustomServersSectionProps, type CustomServersView } from '../src/client/CustomServersSection.tsx'
 import type { CustomServer, CustomServersState, ProbeState } from '../src/client/custom-servers-store.ts'

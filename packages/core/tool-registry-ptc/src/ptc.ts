@@ -9,30 +9,30 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { isDeepStrictEqual } from 'node:util'
 import type { PtcDispatchLog } from './runtime-types.ts'
-import { symbols, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { createUserMessage, HarnessError, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+import { symbols, type Context } from '@bld/cordis'
+import type { Agent } from '@bld/bld-agent'
+import { brandString } from '@bld/bld-brand'
+import { extractTextContent } from '@bld/bld-llm/message'
+import { createUserMessage, HarnessError, resolveImageAttachmentAccess } from '@bld/bld-llm'
+import { errorMessage } from '@bld/bld-error'
 
-import type { ContentBlock, MessageId, ToolCallId, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { PtcImage, PtcInspectableValue } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcJsonValue, PtcOutput } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type {} from '@deepseek-ai/dsh-exec-host'
-import { approveEscalation, ESCALATION_SCHEMA_FIELDS, validateEscalationArgs, WIDER_MODES } from '@deepseek-ai/dsh-sandbox'
-import type { EscalationHost, EscalationRequest, SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import { deepFreeze, snapshotJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { ContentBlock, MessageId, ToolCallId, ToolSchema } from '@bld/bld-llm'
+import { PtcImage, PtcInspectableValue } from '@bld/bld-ptc-runtime'
+import type { PtcJsonValue, PtcOutput } from '@bld/bld-ptc-runtime'
+import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@bld/bld-ptc-runtime'
+import type {} from '@bld/bld-exec-host'
+import { approveEscalation, ESCALATION_SCHEMA_FIELDS, validateEscalationArgs, WIDER_MODES } from '@bld/bld-sandbox'
+import type { EscalationHost, EscalationRequest, SandboxExecutionPolicy } from '@bld/bld-sandbox'
+import type {} from '@bld/bld-user-approval'
+import type {} from '@bld/bld-working-directory'
+import type {} from '@bld/bld-sandbox-policy'
+import { deepFreeze, snapshotJsonValue, type JsonValue } from '@bld/bld-util-values'
 import {
   defineTool, HostUnavailableError, parameterSchemaSpecToJsonSchema, RUN_CODE_NAME,
   TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError, type ToolExecutionToken, type ToolHostTarget,
-} from '@deepseek-ai/dsh-tools'
-import type { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
+} from '@bld/bld-tools'
+import type { ToolExecutionPipeline } from '@bld/bld-tools/pipeline'
+import { scopeTarget } from '@bld/bld-scope'
 import { WorkspaceRootChanged, type PtcCalls } from './ptc-calls.ts'
 import { CodeRunFailedError, ToolCallLimitExceededError } from './errors.ts'
 import { substituteProgramImages } from './program-images.ts'
@@ -40,7 +40,7 @@ import type { Config } from './config.ts'
 import { projectBindingSchema } from './ts-types.ts'
 import type {
   ToolDefinition, ToolHostMode, ToolExecution, ToolExecutionFailure, ToolExecutionResult, ToolRunContext,
-} from '@deepseek-ai/dsh-tools'
+} from '@bld/bld-tools'
 import type {} from './types.ts'
 
 /** The model-facing name of the PTC mode tool. */
@@ -1006,7 +1006,7 @@ export function createRunCodeTransport(
 /**
  * Resolve the bound exec host's display name and effective directory for the outer
  * escalation prompt and audit record, failing closed when `execHosts` is absent.
- * Deliberate local copy matching `tool-fs` and `tool-bash` to avoid cross-package churn in `@deepseek-ai/dsh-sandbox`.
+ * Deliberate local copy matching `tool-fs` and `tool-bash` to avoid cross-package churn in `@bld/bld-sandbox`.
  * @param ctx - plugin context supplying the optional `execHosts` registry.
  * @param target - the exec host target bound to the current tool execution.
  * @param signal - aborts the host capability lookup when the call cancels.

@@ -3,7 +3,7 @@ description: "通过 Desktop 共享纹理预览会话 Agent 选定的应用窗�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-app-cast
+# @bld/bld-app-cast
 
 [English](README.md) | 中文
 

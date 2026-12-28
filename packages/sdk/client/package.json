@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-sdk-client",
+  "name": "@bld/bld-sdk-client",
   "description": "TypeScript client SDK for driving a Beiliande runtime subprocess over stdio JSON-RPC: the DeepSeekHarness high-level turns API and the lower-level HarnessClient",
   "version": "0.4.0-alpha.1",
   "publishConfig": {
@@ -29,24 +29,24 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh": "workspace:*"
+    "@bld/bld-brand": "workspace:*",
+    "@bld/bld": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sdk-protocol": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-sdk-protocol": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sdk-protocol": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-translator": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@bld/bld-error": "workspace:*",
+    "@bld/bld-llm": "workspace:*",
+    "@bld/bld-sdk-protocol": "workspace:*",
+    "@bld/bld-session": "workspace:*",
+    "@bld/bld-session-store": "workspace:*",
+    "@bld/cordis": "workspace:~",
+    "@bld/bld-experimental-translator": "workspace:*",
+    "@bld/bld-agent-loop-testkit": "workspace:*"
   }
 }

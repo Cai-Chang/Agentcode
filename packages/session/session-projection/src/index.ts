@@ -2,21 +2,21 @@
  * Advances registered projection units over committed Session events and publishes their optional client
  * views. State updates must carry the complete resulting value so replay needs no external state.
  * @see [Session projection](../../../../docs/subsystems/session-projection.md)
- * @module @deepseek-ai/dsh-session-projection
+ * @module @bld/bld-session-projection
  */
 
-import { Context, FiberState, Service } from '@deepseek-ai/cordis'
+import { Context, FiberState, Service } from '@bld/cordis'
 import type { ZodType } from 'zod'
-import { SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
+import { SessionLogOffset, SessionSeq } from '@bld/bld-session'
 import type {
   Session,
   SessionEvent,
   SessionHeader,
   SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { ReadonlySessionData, SessionStateRegistrationResult } from '@deepseek-ai/dsh-session-data'
+} from '@bld/bld-session'
+import type { ReadonlySessionData, SessionStateRegistrationResult } from '@bld/bld-session-data'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     sessionProjections: SessionProjectionRegistry
   }

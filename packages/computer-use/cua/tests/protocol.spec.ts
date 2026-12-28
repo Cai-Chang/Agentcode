@@ -1,6 +1,6 @@
 /** Model-authored operation JSON cannot supply host configuration or bypass retained identities. */
 import { expect, it } from 'vitest'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@bld/bld-util-values'
 import { COMMON_GUIDANCE } from '../src/guidance.ts'
 import { CapabilitiesResult, MouseMotionRequest, NativeScreenshotResult, Request, ScreenshotResult, ShowResult, StateResult, SystemInputRequest, WindowsResult } from '../src/protocol.ts'
 

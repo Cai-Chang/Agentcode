@@ -1,11 +1,11 @@
 /** Device lifecycle subscriptions through Host plugin scopes. */
 import { once } from 'node:events'
-import type { DeviceInfo, DeviceLifecycleEvent } from '@deepseek-ai/dsh-device-hub/types'
+import type { DeviceInfo, DeviceLifecycleEvent } from '@bld/bld-device-hub/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { browserProfileId, newDeviceId } from '../src/identity.ts'
 import { fixture, gateway, reportProfile } from './host-fixture.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@bld/bld-device-hub/types' {
   interface DeviceAttributeMap {
     'lifecycle/tags': string[]
   }

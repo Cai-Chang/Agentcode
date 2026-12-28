@@ -28,7 +28,7 @@ it('signs Mach-O files in their final locations and verifies each signature', as
   expect(verifyMacOSRuntimeCode).toHaveBeenCalledWith(join(path, 'addon.node'), identity)
 })
 
-const helperBundle = 'node_modules/@deepseek-ai/dsh-cua-macos/native/bin/darwin-arm64/generation/DSH Computer Use.app'
+const helperBundle = 'node_modules/@bld/bld-cua-macos/native/bin/darwin-arm64/generation/DSH Computer Use.app'
 function machO(path: string): void {
   mkdirSync(join(path, '..'), { recursive: true })
   writeFileSync(path, Buffer.from('cffaedfe00000000', 'hex'))
@@ -117,7 +117,7 @@ it.each(['arm64', 'x64'] as const)('selects %s Node entitlements and keeps helpe
   mkdirSync(join(path, 'dependencies/node/bin'), { recursive: true })
   const node = join(path, 'dependencies/node/bin/node')
   const addon = join(path, 'addon.node')
-  const helpers = ['arm64', 'x64'].map(helperArch => join(path, 'node_modules/@deepseek-ai', `libreoffice-kit-darwin-${helperArch}`, 'bin/dsoffice'))
+  const helpers = ['arm64', 'x64'].map(helperArch => join(path, 'node_modules/@bld', `libreoffice-kit-darwin-${helperArch}`, 'bin/dsoffice'))
   const library = join(path, 'node_modules/@deepseek-ai/libreoffice-kit-darwin-arm64/lib/libmergedlo.dylib')
   for (const file of [...helpers, library]) mkdirSync(join(file, '..'), { recursive: true })
   for (const file of [node, addon, library, ...helpers]) writeFileSync(file, Buffer.from('cffaedfe00000000', 'hex'))

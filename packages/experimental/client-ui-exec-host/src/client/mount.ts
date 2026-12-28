@@ -2,16 +2,16 @@
  * The sidebar header action that adds a folder on another machine, the mark of the New Session workspace control,
  * and the Session panel row, over the generated `execHostOption` Remote.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
+import type { Context } from '@bld/cordis'
+import type {} from '@bld/bld-api-remotes/client'
+import type {} from '@bld/bld-client-locale/client'
+import type { SnapshotStore } from '@bld/bld-client-store'
+import type {} from '@bld/bld-client-ui-conversation/client'
+import type {} from '@bld/bld-client-ui-renderer/client'
+import type {} from '@bld/bld-client-ui-session-panel/client'
 // Type-only: the header action list's declaration.
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import { RemoteError, remoteErrorOf, type TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@bld/bld-client-ui-workspace/client'
+import { RemoteError, remoteErrorOf, type TypertRemoteContribution } from '@bld/bld-typert-protocol'
 import type { ExecHostOptionHost } from '../types.ts'
 import { AddRemoteWorkspace, type AddRemoteWorkspaceFace } from './AddRemoteWorkspace.tsx'
 import { ExecHostMark } from './ExecHostMark.tsx'

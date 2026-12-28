@@ -5,10 +5,10 @@
  * @see [Lazy-CJS model](../../README.md#lazy-cjs-model)
  */
 
-import type {} from '@deepseek-ai/cordis'
-import type { ClientModuleMetaFactory, DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
-import type { ScriptRealm, ScriptRealmRegistryHost } from '@deepseek-ai/dsh-client-script-realm/client'
-export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@deepseek-ai/dsh-package-manifest'
+import type {} from '@bld/cordis'
+import type { ClientModuleMetaFactory, DshClientModuleManifest } from '@bld/bld-package-manifest'
+import type { ScriptRealm, ScriptRealmRegistryHost } from '@bld/bld-client-script-realm/client'
+export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@bld/bld-package-manifest'
 import type { ClientEntries } from './entries.ts'
 import type { ClientModuleSystem } from './system.ts'
 import type { BootManifest, ClientIsolationFlags } from '../protocol.ts'
@@ -22,7 +22,7 @@ export type {
   WebBootEntry, WebBootGraph, WebBootRelease,
 } from '../protocol.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** The client module system the web shell builds at boot (provided by the `./client` wrapper plugin). */
     modules: ClientModuleLoader

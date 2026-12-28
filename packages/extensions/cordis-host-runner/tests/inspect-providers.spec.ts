@@ -1,10 +1,10 @@
 import { createRequire } from 'node:module'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { Context } from '@deepseek-ai/cordis'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry, { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
+import SessionProjectionRegistry from '@bld/bld-session-projection'
+import PersistedSessionDataService from '@bld/bld-session-data-persisted'
+import * as NativeToolRegistry from '@bld/bld-tool-registry-native'
+import { Context } from '@bld/cordis'
+import SystemPrompt from '@bld/bld-system-prompt'
+import ToolRegistry, { defineTool, type ToolDefinition } from '@bld/bld-tools'
 import { describe, expect, it } from 'vitest'
 import { queryEventApi, queryServiceApi } from '../src/api-catalog.ts'
 import DynamicCordisRunnerService from '../src/index.ts'
@@ -71,7 +71,7 @@ describe('the first-party Host inspect providers', () => {
     await ctx.plugin(DynamicCordisRunnerService, {})
     const agent = { ctx } as never
     const signal = new AbortController().signal
-    expect(await ctx.cordisInspect.query('host', 'Runtime', 'getVersion', undefined, agent, signal)).toEqual({ version: (createRequire(import.meta.url)('@deepseek-ai/dsh-app-boot/package.json') as { version: string }).version })
+    expect(await ctx.cordisInspect.query('host', 'Runtime', 'getVersion', undefined, agent, signal)).toEqual({ version: (createRequire(import.meta.url)('@bld/bld-app-boot/package.json') as { version: string }).version })
     await ctx.fiber.dispose()
   })
 

@@ -3,19 +3,19 @@
  * services. Settings owns redacted reads and writes. Its sibling controllers
  * expose credentials and the model catalog.
  *
- * @module @deepseek-ai/dsh-api-settings-controller
+ * @module @bld/bld-api-settings-controller
  */
 
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@bld/cordis'
 import {
   openNativeTextFile,
-} from '@deepseek-ai/dsh-native-command'
-import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@deepseek-ai/dsh-settings'
+} from '@bld/bld-native-command'
+import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@bld/bld-settings'
 import type {
   SettingsDescribeValue, SettingsNamespaceView, SettingsPathOpView,
-} from '@deepseek-ai/dsh-settings/types'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@bld/bld-settings/types'
+import { Remote, RemoteError, TypertRemoteService } from '@bld/bld-typert-protocol'
+import type { JsonValue } from '@bld/bld-util-values'
 import { z } from 'zod'
 import { CredentialsController } from './credentials.ts'
 import { ModelController } from './models.ts'
@@ -60,7 +60,7 @@ function namespaceView(descriptor: SettingsDescriptor): SettingsNamespaceView {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@bld/cordis' {
   interface Context {
     /** Host owner of the `settings` Remote namespace. */
     settingsController: SettingsController
@@ -222,7 +222,7 @@ export class SettingsController extends TypertRemoteService {
     if (settings === undefined) {
       throw new RemoteError(
         'gateway/internal',
-        'settings service is absent: mount @deepseek-ai/dsh-settings with @deepseek-ai/dsh-config-editor in the profile composition',
+        'settings service is absent: mount @bld/bld-settings with @bld/bld-config-editor in the profile composition',
         {},
       )
     }

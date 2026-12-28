@@ -1,22 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { createLiveSession, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import GoalService from '@deepseek-ai/dsh-goal'
-import type { GoalView } from '@deepseek-ai/dsh-goal'
-import { createUserMessage, LlmAdapter, LlmError  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import type { SubagentRuntime } from '@deepseek-ai/dsh-subagent'
+import { Context } from '@bld/cordis'
+import type { Agent, PreStepDecision } from '@bld/bld-agent'
+import { agentEvents } from '@bld/bld-agent'
+import AgentLoop from '@bld/bld-agent-loop'
+import { createLiveSession, mountAgentLoopTestDependencies } from '@bld/bld-agent-loop-testkit'
+import { brandString } from '@bld/bld-brand'
+import type { GoalId } from '@bld/bld-goal/types'
+import GoalService from '@bld/bld-goal'
+import type { GoalView } from '@bld/bld-goal'
+import { createUserMessage, LlmAdapter, LlmError  } from '@bld/bld-llm'
+import type { GenerateOptions, StreamChunk } from '@bld/bld-llm'
+import type { ContextFormed } from '@bld/bld-llm'
+import type { SessionId } from '@bld/bld-session'
+import type { UserMessage } from '@bld/bld-session'
+import type { SubagentRuntime } from '@bld/bld-subagent'
 import * as goalSession from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@bld/bld-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

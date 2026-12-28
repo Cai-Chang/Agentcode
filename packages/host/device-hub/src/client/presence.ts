@@ -1,7 +1,7 @@
 /** The page holds one presence stream across Gateway reconnections. */
-import type { RemoteStream, RemoteStreamOptions } from '@deepseek-ai/dsh-api-gateway/client'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteStream, RemoteStreamOptions } from '@bld/bld-api-gateway/client'
+import { HarnessError } from '@bld/bld-error'
+import { remoteErrorOf } from '@bld/bld-typert-protocol'
 import type { DevicePresence } from '../types.ts'
 import { hubRetryDelay } from './retry.ts'
 

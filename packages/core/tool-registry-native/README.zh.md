@@ -3,7 +3,7 @@ description: "具有作用域工具和有界批次执行的原生函数调用。
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-registry-native
+# @bld/bld-tool-registry-native
 
 [English](README.md) | 中文
 
@@ -28,7 +28,7 @@ kind: "package-reference"
 将此行加入已经挂载 `dsh-tools` 的组合。插件在挂载作用域中安装一个原生根注册表。默认情况下，Agent 可以直接调用其作用域中可见的所有工具。Agent 使用最近的根注册表，每个作用域只允许一个；根注册表的选择与不可用的根注册表由 [tools 包](../tools/README.zh.md#compose-registries)负责。
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-registry-native'
+- name: '@bld/bld-tool-registry-native'
 ```
 
 设置 [`config.allow`](../../../docs/config-catalog.zh.md#deepseek-aidsh-tool-registry-native) 后，只能声明和调用列表中的工具，直接在 Agent 上注册的工具也受此限制。列表为空时不提供任何工具。列出的工具仅在提供方为该 Agent 启用它时可用。调用列表外的工具会返回 `UNKNOWN_TOOL`。

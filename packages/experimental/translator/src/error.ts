@@ -1,5 +1,5 @@
 /** Safe translation diagnostics that never include submitted text or response bodies. */
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@bld/bld-llm'
 import type { TranslationErrorCode } from './types.ts'
 
 /** Configuration, storage, model or translation request failure. */
