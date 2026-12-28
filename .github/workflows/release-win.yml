@@ -100,12 +100,12 @@ jobs:
           Write-Host "Prepared installer: $targetPath ($([Math]::Round($installer.Length / 1MB, 2)) MB)"
 
           $notesPath = Join-Path $releaseDir "release-notes.md"
-          @"
-          # Agentcode $tag
+          $notesTemplate = @'
+          # Agentcode __TAG__
 
-          **Agentcode $tag** Windows 桌面端正式版，完整支持企业级多用户权限管理、部门级中英双语 RAG 知识库、插件扩展、代码与文件工具链、终端沙箱、MCP 连接器、子智能体协作与自动化任务。
+          **Agentcode __TAG__** Windows 桌面端正式版，完整支持企业级多用户权限管理、部门级中英双语 RAG 知识库、插件扩展、代码与文件工具链、终端沙箱、MCP 连接器、子智能体协作与自动化任务。
 
-          ## 本次更新内容（$tag）
+          ## 本次更新内容（__TAG__）
           - **企业统一模型网关、分部门/分员工 Token 用量与费用对账**：
             - 企业中心服务新增 OpenAI 兼容统一模型网关（`/v1/models`、`/v1/chat/completions`），支持内网模型与云端付费模型统一收口管理，真实 API Key 仅保存于服务端、永不下发员工电脑；
             - 流式与非流式调用均自动抓取上游精确 `usage`（输入、缓存命中、输出、总计 Tokens），按配置的模型单价实时核算人民币费用；
@@ -117,10 +117,11 @@ jobs:
             - 全仓 475 个工作区包与插件采用 `@bld/*` 命名空间，附带外部插件一键转码工具 `scripts/rescope-to-bld.mjs --external` 及全新双色几何插件图标。
 
           ## Windows 安装说明
-          1. 下载下方附件 **$targetName** 并双击运行安装（覆盖安装不会丢失原有历史会话与本地配置）。
+          1. 下载下方附件 **__TARGET_NAME__** 并双击运行安装（覆盖安装不会丢失原有历史会话与本地配置）。
           2. 由于本安装包为开源无商业签名版本（unsigned），首次运行时如遇 Windows Defender SmartScreen 提示，点击 **「更多信息」→「仍要运行」** 即可继续安装。
           3. 安装完成后使用公司分配的企业账号登录，并在设置中配置模型 API Key 或内网模型服务地址即可使用。
-          "@ | Set-Content -Path $notesPath -Encoding UTF8
+          '@
+          $notesTemplate.Replace('__TAG__', $tag).Replace('__TARGET_NAME__', $targetName) | Set-Content -Path $notesPath -Encoding UTF8
 
           $exists = gh release view $tag 2>$null
           if ($LASTEXITCODE -eq 0) {
