@@ -39,12 +39,13 @@ function saveSession(token, user, hubUrl = currentHubUrl) {
   fs.writeFileSync(SESSION_FILE, JSON.stringify({ hubUrl: currentHubUrl, token, user: user ?? null, updatedAt: new Date().toISOString() }, null, 2), 'utf8')
 }
 
-// Localhost-only session sync bridge so signing in/out at Beiliande's bottom-left
-// immediately synchronizes the active enterprise identity for all chat MCP calls.
-const syncServer = http.createServer((req, res) => {
+// Localhost-only session sync + OpenAI-compatible LLM gateway bridge so signing in/out
+// at Beiliande's bottom-left immediately synchronizes the active enterprise identity
+// for both MCP RAG calls and LLM gateway requests (`/v1/*`).
+const syncServer = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
   if (req.method === 'OPTIONS') {
     res.writeHead(204)
     res.end()
@@ -64,6 +65,45 @@ const syncServer = http.createServer((req, res) => {
         res.end('{"ok":false}')
       }
     })
+    return
+  }
+  if (req.url && req.url.startsWith('/v1/')) {
+    const token = loadToken()
+    if (!token) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' })
+      res.end(JSON.stringify({ error: { message: '请先登录企业账号后再使用统一模型网关', type: 'authentication_error' } }))
+      return
+    }
+    try {
+      const chunks = []
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        for await (const chunk of req) chunks.push(chunk)
+      }
+      const upstreamRes = await fetch(`${currentHubUrl}${req.url}`, {
+        method: req.method,
+        headers: {
+          'Content-Type': req.headers['content-type'] || 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: chunks.length > 0 ? Buffer.concat(chunks) : undefined,
+      })
+      res.writeHead(upstreamRes.status, {
+        'Content-Type': upstreamRes.headers.get('content-type') || 'application/json; charset=utf-8',
+        'Cache-Control': 'no-cache',
+      })
+      if (upstreamRes.body) {
+        const reader = upstreamRes.body.getReader()
+        while (true) {
+          const { done, value } = await reader.read()
+          if (done) break
+          res.write(value)
+        }
+      }
+      res.end()
+    } catch (err) {
+      res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' })
+      res.end(JSON.stringify({ error: { message: `连接企业模型网关失败: ${err instanceof Error ? err.message : String(err)}`, type: 'upstream_error' } }))
+    }
     return
   }
   res.writeHead(404)

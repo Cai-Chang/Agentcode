@@ -125,6 +125,10 @@ export function LlmGatewayTab({
 
   const [models, setModels] = useState<LlmModelRow[]>([])
   const [quotas, setQuotas] = useState<LlmQuotaRow[]>([])
+  const [localDepts, setLocalDepts] = useState<LlmDeptOption[]>([])
+  const [localUsers, setLocalUsers] = useState<LlmUserOption[]>([])
+  const effectiveDepts = localDepts.length > 0 ? localDepts : departments
+  const effectiveUsers = localUsers.length > 0 ? localUsers : users
   const [summary, setSummary] = useState<UsageSummary>({
     totalRequests: 0, promptTokens: 0, completionTokens: 0, cacheHitTokens: 0, totalTokens: 0, totalCostCny: 0,
   })
@@ -160,7 +164,7 @@ export function LlmGatewayTab({
       if (filterDeptId) qs.set('departmentId', filterDeptId)
       if (filterModelId) qs.set('modelId', filterModelId)
 
-      const [modelsRes, quotasRes, usageRes] = await Promise.all([
+      const [modelsRes, quotasRes, usageRes, deptsRes, usersRes] = await Promise.all([
         enterpriseApi<{ models: LlmModelRow[] }>('/api/admin/llm/models'),
         enterpriseApi<{ quotas: LlmQuotaRow[] }>('/api/admin/llm/quotas'),
         enterpriseApi<{
@@ -169,9 +173,13 @@ export function LlmGatewayTab({
           byUser: UserUsageRow[]
           byModel: ModelUsageRow[]
         }>(`/api/admin/llm/usage?${qs.toString()}`),
+        enterpriseApi<{ departments: Array<{ id: string; name: string; status?: string }> }>('/api/admin/departments'),
+        enterpriseApi<{ users: LlmUserOption[] }>('/api/admin/users'),
       ])
       setModels(modelsRes.models || [])
       setQuotas(quotasRes.quotas || [])
+      setLocalDepts((deptsRes.departments || []).filter(d => d.status !== 'disabled'))
+      setLocalUsers(usersRes.users || [])
       setSummary(usageRes.summary)
       setByDept(usageRes.byDepartment || [])
       setByUser(usageRes.byUser || [])
@@ -345,7 +353,7 @@ export function LlmGatewayTab({
               onChange={(e: ChangeEvent<HTMLSelectElement>) => { setFilterDeptId(e.target.value) }}
             >
               <option value="">全部部门</option>
-              {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+              {effectiveDepts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
             </select>
             <select
               className={css.input}
@@ -464,18 +472,45 @@ export function LlmGatewayTab({
         </div>
 
         <div className={css.formGrid}>
-          <input className={css.input} placeholder="对外模型 ID（如 deepseek-chat / Qwen4-35B-A3B）" value={mId} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMId(e.target.value) }} />
-          <input className={css.input} placeholder="显示名称（如 云端模型 / 内网 Qwen4）" value={mDisplayName} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMDisplayName(e.target.value) }} />
-          <input className={css.input} placeholder="上游 Base URL（如 https://api.xxx.com/v1）" value={mUpstreamUrl} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMUpstreamUrl(e.target.value) }} />
-          <input className={css.input} placeholder="上游真实模型名（留空同模型 ID）" value={mUpstreamModel} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMUpstreamModel(e.target.value) }} />
-          <input className={css.input} type="password" placeholder="服务端 API Key（编辑时留空保持不变）" value={mApiKey} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMApiKey(e.target.value) }} />
-          <input className={css.input} type="number" step="0.01" placeholder="输入单价（元/百万Tokens）" value={mInputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMInputPrice(e.target.value) }} />
-          <input className={css.input} type="number" step="0.01" placeholder="缓存命中单价（元/百万Tokens）" value={mCachePrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMCachePrice(e.target.value) }} />
-          <input className={css.input} type="number" step="0.01" placeholder="输出单价（元/百万Tokens）" value={mOutputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMOutputPrice(e.target.value) }} />
-          <select className={css.input} value={mStatus} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMStatus(e.target.value as 'active' | 'disabled') }}>
-            <option value="active">启用（active）</option>
-            <option value="disabled">停用（disabled）</option>
-          </select>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>对外模型 ID</span>
+            <input className={css.input} placeholder="如 deepseek-chat / Qwen4-35B-A3B" value={mId} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMId(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>显示名称</span>
+            <input className={css.input} placeholder="如 云端模型 / 内网 Qwen4" value={mDisplayName} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMDisplayName(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>上游接口地址 (Base URL)</span>
+            <input className={css.input} placeholder="如 https://api.xxx.com/v1" value={mUpstreamUrl} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMUpstreamUrl(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>上游真实模型名</span>
+            <input className={css.input} placeholder="留空默认同对外模型 ID" value={mUpstreamModel} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMUpstreamModel(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>服务端 API Key（编辑留空不变）</span>
+            <input className={css.input} type="password" placeholder="仅保存于服务端，永不下发员工端" value={mApiKey} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMApiKey(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>输入单价（元 / 百万 Tokens）</span>
+            <input className={css.input} type="number" step="0.01" value={mInputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMInputPrice(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>缓存命中单价（元 / 百万 Tokens）</span>
+            <input className={css.input} type="number" step="0.01" value={mCachePrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMCachePrice(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>输出单价（元 / 百万 Tokens）</span>
+            <input className={css.input} type="number" step="0.01" value={mOutputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMOutputPrice(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>状态</span>
+            <select className={css.input} value={mStatus} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMStatus(e.target.value as 'active' | 'disabled') }}>
+              <option value="active">启用（active）</option>
+              <option value="disabled">停用（disabled）</option>
+            </select>
+          </label>
         </div>
         <div className={css.row} style={{ marginBottom: 14 }}>
           <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleSaveModel() }}>
@@ -518,33 +553,51 @@ export function LlmGatewayTab({
       <div className={css.card}>
         <h3 className={css.sectionTitle}>部门 / 个人额度配额控制</h3>
         <div className={css.formGrid}>
-          <select
-            className={css.input}
-            value={qScopeType}
-            onChange={(e: ChangeEvent<HTMLSelectElement>) => {
-              setQScopeType(e.target.value as 'global' | 'department' | 'user')
-              setQScopeId('')
-            }}
-          >
-            <option value="department">按部门限额</option>
-            <option value="user">按员工限额</option>
-            <option value="global">全公司默认单人上限</option>
-          </select>
-          {qScopeType === 'department' && (
-            <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
-              <option value="">选择部门...</option>
-              {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>配额适用范围</span>
+            <select
+              className={css.input}
+              value={qScopeType}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => {
+                setQScopeType(e.target.value as 'global' | 'department' | 'user')
+                setQScopeId('')
+              }}
+            >
+              <option value="department">按部门限额</option>
+              <option value="user">按员工限额</option>
+              <option value="global">全公司默认单人上限</option>
             </select>
+          </label>
+          {qScopeType === 'department' && (
+            <label className={css.fieldGroup}>
+              <span className={css.fieldLabel}>目标部门</span>
+              <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
+                <option value="">选择部门...</option>
+                {effectiveDepts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+              </select>
+            </label>
           )}
           {qScopeType === 'user' && (
-            <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
-              <option value="">选择员工...</option>
-              {users.map(u => <option key={u.id} value={u.id}>{u.display_name} ({u.username})</option>)}
-            </select>
+            <label className={css.fieldGroup}>
+              <span className={css.fieldLabel}>目标员工</span>
+              <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
+                <option value="">选择员工...</option>
+                {effectiveUsers.map(u => <option key={u.id} value={u.id}>{u.display_name} ({u.username})</option>)}
+              </select>
+            </label>
           )}
-          <input className={css.input} type="number" placeholder="每日 Token 上限（0=不限）" value={qDailyTokens} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQDailyTokens(e.target.value) }} />
-          <input className={css.input} type="number" placeholder="每月 Token 上限（0=不限）" value={qMonthlyTokens} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQMonthlyTokens(e.target.value) }} />
-          <input className={css.input} type="number" step="1" placeholder="每月费用上限 ￥（0=不限）" value={qMonthlyCost} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQMonthlyCost(e.target.value) }} />
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>每日 Token 上限（0=不限）</span>
+            <input className={css.input} type="number" value={qDailyTokens} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQDailyTokens(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>每月 Token 上限（0=不限）</span>
+            <input className={css.input} type="number" value={qMonthlyTokens} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQMonthlyTokens(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>每月费用上限 ￥（0=不限）</span>
+            <input className={css.input} type="number" step="1" value={qMonthlyCost} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQMonthlyCost(e.target.value) }} />
+          </label>
         </div>
         <div className={css.row} style={{ marginBottom: 14 }}>
           <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleSaveQuota() }}>
