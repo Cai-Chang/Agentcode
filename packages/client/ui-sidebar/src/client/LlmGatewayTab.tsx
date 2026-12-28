@@ -1,0 +1,584 @@
+/**
+ * Super-admin Enterprise LLM Gateway, Per-Department/Per-User Token Usage & Cost Analytics,
+ * and Quota Management tab rendered inside the Enterprise Console.
+ */
+import { useCallback, useEffect, useState, type ChangeEvent } from 'react'
+import clsx from 'clsx'
+import { enterpriseApi, useEnterpriseAuth } from './enterprise-auth.ts'
+import css from './KnowledgeBasePanel.module.css'
+
+export interface LlmDeptOption {
+  readonly id: string
+  readonly name: string
+}
+
+export interface LlmUserOption {
+  readonly id: string
+  readonly username: string
+  readonly display_name: string
+}
+
+interface LlmModelRow {
+  id: string
+  displayName: string
+  upstreamUrl: string
+  upstreamModel: string
+  apiKeyMasked: string
+  hasApiKey: boolean
+  inputPricePerM: number
+  outputPricePerM: number
+  cacheHitPricePerM: number
+  contextWindow: number
+  maxTokens: number
+  thinkingFormat: string
+  status: 'active' | 'disabled'
+}
+
+interface LlmQuotaRow {
+  id: string
+  scopeType: 'global' | 'department' | 'user'
+  scopeId: string
+  scopeLabel: string
+  dailyTokenLimit: number
+  monthlyTokenLimit: number
+  monthlyCostLimitCny: number
+}
+
+interface UsageSummary {
+  totalRequests: number
+  promptTokens: number
+  completionTokens: number
+  cacheHitTokens: number
+  totalTokens: number
+  totalCostCny: number
+}
+
+interface DeptUsageRow {
+  departmentId: string
+  departmentName: string
+  activeUsers: number
+  requests: number
+  promptTokens: number
+  completionTokens: number
+  cacheHitTokens: number
+  totalTokens: number
+  costCny: number
+}
+
+interface UserUsageRow {
+  userId: string
+  username: string
+  displayName: string
+  departmentId: string
+  departmentName: string
+  requests: number
+  promptTokens: number
+  completionTokens: number
+  cacheHitTokens: number
+  totalTokens: number
+  costCny: number
+}
+
+interface ModelUsageRow {
+  modelId: string
+  requests: number
+  totalTokens: number
+  costCny: number
+}
+
+type RangeKey = 'today' | '7d' | 'month' | 'all'
+
+const RANGES: ReadonlyArray<{ readonly key: RangeKey; readonly label: string }> = [
+  { key: 'today', label: '今日' },
+  { key: '7d', label: '近 7 天' },
+  { key: 'month', label: '本月' },
+  { key: 'all', label: '全部' },
+]
+
+function fmtNum(n: number): string {
+  return Number(n || 0).toLocaleString('zh-CN')
+}
+
+function fmtCost(n: number): string {
+  return `￥${Number(n || 0).toFixed(4)}`
+}
+
+/**
+ * Render the LLM Gateway configuration, quota controls, and department/user token usage analytics.
+ * @param props - organization departments and users for filters and quota selectors.
+ * @returns tab content element.
+ */
+export function LlmGatewayTab({
+  departments,
+  users,
+}: {
+  readonly departments: readonly LlmDeptOption[]
+  readonly users: readonly LlmUserOption[]
+}) {
+  const auth = useEnterpriseAuth()
+  const [range, setRange] = useState<RangeKey>('month')
+  const [filterDeptId, setFilterDeptId] = useState('')
+  const [filterModelId, setFilterModelId] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+
+  const [models, setModels] = useState<LlmModelRow[]>([])
+  const [quotas, setQuotas] = useState<LlmQuotaRow[]>([])
+  const [summary, setSummary] = useState<UsageSummary>({
+    totalRequests: 0, promptTokens: 0, completionTokens: 0, cacheHitTokens: 0, totalTokens: 0, totalCostCny: 0,
+  })
+  const [byDept, setByDept] = useState<DeptUsageRow[]>([])
+  const [byUser, setByUser] = useState<UserUsageRow[]>([])
+  const [byModel, setByModel] = useState<ModelUsageRow[]>([])
+
+  // Model editor form
+  const [mId, setMId] = useState('')
+  const [mDisplayName, setMDisplayName] = useState('')
+  const [mUpstreamUrl, setMUpstreamUrl] = useState('')
+  const [mUpstreamModel, setMUpstreamModel] = useState('')
+  const [mApiKey, setMApiKey] = useState('')
+  const [mInputPrice, setMInputPrice] = useState('0')
+  const [mCachePrice, setMCachePrice] = useState('0')
+  const [mOutputPrice, setMOutputPrice] = useState('0')
+  const [mStatus, setMStatus] = useState<'active' | 'disabled'>('active')
+
+  // Quota form
+  const [qScopeType, setQScopeType] = useState<'global' | 'department' | 'user'>('department')
+  const [qScopeId, setQScopeId] = useState('')
+  const [qDailyTokens, setQDailyTokens] = useState('0')
+  const [qMonthlyTokens, setQMonthlyTokens] = useState('0')
+  const [qMonthlyCost, setQMonthlyCost] = useState('0')
+
+  const gatewayBaseUrl = `${auth.hubUrl.replace(/\/+$/, '')}/v1`
+
+  const loadAll = useCallback(async (): Promise<void> => {
+    setLoading(true)
+    setError('')
+    try {
+      const qs = new URLSearchParams({ range })
+      if (filterDeptId) qs.set('departmentId', filterDeptId)
+      if (filterModelId) qs.set('modelId', filterModelId)
+
+      const [modelsRes, quotasRes, usageRes] = await Promise.all([
+        enterpriseApi<{ models: LlmModelRow[] }>('/api/admin/llm/models'),
+        enterpriseApi<{ quotas: LlmQuotaRow[] }>('/api/admin/llm/quotas'),
+        enterpriseApi<{
+          summary: UsageSummary
+          byDepartment: DeptUsageRow[]
+          byUser: UserUsageRow[]
+          byModel: ModelUsageRow[]
+        }>(`/api/admin/llm/usage?${qs.toString()}`),
+      ])
+      setModels(modelsRes.models || [])
+      setQuotas(quotasRes.quotas || [])
+      setSummary(usageRes.summary)
+      setByDept(usageRes.byDepartment || [])
+      setByUser(usageRes.byUser || [])
+      setByModel(usageRes.byModel || [])
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setLoading(false)
+    }
+  }, [range, filterDeptId, filterModelId])
+
+  useEffect(() => {
+    void loadAll()
+  }, [loadAll])
+
+  const handleSaveModel = async (): Promise<void> => {
+    if (!mId.trim() || !mUpstreamUrl.trim()) {
+      setError('请填写模型 ID 和上游接口地址')
+      return
+    }
+    setError('')
+    setNotice('')
+    try {
+      await enterpriseApi('/api/admin/llm/models', {
+        method: 'POST',
+        body: JSON.stringify({
+          id: mId.trim(),
+          displayName: mDisplayName.trim() || mId.trim(),
+          upstreamUrl: mUpstreamUrl.trim(),
+          upstreamModel: mUpstreamModel.trim() || mId.trim(),
+          apiKey: mApiKey.trim(),
+          inputPricePerM: Number(mInputPrice || 0),
+          cacheHitPricePerM: Number(mCachePrice || 0),
+          outputPricePerM: Number(mOutputPrice || 0),
+          status: mStatus,
+        }),
+      })
+      setNotice('模型配置已保存并立即生效')
+      setMId('')
+      setMDisplayName('')
+      setMUpstreamUrl('')
+      setMUpstreamModel('')
+      setMApiKey('')
+      setMInputPrice('0')
+      setMCachePrice('0')
+      setMOutputPrice('0')
+      setMStatus('active')
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  const handleEditModel = (row: LlmModelRow): void => {
+    setMId(row.id)
+    setMDisplayName(row.displayName)
+    setMUpstreamUrl(row.upstreamUrl)
+    setMUpstreamModel(row.upstreamModel)
+    setMApiKey('')
+    setMInputPrice(String(row.inputPricePerM))
+    setMCachePrice(String(row.cacheHitPricePerM))
+    setMOutputPrice(String(row.outputPricePerM))
+    setMStatus(row.status)
+    setNotice(`正在编辑模型 ${row.id}（API Key 留空则保持服务端原密钥不变）`)
+  }
+
+  const handleDeleteModel = async (id: string): Promise<void> => {
+    if (!window.confirm(`确认删除网关模型 "${id}"？`)) return
+    setError('')
+    try {
+      await enterpriseApi(`/api/admin/llm/models/${encodeURIComponent(id)}`, { method: 'DELETE' })
+      setNotice('模型已删除')
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  const handleSaveQuota = async (): Promise<void> => {
+    if (qScopeType !== 'global' && !qScopeId) {
+      setError('请选择配额适用的部门或员工')
+      return
+    }
+    setError('')
+    setNotice('')
+    try {
+      await enterpriseApi('/api/admin/llm/quotas', {
+        method: 'POST',
+        body: JSON.stringify({
+          scopeType: qScopeType,
+          scopeId: qScopeType === 'global' ? 'default' : qScopeId,
+          dailyTokenLimit: Number(qDailyTokens || 0),
+          monthlyTokenLimit: Number(qMonthlyTokens || 0),
+          monthlyCostLimitCny: Number(qMonthlyCost || 0),
+        }),
+      })
+      setNotice('配额策略已保存并立即生效')
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  const handleDeleteQuota = async (id: string): Promise<void> => {
+    setError('')
+    try {
+      await enterpriseApi(`/api/admin/llm/quotas/${encodeURIComponent(id)}`, { method: 'DELETE' })
+      setNotice('配额规则已移除')
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  const handleExportCsv = async (): Promise<void> => {
+    setError('')
+    try {
+      const qs = new URLSearchParams({ range })
+      if (filterDeptId) qs.set('departmentId', filterDeptId)
+      if (filterModelId) qs.set('modelId', filterModelId)
+      const base = auth.hubUrl.replace(/\/+$/, '')
+      const res = await fetch(`${base}/api/admin/llm/usage/export?${qs.toString()}`, {
+        headers: auth.token ? { Authorization: `Bearer ${auth.token}` } : {},
+      })
+      if (!res.ok) throw new Error(`导出失败 (HTTP ${res.status})`)
+      const blob = await res.blob()
+      const dlUrl = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = dlUrl
+      a.download = `llm-usage-${range}.csv`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(dlUrl)
+      setNotice('CSV 对账报表已导出')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  const handleCopyGateway = (): void => {
+    void navigator.clipboard?.writeText(gatewayBaseUrl)
+    setNotice(`已复制统一网关地址：${gatewayBaseUrl}`)
+  }
+
+  return (
+    <>
+      {error && <div className={css.error}>{error}</div>}
+      {notice && <div className={css.badge}>{notice}</div>}
+
+      {/* Card 1: Usage Overview & Finance Reconciliation */}
+      <div className={css.card}>
+        <div className={css.row} style={{ justifyContent: 'space-between', marginBottom: 12 }}>
+          <h3 className={css.sectionTitle} style={{ margin: 0 }}>Token 用量与费用对账</h3>
+          <div className={css.row}>
+            <div className={css.rangePills}>
+              {RANGES.map(item => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={clsx(css.rangePill, range === item.key && css.rangePillActive)}
+                  onClick={() => { setRange(item.key) }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <select
+              className={css.input}
+              value={filterDeptId}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setFilterDeptId(e.target.value) }}
+            >
+              <option value="">全部部门</option>
+              {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </select>
+            <select
+              className={css.input}
+              value={filterModelId}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setFilterModelId(e.target.value) }}
+            >
+              <option value="">全部模型</option>
+              {models.map(m => <option key={m.id} value={m.id}>{m.displayName} ({m.id})</option>)}
+            </select>
+            <button type="button" className={css.btn} disabled={loading} onClick={() => { void loadAll() }}>
+              {loading ? '刷新中...' : '刷新'}
+            </button>
+            <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleExportCsv() }}>
+              导出 CSV 报表
+            </button>
+          </div>
+        </div>
+
+        <div className={css.kpiGrid}>
+          <div className={css.kpiCard}>
+            <span className={css.kpiLabel}>总调用次数</span>
+            <span className={css.kpiValue}>{fmtNum(summary.totalRequests)}</span>
+            <span className={css.kpiSub}>模型数：{byModel.length} 个</span>
+          </div>
+          <div className={css.kpiCard}>
+            <span className={css.kpiLabel}>总 Token 消耗</span>
+            <span className={css.kpiValue}>{fmtNum(summary.totalTokens)}</span>
+            <span className={css.kpiSub}>输入 {fmtNum(summary.promptTokens)} / 输出 {fmtNum(summary.completionTokens)}</span>
+          </div>
+          <div className={css.kpiCard}>
+            <span className={css.kpiLabel}>缓存命中 Tokens</span>
+            <span className={css.kpiValue}>{fmtNum(summary.cacheHitTokens)}</span>
+            <span className={css.kpiSub}>云端 KV Cache 自动按优惠价核算</span>
+          </div>
+          <div className={css.kpiCard}>
+            <span className={css.kpiLabel}>累计预估费用</span>
+            <span className={css.kpiValue}>{fmtCost(summary.totalCostCny)}</span>
+            <span className={css.kpiSub}>按模型单价实时统计</span>
+          </div>
+        </div>
+
+        <h4 style={{ margin: '10px 0 6px', fontSize: 13 }}>按部门汇总</h4>
+        <table className={css.table}>
+          <thead>
+            <tr>
+              <th>部门</th>
+              <th>活跃人数</th>
+              <th>调用次数</th>
+              <th>输入 Tokens</th>
+              <th>缓存命中</th>
+              <th>输出 Tokens</th>
+              <th>总 Tokens</th>
+              <th>预估费用</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byDept.length === 0 ? (
+              <tr><td colSpan={8} className={css.muted}>当前时间范围内暂无通过企业网关产生的调用记录</td></tr>
+            ) : byDept.map(row => (
+              <tr key={`${row.departmentId}:${row.departmentName}`}>
+                <td><strong>{row.departmentName}</strong></td>
+                <td>{row.activeUsers}</td>
+                <td>{fmtNum(row.requests)}</td>
+                <td>{fmtNum(row.promptTokens)}</td>
+                <td>{fmtNum(row.cacheHitTokens)}</td>
+                <td>{fmtNum(row.completionTokens)}</td>
+                <td><strong>{fmtNum(row.totalTokens)}</strong></td>
+                <td>{fmtCost(row.costCny)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h4 style={{ margin: '16px 0 6px', fontSize: 13 }}>按员工明细（含所属部门）</h4>
+        <table className={css.table}>
+          <thead>
+            <tr>
+              <th>员工</th>
+              <th>所属部门</th>
+              <th>调用次数</th>
+              <th>输入 Tokens</th>
+              <th>缓存命中</th>
+              <th>输出 Tokens</th>
+              <th>总 Tokens</th>
+              <th>预估费用</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byUser.length === 0 ? (
+              <tr><td colSpan={8} className={css.muted}>暂无个人消耗明细</td></tr>
+            ) : byUser.map(row => (
+              <tr key={`${row.userId}:${row.departmentId}`}>
+                <td><strong>{row.displayName}</strong> <span className={css.muted}>({row.username})</span></td>
+                <td>{row.departmentName}</td>
+                <td>{fmtNum(row.requests)}</td>
+                <td>{fmtNum(row.promptTokens)}</td>
+                <td>{fmtNum(row.cacheHitTokens)}</td>
+                <td>{fmtNum(row.completionTokens)}</td>
+                <td><strong>{fmtNum(row.totalTokens)}</strong></td>
+                <td>{fmtCost(row.costCny)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Card 2: Unified Model Gateway Configuration */}
+      <div className={css.card}>
+        <h3 className={css.sectionTitle}>统一模型网关配置（内网 / 云端模型）</h3>
+        <div className={css.gatewayBanner}>
+          <span>
+            <strong>企业模型网关地址：</strong><code>{gatewayBaseUrl}</code>
+            {' '}（员工使用登录后的企业 Token 鉴权，真实云端 API Key 仅存服务端，永不下发到员工电脑）
+          </span>
+          <button type="button" className={css.btn} onClick={handleCopyGateway}>复制网关地址</button>
+        </div>
+
+        <div className={css.formGrid}>
+          <input className={css.input} placeholder="对外模型 ID（如 deepseek-chat / Qwen4-35B-A3B）" value={mId} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMId(e.target.value) }} />
+          <input className={css.input} placeholder="显示名称（如 云端模型 / 内网 Qwen4）" value={mDisplayName} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMDisplayName(e.target.value) }} />
+          <input className={css.input} placeholder="上游 Base URL（如 https://api.xxx.com/v1）" value={mUpstreamUrl} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMUpstreamUrl(e.target.value) }} />
+          <input className={css.input} placeholder="上游真实模型名（留空同模型 ID）" value={mUpstreamModel} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMUpstreamModel(e.target.value) }} />
+          <input className={css.input} type="password" placeholder="服务端 API Key（编辑时留空保持不变）" value={mApiKey} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMApiKey(e.target.value) }} />
+          <input className={css.input} type="number" step="0.01" placeholder="输入单价（元/百万Tokens）" value={mInputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMInputPrice(e.target.value) }} />
+          <input className={css.input} type="number" step="0.01" placeholder="缓存命中单价（元/百万Tokens）" value={mCachePrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMCachePrice(e.target.value) }} />
+          <input className={css.input} type="number" step="0.01" placeholder="输出单价（元/百万Tokens）" value={mOutputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMOutputPrice(e.target.value) }} />
+          <select className={css.input} value={mStatus} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMStatus(e.target.value as 'active' | 'disabled') }}>
+            <option value="active">启用（active）</option>
+            <option value="disabled">停用（disabled）</option>
+          </select>
+        </div>
+        <div className={css.row} style={{ marginBottom: 14 }}>
+          <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleSaveModel() }}>
+            保存模型配置
+          </button>
+        </div>
+
+        <table className={css.table}>
+          <thead>
+            <tr>
+              <th>模型 ID / 名称</th>
+              <th>上游接口</th>
+              <th>服务端密钥</th>
+              <th>单价（元/百万Tokens）</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {models.map(m => (
+              <tr key={m.id}>
+                <td><strong>{m.id}</strong><div className={css.muted}>{m.displayName}</div></td>
+                <td>{m.upstreamUrl}<div className={css.muted}>upstream: {m.upstreamModel}</div></td>
+                <td><code>{m.hasApiKey ? m.apiKeyMasked : '无密钥'}</code></td>
+                <td>入 ￥{m.inputPricePerM} / 缓 ￥{m.cacheHitPricePerM} / 出 ￥{m.outputPricePerM}</td>
+                <td><span className={css.badge}>{m.status}</span></td>
+                <td>
+                  <div className={css.row}>
+                    <button type="button" className={css.btn} onClick={() => { handleEditModel(m) }}>编辑</button>
+                    <button type="button" className={clsx(css.btn, css.btnDanger)} onClick={() => { void handleDeleteModel(m.id) }}>删除</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Card 3: Quota Management */}
+      <div className={css.card}>
+        <h3 className={css.sectionTitle}>部门 / 个人额度配额控制</h3>
+        <div className={css.formGrid}>
+          <select
+            className={css.input}
+            value={qScopeType}
+            onChange={(e: ChangeEvent<HTMLSelectElement>) => {
+              setQScopeType(e.target.value as 'global' | 'department' | 'user')
+              setQScopeId('')
+            }}
+          >
+            <option value="department">按部门限额</option>
+            <option value="user">按员工限额</option>
+            <option value="global">全公司默认单人上限</option>
+          </select>
+          {qScopeType === 'department' && (
+            <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
+              <option value="">选择部门...</option>
+              {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </select>
+          )}
+          {qScopeType === 'user' && (
+            <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
+              <option value="">选择员工...</option>
+              {users.map(u => <option key={u.id} value={u.id}>{u.display_name} ({u.username})</option>)}
+            </select>
+          )}
+          <input className={css.input} type="number" placeholder="每日 Token 上限（0=不限）" value={qDailyTokens} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQDailyTokens(e.target.value) }} />
+          <input className={css.input} type="number" placeholder="每月 Token 上限（0=不限）" value={qMonthlyTokens} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQMonthlyTokens(e.target.value) }} />
+          <input className={css.input} type="number" step="1" placeholder="每月费用上限 ￥（0=不限）" value={qMonthlyCost} onChange={(e: ChangeEvent<HTMLInputElement>) => { setQMonthlyCost(e.target.value) }} />
+        </div>
+        <div className={css.row} style={{ marginBottom: 14 }}>
+          <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleSaveQuota() }}>
+            保存配额策略
+          </button>
+        </div>
+
+        <table className={css.table}>
+          <thead>
+            <tr>
+              <th>适用范围</th>
+              <th>每日 Token 上限</th>
+              <th>每月 Token 上限</th>
+              <th>每月预算上限</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {quotas.length === 0 ? (
+              <tr><td colSpan={5} className={css.muted}>当前未设置限额（所有账号无限制）</td></tr>
+            ) : quotas.map(q => (
+              <tr key={q.id}>
+                <td><strong>{q.scopeLabel}</strong></td>
+                <td>{q.dailyTokenLimit > 0 ? fmtNum(q.dailyTokenLimit) : '不限'}</td>
+                <td>{q.monthlyTokenLimit > 0 ? fmtNum(q.monthlyTokenLimit) : '不限'}</td>
+                <td>{q.monthlyCostLimitCny > 0 ? `￥${q.monthlyCostLimitCny.toFixed(2)}` : '不限'}</td>
+                <td>
+                  <button type="button" className={clsx(css.btn, css.btnDanger)} onClick={() => { void handleDeleteQuota(q.id) }}>删除</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}

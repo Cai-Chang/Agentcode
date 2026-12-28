@@ -140,12 +140,75 @@ export function openHubDatabase(dbPath) {
     );
 
     CREATE INDEX IF NOT EXISTS idx_kb_snapshots_kb ON kb_snapshots(kb_id, version_num DESC);
+
+    CREATE TABLE IF NOT EXISTS llm_models (
+      id TEXT PRIMARY KEY,
+      display_name TEXT NOT NULL,
+      upstream_url TEXT NOT NULL,
+      upstream_model TEXT NOT NULL,
+      api_key TEXT NOT NULL DEFAULT '',
+      input_price_per_m REAL NOT NULL DEFAULT 0,
+      output_price_per_m REAL NOT NULL DEFAULT 0,
+      cache_hit_price_per_m REAL NOT NULL DEFAULT 0,
+      context_window INTEGER NOT NULL DEFAULT 131072,
+      max_tokens INTEGER NOT NULL DEFAULT 16384,
+      thinking_format TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'active',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS llm_quotas (
+      id TEXT PRIMARY KEY,
+      scope_type TEXT NOT NULL,
+      scope_id TEXT NOT NULL,
+      daily_token_limit INTEGER NOT NULL DEFAULT 0,
+      monthly_token_limit INTEGER NOT NULL DEFAULT 0,
+      monthly_cost_limit_cny REAL NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS llm_usage_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      username TEXT NOT NULL,
+      display_name TEXT NOT NULL,
+      department_id TEXT NOT NULL DEFAULT '',
+      department_name TEXT NOT NULL DEFAULT '未分配部门',
+      model_id TEXT NOT NULL,
+      prompt_tokens INTEGER NOT NULL DEFAULT 0,
+      completion_tokens INTEGER NOT NULL DEFAULT 0,
+      cache_hit_tokens INTEGER NOT NULL DEFAULT 0,
+      total_tokens INTEGER NOT NULL DEFAULT 0,
+      cost_cny REAL NOT NULL DEFAULT 0,
+      latency_ms INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'ok',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_llm_usage_created ON llm_usage_logs(created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_llm_usage_user ON llm_usage_logs(user_id, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_llm_usage_dept ON llm_usage_logs(department_id, created_at DESC);
   `)
 
   // Lightweight schema migration for existing SQLite databases created before content_hash was added
   const snapCols = db.prepare(`PRAGMA table_info(kb_snapshots)`).all()
   if (!snapCols.some(c => c.name === 'content_hash')) {
     db.exec(`ALTER TABLE kb_snapshots ADD COLUMN content_hash TEXT NOT NULL DEFAULT ''`)
+  }
+
+  // Seed default local model entry if llm_models is empty
+  const modelCount = db.prepare('SELECT COUNT(*) AS n FROM llm_models').get().n
+  if (modelCount === 0) {
+    const defaultLocalUrl = process.env.DEFAULT_LLM_UPSTREAM_URL || 'http://192.168.210.11:8000/v1'
+    const defaultLocalModel = process.env.DEFAULT_LLM_UPSTREAM_MODEL || 'Qwen4-35B-A3B'
+    db.prepare(`
+      INSERT INTO llm_models (
+        id, display_name, upstream_url, upstream_model, api_key,
+        input_price_per_m, output_price_per_m, cache_hit_price_per_m,
+        context_window, max_tokens, thinking_format, status
+      ) VALUES (?, ?, ?, ?, ?, 0, 0, 0, 524288, 32768, 'qwen-chat-template', 'active')
+    `).run(defaultLocalModel, '内网 Qwen4-35B-A3B', defaultLocalUrl, defaultLocalModel, process.env.DEFAULT_LLM_API_KEY || 'sk-local')
   }
 
   return db

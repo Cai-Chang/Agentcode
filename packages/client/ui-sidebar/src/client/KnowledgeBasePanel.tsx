@@ -7,6 +7,7 @@ import {
   openEnterpriseLoginModal,
   useEnterpriseAuth,
 } from './enterprise-auth.ts'
+import { LlmGatewayTab } from './LlmGatewayTab.tsx'
 import css from './KnowledgeBasePanel.module.css'
 
 interface AccessibleKb {
@@ -124,7 +125,7 @@ interface AuditRow {
   meta_json: string
 }
 
-type TabKey = 'kbs' | 'reqs' | 'approvals' | 'manageKbs' | 'org' | 'audit'
+type TabKey = 'kbs' | 'reqs' | 'approvals' | 'manageKbs' | 'org' | 'llmGateway' | 'audit'
 
 const USERS_PAGE_SIZE = 10
 
@@ -823,6 +824,11 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                 {isSuperAdmin && (
                   <button type="button" className={clsx(css.tabBtn, tab === 'org' && css.tabBtnActive)} onClick={() => { setTab('org') }}>
                     {t('kb.tabOrg')}
+                  </button>
+                )}
+                {isSuperAdmin && (
+                  <button type="button" className={clsx(css.tabBtn, tab === 'llmGateway' && css.tabBtnActive)} onClick={() => { setTab('llmGateway') }}>
+                    {t('kb.tabLlmGateway')}
                   </button>
                 )}
                 {isAdmin && (
@@ -1547,6 +1553,10 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                     </div>
                   </div>
                 </>
+              )}
+
+              {tab === 'llmGateway' && isSuperAdmin && (
+                <LlmGatewayTab departments={adminDepts} users={adminUsers} />
               )}
 
               {tab === 'audit' && isAdmin && (

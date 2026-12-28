@@ -24,6 +24,7 @@ import {
 } from './permissions.mjs'
 import { ADMIN_UI_HTML } from './admin-ui.mjs'
 import { parseUploadedDocument } from './doc-parser.mjs'
+import { handleLlmGatewayRoutes } from './llm-gateway.mjs'
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload)
@@ -960,6 +961,11 @@ export async function createHubServer(options = {}) {
         if (!isAdmin) return sendJson(res, 403, { code: 'auth/forbidden', message: '需要管理员权限' })
         const logs = db.prepare('SELECT * FROM audit_logs ORDER BY id DESC LIMIT 50').all()
         return sendJson(res, 200, { logs })
+      }
+
+      // Enterprise LLM Gateway (`/v1/*`) & Admin LLM Management (`/api/admin/llm/*`)
+      if (await handleLlmGatewayRoutes(req, res, pathname, url, user, db, { sendJson, readJsonBody })) {
+        return
       }
 
       return sendJson(res, 404, { code: 'http/not-found', message: 'Not Found' })

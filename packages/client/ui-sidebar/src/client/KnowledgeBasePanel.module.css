@@ -295,3 +295,81 @@
   font-size: 12px;
   color: var(--dsw-alias-label-tertiary);
 }
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kpiCard {
+  background: var(--ds-bg-subtle, #f8fafc);
+  border: 1px solid var(--ds-border-subtle, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpiLabel {
+  font-size: 12px;
+  color: var(--ds-text-secondary, #64748b);
+}
+
+.kpiValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ds-text-primary, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiSub {
+  font-size: 11px;
+  color: var(--ds-text-secondary, #64748b);
+}
+
+.gatewayBanner {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rangePills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rangePill {
+  border: 1px solid var(--ds-border-subtle, #cbd5e1);
+  background: var(--ds-bg-surface, #fff);
+  color: var(--ds-text-primary, #334155);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rangePillActive {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #fff;
+}
