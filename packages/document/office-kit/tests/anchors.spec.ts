@@ -13,7 +13,7 @@ it.each(['URL object', 'file URL string'])('resolves engines independently from 
   const name = `@deepseek-ai/libreoffice-kit-${basename(root)}`
   const installs = ['first', 'second'].map((installation) => {
     const consumer = join(root, installation, 'consumer.js')
-    const kitDirectory = join(dirname(consumer), 'node_modules', '@bld', 'libreoffice-kit')
+    const kitDirectory = join(dirname(consumer), 'node_modules', '@deepseek-ai', 'libreoffice-kit')
     const kitEntry = join(kitDirectory, 'lib', 'index.js')
     const manifest = join(kitDirectory, 'node_modules', name, 'package.json')
     mkdirSync(dirname(kitEntry), { recursive: true })
