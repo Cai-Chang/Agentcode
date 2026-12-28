@@ -170,8 +170,31 @@ export function createDevelopmentProjectMetadata(projectDir: string, release: De
   writeFileSync(join(projectDir, 'pnpm-workspace.yaml'), workspaceFile(), { mode: 0o600 })
 }
 
+/** Migrate legacy `@deepseek-ai/dsh-*` bundle and patch entries in existing user profiles to `@bld/bld-*`. */
+function migrateLegacyProfileScope(projectDir: string): void {
+  for (const filename of ['package.json', 'cordis.patch.yml']) {
+    const filePath = join(projectDir, filename)
+    if (!existsSync(filePath)) continue
+    try {
+      const raw = readFileSync(filePath, 'utf8')
+      if (!raw.includes('@deepseek-ai/dsh-')) continue
+      let next = raw.replaceAll('@deepseek-ai/dsh-', '@bld/bld-')
+      if (filename === 'package.json') {
+        const parsed = JSON.parse(next) as { dsh?: { profile?: { bundles?: string[] } } }
+        const bundles = parsed.dsh?.profile?.bundles
+        if (Array.isArray(bundles)) {
+          parsed.dsh!.profile!.bundles = [...new Set(bundles)]
+          next = `${JSON.stringify(parsed, undefined, 2)}\n`
+        }
+      }
+      writeFileSync(filePath, next, { mode: 0o600 })
+    } catch { /* let standard profile loader report malformed user files */ }
+  }
+}
+
 /** Initialize the desktop profile and retain its private bundle in existing compositions. */
 export function createPluginProfile(projectDir: string): void {
+  migrateLegacyProfileScope(projectDir)
   initProfile(projectDir, DESKTOP_BUNDLES)
   const manifest = readProfileManifest('dsh', projectDir)
   const bundles = manifest.dsh?.profile?.bundles ?? []

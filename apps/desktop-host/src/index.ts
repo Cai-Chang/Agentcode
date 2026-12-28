@@ -1,5 +1,6 @@
 /** Launch the Desktop profile through the Web application and report its URL to Electron. */
 
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { delimiter, isAbsolute, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { randomUUID } from 'node:crypto'
@@ -53,6 +54,24 @@ async function main(): Promise<void> {
   // Set before the launch-environment snapshot and profile evaluation; empty means the payload sits beside the runtime directory.
   process.env.DSH_PRIMARY_RUNTIME = process.argv[4] || join(runtimeDir, '..', 'runtime', 'primary-runtime')
   const installAnchor = join(runtimeDir, 'node_modules', '@bld', 'bld', 'package.json')
+  for (const filename of ['package.json', 'cordis.patch.yml']) {
+    const filePath = join(projectDir, filename)
+    if (!existsSync(filePath)) continue
+    try {
+      const raw = readFileSync(filePath, 'utf8')
+      if (!raw.includes('@deepseek-ai/dsh-')) continue
+      let next = raw.replaceAll('@deepseek-ai/dsh-', '@bld/bld-')
+      if (filename === 'package.json') {
+        const parsed = JSON.parse(next) as { dsh?: { profile?: { bundles?: string[] } } }
+        const bundles = parsed.dsh?.profile?.bundles
+        if (Array.isArray(bundles)) {
+          parsed.dsh!.profile!.bundles = [...new Set(bundles)]
+          next = `${JSON.stringify(parsed, undefined, 2)}\n`
+        }
+      }
+      writeFileSync(filePath, next, 'utf8')
+    } catch { /* let loadProfileDirectory report malformed manifests */ }
+  }
   const profile = loadProfileDirectory('dsh', projectDir, installAnchor)
   reportSkippedBundles('dsh', profile)
   const application = runProfile({
