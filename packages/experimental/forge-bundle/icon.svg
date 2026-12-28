@@ -1,11 +1,7 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="7" y="7" width="22" height="22" rx="4" fill="url(#forge-bundle-card)" fill-opacity="0.85" />
-  <circle cx="13" cy="12.5" r="1.9" stroke="#FFFFFF" stroke-width="1.6" />
-  <circle cx="13" cy="23.5" r="1.9" stroke="#FFFFFF" stroke-width="1.6" />
-  <circle cx="23" cy="23.5" r="1.9" stroke="#FFFFFF" stroke-width="1.6" />
-  <path d="M13 14.4V21.6M23 21.6V16.2C23 14.3 21.7 13 19.8 13H18" stroke="#FFFFFF" stroke-width="1.6" />
-  <path d="M20 11L18 13L20 15" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" />
-  <defs>
-    <linearGradient id="forge-bundle-card" x1="18" y1="7" x2="18" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#69B9FF" /><stop offset="1" stop-color="#324DE2" /></linearGradient>
-  </defs>
+  <rect x="3" y="3" width="30" height="30" rx="8" fill="#F0FDF4" />
+  <circle cx="12.5" cy="11.5" r="2.8" fill="#1E3A8A" />
+  <circle cx="12.5" cy="24.5" r="2.8" fill="#2563EB" />
+  <circle cx="23.5" cy="14.5" r="2.8" fill="#059669" />
+  <path d="M12.5 14.3V21.7M23.5 17.3C23.5 21.2 19 22 15.3 23.4" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
 </svg>
