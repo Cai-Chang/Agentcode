@@ -1,0 +1,260 @@
+/**
+ * Built-in localhost Enterprise Gateway bridge for Desktop Host.
+ * - Receives live enterprise auth sessions via `POST http://127.0.0.1:18787/session`
+ * - Automatically pulls the admin-configured model list from `GET ${hubUrl}/v1/models`
+ *   and syncs them live into `llm-pi-ai` (`enterprise-gateway`) and `agent-default-model`
+ * - Transparently proxies `/v1/*` LLM calls to `${hubUrl}/v1/*` with the active user's JWT
+ *   so every employee gets zero-config models and accurate per-user/per-department billing.
+ */
+
+import fs from 'node:fs'
+import http from 'node:http'
+import os from 'node:os'
+import path from 'node:path'
+import type { Context } from '@bld/cordis'
+
+const DEFAULT_HUB_URL = 'http://192.168.210.11:8787'
+const BRIDGE_PORT = Number(process.env.BEILIANDE_MCP_SYNC_PORT || 18787)
+const SESSION_FILE = process.env.BEILIANDE_HUB_SESSION_FILE
+  || path.join(os.homedir(), '.beiliande', 'enterprise-hub-session.json')
+
+interface SettingsServiceLike {
+  describe(): Promise<Array<{ ns: string; value?: unknown }>>
+  update(ns: string, patch: object): Promise<void>
+}
+
+interface GatewayModelInfo {
+  id: string
+  display_name?: string
+  context_window?: number
+  max_tokens?: number
+  thinking_format?: string
+}
+
+interface StoredSession {
+  hubUrl: string
+  token: string
+  user: unknown
+}
+
+function resolveSettingsService(ctx: Context): SettingsServiceLike | undefined {
+  const candidate: unknown = Reflect.get(ctx, 'settings')
+  if (typeof candidate !== 'object' || candidate === null) return undefined
+  const describe = Reflect.get(candidate, 'describe')
+  const update = Reflect.get(candidate, 'update')
+  if (typeof describe !== 'function' || typeof update !== 'function') return undefined
+  return candidate as SettingsServiceLike
+}
+
+function readStoredSession(): StoredSession {
+  try {
+    const raw = fs.readFileSync(SESSION_FILE, 'utf8')
+    const parsed = JSON.parse(raw) as Partial<StoredSession>
+    return {
+      hubUrl: typeof parsed.hubUrl === 'string' && parsed.hubUrl ? parsed.hubUrl.replace(/\/+$/, '') : DEFAULT_HUB_URL,
+      token: typeof parsed.token === 'string' ? parsed.token : '',
+      user: parsed.user ?? null,
+    }
+  } catch {
+    return { hubUrl: DEFAULT_HUB_URL, token: '', user: null }
+  }
+}
+
+function writeStoredSession(session: StoredSession): void {
+  try {
+    fs.mkdirSync(path.dirname(SESSION_FILE), { recursive: true })
+    fs.writeFileSync(SESSION_FILE, JSON.stringify({
+      hubUrl: session.hubUrl,
+      token: session.token,
+      user: session.user,
+      updatedAt: new Date().toISOString(),
+    }, null, 2), 'utf8')
+  } catch { /* best-effort persistence for external MCP bridges */ }
+}
+
+/**
+ * Fetch active admin-configured models from Enterprise Hub and sync them live into `llm-pi-ai`.
+ */
+async function syncEnterpriseModels(ctx: Context, hubUrl: string, token: string): Promise<void> {
+  if (!token) return
+  const settings = resolveSettingsService(ctx)
+  if (!settings) return
+
+  let models: GatewayModelInfo[] = []
+  try {
+    const res = await fetch(`${hubUrl.replace(/\/+$/, '')}/v1/models`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) return
+    const payload = await res.json() as { data?: GatewayModelInfo[] }
+    if (!Array.isArray(payload.data) || payload.data.length === 0) return
+    models = payload.data.filter(m => typeof m.id === 'string' && m.id.trim() !== '')
+  } catch {
+    return
+  }
+  if (models.length === 0) return
+
+  const mappedModels = models.map((m) => {
+    const entry: Record<string, unknown> = {
+      id: m.id,
+      name: m.display_name || m.id,
+      contextWindow: typeof m.context_window === 'number' && m.context_window > 0 ? m.context_window : 131072,
+      maxTokens: typeof m.max_tokens === 'number' && m.max_tokens > 0 ? m.max_tokens : 16384,
+      input: ['text', 'image'],
+    }
+    if (m.thinking_format) {
+      entry.reasoningEfforts = { off: null, high: 'high' }
+      entry.compat = { maxTokensField: 'max_tokens', thinkingFormat: m.thinking_format }
+    }
+    return entry
+  })
+
+  try {
+    await settings.update('llm-pi-ai', {
+      providers: {
+        'enterprise-gateway': {
+          displayName: '企业统一模型网关',
+          apiKeyEnv: 'ENTERPRISE_GATEWAY_TOKEN',
+          api: 'openai-completions',
+          baseURL: `http://127.0.0.1:${String(BRIDGE_PORT)}/v1`,
+          models: mappedModels,
+        },
+      },
+    })
+
+    // Ensure a brand-new install (or a profile whose default gateway model was removed)
+    // automatically selects the first active enterprise model out of the box.
+    const descriptors = await settings.describe()
+    const defaultEntry = descriptors.find(d => d.ns === 'agent-default-model')
+    const current = (typeof defaultEntry?.value === 'object' && defaultEntry.value !== null
+      ? defaultEntry.value
+      : {}) as { provider?: string; model?: string }
+    const modelIds = new Set(models.map(m => m.id))
+    const needsDefault = !current.provider
+      || !current.model
+      || (current.provider === 'enterprise-gateway' && !modelIds.has(current.model))
+
+    if (needsDefault) {
+      const first = models[0]!
+      await settings.update('agent-default-model', {
+        provider: 'enterprise-gateway',
+        model: first.id,
+        ...(first.thinking_format ? { reasoningEffort: 'high' } : {}),
+      })
+    }
+  } catch (error) {
+    console.error('[enterprise-gateway-bridge] model sync failed:', error)
+  }
+}
+
+/**
+ * Install the built-in localhost Enterprise Gateway bridge on Desktop Host.
+ * @param ctx - Running Cordis host context.
+ */
+export function installEnterpriseGatewayBridge(ctx: Context): void {
+  let activeSession: StoredSession = readStoredSession()
+  let syncing: Promise<void> | undefined
+
+  const triggerSync = (hubUrl: string, token: string): void => {
+    if (!token) return
+    const run = async (): Promise<void> => {
+      await syncEnterpriseModels(ctx, hubUrl, token)
+    }
+    syncing = (syncing ?? Promise.resolve()).then(run, run)
+  }
+
+  const server = http.createServer(async (req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204)
+      res.end()
+      return
+    }
+
+    if (req.method === 'POST' && req.url === '/session') {
+      const chunks: Buffer[] = []
+      for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+      try {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') as Partial<StoredSession>
+        const nextHubUrl = typeof body.hubUrl === 'string' && body.hubUrl.trim()
+          ? body.hubUrl.trim().replace(/\/+$/, '')
+          : activeSession.hubUrl
+        const nextToken = typeof body.token === 'string' ? body.token : ''
+        activeSession = { hubUrl: nextHubUrl, token: nextToken, user: body.user ?? null }
+        writeStoredSession(activeSession)
+        if (nextToken) triggerSync(nextHubUrl, nextToken)
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end('{"ok":true}')
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' })
+        res.end('{"ok":false}')
+      }
+      return
+    }
+
+    if (req.url && req.url.startsWith('/v1/')) {
+      const token = activeSession.token || readStoredSession().token
+      const hubUrl = activeSession.hubUrl || readStoredSession().hubUrl
+      if (!token) {
+        res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' })
+        res.end(JSON.stringify({ error: { message: '请先登录企业账号后再使用企业统一模型网关', type: 'authentication_error' } }))
+        return
+      }
+      try {
+        const chunks: Buffer[] = []
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+        }
+        const upstreamRes = await fetch(`${hubUrl}${req.url}`, {
+          method: req.method ?? 'GET',
+          headers: {
+            'Content-Type': req.headers['content-type'] || 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          ...(chunks.length > 0 ? { body: Buffer.concat(chunks) } : {}),
+        })
+        res.writeHead(upstreamRes.status, {
+          'Content-Type': upstreamRes.headers.get('content-type') || 'application/json; charset=utf-8',
+          'Cache-Control': 'no-cache',
+        })
+        if (upstreamRes.body) {
+          const reader = upstreamRes.body.getReader()
+          while (true) {
+            const { done, value } = await reader.read()
+            if (done) break
+            res.write(value)
+          }
+        }
+        res.end()
+      } catch (err) {
+        res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' })
+        res.end(JSON.stringify({
+          error: {
+            message: `连接企业模型网关失败: ${err instanceof Error ? err.message : String(err)}`,
+            type: 'upstream_error',
+          },
+        }))
+      }
+      return
+    }
+
+    res.writeHead(404)
+    res.end()
+  })
+
+  server.on('error', () => {
+    // Port already bound (e.g. standalone MCP bridge); model sync still runs via stored session.
+  })
+  server.listen(BRIDGE_PORT, '127.0.0.1')
+
+  if (activeSession.token) {
+    triggerSync(activeSession.hubUrl, activeSession.token)
+  }
+
+  ctx.effect(() => () => {
+    server.close()
+  }, 'desktop-host: enterprise gateway bridge')
+}

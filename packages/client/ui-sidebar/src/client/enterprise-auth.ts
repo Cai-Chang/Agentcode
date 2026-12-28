@@ -171,6 +171,11 @@ export function closeEnterpriseLoginModal(): void {
   setState({ loginModalOpen: false })
 }
 
+/** Re-push current enterprise session to localhost bridge so newly configured gateway models sync immediately. */
+export function resyncEnterpriseGateway(): void {
+  syncSessionToLocalMcp(state.hubUrl, state.token, state.user)
+}
+
 /** Subscribe to the shared enterprise auth state. */
 export function useEnterpriseAuth(): EnterpriseAuthState {
   return useSyncExternalStore(

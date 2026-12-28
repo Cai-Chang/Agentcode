@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react'
 import clsx from 'clsx'
-import { enterpriseApi, useEnterpriseAuth } from './enterprise-auth.ts'
+import { enterpriseApi, resyncEnterpriseGateway, useEnterpriseAuth } from './enterprise-auth.ts'
 import css from './KnowledgeBasePanel.module.css'
 
 export interface LlmDeptOption {
@@ -227,6 +227,7 @@ export function LlmGatewayTab({
       setMCachePrice('0')
       setMOutputPrice('0')
       setMStatus('active')
+      resyncEnterpriseGateway()
       await loadAll()
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -252,6 +253,7 @@ export function LlmGatewayTab({
     try {
       await enterpriseApi(`/api/admin/llm/models/${encodeURIComponent(id)}`, { method: 'DELETE' })
       setNotice('模型已删除')
+      resyncEnterpriseGateway()
       await loadAll()
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))

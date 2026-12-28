@@ -20,6 +20,7 @@ import { installDesktopQuitInspection } from './quit-inspection.ts'
 import { installPlatformSessionPublisher } from './platform-session.ts'
 import { installOperationDiagnostics } from './operation-diagnostics.ts'
 import { DesktopAuthenticationEnd, receiveDesktopSecret } from './authentication.ts'
+import { installEnterpriseGatewayBridge } from './enterprise-gateway-bridge.ts'
 import * as DesktopAuthentication from '@bld/bld-host-authentication-desktop'
 
 async function main(): Promise<void> {
@@ -53,6 +54,7 @@ async function main(): Promise<void> {
   if (receiverPath !== undefined && !isAbsolute(receiverPath)) throw new Error('--frame-receiver-path must be absolute')
   // Set before the launch-environment snapshot and profile evaluation; empty means the payload sits beside the runtime directory.
   process.env.DSH_PRIMARY_RUNTIME = process.argv[4] || join(runtimeDir, '..', 'runtime', 'primary-runtime')
+  process.env.ENTERPRISE_GATEWAY_TOKEN = process.env.ENTERPRISE_GATEWAY_TOKEN || 'enterprise-gateway-local'
   const installAnchor = join(runtimeDir, 'node_modules', '@bld', 'bld', 'package.json')
   for (const filename of ['package.json', 'cordis.patch.yml']) {
     const filePath = join(projectDir, filename)
@@ -187,6 +189,7 @@ async function main(): Promise<void> {
   installPlatformSessionPublisher(ctx, (session) => {
     if (process.connected) process.send?.({ type: 'platform-session', session })
   })
+  installEnterpriseGatewayBridge(ctx)
   await ctx.plugin(DesktopAuthentication, { readSecret: () => secret }).await()
   if (!canPublish()) return
   const admission = ctx.connection.authentication.authenticate({
