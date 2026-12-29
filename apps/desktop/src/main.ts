@@ -1707,13 +1707,9 @@ async function main(): Promise<void> {
     writeDesktopLocaleCache(app.getPath('userData'), locale.id)
     windowsLanguage = locale.id
     refreshApplicationMenu()
-    if (!enteredWorkspace && needsWelcome({ loggedIn: state.loggedIn, hasApiKey: state.hasApiKey })) {
-      // A later login must retain its own activation policy instead of replaying startup focus.
-      raiseAfterUpdate = false
-      await showWelcome()
-    } else {
-      await enterWorkspace()
-    }
+    // Enterprise desktop always enters the main workspace directly where the full-screen
+    // enterprise login gate handles authentication and automatic model sync.
+    await enterWorkspace()
   }
   if (process.platform === 'linux' && app.isPackaged && process.env.APPIMAGE) {
     appImageWork = appImageWork.then(async () => {

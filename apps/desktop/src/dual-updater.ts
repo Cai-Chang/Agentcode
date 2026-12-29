@@ -17,7 +17,7 @@ import { coerce, gt } from 'semver'
 const DEFAULT_HUB_URL = 'http://192.168.210.11:8787'
 const GITHUB_RELEASES_LATEST = 'https://api.github.com/repos/Cai-Chang/Agentcode/releases/latest'
 /** Product release version used by the dual-channel updater (decoupled from internal workspace package version). */
-export const AGENTCODE_APP_VERSION = '1.5.1'
+export const AGENTCODE_APP_VERSION = '1.5.2'
 
 interface CandidateRelease {
   readonly source: 'intranet' | 'github'
