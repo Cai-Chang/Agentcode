@@ -44,7 +44,7 @@ async function readJsonBody(req) {
   let size = 0
   for await (const chunk of req) {
     size += chunk.length
-    if (size > 10 * 1024 * 1024) throw new Error('Payload too large')
+    if (size > 50 * 1024 * 1024) throw new Error('Payload too large')
     chunks.push(chunk)
   }
   const raw = Buffer.concat(chunks).toString('utf8').trim()
