@@ -157,6 +157,21 @@ export function LlmGatewayTab({
   const [qMonthlyTokens, setQMonthlyTokens] = useState('0')
   const [qMonthlyCost, setQMonthlyCost] = useState('0')
 
+  // Intranet App Update Hosting state
+  const [hostedRelease, setHostedRelease] = useState<{
+    available: boolean
+    version?: string
+    filename?: string
+    size?: number
+    sha256?: string
+    releaseNotes?: string
+    publishedAt?: string
+  }>({ available: false })
+  const [upVersion, setUpVersion] = useState('')
+  const [upNotes, setUpNotes] = useState('')
+  const [upFile, setUpFile] = useState<File | null>(null)
+  const [uploadingRelease, setUploadingRelease] = useState(false)
+
   const gatewayBaseUrl = `${auth.hubUrl.replace(/\/+$/, '')}/v1`
 
   const loadAll = useCallback(async (): Promise<void> => {
@@ -167,7 +182,7 @@ export function LlmGatewayTab({
       if (filterDeptId) qs.set('departmentId', filterDeptId)
       if (filterModelId) qs.set('modelId', filterModelId)
 
-      const [modelsRes, quotasRes, usageRes, deptsRes, usersRes] = await Promise.all([
+      const [modelsRes, quotasRes, usageRes, deptsRes, usersRes, latestRes] = await Promise.all([
         enterpriseApi<{ models: LlmModelRow[] }>('/api/admin/llm/models'),
         enterpriseApi<{ quotas: LlmQuotaRow[] }>('/api/admin/llm/quotas'),
         enterpriseApi<{
@@ -178,11 +193,21 @@ export function LlmGatewayTab({
         }>(`/api/admin/llm/usage?${qs.toString()}`),
         enterpriseApi<{ departments: Array<{ id: string; name: string; status?: string }> }>('/api/admin/departments'),
         enterpriseApi<{ users: LlmUserOption[] }>('/api/admin/users'),
+        enterpriseApi<{
+          available: boolean
+          version?: string
+          filename?: string
+          size?: number
+          sha256?: string
+          releaseNotes?: string
+          publishedAt?: string
+        }>('/api/app/latest').catch(() => ({ available: false })),
       ])
       setModels(modelsRes.models || [])
       setQuotas(quotasRes.quotas || [])
       setLocalDepts((deptsRes.departments || []).filter(d => d.status !== 'disabled'))
       setLocalUsers(usersRes.users || [])
+      setHostedRelease(latestRes)
       setSummary(usageRes.summary)
       setByDept(usageRes.byDepartment || [])
       setByUser(usageRes.byUser || [])
@@ -337,6 +362,43 @@ export function LlmGatewayTab({
   const handleCopyGateway = (): void => {
     void navigator.clipboard?.writeText(gatewayBaseUrl)
     setNotice(`已复制统一网关地址：${gatewayBaseUrl}`)
+  }
+
+  const handleUploadIntranetRelease = async (): Promise<void> => {
+    if (!upVersion.trim() || !upFile) {
+      setError('请填写发布版本号（如 1.5.0）并选择 Windows .exe 安装包')
+      return
+    }
+    setUploadingRelease(true)
+    setError('')
+    setNotice('')
+    try {
+      const qs = new URLSearchParams({
+        version: upVersion.trim(),
+        filename: upFile.name,
+        notes: upNotes.trim(),
+      })
+      const base = auth.hubUrl.replace(/\/+$/, '')
+      const res = await fetch(`${base}/api/admin/app/upload?${qs.toString()}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/octet-stream',
+          ...(auth.token ? { Authorization: `Bearer ${auth.token}` } : {}),
+        },
+        body: upFile,
+      })
+      const data = await res.json().catch(() => ({})) as { ok?: boolean; message?: string }
+      if (!res.ok) throw new Error(data.message || `上传失败 (HTTP ${String(res.status)})`)
+      setNotice(`内网更新包 v${upVersion.trim()} 已发布！全员点击「应用 → 检查更新…」即可高速自动更新。`)
+      setUpVersion('')
+      setUpNotes('')
+      setUpFile(null)
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setUploadingRelease(false)
+    }
   }
 
   return (
@@ -662,6 +724,47 @@ export function LlmGatewayTab({
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Card 4: Intranet Desktop Installer Hosting (Dual-Channel Auto-Update) */}
+      <div className={css.card}>
+        <h3 className={css.sectionTitle}>客户端内网更新包托管（内网极速 + GitHub 直连双通道）</h3>
+        <div className={css.gatewayBanner}>
+          <span>
+            {hostedRelease.available
+              ? (
+                <>
+                  <strong>当前内网已发布版本：</strong>v{hostedRelease.version}
+                  {' '}（{hostedRelease.filename}，{hostedRelease.size ? `${(hostedRelease.size / 1024 / 1024).toFixed(1)} MB` : ''}）
+                </>
+              )
+              : '当前内网暂未托管安装包（客户端「检查更新…」将自动回退至 GitHub 直连通道）'}
+          </span>
+        </div>
+        <div className={css.formGrid}>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>新版本号（如 1.5.0）</span>
+            <input className={css.input} placeholder="例如 1.5.0" value={upVersion} onChange={(e: ChangeEvent<HTMLInputElement>) => { setUpVersion(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>更新说明</span>
+            <input className={css.input} placeholder="简述本次更新内容..." value={upNotes} onChange={(e: ChangeEvent<HTMLInputElement>) => { setUpNotes(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>选择 Windows 安装包 (.exe)</span>
+            <input className={css.input} type="file" accept=".exe" onChange={(e: ChangeEvent<HTMLInputElement>) => { setUpFile(e.target.files?.[0] ?? null) }} />
+          </label>
+        </div>
+        <div className={css.row}>
+          <button
+            type="button"
+            className={clsx(css.btn, css.btnPrimary)}
+            disabled={uploadingRelease}
+            onClick={() => { void handleUploadIntranetRelease() }}
+          >
+            {uploadingRelease ? '正在上传至内网服务器...' : '上传并发布内网更新'}
+          </button>
+        </div>
       </div>
     </>
   )

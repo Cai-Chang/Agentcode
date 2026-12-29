@@ -75,10 +75,14 @@ import { DesktopQuitConfirmation } from './quit-confirmation.ts'
 import { hasLinuxTrayHost, hasLinuxTrayItem } from './linux-tray.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
+import { checkDualChannelUpdates } from './dual-updater.ts'
+
+// Always isolate Beiliande's data home (`~/.beiliande`) from upstream `~/.dsh`
+// in both packaged `.exe` installations and local source runs so they never collide.
+process.env.DSH_HOME ??= join(app.getPath('home'), '.beiliande')
 
 // A source checkout can also be launched directly from the Windows shortcut.
 if (process.platform === 'win32' && !app.isPackaged) {
-  process.env.DSH_HOME ??= join(app.getPath('home'), '.beiliande')
   process.env.DSH_DESKTOP_OPEN_DEVTOOLS ??= '0'
   process.env.DSH_DESKTOP_PRIMARY_RUNTIME_DIR ??= join(app.getAppPath(), '.desktop-build', 'targets',
     `win-${process.arch}`, 'runtime', 'primary-runtime')
@@ -1354,10 +1358,9 @@ async function main(): Promise<void> {
     shortcuts.settingsMenuItem(currentDesktopLocale().messages.settingsMenu,
       enteredWorkspace && !isMandatory(), () => { focusPrimaryWindow() }),
     { type: 'separator' },
-    { label: currentDesktopLocale().messages.checkUpdatesMenu, click: () => { void openUpdatePrompt(true) } },
-    ...process.platform === 'darwin' || process.platform === 'win32'
-      || (process.platform === 'linux' && app.isPackaged && process.env.APPIMAGE && process.getuid?.() !== 0)
-      ? [{ label: currentDesktopLocale().messages.cliCommandMenu, click: () => { void commandManager.show() } }] : [],
+    { label: currentDesktopLocale().messages.checkUpdatesMenu, click: () => {
+      void checkDualChannelUpdates({ parentWindow: mainWindow ?? null, quitWithoutConfirmation })
+    } },
     { type: 'separator' },
     ...development ? [
       { label: currentDesktopLocale().messages.reloadPageMenu, role: 'reload' as const },

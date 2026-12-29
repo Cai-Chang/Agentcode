@@ -25,6 +25,7 @@ import {
 import { ADMIN_UI_HTML } from './admin-ui.mjs'
 import { parseUploadedDocument } from './doc-parser.mjs'
 import { handleLlmGatewayRoutes } from './llm-gateway.mjs'
+import { handleAdminAppUpdateRoutes, handlePublicAppUpdateRoutes } from './app-updates.mjs'
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload)
@@ -180,7 +181,7 @@ export async function createHubServer(options = {}) {
         res.writeHead(204, {
           'Access-Control-Allow-Origin': '*',
           'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-          'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
         })
         res.end()
         return
@@ -192,6 +193,9 @@ export async function createHubServer(options = {}) {
       // Health & Web Portal
       if (req.method === 'GET' && pathname === '/health') {
         return sendJson(res, 200, { ok: true, embeddingEnabled: Boolean(embeddingConfig.baseURL && embeddingConfig.model) })
+      }
+      if (handlePublicAppUpdateRoutes(req, res, pathname, dbPath, { sendJson })) {
+        return
       }
       if (req.method === 'GET' && (pathname === '/' || pathname === '/admin')) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
@@ -965,6 +969,11 @@ export async function createHubServer(options = {}) {
 
       // Enterprise LLM Gateway (`/v1/*`) & Admin LLM Management (`/api/admin/llm/*`)
       if (await handleLlmGatewayRoutes(req, res, pathname, url, user, db, { sendJson, readJsonBody })) {
+        return
+      }
+
+      // Admin Desktop Installer Upload (`PUT /api/admin/app/upload`)
+      if (await handleAdminAppUpdateRoutes(req, res, pathname, url, user, db, dbPath, { sendJson })) {
         return
       }
 
