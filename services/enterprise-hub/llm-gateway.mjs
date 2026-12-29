@@ -398,9 +398,6 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
     const inputPricePerM = Math.max(0, Number(body.inputPricePerM || 0))
     const outputPricePerM = Math.max(0, Number(body.outputPricePerM || 0))
     const cacheHitPricePerM = Math.max(0, Number(body.cacheHitPricePerM || 0))
-    const contextWindow = Math.max(1024, Number(body.contextWindow || 131072))
-    const maxTokens = Math.max(256, Number(body.maxTokens || 16384))
-    const thinkingFormat = String(body.thinkingFormat || '').trim()
     const status = body.status === 'disabled' ? 'disabled' : 'active'
 
     if (!id || !upstreamUrl) {
@@ -408,9 +405,18 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
       return true
     }
 
-    const existing = db.prepare('SELECT id, api_key FROM llm_models WHERE id = ?').get(id)
+    const existing = db.prepare('SELECT id, api_key, context_window, max_tokens, thinking_format FROM llm_models WHERE id = ?').get(id)
     const incomingKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : ''
     const finalApiKey = incomingKey || existing?.api_key || ''
+    const contextWindow = body.contextWindow !== undefined && body.contextWindow !== ''
+      ? Math.max(1024, Number(body.contextWindow))
+      : Number(existing?.context_window || 131072)
+    const maxTokens = body.maxTokens !== undefined && body.maxTokens !== ''
+      ? Math.max(256, Number(body.maxTokens))
+      : Number(existing?.max_tokens || 16384)
+    const thinkingFormat = body.thinkingFormat !== undefined
+      ? String(body.thinkingFormat).trim()
+      : String(existing?.thinking_format || '')
 
     if (existing) {
       db.prepare(`

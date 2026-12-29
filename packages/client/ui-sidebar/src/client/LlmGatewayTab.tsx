@@ -145,6 +145,9 @@ export function LlmGatewayTab({
   const [mInputPrice, setMInputPrice] = useState('0')
   const [mCachePrice, setMCachePrice] = useState('0')
   const [mOutputPrice, setMOutputPrice] = useState('0')
+  const [mContextWindow, setMContextWindow] = useState('131072')
+  const [mMaxTokens, setMMaxTokens] = useState('16384')
+  const [mThinkingFormat, setMThinkingFormat] = useState('')
   const [mStatus, setMStatus] = useState<'active' | 'disabled'>('active')
 
   // Quota form
@@ -214,6 +217,9 @@ export function LlmGatewayTab({
           inputPricePerM: Number(mInputPrice || 0),
           cacheHitPricePerM: Number(mCachePrice || 0),
           outputPricePerM: Number(mOutputPrice || 0),
+          contextWindow: Number(mContextWindow || 131072),
+          maxTokens: Number(mMaxTokens || 16384),
+          thinkingFormat: mThinkingFormat,
           status: mStatus,
         }),
       })
@@ -226,6 +232,9 @@ export function LlmGatewayTab({
       setMInputPrice('0')
       setMCachePrice('0')
       setMOutputPrice('0')
+      setMContextWindow('131072')
+      setMMaxTokens('16384')
+      setMThinkingFormat('')
       setMStatus('active')
       resyncEnterpriseGateway()
       await loadAll()
@@ -243,6 +252,9 @@ export function LlmGatewayTab({
     setMInputPrice(String(row.inputPricePerM))
     setMCachePrice(String(row.cacheHitPricePerM))
     setMOutputPrice(String(row.outputPricePerM))
+    setMContextWindow(String(row.contextWindow || 131072))
+    setMMaxTokens(String(row.maxTokens || 16384))
+    setMThinkingFormat(row.thinkingFormat || '')
     setMStatus(row.status)
     setNotice(`正在编辑模型 ${row.id}（API Key 留空则保持服务端原密钥不变）`)
   }
@@ -505,6 +517,23 @@ export function LlmGatewayTab({
           <label className={css.fieldGroup}>
             <span className={css.fieldLabel}>输出单价（元 / 百万 Tokens）</span>
             <input className={css.input} type="number" step="0.01" value={mOutputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMOutputPrice(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>思考模式协议</span>
+            <select className={css.input} value={mThinkingFormat} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMThinkingFormat(e.target.value) }}>
+              <option value="">不支持 / 关闭</option>
+              <option value="qwen-chat-template">Qwen 思考模式（qwen-chat-template）</option>
+              <option value="openai">OpenAI 思考强度（openai）</option>
+              <option value="deepseek">DeepSeek 思考模式（deepseek）</option>
+            </select>
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>上下文窗口 (Tokens)</span>
+            <input className={css.input} type="number" value={mContextWindow} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMContextWindow(e.target.value) }} />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>最大输出 (Tokens)</span>
+            <input className={css.input} type="number" value={mMaxTokens} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMMaxTokens(e.target.value) }} />
           </label>
           <label className={css.fieldGroup}>
             <span className={css.fieldLabel}>状态</span>
