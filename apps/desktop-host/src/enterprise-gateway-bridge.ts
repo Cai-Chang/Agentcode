@@ -15,6 +15,7 @@ import type { Context } from '@bld/cordis'
 
 const DEFAULT_HUB_URL = 'http://192.168.210.11:8787'
 const BRIDGE_PORT = Number(process.env.BEILIANDE_MCP_SYNC_PORT || 18787)
+const MODEL_SYNC_INTERVAL_MS = 30_000
 const SESSION_FILE = process.env.BEILIANDE_HUB_SESSION_FILE
   || path.join(os.homedir(), '.beiliande', 'enterprise-hub-session.json')
 
@@ -73,12 +74,18 @@ function writeStoredSession(session: StoredSession): void {
 }
 
 /**
- * Fetch active admin-configured models from Enterprise Hub and sync them live into `llm-pi-ai`.
+ * Fetch active admin-configured models from Enterprise Hub and sync them live into `llm-pi-ai`
+ * whenever the model list changes (no app or Host restart required).
  */
-async function syncEnterpriseModels(ctx: Context, hubUrl: string, token: string): Promise<void> {
-  if (!token) return
+async function syncEnterpriseModels(
+  ctx: Context,
+  hubUrl: string,
+  token: string,
+  lastFingerprintRef: { value: string },
+): Promise<boolean> {
+  if (!token) return false
   const settings = resolveSettingsService(ctx)
-  if (!settings) return
+  if (!settings) return false
 
   let models: GatewayModelInfo[] = []
   try {
@@ -86,14 +93,14 @@ async function syncEnterpriseModels(ctx: Context, hubUrl: string, token: string)
       headers: { Authorization: `Bearer ${token}` },
       signal: AbortSignal.timeout(8000),
     })
-    if (!res.ok) return
+    if (!res.ok) return false
     const payload = await res.json() as { data?: GatewayModelInfo[] }
-    if (!Array.isArray(payload.data) || payload.data.length === 0) return
+    if (!Array.isArray(payload.data) || payload.data.length === 0) return false
     models = payload.data.filter(m => typeof m.id === 'string' && m.id.trim() !== '')
   } catch {
-    return
+    return false
   }
-  if (models.length === 0) return
+  if (models.length === 0) return false
 
   const mappedModels = models.map((m) => {
     const entry: Record<string, unknown> = {
@@ -110,6 +117,11 @@ async function syncEnterpriseModels(ctx: Context, hubUrl: string, token: string)
     return entry
   })
 
+  const fingerprint = JSON.stringify({ hubUrl, models: mappedModels })
+  if (fingerprint === lastFingerprintRef.value) {
+    return false
+  }
+
   try {
     await settings.update('llm-pi-ai', {
       providers: {
@@ -122,6 +134,7 @@ async function syncEnterpriseModels(ctx: Context, hubUrl: string, token: string)
         },
       },
     })
+    lastFingerprintRef.value = fingerprint
 
     // Ensure a brand-new install (or a profile whose default gateway model was removed)
     // automatically selects the first active enterprise model out of the box.
@@ -136,15 +149,19 @@ async function syncEnterpriseModels(ctx: Context, hubUrl: string, token: string)
       || (current.provider === 'enterprise-gateway' && !modelIds.has(current.model))
 
     if (needsDefault) {
-      const first = models[0]!
-      await settings.update('agent-default-model', {
-        provider: 'enterprise-gateway',
-        model: first.id,
-        ...(first.thinking_format ? { reasoningEffort: 'high' } : {}),
-      })
+      const first = models[0]
+      if (first) {
+        await settings.update('agent-default-model', {
+          provider: 'enterprise-gateway',
+          model: first.id,
+          ...(first.thinking_format ? { reasoningEffort: 'high' } : {}),
+        })
+      }
     }
+    return true
   } catch (error) {
     console.error('[enterprise-gateway-bridge] model sync failed:', error)
+    return false
   }
 }
 
@@ -155,11 +172,13 @@ async function syncEnterpriseModels(ctx: Context, hubUrl: string, token: string)
 export function installEnterpriseGatewayBridge(ctx: Context): void {
   let activeSession: StoredSession = readStoredSession()
   let syncing: Promise<void> | undefined
+  const lastFingerprintRef = { value: '' }
 
-  const triggerSync = (hubUrl: string, token: string): void => {
+  const triggerSync = (hubUrl: string, token: string, force = false): void => {
     if (!token) return
+    if (force) lastFingerprintRef.value = ''
     const run = async (): Promise<void> => {
-      await syncEnterpriseModels(ctx, hubUrl, token)
+      await syncEnterpriseModels(ctx, hubUrl, token, lastFingerprintRef)
     }
     syncing = (syncing ?? Promise.resolve()).then(run, run)
   }
@@ -241,6 +260,16 @@ export function installEnterpriseGatewayBridge(ctx: Context): void {
       return
     }
 
+    if (req.method === 'POST' && req.url === '/sync-models') {
+      const latest = readStoredSession()
+      const token = activeSession.token || latest.token
+      const hubUrl = activeSession.hubUrl || latest.hubUrl
+      if (token) triggerSync(hubUrl, token, true)
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end('{"ok":true}')
+      return
+    }
+
     res.writeHead(404)
     res.end()
   })
@@ -254,7 +283,18 @@ export function installEnterpriseGatewayBridge(ctx: Context): void {
     triggerSync(activeSession.hubUrl, activeSession.token)
   }
 
+  // Periodically poll Enterprise Hub for admin-added/updated models (every 30s) so colleagues
+  // receive model updates automatically without restarting the app or Host.
+  const pollTimer = setInterval(() => {
+    const latest = readStoredSession()
+    const token = activeSession.token || latest.token
+    const hubUrl = activeSession.hubUrl || latest.hubUrl
+    if (token) triggerSync(hubUrl, token)
+  }, MODEL_SYNC_INTERVAL_MS)
+  pollTimer.unref()
+
   ctx.effect(() => () => {
+    clearInterval(pollTimer)
     server.close()
   }, 'desktop-host: enterprise gateway bridge')
 }
