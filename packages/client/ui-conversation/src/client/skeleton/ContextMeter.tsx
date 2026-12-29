@@ -13,10 +13,6 @@ import type { ComposerBarProps } from '../contract/slots.ts'
 import { contextOccupancy } from '../context-occupancy.ts'
 import css from './ContextMeter.module.css'
 
-/** Ring geometry: 14px viewBox, 2px stroke. */
-const RADIUS = 5.5
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS
-
 /**
  * Marker the localized occupancy sentence is split on, so the panel headline
  * keeps the reading in its own tone while each locale still owns the word
@@ -105,18 +101,19 @@ export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
           aria-expanded={open}
           onClick={() => { setOpen(!open) }}
         >
-          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden>
-            <circle className={css.track} cx="7" cy="7" r={RADIUS} />
-            <circle
-              className={css.fill}
-              cx="7"
-              cy="7"
-              r={RADIUS}
-              strokeDasharray={`${CIRCUMFERENCE * percent / 100} ${CIRCUMFERENCE}`}
-              transform="rotate(-90 7 7)"
+          <span className={css.microBarTrack} aria-hidden>
+            <span
+              className={
+                percent >= 80
+                  ? `${css.microBarFill} ${css.microBarDanger}`
+                  : percent >= 60
+                    ? `${css.microBarFill} ${css.microBarWarn}`
+                    : css.microBarFill
+              }
+              style={{ width: `${Math.max(percent > 0 ? 6 : 0, Math.min(100, percent))}%` }}
             />
-          </svg>
-          <span>{reading}</span>
+          </span>
+          <span className={css.triggerReading}>{reading}</span>
         </button>
       </Tooltip>
       {/* Escape anywhere closes the panel. */}

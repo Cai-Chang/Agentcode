@@ -2,7 +2,7 @@
 
 import { memo, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { IconDatabaseOutlineRegular, IconGaugeOutlineRegular, Tooltip } from '@bld/bld-client-ui-primitives/client'
+import { Tooltip } from '@bld/bld-client-ui-primitives/client'
 import type { UseProjection } from '@bld/bld-api-session-controller/client'
 import type { InjectFace } from '@bld/bld-client-ui-slots/client'
 import type { SessionStatsProjection } from '@bld/bld-session-stats/client'
@@ -75,15 +75,66 @@ function exactCount(value: number, t: Translate): string {
   return t('message.turnUsage.count', { count: formatExactTokens(value, t) })
 }
 
-/** One or two reading segments, visually joined by a separator glyph. */
+/** Crisp geometric pulse/throughput glyph replacing the legacy speedometer icon. */
+function TelemetryPulseIcon() {
+  return (
+    <svg className={css.iconPulse} viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
+      <path
+        d="M1.75 8.5H4.4L6.1 3.25L8.65 12.75L10.6 7.25L11.75 8.5H14.25"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+/** Layered prism/cache glyph replacing the legacy database cylinder; lights emerald on high cache hit. */
+function TelemetryCacheIcon({ highHit }: { readonly highHit: boolean }) {
+  return (
+    <svg className={highHit ? css.iconCacheHigh : css.iconCache} viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
+      <path
+        d="M8 2.25L13.75 5.4L8 8.55L2.25 5.4L8 2.25Z"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
+      <path
+        d="M2.6 8.35L8 11.35L13.4 8.35"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M2.6 10.95L8 13.95L13.4 10.95"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.65"
+      />
+    </svg>
+  )
+}
+
+/** One or two reading segments, visually joined by a separator glyph with primary/secondary hierarchy. */
 function reading(first: string, second: string | null): Pick<PillContent, 'label' | 'text'> {
-  if (second === null) return { label: first, text: first }
+  if (second === null) {
+    return {
+      label: <span className={css.primaryMetric}>{first}</span>,
+      text: first,
+    }
+  }
   return {
     label: (
       <>
-        {first}
+        <span className={css.primaryMetric}>{first}</span>
         <span className={css.sep} aria-hidden>·</span>
-        {second}
+        <span className={css.secondaryMetric}>{second}</span>
       </>
     ),
     text: `${first} · ${second}`,
@@ -174,13 +225,15 @@ export const ActivityPill = memo(function ActivityPill({ useProjection, usePerfo
   const stats = useProjection('sessionStats')
   if (stats === undefined || stats.steps === 0) return null
   const speed = stats.decodeMs > 0 ? decodeSpeed(stats, t) : null
-  const icon = <IconGaugeOutlineRegular />
+  const icon = <TelemetryPulseIcon />
   if (mode === 'compact') {
     if (speed === null) return null
     return <PlainPill stat="activity" icon={icon} {...reading(speed, null)} />
   }
   const counts = t('stats.counts', { turns: stats.turns, steps: stats.steps })
-  const content: PillContent = { stat: 'activity', icon, ...reading(counts, speed) }
+  const content: PillContent = speed !== null
+    ? { stat: 'activity', icon, ...reading(speed, counts) }
+    : { stat: 'activity', icon, ...reading(counts, null) }
   if (stats.llmMs <= 0 && stats.toolMs <= 0 && stats.ttftSteps <= 0 && speed === null) return <PlainPill {...content} />
   return (
     // The counts head the dialog, so a cut-off reading stays complete once the dialog opens.
@@ -224,7 +277,8 @@ export const UsagePill = memo(function UsagePill({ useProjection, usePerformance
   if (usage === undefined || (billedInputTokens(usage) === 0 && usage.outputTokens === 0)) return null
   const cacheHit = cacheHitPercent(usage)
   const cacheHitText = cacheHit !== null ? t('stats.cacheHit', { percent: cacheHit }) : null
-  const icon = <IconDatabaseOutlineRegular />
+  const highHit = cacheHit !== null && Number.parseFloat(cacheHit) >= 70
+  const icon = <TelemetryCacheIcon highHit={highHit} />
   if (mode === 'compact') {
     return cacheHitText === null ? null : <PlainPill stat="usage" icon={icon} {...reading(cacheHitText, null)} />
   }
