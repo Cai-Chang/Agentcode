@@ -76,6 +76,7 @@ import { hasLinuxTrayHost, hasLinuxTrayItem } from './linux-tray.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
 import { checkDualChannelUpdates } from './dual-updater.ts'
+import { importLegacySessionsInteractive } from './legacy-session-importer.ts'
 
 // Always isolate Beiliande's data home (`~/.beiliande`) from upstream `~/.dsh`
 // in both packaged `.exe` installations and local source runs so they never collide.
@@ -1360,6 +1361,16 @@ async function main(): Promise<void> {
     { type: 'separator' },
     { label: currentDesktopLocale().messages.checkUpdatesMenu, click: () => {
       void checkDualChannelUpdates({ parentWindow: mainWindow ?? null, quitWithoutConfirmation })
+    } },
+    { label: '导入历史会话…', click: () => {
+      void importLegacySessionsInteractive({
+        parentWindow: mainWindow ?? null,
+        relaunchApp: () => {
+          if (quitting) return
+          app.relaunch({ args: relaunchArguments(process.argv) })
+          quitWithoutConfirmation()
+        },
+      })
     } },
     { type: 'separator' },
     ...development ? [
