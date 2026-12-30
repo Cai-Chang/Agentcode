@@ -196,6 +196,10 @@ export function openHubDatabase(dbPath) {
   if (!snapCols.some(c => c.name === 'content_hash')) {
     db.exec(`ALTER TABLE kb_snapshots ADD COLUMN content_hash TEXT NOT NULL DEFAULT ''`)
   }
+  const modelCols = db.prepare(`PRAGMA table_info(llm_models)`).all()
+  if (!modelCols.some(c => c.name === 'reasoning_efforts')) {
+    db.exec(`ALTER TABLE llm_models ADD COLUMN reasoning_efforts TEXT NOT NULL DEFAULT ''`)
+  }
 
   // Seed default local model entry if llm_models is empty
   const modelCount = db.prepare('SELECT COUNT(*) AS n FROM llm_models').get().n

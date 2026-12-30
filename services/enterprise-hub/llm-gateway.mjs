@@ -152,7 +152,7 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
   // ── 1. OpenAI-compatible Model List: GET /v1/models ─────────────────────────
   if (req.method === 'GET' && pathname === '/v1/models') {
     const models = db.prepare(`
-      SELECT id, display_name, context_window, max_tokens, thinking_format, created_at
+      SELECT id, display_name, context_window, max_tokens, thinking_format, reasoning_efforts, created_at
       FROM llm_models WHERE status = 'active' ORDER BY created_at ASC
     `).all()
     return sendJson(res, 200, {
@@ -165,6 +165,7 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
         context_window: m.context_window,
         max_tokens: m.max_tokens,
         thinking_format: m.thinking_format,
+        reasoning_efforts: m.reasoning_efforts || '',
       })),
     }), true
   }
@@ -378,6 +379,7 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
         contextWindow: Number(r.context_window || 131072),
         maxTokens: Number(r.max_tokens || 16384),
         thinkingFormat: r.thinking_format || '',
+        reasoningEfforts: r.reasoning_efforts || '',
         status: r.status,
         updatedAt: r.updated_at,
       })),
@@ -405,7 +407,7 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
       return true
     }
 
-    const existing = db.prepare('SELECT id, api_key, context_window, max_tokens, thinking_format FROM llm_models WHERE id = ?').get(id)
+    const existing = db.prepare('SELECT id, api_key, context_window, max_tokens, thinking_format, reasoning_efforts FROM llm_models WHERE id = ?').get(id)
     const incomingKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : ''
     const finalApiKey = incomingKey || existing?.api_key || ''
     const contextWindow = body.contextWindow !== undefined && body.contextWindow !== ''
@@ -417,31 +419,34 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
     const thinkingFormat = body.thinkingFormat !== undefined
       ? String(body.thinkingFormat).trim()
       : String(existing?.thinking_format || '')
+    const reasoningEfforts = body.reasoningEfforts !== undefined
+      ? String(body.reasoningEfforts).trim()
+      : String(existing?.reasoning_efforts || '')
 
     if (existing) {
       db.prepare(`
         UPDATE llm_models
         SET display_name = ?, upstream_url = ?, upstream_model = ?, api_key = ?,
             input_price_per_m = ?, output_price_per_m = ?, cache_hit_price_per_m = ?,
-            context_window = ?, max_tokens = ?, thinking_format = ?, status = ?,
+            context_window = ?, max_tokens = ?, thinking_format = ?, reasoning_efforts = ?, status = ?,
             updated_at = datetime('now')
         WHERE id = ?
       `).run(
         displayName, upstreamUrl, upstreamModel, finalApiKey,
         inputPricePerM, outputPricePerM, cacheHitPricePerM,
-        contextWindow, maxTokens, thinkingFormat, status, id,
+        contextWindow, maxTokens, thinkingFormat, reasoningEfforts, status, id,
       )
     } else {
       db.prepare(`
         INSERT INTO llm_models (
           id, display_name, upstream_url, upstream_model, api_key,
           input_price_per_m, output_price_per_m, cache_hit_price_per_m,
-          context_window, max_tokens, thinking_format, status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          context_window, max_tokens, thinking_format, reasoning_efforts, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
         id, displayName, upstreamUrl, upstreamModel, finalApiKey,
         inputPricePerM, outputPricePerM, cacheHitPricePerM,
-        contextWindow, maxTokens, thinkingFormat, status,
+        contextWindow, maxTokens, thinkingFormat, reasoningEfforts, status,
       )
     }
     writeAudit(db, {

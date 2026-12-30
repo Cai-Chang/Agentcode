@@ -30,6 +30,30 @@ interface GatewayModelInfo {
   context_window?: number
   max_tokens?: number
   thinking_format?: string
+  reasoning_efforts?: string
+}
+
+const VALID_EFFORT_LEVELS = new Set(['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
+
+function buildReasoningEffortsMap(
+  rawEfforts: string | undefined,
+  thinkingFormat: string | undefined,
+): Record<string, string | null> | undefined {
+  const tokens = typeof rawEfforts === 'string'
+    ? rawEfforts.split(',').map(s => s.trim().toLowerCase()).filter(s => VALID_EFFORT_LEVELS.has(s))
+    : []
+  if (tokens.length > 0) {
+    const map: Record<string, string | null> = {}
+    for (const lvl of tokens) {
+      map[lvl] = lvl === 'off' ? null : lvl
+    }
+    return map
+  }
+  if (!thinkingFormat) return undefined
+  if (thinkingFormat === 'openai' || thinkingFormat === 'openrouter') {
+    return { off: null, low: 'low', medium: 'medium', high: 'high' }
+  }
+  return { off: null, high: 'high' }
 }
 
 interface StoredSession {
@@ -110,8 +134,11 @@ async function syncEnterpriseModels(
       maxTokens: typeof m.max_tokens === 'number' && m.max_tokens > 0 ? m.max_tokens : 16384,
       input: ['text', 'image'],
     }
+    const efforts = buildReasoningEffortsMap(m.reasoning_efforts, m.thinking_format)
+    if (efforts) {
+      entry.reasoningEfforts = efforts
+    }
     if (m.thinking_format) {
-      entry.reasoningEfforts = { off: null, high: 'high' }
       entry.compat = { maxTokensField: 'max_tokens', thinkingFormat: m.thinking_format }
     }
     return entry

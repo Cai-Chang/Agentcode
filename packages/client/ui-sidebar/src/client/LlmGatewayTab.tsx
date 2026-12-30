@@ -32,6 +32,7 @@ interface LlmModelRow {
   contextWindow: number
   maxTokens: number
   thinkingFormat: string
+  reasoningEfforts?: string
   status: 'active' | 'disabled'
 }
 
@@ -150,6 +151,7 @@ export function LlmGatewayTab({
   const [mContextWindow, setMContextWindow] = useState('131072')
   const [mMaxTokens, setMMaxTokens] = useState('16384')
   const [mThinkingFormat, setMThinkingFormat] = useState('')
+  const [mReasoningEfforts, setMReasoningEfforts] = useState('')
   const [mStatus, setMStatus] = useState<'active' | 'disabled'>('active')
 
   // Quota form
@@ -247,6 +249,7 @@ export function LlmGatewayTab({
           contextWindow: Number(mContextWindow || 131072),
           maxTokens: Number(mMaxTokens || 16384),
           thinkingFormat: mThinkingFormat,
+          reasoningEfforts: mReasoningEfforts,
           status: mStatus,
         }),
       })
@@ -262,6 +265,7 @@ export function LlmGatewayTab({
       setMContextWindow('131072')
       setMMaxTokens('16384')
       setMThinkingFormat('')
+      setMReasoningEfforts('')
       setMStatus('active')
       resyncEnterpriseGateway()
       await loadAll()
@@ -282,6 +286,7 @@ export function LlmGatewayTab({
     setMContextWindow(String(row.contextWindow || 131072))
     setMMaxTokens(String(row.maxTokens || 16384))
     setMThinkingFormat(row.thinkingFormat || '')
+    setMReasoningEfforts(row.reasoningEfforts || '')
     setMStatus(row.status)
     setNotice(`正在编辑模型 ${row.id}（API Key 留空则保持服务端原密钥不变）`)
   }
@@ -601,9 +606,27 @@ export function LlmGatewayTab({
               onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMThinkingFormat(e.target.value) }}
             >
               <option value="">不支持 / 关闭</option>
-              <option value="qwen-chat-template">Qwen 思考模式（qwen-chat-template）</option>
-              <option value="openai">OpenAI 思考强度（openai）</option>
+              <option value="openai">OpenAI 标准（openai · reasoning_effort）</option>
+              <option value="qwen-chat-template">Qwen 思考模板（qwen-chat-template）</option>
+              <option value="qwen">Qwen 原生参数（qwen）</option>
               <option value="deepseek">DeepSeek 思考模式（deepseek）</option>
+              <option value="openrouter">OpenRouter 推理（openrouter）</option>
+              <option value="zai">智谱思考模式（zai）</option>
+            </select>
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>思考等级档位</span>
+            <select
+              className={css.input}
+              value={mReasoningEfforts}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMReasoningEfforts(e.target.value) }}
+            >
+              <option value="">按协议默认</option>
+              <option value="off,high">2 档：关闭 / 高（off,high）</option>
+              <option value="low,medium,high">3 档：低 / 中 / 高（low,medium,high）</option>
+              <option value="off,low,medium,high">4 档：关 / 低 / 中 / 高（off,low,medium,high）</option>
+              <option value="low,medium,high,xhigh">4 档：低 / 中 / 高 / 极高（low,medium,high,xhigh）</option>
+              <option value="off,low,medium,high,xhigh">5 档：关 / 低 / 中 / 高 / 极高（off,low,medium,high,xhigh）</option>
             </select>
           </label>
           <label className={css.fieldGroup}>
