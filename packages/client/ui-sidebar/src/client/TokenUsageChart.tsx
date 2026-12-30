@@ -171,7 +171,7 @@ export function TokenUsageChart({
   const W = 920
   const H = 250
   const padL = 56
-  const padR = 18
+  const padR = 38
   const padT = 18
   const padB = 34
   const plotW = W - padL - padR

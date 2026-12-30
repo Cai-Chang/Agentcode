@@ -4,6 +4,7 @@ import clsx from 'clsx'
 import type { PropsLocale } from '@bld/bld-client-ui-slots/client'
 import {
   enterpriseApi,
+  logoutEnterprise,
   openEnterpriseLoginModal,
   useEnterpriseAuth,
 } from './enterprise-auth.ts'
@@ -785,7 +786,11 @@ function EnterpriseWorkspacePanel({ t, mode }: PropsLocale<'sidebar'> & { readon
     <div className={css.page}>
       <header className={css.header}>
         <div className={css.titleGroup}>
-          <h1 className={css.title}>{mode === 'admin' ? t('kb.adminTitle') : t('kb.title')}</h1>
+          <h1 className={css.title}>
+            {mode === 'admin'
+              ? (isSuperAdmin ? t('kb.adminTitle') : t('kb.accountTitle'))
+              : t('kb.title')}
+          </h1>
           {user && (
             <>
               <span className={css.badge}>{user.displayName}</span>
@@ -817,7 +822,70 @@ function EnterpriseWorkspacePanel({ t, mode }: PropsLocale<'sidebar'> & { readon
               </button>
             </div>
           ) : mode === 'admin' && !isSuperAdmin ? (
-            <TokenUsageChart departments={[]} users={[]} isSuperAdmin={false} />
+            <>
+              <div className={css.card}>
+                <div className={css.row} style={{ justifyContent: 'space-between', marginBottom: 14 }}>
+                  <div className={css.row} style={{ gap: 12 }}>
+                    <div
+                      style={{
+                        width: 44,
+                        height: 44,
+                        borderRadius: '50%',
+                        background: 'linear-gradient(135deg, #2563eb, #0ea5e9)',
+                        color: '#ffffff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: 18,
+                        fontWeight: 700,
+                      }}
+                    >
+                      {(user.displayName || user.username).slice(0, 1).toUpperCase()}
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a' }}>{user.displayName}</div>
+                      <div className={css.muted}>
+                        账号：{user.username} · 部门：{user.departments.map(d => d.name).join(' / ') || t('kb.noDept')}
+                      </div>
+                    </div>
+                  </div>
+                  <div className={css.row}>
+                    <button type="button" className={css.btn} onClick={() => { openEnterpriseLoginModal() }}>
+                      {t('kb.switchAccount')}
+                    </button>
+                    <button
+                      type="button"
+                      className={clsx(css.btn, css.btnDanger)}
+                      onClick={() => { logoutEnterprise() }}
+                    >
+                      {t('kb.logout')}
+                    </button>
+                  </div>
+                </div>
+                <div className={css.kpiGrid} style={{ marginBottom: 0 }}>
+                  <div className={css.kpiCard}>
+                    <span className={css.kpiLabel}>登录账号</span>
+                    <span className={css.kpiValue} style={{ fontSize: 16 }}>{user.username}</span>
+                    <span className={css.kpiSub}>企业统一认证</span>
+                  </div>
+                  <div className={css.kpiCard}>
+                    <span className={css.kpiLabel}>所属部门</span>
+                    <span className={css.kpiValue} style={{ fontSize: 16 }}>
+                      {user.departments.map(d => d.name).join(' / ') || t('kb.noDept')}
+                    </span>
+                    <span className={css.kpiSub}>自动继承部门知识库权限</span>
+                  </div>
+                  <div className={css.kpiCard}>
+                    <span className={css.kpiLabel}>账号角色</span>
+                    <span className={css.kpiValue} style={{ fontSize: 16 }}>
+                      {user.role === 'kb_admin' ? '部门库管理员' : '企业成员'}
+                    </span>
+                    <span className={css.kpiSub}>如需提额或修改权限请联系管理员</span>
+                  </div>
+                </div>
+              </div>
+              <TokenUsageChart departments={[]} users={[]} isSuperAdmin={false} />
+            </>
           ) : (
             <>
               <div className={css.tabs}>

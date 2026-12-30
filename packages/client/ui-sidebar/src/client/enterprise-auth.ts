@@ -176,13 +176,18 @@ export function resyncEnterpriseGateway(): void {
   syncSessionToLocalMcp(state.hubUrl, state.token, state.user)
 }
 
+/** Return the latest enterprise auth state snapshot. */
+export function getEnterpriseAuthState(): EnterpriseAuthState {
+  return state
+}
+
+/** Subscribe to enterprise auth state changes outside React components. */
+export function subscribeEnterpriseAuth(fn: () => void): () => void {
+  listeners.add(fn)
+  return () => { listeners.delete(fn) }
+}
+
 /** Subscribe to the shared enterprise auth state. */
 export function useEnterpriseAuth(): EnterpriseAuthState {
-  return useSyncExternalStore(
-    (fn) => {
-      listeners.add(fn)
-      return () => { listeners.delete(fn) }
-    },
-    () => state,
-  )
+  return useSyncExternalStore(subscribeEnterpriseAuth, getEnterpriseAuthState)
 }

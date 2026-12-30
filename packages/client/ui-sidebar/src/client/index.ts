@@ -19,6 +19,7 @@ import { EnterpriseAdminPanel, KnowledgeBasePanel } from './KnowledgeBasePanel.t
 import { KnowledgeBasePanelIcon } from './KnowledgeBasePanelIcon.tsx'
 import { EnterpriseAdminPanelIcon } from './EnterpriseAdminPanelIcon.tsx'
 import { EnterpriseLoginOverlay } from './EnterpriseLoginOverlay.tsx'
+import { getEnterpriseAuthState, subscribeEnterpriseAuth } from './enterprise-auth.ts'
 import { en, ja, es, fr, de, ru, pt, zh, type SidebarKey } from './locales.ts'
 
 export type {
@@ -74,6 +75,7 @@ export function apply(ctx: ClientContext): void {
   }
   ctx.effect(() => ctx.slots.subscribe('sidebar.panellist', syncPanels), 'ui-sidebar: panel entries')
   ctx.effect(() => ctx.locale.subscribe(syncPanels), 'ui-sidebar: panel labels')
+  ctx.effect(() => subscribeEnterpriseAuth(syncPanels), 'ui-sidebar: enterprise role label')
   const panelPins = createPanelPins()
   const entryActions = {
     getSnapshot: () => ctx.slots.entriesOfSlot('sidebar.panellist.actions').length > 0,
@@ -151,7 +153,7 @@ export function apply(ctx: ClientContext): void {
     name: 'sidebar.panellist',
     id: ADMIN_PANEL_ID,
     order: 3,
-    label: () => t('kb.adminPanel'),
+    label: () => (getEnterpriseAuthState().user?.role === 'super_admin' ? t('kb.adminPanel') : t('kb.accountPanel')),
     locale: NS,
   }, EnterpriseAdminPanelIcon))
   // Mount the full-screen enterprise login gate in root `shell.overlay` so
