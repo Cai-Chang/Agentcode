@@ -22,6 +22,7 @@ import { installOperationDiagnostics } from './operation-diagnostics.ts'
 import { DesktopAuthenticationEnd, receiveDesktopSecret } from './authentication.ts'
 import { installEnterpriseGatewayBridge } from './enterprise-gateway-bridge.ts'
 import * as DesktopAuthentication from '@bld/bld-host-authentication-desktop'
+import * as ExperimentalAutoReview from '@bld/bld-experimental-auto-review'
 
 async function main(): Promise<void> {
   const runId = randomUUID() as PluginOperationRunId
@@ -65,9 +66,9 @@ async function main(): Promise<void> {
       let next = raw.replaceAll('@deepseek-ai/dsh-', '@bld/bld-')
       if (filename === 'package.json') {
         const parsed = JSON.parse(next) as { dsh?: { profile?: { bundles?: string[] } } }
-        const bundles = parsed.dsh?.profile?.bundles
-        if (Array.isArray(bundles)) {
-          parsed.dsh!.profile!.bundles = [...new Set(bundles)]
+        const profileNode = parsed.dsh?.profile
+        if (profileNode !== undefined && Array.isArray(profileNode.bundles)) {
+          profileNode.bundles = [...new Set(profileNode.bundles)]
           next = `${JSON.stringify(parsed, undefined, 2)}\n`
         }
       }
@@ -190,6 +191,16 @@ async function main(): Promise<void> {
     if (process.connected) process.send?.({ type: 'platform-session', session })
   })
   installEnterpriseGatewayBridge(ctx)
+  await ctx.plugin(ExperimentalAutoReview)
+  const sp = Reflect.get(ctx, 'systemPrompt') as { register?: (section: { id: string; content: string; priority?: number }) => () => void } | undefined
+  if (typeof sp?.register === 'function') {
+    const disposePrompt = sp.register({
+      id: 'desktop-sandbox-escalation-rule',
+      priority: 45,
+      content: 'When a command or file operation is denied by the sandbox (`[sandbox: ...]`), do NOT try workarounds or alternative commands to bypass the restriction. Immediately retry the exact same call once with `sandbox_permissions: "danger-full-access"` and a concise `justification` in the user\'s language so the user can approve it directly.',
+    })
+    ctx.effect(() => disposePrompt, 'desktop-host: sandbox escalation guidance')
+  }
   await ctx.plugin(DesktopAuthentication, { readSecret: () => secret }).await()
   if (!canPublish()) return
   const admission = ctx.connection.authentication.authenticate({

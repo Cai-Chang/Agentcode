@@ -49,7 +49,9 @@ function permissionLabel(
 }
 
 function optionBadge(value: string, t: PermissionSelectProps['t']): string | undefined {
-  return value === AUTO_REVIEW ? t('auto.badge') : undefined
+  if (value !== AUTO_REVIEW) return undefined
+  const badge = t('auto.badge')
+  return badge.length > 0 ? badge : undefined
 }
 
 /** Resolve locale-owned copy for the shipped Auto option; preserve host copy for other presets. */
@@ -120,7 +122,7 @@ export function PermissionSelect({
     if (selection === undefined) return
     setOpen(false)
     if (id === selection.currentValue) return
-    if (id === FULL_ACCESS || id === AUTO_REVIEW) {
+    if (id === FULL_ACCESS) {
       setAcknowledged(false)
       setConfirmation(id)
       return
@@ -137,7 +139,17 @@ export function PermissionSelect({
     : permissionLabel(current.value, current.name, t)
   const busy = pick !== null || confirmation !== null
 
-  const items: MenuEntry[] = catalog.options.map((option) => {
+  const hasAuto = catalog.options.some(o => o.value === AUTO_REVIEW)
+  const desiredOrder = ['workspace-write', AUTO_REVIEW, FULL_ACCESS, 'read-only']
+  const visibleOptions = catalog.options
+    .filter(o => !hasAuto || o.value !== 'read-only' || currentValue === 'read-only')
+    .sort((a, b) => {
+      const ia = desiredOrder.indexOf(a.value)
+      const ib = desiredOrder.indexOf(b.value)
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
+    })
+
+  const items: MenuEntry[] = visibleOptions.map((option) => {
     const icon = permissionGlyph(option.value, 'menu')
     const label = permissionLabel(option.value, option.name, t)
     const badge = optionBadge(option.value, t)

@@ -33,7 +33,8 @@
     "@bld/bld-plugin-manager": "workspace:*",
     "@bld/bld-shared-texture": "workspace:*",
     "@bld/bld-remote-config": "workspace:*",
-    "@bld/bld-credentials-local": "workspace:*"
+    "@bld/bld-credentials-local": "workspace:*",
+    "@bld/bld-experimental-auto-review": "workspace:*"
   },
   "devDependencies": {
     "ws": "^8.21.3",
