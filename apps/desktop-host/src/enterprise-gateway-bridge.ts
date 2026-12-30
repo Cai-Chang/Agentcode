@@ -43,7 +43,7 @@ function buildReasoningEffortsMap(
     ? rawEfforts.split(',').map(s => s.trim().toLowerCase()).filter(s => VALID_EFFORT_LEVELS.has(s))
     : []
   if (tokens.length > 0) {
-    const map: Record<string, string | null> = {}
+    const map: Record<string, string | null> = { off: null }
     for (const lvl of tokens) {
       map[lvl] = lvl === 'off' ? null : lvl
     }

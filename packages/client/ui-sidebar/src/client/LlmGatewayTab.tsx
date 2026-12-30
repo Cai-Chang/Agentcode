@@ -621,12 +621,11 @@ export function LlmGatewayTab({
               value={mReasoningEfforts}
               onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMReasoningEfforts(e.target.value) }}
             >
-              <option value="">按协议默认</option>
-              <option value="off,high">2 档：关闭 / 高（off,high）</option>
-              <option value="low,medium,high">3 档：低 / 中 / 高（low,medium,high）</option>
+              <option value="">按协议默认（含关闭）</option>
+              <option value="off,high">2 档：关 / 高（off,high）</option>
               <option value="off,low,medium,high">4 档：关 / 低 / 中 / 高（off,low,medium,high）</option>
-              <option value="low,medium,high,xhigh">4 档：低 / 中 / 高 / 极高（low,medium,high,xhigh）</option>
               <option value="off,low,medium,high,xhigh">5 档：关 / 低 / 中 / 高 / 极高（off,low,medium,high,xhigh）</option>
+              <option value="off,minimal,low,medium,high,xhigh">6 档：关 / 极低 / 低 / 中 / 高 / 极高（off,minimal,low,medium,high,xhigh）</option>
             </select>
           </label>
           <label className={css.fieldGroup}>
