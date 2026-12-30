@@ -23,7 +23,7 @@ export interface EnterpriseAccountFooterProps extends PropsLocale<'sidebar'> {
  * @param props - Sidebar width state, panel navigator, settings opener, and locale helper.
  * @returns The account trigger and quick menu.
  */
-export function EnterpriseAccountFooter({ wide, selectPanel, openSettings, t }: EnterpriseAccountFooterProps) {
+export function EnterpriseAccountFooter({ wide, openSettings, t }: EnterpriseAccountFooterProps) {
   const auth = useEnterpriseAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const [pwdOpen, setPwdOpen] = useState(false)
@@ -87,16 +87,6 @@ export function EnterpriseAccountFooter({ wide, selectPanel, openSettings, t }: 
           )}
           {auth.user ? (
             <>
-              <button
-                type="button"
-                className={css.menuItem}
-                onClick={() => {
-                  setMenuOpen(false)
-                  selectPanel('knowledge-base' as MainPanelId)
-                }}
-              >
-                {t('kb.openCenter')}
-              </button>
               <button
                 type="button"
                 className={css.menuItem}
