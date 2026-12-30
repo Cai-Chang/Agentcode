@@ -1,6 +1,6 @@
 /** Shared approval presentation; each caller retains its decision policy and answer channel. */
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { Button, Checkbox, StateDot } from '@bld/bld-client-ui-primitives/client'
+import { Button, Checkbox } from '@bld/bld-client-ui-primitives/client'
 import type { FactoryComponentPropsOf } from '@bld/bld-client-ui-slots/client'
 import type {} from './contract/slots.ts'
 import css from './ApprovalPanel.module.css'
@@ -74,7 +74,10 @@ function ApprovalFlow(props: FactoryComponentPropsOf<'conversation.approval.card
         onFocusCapture={clearCountdown}
         onKeyDownCapture={clearCountdown}
       >
-        <div className={css.strip}><StateDot state={answered ? 'ongoing' : 'warning'} />{t('waiting')}</div>
+        <div className={css.strip}>
+          <span className={`${css.statusDot} ${answered ? css.statusDotPulse : ''}`} aria-hidden="true" />
+          <span>{t('waiting')}</span>
+        </div>
         <div
           className={css.body}
           data-approval-scroll=""
@@ -107,7 +110,7 @@ function ApprovalFlow(props: FactoryComponentPropsOf<'conversation.approval.card
             <Button variant="outline" className={css.reject} disabled={answered} onClick={answerReject}>
               {rejectLabel}
             </Button>
-            <Button variant="primary" disabled={answered} onClick={answerAllow}>
+            <Button variant="primary" className={css.allow} disabled={answered} onClick={answerAllow}>
               {allowLabel ?? t(remember === undefined ? 'allowOnce' : 'allow')}
             </Button>
           </div>
