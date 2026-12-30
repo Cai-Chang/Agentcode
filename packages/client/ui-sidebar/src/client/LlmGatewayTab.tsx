@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react'
 import clsx from 'clsx'
 import { enterpriseApi, resyncEnterpriseGateway, useEnterpriseAuth } from './enterprise-auth.ts'
+import { TokenUsageChart } from './TokenUsageChart.tsx'
 import css from './KnowledgeBasePanel.module.css'
 
 export interface LlmDeptOption {
@@ -119,6 +120,7 @@ export function LlmGatewayTab({
   const [range, setRange] = useState<RangeKey>('month')
   const [filterDeptId, setFilterDeptId] = useState('')
   const [filterModelId, setFilterModelId] = useState('')
+  const [chartRefreshKey, setChartRefreshKey] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -406,6 +408,15 @@ export function LlmGatewayTab({
       {error && <div className={css.error}>{error}</div>}
       {notice && <div className={css.badge}>{notice}</div>}
 
+      {/* Card 0: 30-Day Hourly Streamline Token Usage Chart */}
+      <TokenUsageChart
+        departments={effectiveDepts}
+        users={effectiveUsers}
+        modelId={filterModelId}
+        isSuperAdmin={true}
+        refreshKey={chartRefreshKey}
+      />
+
       {/* Card 1: Usage Overview & Finance Reconciliation */}
       <div className={css.card}>
         <div className={css.row} style={{ justifyContent: 'space-between', marginBottom: 12 }}>
@@ -439,7 +450,7 @@ export function LlmGatewayTab({
               <option value="">全部模型</option>
               {models.map(m => <option key={m.id} value={m.id}>{m.displayName} ({m.id})</option>)}
             </select>
-            <button type="button" className={css.btn} disabled={loading} onClick={() => { void loadAll() }}>
+            <button type="button" className={css.btn} disabled={loading} onClick={() => { setChartRefreshKey(k => k + 1); void loadAll() }}>
               {loading ? '刷新中...' : '刷新'}
             </button>
             <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleExportCsv() }}>
@@ -582,7 +593,11 @@ export function LlmGatewayTab({
           </label>
           <label className={css.fieldGroup}>
             <span className={css.fieldLabel}>思考模式协议</span>
-            <select className={css.input} value={mThinkingFormat} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMThinkingFormat(e.target.value) }}>
+            <select
+              className={css.input}
+              value={mThinkingFormat}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMThinkingFormat(e.target.value) }}
+            >
               <option value="">不支持 / 关闭</option>
               <option value="qwen-chat-template">Qwen 思考模式（qwen-chat-template）</option>
               <option value="openai">OpenAI 思考强度（openai）</option>
@@ -664,7 +679,11 @@ export function LlmGatewayTab({
           {qScopeType === 'department' && (
             <label className={css.fieldGroup}>
               <span className={css.fieldLabel}>目标部门</span>
-              <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
+              <select
+                className={css.input}
+                value={qScopeId}
+                onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}
+              >
                 <option value="">选择部门...</option>
                 {effectiveDepts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
@@ -673,7 +692,11 @@ export function LlmGatewayTab({
           {qScopeType === 'user' && (
             <label className={css.fieldGroup}>
               <span className={css.fieldLabel}>目标员工</span>
-              <select className={css.input} value={qScopeId} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}>
+              <select
+                className={css.input}
+                value={qScopeId}
+                onChange={(e: ChangeEvent<HTMLSelectElement>) => { setQScopeId(e.target.value) }}
+              >
                 <option value="">选择员工...</option>
                 {effectiveUsers.map(u => <option key={u.id} value={u.id}>{u.display_name} ({u.username})</option>)}
               </select>

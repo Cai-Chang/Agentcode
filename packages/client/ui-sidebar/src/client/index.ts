@@ -15,8 +15,9 @@ import { createPanelPins } from './panel-pins.ts'
 import { HeaderLeadingControls } from './HeaderLeadingControls.tsx'
 import { SidebarRoot } from './SidebarRoot.tsx'
 import { PanelIcon, PanelTrailing } from './PanelIcon.tsx'
-import { KnowledgeBasePanel } from './KnowledgeBasePanel.tsx'
+import { EnterpriseAdminPanel, KnowledgeBasePanel } from './KnowledgeBasePanel.tsx'
 import { KnowledgeBasePanelIcon } from './KnowledgeBasePanelIcon.tsx'
+import { EnterpriseAdminPanelIcon } from './EnterpriseAdminPanelIcon.tsx'
 import { EnterpriseLoginOverlay } from './EnterpriseLoginOverlay.tsx'
 import { en, ja, es, fr, de, ru, pt, zh, type SidebarKey } from './locales.ts'
 
@@ -139,6 +140,20 @@ export function apply(ctx: ClientContext): void {
     label: () => t('kb.panel'),
     locale: NS,
   }, KnowledgeBasePanelIcon))
+  // Register the separated Enterprise Management Console (Models/Usage, Org/Users, Audit).
+  const ADMIN_PANEL_ID = 'enterprise-admin' as MainPanelId
+  ctx.slots.inject('main', () => ctx.slots.register({
+    name: 'main',
+    key: ADMIN_PANEL_ID,
+    locale: NS,
+  }, EnterpriseAdminPanel))
+  ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+    name: 'sidebar.panellist',
+    id: ADMIN_PANEL_ID,
+    order: 3,
+    label: () => t('kb.adminPanel'),
+    locale: NS,
+  }, EnterpriseAdminPanelIcon))
   // Mount the full-screen enterprise login gate in root `shell.overlay` so
   // collapsing the sidebar or resizing the window can never bypass authentication.
   ctx.slots.inject('shell.overlay', () => ctx.slots.register({

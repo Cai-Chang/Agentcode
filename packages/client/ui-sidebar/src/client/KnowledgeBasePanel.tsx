@@ -8,6 +8,7 @@ import {
   useEnterpriseAuth,
 } from './enterprise-auth.ts'
 import { LlmGatewayTab } from './LlmGatewayTab.tsx'
+import { TokenUsageChart } from './TokenUsageChart.tsx'
 import css from './KnowledgeBasePanel.module.css'
 
 interface AccessibleKb {
@@ -138,16 +139,29 @@ function matchUserQuery(u: AdminUserRow, rawQuery: string): boolean {
 }
 
 /**
- * Render the native Enterprise Knowledge Base & Admin Console.
+ * Render the native Enterprise Knowledge Base workspace (KB search, requests, approvals, KB matrix).
  * @param props - Localized dictionary helper from the sidebar namespace.
- * @returns The full-pane enterprise knowledge base & admin workspace.
+ * @returns The full-pane enterprise knowledge base workspace.
  */
 export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
+  return <EnterpriseWorkspacePanel t={t} mode="kb" />
+}
+
+/**
+ * Render the separated Enterprise Management Console (LLM Gateway & 30d Token Analytics, Org/Users, Audit Logs).
+ * @param props - Localized dictionary helper from the sidebar namespace.
+ * @returns The full-pane enterprise management console.
+ */
+export function EnterpriseAdminPanel({ t }: PropsLocale<'sidebar'>) {
+  return <EnterpriseWorkspacePanel t={t} mode="admin" />
+}
+
+function EnterpriseWorkspacePanel({ t, mode }: PropsLocale<'sidebar'> & { readonly mode: 'kb' | 'admin' }) {
   const auth = useEnterpriseAuth()
   const { user } = auth
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [tab, setTab] = useState<TabKey>('kbs')
+  const [tab, setTab] = useState<TabKey>(mode === 'admin' ? 'llmGateway' : 'kbs')
 
   // Employee state
   const [accessible, setAccessible] = useState<AccessibleKb[]>([])
@@ -264,20 +278,20 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
     setNotice('')
     setHits(null)
     if (!user) return
-    void loadKbs().catch(e => { setError(e instanceof Error ? e.message : String(e)) })
+    void loadKbs().catch((e) => { setError(e instanceof Error ? e.message : String(e)) })
   }, [user, loadKbs])
 
   useEffect(() => {
     if (!user) return
     setError('')
     if (tab === 'reqs') {
-      void enterpriseApi<{ requests: AccessReqRow[] }>('/api/me/access-requests').then(r => { setMyReqs(r.requests) }).catch(() => {})
+      void enterpriseApi<{ requests: AccessReqRow[] }>('/api/me/access-requests').then((r) => { setMyReqs(r.requests) }).catch(() => {})
     } else if (tab === 'approvals' && isAdmin) {
       void loadApprovals().catch(() => {})
     } else if ((tab === 'manageKbs' || tab === 'org') && isAdmin) {
       void loadAdminMetadata().catch(() => {})
     } else if (tab === 'audit' && isAdmin) {
-      void enterpriseApi<{ logs: AuditRow[] }>('/api/admin/audit-logs').then(r => { setAuditLogs(r.logs) }).catch(() => {})
+      void enterpriseApi<{ logs: AuditRow[] }>('/api/admin/audit-logs').then((r) => { setAuditLogs(r.logs) }).catch(() => {})
     }
   }, [tab, user, isAdmin, loadApprovals, loadAdminMetadata])
 
@@ -326,7 +340,7 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
   }, [selectedAdminKb, adminUsers, denySearch])
 
   const filteredOrgUsers = useMemo(() => {
-    return adminUsers.filter(u => {
+    return adminUsers.filter((u) => {
       if (userFilterDept && !u.departments.some(d => d.id === userFilterDept)) return false
       return matchUserQuery(u, userFilterQuery)
     })
@@ -463,7 +477,7 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
     try {
       // Automatically clean out redundant userAllow entries who already inherit via department
       const deptSet = new Set(kb.deptAllow)
-      const cleanedUserAllow = kb.userAllow.filter(uid => {
+      const cleanedUserAllow = kb.userAllow.filter((uid) => {
         const u = userById.get(uid)
         if (!u) return false
         return u.id !== kb.owner_user_id && !u.departments.some(d => deptSet.has(d.id))
@@ -771,7 +785,7 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
     <div className={css.page}>
       <header className={css.header}>
         <div className={css.titleGroup}>
-          <h1 className={css.title}>{t('kb.title')}</h1>
+          <h1 className={css.title}>{mode === 'admin' ? t('kb.adminTitle') : t('kb.title')}</h1>
           {user && (
             <>
               <span className={css.badge}>{user.displayName}</span>
@@ -802,39 +816,48 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                 {t('kb.loginTitle')}
               </button>
             </div>
+          ) : mode === 'admin' && !isSuperAdmin ? (
+            <TokenUsageChart departments={[]} users={[]} isSuperAdmin={false} />
           ) : (
             <>
               <div className={css.tabs}>
-                <button type="button" className={clsx(css.tabBtn, tab === 'kbs' && css.tabBtnActive)} onClick={() => { setTab('kbs') }}>
-                  {t('kb.tabKbs')}
-                </button>
-                <button type="button" className={clsx(css.tabBtn, tab === 'reqs' && css.tabBtnActive)} onClick={() => { setTab('reqs') }}>
-                  {t('kb.tabReqs')}
-                </button>
-                {isAdmin && (
-                  <button type="button" className={clsx(css.tabBtn, tab === 'approvals' && css.tabBtnActive)} onClick={() => { setTab('approvals') }}>
-                    {t('kb.tabApprovals')}
-                  </button>
-                )}
-                {isAdmin && (
-                  <button type="button" className={clsx(css.tabBtn, tab === 'manageKbs' && css.tabBtnActive)} onClick={() => { setTab('manageKbs') }}>
-                    {t('kb.tabManageKbs')}
-                  </button>
-                )}
-                {isSuperAdmin && (
-                  <button type="button" className={clsx(css.tabBtn, tab === 'org' && css.tabBtnActive)} onClick={() => { setTab('org') }}>
-                    {t('kb.tabOrg')}
-                  </button>
-                )}
-                {isSuperAdmin && (
-                  <button type="button" className={clsx(css.tabBtn, tab === 'llmGateway' && css.tabBtnActive)} onClick={() => { setTab('llmGateway') }}>
-                    {t('kb.tabLlmGateway')}
-                  </button>
-                )}
-                {isAdmin && (
-                  <button type="button" className={clsx(css.tabBtn, tab === 'audit' && css.tabBtnActive)} onClick={() => { setTab('audit') }}>
-                    {t('kb.tabAudit')}
-                  </button>
+                {mode === 'kb' ? (
+                  <>
+                    <button type="button" className={clsx(css.tabBtn, tab === 'kbs' && css.tabBtnActive)} onClick={() => { setTab('kbs') }}>
+                      {t('kb.tabKbs')}
+                    </button>
+                    <button type="button" className={clsx(css.tabBtn, tab === 'reqs' && css.tabBtnActive)} onClick={() => { setTab('reqs') }}>
+                      {t('kb.tabReqs')}
+                    </button>
+                    {isAdmin && (
+                      <button type="button" className={clsx(css.tabBtn, tab === 'approvals' && css.tabBtnActive)} onClick={() => { setTab('approvals') }}>
+                        {t('kb.tabApprovals')}
+                      </button>
+                    )}
+                    {isAdmin && (
+                      <button type="button" className={clsx(css.tabBtn, tab === 'manageKbs' && css.tabBtnActive)} onClick={() => { setTab('manageKbs') }}>
+                        {t('kb.tabManageKbs')}
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    {isSuperAdmin && (
+                      <button type="button" className={clsx(css.tabBtn, tab === 'llmGateway' && css.tabBtnActive)} onClick={() => { setTab('llmGateway') }}>
+                        {t('kb.tabLlmGateway')}
+                      </button>
+                    )}
+                    {isSuperAdmin && (
+                      <button type="button" className={clsx(css.tabBtn, tab === 'org' && css.tabBtnActive)} onClick={() => { setTab('org') }}>
+                        {t('kb.tabOrg')}
+                      </button>
+                    )}
+                    {isAdmin && (
+                      <button type="button" className={clsx(css.tabBtn, tab === 'audit' && css.tabBtnActive)} onClick={() => { setTab('audit') }}>
+                        {t('kb.tabAudit')}
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
 
@@ -1063,7 +1086,12 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                       <div className={css.card}>
                         <h3 className={css.sectionTitle}>{t('kb.editKbTitle')}</h3>
                         <div className={css.row} style={{ marginBottom: 8 }}>
-                          <input className={css.input} style={{ flex: 1 }} value={editKbName} onChange={(e) => { setEditKbName(e.target.value) }} />
+                          <input
+                            className={css.input}
+                            style={{ flex: 1 }}
+                            value={editKbName}
+                            onChange={(e) => { setEditKbName(e.target.value) }}
+                          />
                           <select className={css.select} value={editKbVis} onChange={(e) => { setEditKbVis(e.target.value as 'public' | 'discoverable' | 'hidden') }}>
                             <option value="public">{t('kb.visPublic')}</option>
                             <option value="discoverable">{t('kb.visDiscoverable')}</option>
@@ -1117,7 +1145,7 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                             <div className={css.chipList}>
                               {selectedAdminKb.userAllow
                                 .filter(uid => !inheritedUserIdSet.has(uid))
-                                .map(uid => {
+                                .map((uid) => {
                                   const u = userById.get(uid)
                                   return (
                                     <span key={uid} className={css.chip}>
@@ -1135,7 +1163,7 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                             />
                             {allowPickerCandidates.length > 0 && (
                               <div className={css.pickerResults}>
-                                {allowPickerCandidates.map(u => {
+                                {allowPickerCandidates.map((u) => {
                                   const isOwner = u.id === selectedAdminKb.owner_user_id
                                   const isInherited = inheritedUserIdSet.has(u.id)
                                   const isAdded = selectedAdminKb.userAllow.includes(u.id)
@@ -1166,7 +1194,7 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                           <div className={css.permBlock}>
                             <strong style={{ fontSize: 12.5 }}>{t('kb.deniedUsers')}</strong>
                             <div className={css.chipList}>
-                              {selectedAdminKb.userDeny.map(uid => {
+                              {selectedAdminKb.userDeny.map((uid) => {
                                 const u = userById.get(uid)
                                 return (
                                   <span key={uid} className={clsx(css.chip, css.chipDeny)}>
@@ -1184,7 +1212,7 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                             />
                             {denyPickerCandidates.length > 0 && (
                               <div className={css.pickerResults}>
-                                {denyPickerCandidates.map(u => {
+                                {denyPickerCandidates.map((u) => {
                                   const isAdded = selectedAdminKb.userDeny.includes(u.id)
                                   return (
                                     <div key={u.id} className={css.pickerRow}>
@@ -1315,7 +1343,12 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                         )}
                         <div className={css.row} style={{ marginBottom: 8 }}>
                           <input className={css.input} style={{ flex: 1 }} placeholder={t('kb.docTitlePlaceholder')} value={docTitle} onChange={(e) => { setDocTitle(e.target.value) }} />
-                          <input className={css.input} style={{ width: 130 }} value={docDate} onChange={(e) => { setDocDate(e.target.value) }} />
+                          <input
+                            className={css.input}
+                            style={{ width: 130 }}
+                            value={docDate}
+                            onChange={(e) => { setDocDate(e.target.value) }}
+                          />
                         </div>
                         <div className={css.row} style={{ marginBottom: 8 }}>
                           <input type="file" accept=".md,.txt,.csv,.docx,.pptx,.xlsx,.pdf" onChange={(e) => { setUploadFile(e.target.files?.[0] ?? null) }} />
@@ -1351,7 +1384,10 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                             <tbody>
                               {kbDocs.map(d => (
                                 <tr key={d.id}>
-                                  <td><strong>{d.title}</strong> <span className={css.muted}>({d.file_type} · v{d.version} · {d.effective_date})</span></td>
+                                  <td>
+                                    <strong>{d.title}</strong>{' '}
+                                    <span className={css.muted}>({d.file_type} · v{d.version} · {d.effective_date})</span>
+                                  </td>
                                   <td><span className={clsx(css.badge, d.status === 'active' ? css.badgeOk : css.badgeWarn)}>{d.status}</span></td>
                                   <td>
                                     <div className={css.row}>
@@ -1423,7 +1459,11 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                             <td>
                               {editingDeptId === d.id ? (
                                 <div className={css.row}>
-                                  <input className={css.input} value={editingDeptName} onChange={(e) => { setEditingDeptName(e.target.value) }} />
+                                  <input
+                                    className={css.input}
+                                    value={editingDeptName}
+                                    onChange={(e) => { setEditingDeptName(e.target.value) }}
+                                  />
                                   <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleRenameDept(d.id) }}>{t('kb.saveBtn')}</button>
                                   <button type="button" className={css.btn} onClick={() => { setEditingDeptId(null) }}>{t('kb.cancel')}</button>
                                 </div>
@@ -1504,7 +1544,11 @@ export function KnowledgeBasePanel({ t }: PropsLocale<'sidebar'>) {
                               <div className={css.muted}>{u.username} · {u.status}</div>
                             </td>
                             <td>
-                              <select className={css.select} value={u.role} onChange={(e) => { void handleUpdateUserRole(u, e.target.value) }}>
+                              <select
+                                className={css.select}
+                                value={u.role}
+                                onChange={(e) => { void handleUpdateUserRole(u, e.target.value) }}
+                              >
                                 <option value="member">{t('kb.roleMember')}</option>
                                 <option value="kb_admin">{t('kb.roleKbAdmin')}</option>
                                 <option value="super_admin">{t('kb.roleSuperAdmin')}</option>

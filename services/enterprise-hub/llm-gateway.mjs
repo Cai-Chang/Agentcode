@@ -546,6 +546,131 @@ export async function handleLlmGatewayRoutes(req, res, pathname, url, user, db, 
     return true
   }
 
+  // ── 5a. 30-Day Hourly/Daily Token Usage Timeseries (supports all / department / user) ──
+  if (req.method === 'GET' && pathname === '/api/admin/llm/usage/timeseries') {
+    const isSuperAdmin = user.role === 'super_admin'
+    const rawDays = Number(url.searchParams.get('days') || 7)
+    const days = Math.max(1, Math.min(30, Number.isFinite(rawDays) ? Math.round(rawDays) : 7))
+    const granularity = url.searchParams.get('granularity') === 'day' ? 'day' : 'hour'
+    const requestedDeptId = (url.searchParams.get('departmentId') || '').trim()
+    const requestedUserId = (url.searchParams.get('userId') || '').trim()
+    const modelId = (url.searchParams.get('modelId') || '').trim()
+
+    const clauses = [`status = 'ok'`, `created_at >= datetime('now', ?)`]
+    const params = [`-${days} days`]
+
+    if (!isSuperAdmin) {
+      // Non-admin employees can inspect their own 30-day personal Token trend.
+      clauses.push('user_id = ?')
+      params.push(user.id)
+    } else if (requestedUserId) {
+      clauses.push('user_id = ?')
+      params.push(requestedUserId)
+    } else if (requestedDeptId) {
+      clauses.push('department_id = ?')
+      params.push(requestedDeptId)
+    }
+
+    if (modelId) {
+      clauses.push('model_id = ?')
+      params.push(modelId)
+    }
+
+    const bucketExpr = granularity === 'day'
+      ? `strftime('%Y-%m-%d', created_at, 'localtime')`
+      : `strftime('%Y-%m-%d %H:00', created_at, 'localtime')`
+
+    const rows = db.prepare(`
+      SELECT
+        ${bucketExpr} AS bucket,
+        COUNT(*) AS requests,
+        COALESCE(SUM(prompt_tokens), 0) AS prompt_tokens,
+        COALESCE(SUM(completion_tokens), 0) AS completion_tokens,
+        COALESCE(SUM(cache_hit_tokens), 0) AS cache_hit_tokens,
+        COALESCE(SUM(total_tokens), 0) AS total_tokens,
+        COALESCE(SUM(cost_cny), 0) AS cost_cny
+      FROM llm_usage_logs
+      WHERE ${clauses.join(' AND ')}
+      GROUP BY bucket
+      ORDER BY bucket ASC
+    `).all(...params)
+
+    const byBucket = new Map()
+    for (const r of rows) {
+      byBucket.set(String(r.bucket), {
+        requests: Number(r.requests || 0),
+        promptTokens: Number(r.prompt_tokens || 0),
+        completionTokens: Number(r.completion_tokens || 0),
+        cacheHitTokens: Number(r.cache_hit_tokens || 0),
+        totalTokens: Number(r.total_tokens || 0),
+        costCny: Number(r.cost_cny || 0),
+      })
+    }
+
+    const pad2 = n => String(n).padStart(2, '0')
+    const now = new Date()
+    const points = []
+    if (granularity === 'day') {
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1))
+      for (let i = 0; i < days; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
+        const key = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+        const hit = byBucket.get(key)
+        points.push({
+          bucket: key,
+          label: `${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`,
+          requests: hit?.requests ?? 0,
+          promptTokens: hit?.promptTokens ?? 0,
+          completionTokens: hit?.completionTokens ?? 0,
+          cacheHitTokens: hit?.cacheHitTokens ?? 0,
+          totalTokens: hit?.totalTokens ?? 0,
+          costCny: hit?.costCny ?? 0,
+        })
+      }
+    } else {
+      const totalHours = days * 24
+      const endHour = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), 0, 0, 0)
+      const startMs = endHour.getTime() - (totalHours - 1) * 3600_000
+      for (let i = 0; i < totalHours; i++) {
+        const d = new Date(startMs + i * 3600_000)
+        const key = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:00`
+        const hit = byBucket.get(key)
+        points.push({
+          bucket: key,
+          label: `${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:00`,
+          requests: hit?.requests ?? 0,
+          promptTokens: hit?.promptTokens ?? 0,
+          completionTokens: hit?.completionTokens ?? 0,
+          cacheHitTokens: hit?.cacheHitTokens ?? 0,
+          totalTokens: hit?.totalTokens ?? 0,
+          costCny: hit?.costCny ?? 0,
+        })
+      }
+    }
+
+    let peakTokens = 0
+    let totalTokens = 0
+    let totalRequests = 0
+    let totalCostCny = 0
+    for (const p of points) {
+      if (p.totalTokens > peakTokens) peakTokens = p.totalTokens
+      totalTokens += p.totalTokens
+      totalRequests += p.requests
+      totalCostCny += p.costCny
+    }
+
+    sendJson(res, 200, {
+      days,
+      granularity,
+      points,
+      peakTokens,
+      totalTokens,
+      totalRequests,
+      totalCostCny,
+    })
+    return true
+  }
+
   // ── 5. Admin Token Usage & Cost Analytics ───────────────────────────────────
   if (req.method === 'GET' && (pathname === '/api/admin/llm/usage' || pathname === '/api/admin/llm/usage/export')) {
     if (user.role !== 'super_admin') {
