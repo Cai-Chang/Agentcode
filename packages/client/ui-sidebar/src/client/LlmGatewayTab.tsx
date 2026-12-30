@@ -463,7 +463,9 @@ export function LlmGatewayTab({
           <div className={css.kpiCard}>
             <span className={css.kpiLabel}>总调用次数</span>
             <span className={css.kpiValue}>{fmtNum(summary.totalRequests)}</span>
-            <span className={css.kpiSub}>模型数：{byModel.length} 个</span>
+            <span className={css.kpiSub}>
+              在线 {models.filter(m => m.status === 'active').length} 个 · 区间涉及 {byModel.length} 个
+            </span>
           </div>
           <div className={css.kpiCard}>
             <span className={css.kpiLabel}>总 Token 消耗</span>
