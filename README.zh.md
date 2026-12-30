@@ -22,26 +22,43 @@
 
 ```mermaid
 flowchart TB
-  subgraph Client["员工电脑：Agentcode 桌面端（Windows x64）"]
-    UI["Electron + React 前端<br/>全屏登录门禁 · 知识库与管理台 · 对话工作台"]
-    Host["本地智能体引擎<br/>文件读写 · 终端沙箱 · Office · MCP · 子智能体"]
-    MCP["本地 MCP 桥接<br/>自动同步登录态 -> 权限隔离 RAG 检索"]
+  subgraph Client["1. 员工电脑：Agentcode 桌面端（Windows x64 · 独立数据隔离）"]
+    UI["React 前端（Cordis 槽位插件化）<br/>• 强制全屏企业登录门户与同机多账号会话隔离<br/>• 独立「知识库」面板（检索 · 申请 · 审批 · 权限矩阵）<br/>• 按角色动态切换「企业管理(管理员) / 账号信息(员工)」+ 30天流线Token图"]
+    Shell["Electron 桌面外壳（apps/desktop）<br/>• 双通道自动更新（原生进度窗 + Windows 任务栏进度条）<br/>• 历史会话只读增量导入"]
+    Host["Desktop Host（apps/desktop-host · @bld/bld-* 全自研插件内核）<br/>• Agent Loop · 文件/终端沙箱 · Office · MCP · 子智能体<br/>• 内置本地网关桥接（127.0.0.1:18787 · 30秒后台自动同步模型）"]
+    LocalDB[("本地存储<br/>个人聊天记录 · 本地工作区 · 企业登录态缓存")]
     UI <--> Host
-    UI -- "登录态同步" --> MCP
-    Host <--> MCP
+    Shell --> Host
+    Host --> LocalDB
   end
 
-  subgraph Hub["公司内网服务器（services/enterprise-hub）"]
-    API["Enterprise Hub (:8787)<br/>鉴权 · 部门权限 · 审批 · 快照与一键回滚"]
+  subgraph Hub["2. 企业中心服务器（services/enterprise-hub · :8787）"]
+    API["Enterprise Hub（零依赖 Node.js）<br/>• JWT 鉴权 · 组织与 RBAC · 知识库权限矩阵 · 版本快照与一键回滚<br/>• 统一模型网关 /v1/*（50MB 上限 · 云端密钥仅存服务端永不下发）<br/>• 部门/个人 Token 与费用实时核算 · 配额熔断 · 30天小时级趋势 API<br/>• 内网安装包托管 /api/app/latest（SHA-256 校验）"]
     Embed["双语向量服务 (:8001)<br/>BAAI/bge-m3（1024 维中英双语）"]
-    DB[("SQLite / pgvector<br/>部门 · 员工 · 知识库 · 切片与向量 · 审计日志")]
+    DB[("SQLite 生产库<br/>账号 · 部门 · 知识库 · 切片与向量 · 模型配置 · 用量流水 · 配额 · 审计日志")]
     API <--> DB
     API <--> Embed
   end
 
-  UI -- "Bearer JWT" --> API
-  MCP -- "受控 RAG 检索" --> API
+  subgraph Compute["3. 算力推理与发布层"]
+    LocalLLM["内网私有推理集群<br/>vLLM / OpenAI 兼容接口（长上下文 · 思考开关透传）"]
+    CloudLLM["云端商业模型 API（按需接入）<br/>DeepSeek / Kimi 等（仅服务端持 Key，统一计费）"]
+    GH["GitHub Actions + Releases<br/>自动打包 Windows .exe（备用更新通道）"]
+  end
+
+  Host -- "HTTP/HTTPS + 企业 JWT" --> API
+  Shell -. "内网极速更新优先" .-> API
+  Shell -. "GitHub 直连兜底" .-> GH
+  API --> LocalLLM
+  API -. "代理转发并精确计费" .-> CloudLLM
 ```
+
+### 数据存储边界
+
+| 存储位置 | 存放内容 |
+|---|---|
+| **公司服务器（`enterprise-hub.sqlite`）** | 企业账号与密码哈希、部门组织架构、知识库原文档与向量切片、权限矩阵与审批记录、模型网关配置与真实 API Key、全员 Token 用量与费用流水、审计日志、内网托管更新包 |
+| **员工本地电脑（独立数据目录）** | 员工个人聊天记录、本地工作区文件、企业登录 JWT 缓存（同机按账号严格隔离，聊天正文留存本地，仅经网关记录 Token 用量元数据） |
 
 ## 快速开始
 

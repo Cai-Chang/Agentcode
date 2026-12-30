@@ -22,26 +22,43 @@ English | [中文](README.zh.md)
 
 ```mermaid
 flowchart TB
-  subgraph Client["Desktop Client (Windows x64)"]
-    UI["Electron + React UI<br/>Startup Login Gate · Knowledge Base · Admin Console · Chat"]
-    Host["Local Agent Runtime<br/>Files · Sandbox Shell · Office · MCP · Subagents"]
-    MCP["Local MCP Bridge<br/>Auto-synced session token -> RAG Search"]
+  subgraph Client["1. Employee Desktop Client (Windows x64 · Isolated Home)"]
+    UI["React UI (Cordis Slot Plugins)<br/>• Startup Enterprise Login Portal & Same-PC Multi-Account Isolation<br/>• Knowledge Base Panel (Search · Requests · Approvals · Matrix)<br/>• Role-Aware Enterprise Admin / Account Info Panel + 30d Hourly Token Chart"]
+    Shell["Electron Shell (apps/desktop)<br/>• Dual-Channel Auto-Updater (Native Progress Window & Taskbar Bar)<br/>• Read-Only Legacy Session Importer"]
+    Host["Desktop Host (apps/desktop-host · @bld/bld-* Plugins)<br/>• Agent Loop · Files · Sandbox Shell · Office · MCP · Subagents<br/>• Built-in Local Gateway Bridge (127.0.0.1:18787 · 30s Auto Model Sync)"]
+    LocalDB[("Local Storage<br/>Personal Chat History · Workspace Files · Session Cache")]
     UI <--> Host
-    UI -- "Session sync" --> MCP
-    Host <--> MCP
+    Shell --> Host
+    Host --> LocalDB
   end
 
-  subgraph Hub["Internal Server (services/enterprise-hub)"]
-    API["Enterprise Hub (:8787)<br/>Auth · RBAC · Approvals · Snapshots · Rollback"]
+  subgraph Hub["2. Enterprise Hub Server (services/enterprise-hub · :8787)"]
+    API["Enterprise Hub (Zero-Dependency Node.js)<br/>• JWT Auth · Org/RBAC · KB Permissions · Snapshots & Rollback<br/>• Unified LLM Gateway /v1/* (50MB Payload · Server-Only API Keys)<br/>• Dept/User Token & Cost Accounting · Quotas · 30d Hourly Timeseries<br/>• Intranet App Update Hosting /api/app/latest (SHA-256)"]
     Embed["Bilingual Embedding (:8001)<br/>BAAI/bge-m3 (1024-dim ZH/EN)"]
-    DB[("SQLite / pgvector<br/>Departments · Users · KBs · Chunks · Audit Logs")]
+    DB[("SQLite Production DB<br/>Users · Depts · KBs · Chunks · Models · Usage · Quotas · Audits")]
     API <--> DB
     API <--> Embed
   end
 
-  UI -- "Bearer JWT" --> API
-  MCP -- "Authorized RAG" --> API
+  subgraph Compute["3. Inference & Release Layer"]
+    LocalLLM["Private Intranet LLM Cluster<br/>vLLM / OpenAI-Compatible Endpoints (512K Context · Thinking Toggle)"]
+    CloudLLM["Cloud Model APIs (Optional)<br/>DeepSeek / Kimi / OpenAI / Anthropic (Keys Stored Server-Side Only)"]
+    GH["GitHub Actions + Releases<br/>Automated Windows .exe Packaging (Fallback Update Channel)"]
+  end
+
+  Host -- "HTTP/HTTPS + Enterprise JWT" --> API
+  Shell -. "Intranet Primary" .-> API
+  Shell -. "GitHub Fallback" .-> GH
+  API --> LocalLLM
+  API -. "Proxied with Usage Metering" .-> CloudLLM
 ```
+
+### Data Storage Boundary
+
+| Location | Stored Data |
+|---|---|
+| **Company Server (`enterprise-hub.sqlite`)** | Enterprise accounts & password hashes, departments, KB documents & vector chunks, permission matrix & approvals, LLM gateway configs & real API keys, per-dept/user Token & cost logs, audit logs, hosted `.exe` update packages |
+| **Employee PC (Local Home Dir)** | Personal chat history, local workspace files, cached enterprise JWT (isolated per account; chat transcripts stay local while only Token usage metadata is recorded via the gateway) |
 
 ## Quick Start
 
