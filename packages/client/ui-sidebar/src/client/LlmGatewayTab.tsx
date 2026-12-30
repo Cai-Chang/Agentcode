@@ -97,6 +97,53 @@ const RANGES: ReadonlyArray<{ readonly key: RangeKey; readonly label: string }> 
   { key: 'all', label: '全部' },
 ]
 
+const EFFORT_OPTIONS: ReadonlyArray<{ readonly key: string; readonly label: string }> = [
+  { key: 'off', label: '关闭' },
+  { key: 'minimal', label: '极低' },
+  { key: 'low', label: '低' },
+  { key: 'medium', label: '中' },
+  { key: 'high', label: '高' },
+  { key: 'xhigh', label: '极高' },
+]
+
+const EFFORT_ORDER = EFFORT_OPTIONS.map(o => o.key)
+
+function inferThinkingFormat(
+  levels: readonly string[],
+  modelId: string,
+  upstreamModel: string,
+  upstreamUrl: string,
+): string {
+  const active = levels.filter(l => l !== 'off')
+  if (active.length === 0) return ''
+  const hint = `${modelId} ${upstreamModel} ${upstreamUrl}`.toLowerCase()
+  const isMultiLevel = active.some(l => l === 'minimal' || l === 'low' || l === 'medium' || l === 'xhigh')
+  if (isMultiLevel) {
+    if (hint.includes('openrouter')) return 'openrouter'
+    return 'openai'
+  }
+  if (hint.includes('qwen')) {
+    return hint.includes('dashscope') ? 'qwen' : 'qwen-chat-template'
+  }
+  if (hint.includes('deepseek')) return 'deepseek'
+  if (hint.includes('glm') || hint.includes('bigmodel') || hint.includes('zhipu')) return 'zai'
+  if (hint.includes('openrouter')) return 'openrouter'
+  return 'openai'
+}
+
+function parseEffortLevels(raw: string | undefined, thinkingFormat: string | undefined): string[] {
+  const tokens = typeof raw === 'string'
+    ? raw.split(',').map(s => s.split(':')[0]?.trim().toLowerCase() || '').filter(Boolean)
+    : []
+  const valid = EFFORT_ORDER.filter(k => tokens.includes(k))
+  if (valid.length > 0) return valid
+  if (!thinkingFormat) return []
+  if (thinkingFormat === 'openai' || thinkingFormat === 'openrouter') {
+    return ['off', 'low', 'medium', 'high']
+  }
+  return ['off', 'high']
+}
+
 function fmtNum(n: number): string {
   return Number(n || 0).toLocaleString('zh-CN')
 }
@@ -151,7 +198,7 @@ export function LlmGatewayTab({
   const [mContextWindow, setMContextWindow] = useState('131072')
   const [mMaxTokens, setMMaxTokens] = useState('16384')
   const [mThinkingFormat, setMThinkingFormat] = useState('')
-  const [mReasoningEfforts, setMReasoningEfforts] = useState('')
+  const [mEffortLevels, setMEffortLevels] = useState<string[]>([])
   const [mStatus, setMStatus] = useState<'active' | 'disabled'>('active')
 
   // Quota form
@@ -234,6 +281,12 @@ export function LlmGatewayTab({
     }
     setError('')
     setNotice('')
+    const orderedEfforts = EFFORT_ORDER.filter(k => mEffortLevels.includes(k))
+    const hasActiveThinking = orderedEfforts.some(k => k !== 'off')
+    const effectiveFormat = hasActiveThinking
+      ? (mThinkingFormat || inferThinkingFormat(orderedEfforts, mId.trim(), mUpstreamModel.trim(), mUpstreamUrl.trim()))
+      : ''
+    const effectiveEfforts = hasActiveThinking ? orderedEfforts.join(',') : ''
     try {
       await enterpriseApi('/api/admin/llm/models', {
         method: 'POST',
@@ -248,8 +301,8 @@ export function LlmGatewayTab({
           outputPricePerM: Number(mOutputPrice || 0),
           contextWindow: Number(mContextWindow || 131072),
           maxTokens: Number(mMaxTokens || 16384),
-          thinkingFormat: mThinkingFormat,
-          reasoningEfforts: mReasoningEfforts,
+          thinkingFormat: effectiveFormat,
+          reasoningEfforts: effectiveEfforts,
           status: mStatus,
         }),
       })
@@ -265,7 +318,7 @@ export function LlmGatewayTab({
       setMContextWindow('131072')
       setMMaxTokens('16384')
       setMThinkingFormat('')
-      setMReasoningEfforts('')
+      setMEffortLevels([])
       setMStatus('active')
       resyncEnterpriseGateway()
       await loadAll()
@@ -285,8 +338,10 @@ export function LlmGatewayTab({
     setMOutputPrice(String(row.outputPricePerM))
     setMContextWindow(String(row.contextWindow || 131072))
     setMMaxTokens(String(row.maxTokens || 16384))
-    setMThinkingFormat(row.thinkingFormat || '')
-    setMReasoningEfforts(row.reasoningEfforts || '')
+    const parsedLevels = parseEffortLevels(row.reasoningEfforts, row.thinkingFormat)
+    const autoFmt = inferThinkingFormat(parsedLevels, row.id, row.upstreamModel, row.upstreamUrl)
+    setMEffortLevels(parsedLevels)
+    setMThinkingFormat(row.thinkingFormat && row.thinkingFormat !== autoFmt ? row.thinkingFormat : '')
     setMStatus(row.status)
     setNotice(`正在编辑模型 ${row.id}（API Key 留空则保持服务端原密钥不变）`)
   }
@@ -599,36 +654,6 @@ export function LlmGatewayTab({
             <input className={css.input} type="number" step="0.01" value={mOutputPrice} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMOutputPrice(e.target.value) }} />
           </label>
           <label className={css.fieldGroup}>
-            <span className={css.fieldLabel}>思考模式协议</span>
-            <select
-              className={css.input}
-              value={mThinkingFormat}
-              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMThinkingFormat(e.target.value) }}
-            >
-              <option value="">不支持 / 关闭</option>
-              <option value="openai">OpenAI 标准（openai · reasoning_effort）</option>
-              <option value="qwen-chat-template">Qwen 思考模板（qwen-chat-template）</option>
-              <option value="qwen">Qwen 原生参数（qwen）</option>
-              <option value="deepseek">DeepSeek 思考模式（deepseek）</option>
-              <option value="openrouter">OpenRouter 推理（openrouter）</option>
-              <option value="zai">智谱思考模式（zai）</option>
-            </select>
-          </label>
-          <label className={css.fieldGroup}>
-            <span className={css.fieldLabel}>思考等级档位</span>
-            <select
-              className={css.input}
-              value={mReasoningEfforts}
-              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMReasoningEfforts(e.target.value) }}
-            >
-              <option value="">按协议默认（含关闭）</option>
-              <option value="off,high">2 档：关 / 高（off,high）</option>
-              <option value="off,low,medium,high">4 档：关 / 低 / 中 / 高（off,low,medium,high）</option>
-              <option value="off,low,medium,high,xhigh">5 档：关 / 低 / 中 / 高 / 极高（off,low,medium,high,xhigh）</option>
-              <option value="off,minimal,low,medium,high,xhigh">6 档：关 / 极低 / 低 / 中 / 高 / 极高（off,minimal,low,medium,high,xhigh）</option>
-            </select>
-          </label>
-          <label className={css.fieldGroup}>
             <span className={css.fieldLabel}>上下文窗口 (Tokens)</span>
             <input className={css.input} type="number" value={mContextWindow} onChange={(e: ChangeEvent<HTMLInputElement>) => { setMContextWindow(e.target.value) }} />
           </label>
@@ -643,6 +668,70 @@ export function LlmGatewayTab({
               <option value="disabled">停用（disabled）</option>
             </select>
           </label>
+          <div className={css.effortPanel}>
+            <div className={css.effortHeader}>
+              <span className={css.fieldLabel}>思考档位参数（点选该模型支持的档位；全不选或仅选关闭 = 普通对话模型）</span>
+              {mEffortLevels.length > 0 && (
+                <button
+                  type="button"
+                  className={css.btn}
+                  style={{ padding: '2px 8px', fontSize: 11 }}
+                  onClick={() => { setMEffortLevels([]); setMThinkingFormat('') }}
+                >
+                  清空
+                </button>
+              )}
+            </div>
+            <div className={css.effortChips}>
+              {EFFORT_OPTIONS.map((opt) => {
+                const active = mEffortLevels.includes(opt.key)
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    className={clsx(css.effortChip, active && css.effortChipActive)}
+                    onClick={() => {
+                      setMEffortLevels(prev => (
+                        prev.includes(opt.key)
+                          ? prev.filter(k => k !== opt.key)
+                          : EFFORT_ORDER.filter(k => k === opt.key || prev.includes(k))
+                      ))
+                    }}
+                  >
+                    <span>{opt.label}</span>
+                    <span className={css.effortCode}>{opt.key}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className={css.effortMeta}>
+              <span>
+                {mEffortLevels.some(k => k !== 'off')
+                  ? `已选参数：${EFFORT_ORDER.filter(k => mEffortLevels.includes(k)).join(', ')}`
+                  : '未启用思考模式（普通对话模型）'}
+              </span>
+              {mEffortLevels.some(k => k !== 'off') && (
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span>底层协议：</span>
+                  <select
+                    className={css.effortProtoSelect}
+                    value={mThinkingFormat}
+                    onChange={(e: ChangeEvent<HTMLSelectElement>) => { setMThinkingFormat(e.target.value) }}
+                  >
+                    <option value="">
+                      自动识别（当前：{inferThinkingFormat(mEffortLevels, mId, mUpstreamModel, mUpstreamUrl) || 'openai'}）
+                    </option>
+                    <option value="openai">openai（reasoning_effort）</option>
+                    <option value="qwen-chat-template">qwen-chat-template（enable_thinking）</option>
+                    <option value="qwen">qwen（DashScope）</option>
+                    <option value="deepseek">deepseek</option>
+                    <option value="openrouter">openrouter</option>
+                    <option value="zai">zai（智谱）</option>
+                  </select>
+                </label>
+              )}
+            </div>
+          </div>
         </div>
         <div className={css.row} style={{ marginBottom: 14 }}>
           <button type="button" className={clsx(css.btn, css.btnPrimary)} onClick={() => { void handleSaveModel() }}>
@@ -664,7 +753,19 @@ export function LlmGatewayTab({
           <tbody>
             {models.map(m => (
               <tr key={m.id}>
-                <td><strong>{m.id}</strong><div className={css.muted}>{m.displayName}</div></td>
+                <td>
+                  <strong>{m.id}</strong>
+                  <div className={css.muted}>{m.displayName}</div>
+                  {(() => {
+                    const lvls = parseEffortLevels(m.reasoningEfforts, m.thinkingFormat)
+                    if (!lvls.some(k => k !== 'off')) return null
+                    return (
+                      <div className={css.muted} style={{ fontSize: 11, marginTop: 2 }}>
+                        思考档位：{lvls.join(' / ')}
+                      </div>
+                    )
+                  })()}
+                </td>
                 <td>{m.upstreamUrl}<div className={css.muted}>upstream: {m.upstreamModel}</div></td>
                 <td><code>{m.hasApiKey ? m.apiKeyMasked : '无密钥'}</code></td>
                 <td>入 ￥{m.inputPricePerM} / 缓 ￥{m.cacheHitPricePerM} / 出 ￥{m.outputPricePerM}</td>

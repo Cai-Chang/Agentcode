@@ -39,21 +39,53 @@ function buildReasoningEffortsMap(
   rawEfforts: string | undefined,
   thinkingFormat: string | undefined,
 ): Record<string, string | null> | undefined {
-  const tokens = typeof rawEfforts === 'string'
-    ? rawEfforts.split(',').map(s => s.trim().toLowerCase()).filter(s => VALID_EFFORT_LEVELS.has(s))
+  const rawTokens = typeof rawEfforts === 'string'
+    ? rawEfforts.split(',').map(s => s.trim()).filter(Boolean)
     : []
-  if (tokens.length > 0) {
-    const map: Record<string, string | null> = { off: null }
-    for (const lvl of tokens) {
-      map[lvl] = lvl === 'off' ? null : lvl
+  if (rawTokens.length > 0) {
+    const map: Record<string, string | null> = {}
+    for (const token of rawTokens) {
+      const [rawKey, rawWire] = token.split(':').map(s => s.trim())
+      const key = (rawKey || '').toLowerCase()
+      if (!VALID_EFFORT_LEVELS.has(key)) continue
+      if (key === 'off') {
+        map.off = rawWire ? rawWire : null
+      } else {
+        map[key] = rawWire || key
+      }
     }
-    return map
+    const hasNonOff = Object.keys(map).some(k => k !== 'off')
+    if (hasNonOff) return map
+    return undefined
   }
   if (!thinkingFormat) return undefined
   if (thinkingFormat === 'openai' || thinkingFormat === 'openrouter') {
     return { off: null, low: 'low', medium: 'medium', high: 'high' }
   }
   return { off: null, high: 'high' }
+}
+
+function inferThinkingFormatFallback(
+  modelId: string,
+  efforts: Record<string, string | null>,
+): string {
+  const keys = Object.keys(efforts).filter(k => k !== 'off')
+  if (keys.some(k => k === 'minimal' || k === 'low' || k === 'medium' || k === 'xhigh' || k === 'max')) {
+    return 'openai'
+  }
+  const lower = modelId.toLowerCase()
+  if (lower.includes('qwen')) return 'qwen-chat-template'
+  if (lower.includes('deepseek')) return 'deepseek'
+  if (lower.includes('glm')) return 'zai'
+  return 'openai'
+}
+
+function pickDefaultEffort(efforts: Record<string, string | null> | undefined): string | undefined {
+  if (!efforts) return undefined
+  for (const preferred of ['high', 'xhigh', 'medium', 'low', 'minimal', 'max']) {
+    if (preferred in efforts) return preferred
+  }
+  return undefined
 }
 
 interface StoredSession {
@@ -137,8 +169,9 @@ async function syncEnterpriseModels(
     const efforts = buildReasoningEffortsMap(m.reasoning_efforts, m.thinking_format)
     if (efforts) {
       entry.reasoningEfforts = efforts
-    }
-    if (m.thinking_format) {
+      const effectiveFormat = m.thinking_format || inferThinkingFormatFallback(m.id, efforts)
+      entry.compat = { maxTokensField: 'max_tokens', thinkingFormat: effectiveFormat }
+    } else if (m.thinking_format) {
       entry.compat = { maxTokensField: 'max_tokens', thinkingFormat: m.thinking_format }
     }
     return entry
@@ -178,10 +211,12 @@ async function syncEnterpriseModels(
     if (needsDefault) {
       const first = models[0]
       if (first) {
+        const firstEfforts = buildReasoningEffortsMap(first.reasoning_efforts, first.thinking_format)
+        const defaultEffort = pickDefaultEffort(firstEfforts)
         await settings.update('agent-default-model', {
           provider: 'enterprise-gateway',
           model: first.id,
-          ...(first.thinking_format ? { reasoningEffort: 'high' } : {}),
+          ...(defaultEffort ? { reasoningEffort: defaultEffort } : {}),
         })
       }
     }
