@@ -5,6 +5,8 @@
  */
 
 import crypto from 'node:crypto'
+import { execFile } from 'node:child_process'
+import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -1069,6 +1071,64 @@ export async function createHubServer(options = {}) {
           result: 'ok',
         })
         return sendJson(res, 200, { ok: true })
+      }
+
+      // Super admin: Blue/Green service status (reads localhost proxy control port 18780)
+      if (req.method === 'GET' && pathname === '/api/admin/service/status') {
+        if (user.role !== 'super_admin') return sendJson(res, 403, { code: 'auth/forbidden', message: '需要超级管理员权限' })
+        const controlUrl = process.env.PROXY_CONTROL_URL || 'http://127.0.0.1:18780'
+        try {
+          const proxyRes = await fetch(`${controlUrl}/status`, { signal: AbortSignal.timeout(3000) })
+          if (proxyRes.ok) {
+            const st = await proxyRes.json()
+            return sendJson(res, 200, {
+              blueGreenEnabled: true,
+              activeSlot: st.activeSlot || (st.activePort === 18781 ? 'blue' : 'green'),
+              activePort: st.activePort,
+              inFlightByPort: st.inFlightByPort || {},
+              proxyPid: st.pid,
+              workerPid: process.pid,
+              uptimeSec: Math.round(process.uptime()),
+            })
+          }
+        } catch { /* proxy not running; fall back to standalone mode */ }
+        return sendJson(res, 200, {
+          blueGreenEnabled: false,
+          activeSlot: 'standalone',
+          activePort: Number(process.env.HUB_PORT || 8787),
+          inFlightByPort: {},
+          workerPid: process.pid,
+          uptimeSec: Math.round(process.uptime()),
+        })
+      }
+
+      // Super admin: trigger zero-downtime Blue/Green hot-swap via deploy-bluegreen.sh
+      if (req.method === 'POST' && pathname === '/api/admin/service/hotswap') {
+        if (user.role !== 'super_admin') return sendJson(res, 403, { code: 'auth/forbidden', message: '需要超级管理员权限' })
+        const scriptPath = process.env.BLUEGREEN_DEPLOY_SCRIPT || '/home/bld/beiliande-enterprise-hub/deploy-bluegreen.sh'
+        if (!fs.existsSync(scriptPath)) {
+          return sendJson(res, 400, { code: 'service/no-script', message: `未找到热切换脚本：${scriptPath}` })
+        }
+        writeAudit(db, {
+          actorId: user.id,
+          action: 'service.hotswap',
+          targetType: 'enterprise_hub',
+          targetId: `pid:${process.pid}`,
+          result: 'started',
+        })
+        const result = await new Promise((resolve) => {
+          execFile('bash', [scriptPath], { timeout: 30_000 }, (err, stdout, stderr) => {
+            if (err) {
+              resolve({ ok: false, message: (stderr || stdout || err.message || '热切换失败').trim() })
+            } else {
+              resolve({ ok: true, output: (stdout || '').trim() })
+            }
+          })
+        })
+        if (!result.ok) {
+          return sendJson(res, 500, { code: 'service/hotswap-failed', message: result.message })
+        }
+        return sendJson(res, 200, { ok: true, output: result.output })
       }
 
       // Admin: audit logs

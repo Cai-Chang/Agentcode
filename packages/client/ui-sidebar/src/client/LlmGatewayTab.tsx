@@ -241,6 +241,17 @@ export function LlmGatewayTab({
   const [annContent, setAnnContent] = useState('')
   const [publishingAnn, setPublishingAnn] = useState(false)
 
+  // Blue/Green zero-downtime service ops state
+  const [svcStatus, setSvcStatus] = useState<{
+    blueGreenEnabled: boolean
+    activeSlot: string
+    activePort: number
+    inFlightByPort: Record<string, number>
+    workerPid?: number
+    uptimeSec?: number
+  } | null>(null)
+  const [hotswapping, setHotswapping] = useState(false)
+
   const gatewayBaseUrl = `${auth.hubUrl.replace(/\/+$/, '')}/v1`
 
   const loadAll = useCallback(async (): Promise<void> => {
@@ -251,7 +262,7 @@ export function LlmGatewayTab({
       if (filterDeptId) qs.set('departmentId', filterDeptId)
       if (filterModelId) qs.set('modelId', filterModelId)
 
-      const [modelsRes, quotasRes, usageRes, deptsRes, usersRes, latestRes, annRes] = await Promise.all([
+      const [modelsRes, quotasRes, usageRes, deptsRes, usersRes, latestRes, annRes, svcRes] = await Promise.all([
         enterpriseApi<{ models: LlmModelRow[] }>('/api/admin/llm/models'),
         enterpriseApi<{ quotas: LlmQuotaRow[] }>('/api/admin/llm/quotas'),
         enterpriseApi<{
@@ -272,6 +283,14 @@ export function LlmGatewayTab({
           publishedAt?: string
         }>('/api/app/latest').catch(() => ({ available: false })),
         enterpriseApi<{ announcements: AnnouncementRow[] }>('/api/admin/announcements').catch(() => ({ announcements: [] })),
+        enterpriseApi<{
+          blueGreenEnabled: boolean
+          activeSlot: string
+          activePort: number
+          inFlightByPort: Record<string, number>
+          workerPid?: number
+          uptimeSec?: number
+        }>('/api/admin/service/status').catch(() => null),
       ])
       setModels(modelsRes.models || [])
       setQuotas(quotasRes.quotas || [])
@@ -279,6 +298,7 @@ export function LlmGatewayTab({
       setLocalUsers(usersRes.users || [])
       setHostedRelease(latestRes)
       setAnnouncements(annRes.announcements || [])
+      setSvcStatus(svcRes)
       setSummary(usageRes.summary)
       setByDept(usageRes.byDepartment || [])
       setByUser(usageRes.byUser || [])
@@ -484,6 +504,24 @@ export function LlmGatewayTab({
       await loadAll()
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  const handleHotswapService = async (): Promise<void> => {
+    if (!window.confirm('确认执行企业服务端「蓝绿零停机热切换」？\n正在进行的员工对话不会中断，新请求将在 2 秒内平滑切换至新实例。')) {
+      return
+    }
+    setHotswapping(true)
+    setError('')
+    setNotice('')
+    try {
+      await enterpriseApi<{ ok: boolean; output?: string }>('/api/admin/service/hotswap', { method: 'POST' })
+      setNotice('零停机热切换成功！新实例已接管流量，旧实例正在优雅排空退出。')
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setHotswapping(false)
     }
   }
 
@@ -1059,6 +1097,43 @@ export function LlmGatewayTab({
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Card 6: Blue/Green Zero-Downtime Service Hot-Swap */}
+      <div className={css.card}>
+        <h3 className={css.sectionTitle}>企业服务端零停机热切换（蓝绿双实例运维）</h3>
+        <div className={css.gatewayBanner}>
+          <span>
+            {svcStatus?.blueGreenEnabled
+              ? (
+                <>
+                  <strong>当前服役槽位：</strong>
+                  {svcStatus.activeSlot === 'blue' ? '蓝槽 (blue · 18781)' : '绿槽 (green · 18782)'}
+                  {' · '}
+                  <strong>活跃连接：</strong>
+                  蓝 {svcStatus.inFlightByPort['18781'] ?? 0} / 绿 {svcStatus.inFlightByPort['18782'] ?? 0}
+                  {svcStatus.workerPid ? ` · PID ${svcStatus.workerPid}` : ''}
+                </>
+              )
+              : '当前服务端未启用蓝绿代理或正在刷新状态'}
+          </span>
+          <div className={css.row}>
+            <button type="button" className={css.btn} onClick={() => { void loadAll() }}>
+              刷新状态
+            </button>
+            <button
+              type="button"
+              className={clsx(css.btn, css.btnPrimary)}
+              disabled={hotswapping || !svcStatus?.blueGreenEnabled}
+              onClick={() => { void handleHotswapService() }}
+            >
+              {hotswapping ? '正在零停机切流...' : '一键零停机平滑重启 / 切流'}
+            </button>
+          </div>
+        </div>
+        <div className={css.muted} style={{ fontSize: 12 }}>
+          更新服务器代码后，点击上方按钮即可在备用槽位启动新实例并毫秒级切流；正在流式对话的同事会留在原实例自然完成，全员 0 报错、无需停服。
+        </div>
       </div>
     </>
   )
