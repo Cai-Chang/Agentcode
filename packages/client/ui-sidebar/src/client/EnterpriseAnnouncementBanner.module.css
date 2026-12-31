@@ -1,11 +1,12 @@
 .anchor {
   position: fixed;
-  top: 12px;
+  top: 48px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 950;
+  z-index: 9999;
   max-width: min(680px, calc(100vw - 96px));
   pointer-events: none;
+  -webkit-app-region: no-drag;
   animation: slideDownFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -22,6 +23,7 @@
 
 .banner {
   pointer-events: auto;
+  -webkit-app-region: no-drag;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -91,6 +93,7 @@
 }
 
 .closeBtn {
+  -webkit-app-region: no-drag;
   flex-shrink: 0;
   width: 24px;
   height: 24px;
