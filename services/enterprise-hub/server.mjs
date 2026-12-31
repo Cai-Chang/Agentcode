@@ -180,7 +180,20 @@ export async function createHubServer(options = {}) {
     return profile
   }
 
+  let activeRequests = 0
+  let draining = false
+  let drainCheckTimer = null
+
   const server = http.createServer(async (req, res) => {
+    activeRequests += 1
+    let counted = true
+    const release = () => {
+      if (!counted) return
+      counted = false
+      activeRequests = Math.max(0, activeRequests - 1)
+    }
+    res.once('finish', release)
+    res.once('close', release)
     try {
       if (req.method === 'OPTIONS') {
         res.writeHead(204, {
@@ -196,8 +209,14 @@ export async function createHubServer(options = {}) {
       const pathname = url.pathname
 
       // Health & Web Portal
-      if (req.method === 'GET' && pathname === '/health') {
-        return sendJson(res, 200, { ok: true, embeddingEnabled: Boolean(embeddingConfig.baseURL && embeddingConfig.model) })
+      if (req.method === 'GET' && (pathname === '/health' || pathname === '/api/health')) {
+        return sendJson(res, draining ? 503 : 200, {
+          ok: !draining,
+          draining,
+          pid: process.pid,
+          activeRequests: Math.max(0, activeRequests - 1),
+          embeddingEnabled: Boolean(embeddingConfig.baseURL && embeddingConfig.model),
+        })
       }
       if (handlePublicAppUpdateRoutes(req, res, pathname, dbPath, { sendJson })) {
         return
@@ -1075,7 +1094,31 @@ export async function createHubServer(options = {}) {
     }
   })
 
-  return { server, db, retrieval }
+  function beginGracefulDrain(maxWaitMs = 300_000) {
+    if (draining) return
+    draining = true
+    console.log(`[enterprise-hub] SIGTERM received (pid=${process.pid}), draining ${activeRequests} active request(s)...`)
+    server.close(() => {
+      if (drainCheckTimer) clearInterval(drainCheckTimer)
+      console.log(`[enterprise-hub] all connections drained cleanly (pid=${process.pid}), exiting 0.`)
+      process.exit(0)
+    })
+    const deadline = Date.now() + maxWaitMs
+    drainCheckTimer = setInterval(() => {
+      if (activeRequests <= 0) {
+        clearInterval(drainCheckTimer)
+        console.log(`[enterprise-hub] active requests reached 0 (pid=${process.pid}), exiting 0.`)
+        process.exit(0)
+      } else if (Date.now() >= deadline) {
+        clearInterval(drainCheckTimer)
+        console.warn(`[enterprise-hub] drain timeout with ${activeRequests} request(s) remaining, forcing exit 0.`)
+        process.exit(0)
+      }
+    }, 500)
+    drainCheckTimer.unref()
+  }
+
+  return { server, db, retrieval, beginGracefulDrain }
 }
 
 // CLI entrypoint when run directly: `node services/enterprise-hub/server.mjs`
@@ -1083,8 +1126,10 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const host = process.env.HUB_HOST || '0.0.0.0'
   const port = Number(process.env.HUB_PORT || 8787)
-  const { server } = await createHubServer()
+  const { server, beginGracefulDrain } = await createHubServer()
+  process.on('SIGTERM', () => beginGracefulDrain())
+  process.on('SIGINT', () => beginGracefulDrain())
   server.listen(port, host, () => {
-    console.log(`Beiliande Enterprise Hub listening on http://${host}:${port}`)
+    console.log(`Beiliande Enterprise Hub listening on http://${host}:${port} (pid=${process.pid})`)
   })
 }
