@@ -64,16 +64,42 @@ const DETAIL_BUDGET = 1200
 /** Tail lines of the error kept in the dialog; the report file holds the rest. */
 const DETAIL_TAIL_LINES = 8
 
+/** Translate common low-level Node/runtime errors into a concise human-readable root cause summary. */
+function summarizeFatalCause(error: string): string | undefined {
+  if (/ERR_HTTP_HEADERS_SENT/u.test(error)) {
+    return '具体原因：流式对话传输期间企业模型网关或上游连接突然中断（例如服务端正在重启），触发本地代理重复写入响应头。\n建议操作：点击「重启」即可恢复使用。'
+  }
+  if (/ECONNREFUSED|ENOTFOUND|ETIMEDOUT|fetch failed|ECONNRESET/u.test(error)) {
+    return '具体原因：无法连接到企业服务端或本地后台端口（网络断开、未接入公司内网或服务端正在重启）。\n建议操作：检查网络连接后点击「重启」。'
+  }
+  if (/EACCES|EPERM|EBUSY/u.test(error)) {
+    return '具体原因：本地数据目录或运行文件被占用/无写入权限（可能被杀毒软件拦截或旧进程未完全退出）。\n建议操作：关闭安全软件拦截或彻底退出旧进程后重启。'
+  }
+  if (/ERR_MODULE_NOT_FOUND|MODULE_NOT_FOUND|Cannot find (?:module|package)/u.test(error)) {
+    return '具体原因：应用运行依赖文件缺失或安装包不完整。\n建议操作：关闭应用后重新运行最新安装包覆盖安装（历史会话不会丢失）。'
+  }
+  if (/SQLITE|database is locked|malformed/iu.test(error)) {
+    return '具体原因：本地会话数据库被占用或状态异常。\n建议操作：确保没有多开实例后点击「重启」。'
+  }
+  if (/ENOSPC/u.test(error)) {
+    return '具体原因：本地磁盘剩余空间不足，无法写入运行日志或会话数据。\n建议操作：清理磁盘空间后点击「重启」。'
+  }
+  return undefined
+}
+
 /** At most eight error-tail lines; status, advice and truncation notice share the detail character budget.
  * The message heading has its own field.
  */
 function dialogDetail(error: string, messages: DesktopMessages, reportState: ReportState, adviceText: string | undefined): string {
+  const cause = summarizeFatalCause(error)
+  const causeHeader = cause === undefined ? '' : `${cause}\n\n技术详情：\n`
   const advice = adviceText === undefined ? '' : `\n\n${adviceText}`
   const report = reportLine(messages, reportState)
   const tail = error.split(/\r\n|[\n\r\u2028\u2029]/u).slice(-DETAIL_TAIL_LINES).join('\n')
-  const budget = DETAIL_BUDGET - advice.length - report.length - messages.diagnosticTruncated.length - 1
+  const budget = Math.max(240, DETAIL_BUDGET - causeHeader.length - advice.length - report.length - messages.diagnosticTruncated.length - 1)
   const shortened = tail.slice(-budget).replace(/^[\uDC00-\uDFFF]/u, '')
-  return `${shortened === error ? error : `${messages.diagnosticTruncated}\n${shortened}`}${report}${advice}`
+  const body = shortened === error ? error : `${messages.diagnosticTruncated}\n${shortened}`
+  return `${causeHeader}${body}${report}${advice}`
 }
 
 function reportLine(messages: DesktopMessages, state: ReportState): string {

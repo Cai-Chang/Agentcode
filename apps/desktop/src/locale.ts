@@ -297,7 +297,7 @@ export const zh = {
   selectAll: '全选',
   startupFailed: 'Beiliande 无法使用',
   fatalSummary: '应用无法启动或已意外停止。',
-  startupAddressInUse: '有其他正在运行的 DSH（如其他 dsh web、桌面端），无法同时启动，请退出其他正在运行的 DSH 后重启。',
+  startupAddressInUse: '有其他正在运行的 Beiliande 实例，无法同时启动，请退出其他正在运行的 Beiliande 后重启。',
   diagnosticTruncated: '… 错误详情已截短。',
   reportWrittenTo: '诊断报告：{path}',
   getDiagnosticReport: '获取诊断报告',

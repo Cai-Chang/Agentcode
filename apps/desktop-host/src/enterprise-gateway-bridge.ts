@@ -260,95 +260,130 @@ export function installEnterpriseGatewayBridge(ctx: Context): void {
     syncing = (syncing ?? Promise.resolve()).then(run, run)
   }
 
+  const safeWriteJson = (res: http.ServerResponse, status: number, payload: unknown): void => {
+    if (res.writableEnded || res.destroyed) return
+    if (res.headersSent) {
+      try { res.end() } catch { /* stream already closed */ }
+      return
+    }
+    try {
+      res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' })
+      res.end(typeof payload === 'string' ? payload : JSON.stringify(payload))
+    } catch { /* ignore late write errors on closed sockets */ }
+  }
+
   const server = http.createServer(async (req, res) => {
-    res.setHeader('Access-Control-Allow-Origin', '*')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204)
-      res.end()
-      return
-    }
-
-    if (req.method === 'POST' && req.url === '/session') {
-      const chunks: Buffer[] = []
-      for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
-      try {
-        const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') as Partial<StoredSession>
-        const nextHubUrl = typeof body.hubUrl === 'string' && body.hubUrl.trim()
-          ? body.hubUrl.trim().replace(/\/+$/, '')
-          : activeSession.hubUrl
-        const nextToken = typeof body.token === 'string' ? body.token : ''
-        activeSession = { hubUrl: nextHubUrl, token: nextToken, user: body.user ?? null }
-        writeStoredSession(activeSession)
-        if (nextToken) triggerSync(nextHubUrl, nextToken)
-        res.writeHead(200, { 'Content-Type': 'application/json' })
-        res.end('{"ok":true}')
-      } catch {
-        res.writeHead(400, { 'Content-Type': 'application/json' })
-        res.end('{"ok":false}')
-      }
-      return
-    }
-
-    if (req.url && req.url.startsWith('/v1/')) {
-      const token = activeSession.token || readStoredSession().token
-      const hubUrl = activeSession.hubUrl || readStoredSession().hubUrl
-      if (!token) {
-        res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' })
-        res.end(JSON.stringify({ error: { message: '请先登录企业账号后再使用企业统一模型网关', type: 'authentication_error' } }))
+    res.on('error', () => { /* ignore broken pipe / client reset */ })
+    try {
+      res.setHeader('Access-Control-Allow-Origin', '*')
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204)
+        res.end()
         return
       }
-      try {
+
+      if (req.method === 'POST' && req.url === '/session') {
         const chunks: Buffer[] = []
-        if (req.method !== 'GET' && req.method !== 'HEAD') {
-          for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+        for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+        try {
+          const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') as Partial<StoredSession>
+          const nextHubUrl = typeof body.hubUrl === 'string' && body.hubUrl.trim()
+            ? body.hubUrl.trim().replace(/\/+$/, '')
+            : activeSession.hubUrl
+          const nextToken = typeof body.token === 'string' ? body.token : ''
+          activeSession = { hubUrl: nextHubUrl, token: nextToken, user: body.user ?? null }
+          writeStoredSession(activeSession)
+          if (nextToken) triggerSync(nextHubUrl, nextToken)
+          safeWriteJson(res, 200, '{"ok":true}')
+        } catch {
+          safeWriteJson(res, 400, '{"ok":false}')
         }
-        const upstreamRes = await fetch(`${hubUrl}${req.url}`, {
-          method: req.method ?? 'GET',
-          headers: {
-            'Content-Type': req.headers['content-type'] || 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          ...(chunks.length > 0 ? { body: Buffer.concat(chunks) } : {}),
-        })
-        res.writeHead(upstreamRes.status, {
-          'Content-Type': upstreamRes.headers.get('content-type') || 'application/json; charset=utf-8',
-          'Cache-Control': 'no-cache',
-        })
-        if (upstreamRes.body) {
-          const reader = upstreamRes.body.getReader()
-          while (true) {
-            const { done, value } = await reader.read()
-            if (done) break
-            res.write(value)
+        return
+      }
+
+      if (req.url && req.url.startsWith('/v1/')) {
+        const token = activeSession.token || readStoredSession().token
+        const hubUrl = activeSession.hubUrl || readStoredSession().hubUrl
+        if (!token) {
+          safeWriteJson(res, 401, { error: { message: '请先登录企业账号后再使用企业统一模型网关', type: 'authentication_error' } })
+          return
+        }
+        try {
+          const chunks: Buffer[] = []
+          if (req.method !== 'GET' && req.method !== 'HEAD') {
+            for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+          }
+          const upstreamRes = await fetch(`${hubUrl}${req.url}`, {
+            method: req.method ?? 'GET',
+            headers: {
+              'Content-Type': req.headers['content-type'] || 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            ...(chunks.length > 0 ? { body: Buffer.concat(chunks) } : {}),
+          })
+          if (res.writableEnded || res.destroyed) return
+          res.writeHead(upstreamRes.status, {
+            'Content-Type': upstreamRes.headers.get('content-type') || 'application/json; charset=utf-8',
+            'Cache-Control': 'no-cache',
+          })
+          if (upstreamRes.body) {
+            const reader = upstreamRes.body.getReader()
+            try {
+              while (true) {
+                const { done, value } = await reader.read()
+                if (done || res.writableEnded || res.destroyed) break
+                res.write(value)
+              }
+            } finally {
+              reader.releaseLock()
+            }
+          }
+          if (!res.writableEnded && !res.destroyed) res.end()
+        } catch (err) {
+          const reason = err instanceof Error ? err.message : String(err)
+          if (res.headersSent) {
+            // Stream was already open when upstream disconnected (e.g. server restart);
+            // close cleanly so the conversation shows a retryable network error instead of crashing Host.
+            console.warn(`[enterprise-gateway-bridge] upstream stream interrupted (${hubUrl}${req.url}): ${reason}`)
+            if (!res.writableEnded && !res.destroyed) {
+              try { res.end() } catch { /* ignore */ }
+            }
+          } else {
+            safeWriteJson(res, 502, {
+              error: {
+                message: `无法连接企业模型网关 (${hubUrl})：${reason}。请检查内网连接或联系管理员确认企业服务是否正常。`,
+                type: 'upstream_error',
+              },
+            })
           }
         }
-        res.end()
-      } catch (err) {
-        res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' })
-        res.end(JSON.stringify({
-          error: {
-            message: `连接企业模型网关失败: ${err instanceof Error ? err.message : String(err)}`,
-            type: 'upstream_error',
-          },
-        }))
+        return
       }
-      return
-    }
 
-    if (req.method === 'POST' && req.url === '/sync-models') {
-      const latest = readStoredSession()
-      const token = activeSession.token || latest.token
-      const hubUrl = activeSession.hubUrl || latest.hubUrl
-      if (token) triggerSync(hubUrl, token, true)
-      res.writeHead(200, { 'Content-Type': 'application/json' })
-      res.end('{"ok":true}')
-      return
-    }
+      if (req.method === 'POST' && req.url === '/sync-models') {
+        const latest = readStoredSession()
+        const token = activeSession.token || latest.token
+        const hubUrl = activeSession.hubUrl || latest.hubUrl
+        if (token) triggerSync(hubUrl, token, true)
+        safeWriteJson(res, 200, '{"ok":true}')
+        return
+      }
 
-    res.writeHead(404)
-    res.end()
+      if (!res.headersSent && !res.writableEnded) {
+        res.writeHead(404)
+        res.end()
+      }
+    } catch (err) {
+      console.error('[enterprise-gateway-bridge] unexpected request error:', err)
+      safeWriteJson(res, 500, {
+        error: {
+          message: `本地企业网关代理异常：${err instanceof Error ? err.message : String(err)}`,
+          type: 'bridge_error',
+        },
+      })
+    }
   })
 
   server.on('error', () => {
