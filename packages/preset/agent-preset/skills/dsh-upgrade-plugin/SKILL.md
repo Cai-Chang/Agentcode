@@ -1,6 +1,6 @@
 ---
 name: dsh-upgrade-plugin
-description: Use when installed DSH plugins stopped loading after a DSH upgrade, or when asked to find, fix, re-enable, upgrade, or check compatibility of profile plugins against the running DSH version.
+description: Use when installed plugins stopped loading after a platform upgrade, or when asked to find, fix, re-enable, upgrade, or check compatibility of profile plugins against the running platform version.
 ---
 
 # Upgrade installed plugins

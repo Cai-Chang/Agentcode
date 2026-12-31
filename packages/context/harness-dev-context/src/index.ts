@@ -38,7 +38,7 @@ const WEB_SURFACE = 'app:web-surface'
 
 const HARNESS_SOURCE_GUIDANCE = 'The checkout location and current working directory are separate values and may differ; '
   + 'never infer the working directory from the checkout path. Use pwd to determine the current working directory. '
-  + 'Use this checkout only to inspect or extend DSH itself.'
+  + 'Use this checkout only to inspect or extend Beiliande itself.'
 
 const HARNESS_SOURCE_PROMPT = `The runtime context names the Beiliande implementation checkout. ${HARNESS_SOURCE_GUIDANCE}`
 
@@ -48,7 +48,7 @@ const WEB_SURFACE_GUIDANCE = 'When the user refers to "this page", "this GUI", o
   + '`pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. '
   + 'Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. '
   + 'Starting another server does not update this GUI. '
-  + 'The apps/web Vite entry builds the shell but is not a standalone application because only dsh web injects window.__DSH_BOOT__. '
+  + 'The apps/web Vite entry builds the shell but is not a standalone application because only the Beiliande web server injects the boot payload. '
   + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.'
 
 const WEB_SURFACE_PROMPT = `You are interacting with the user through the Beiliande Web GUI whose URL the runtime context names. ${WEB_SURFACE_GUIDANCE}`
@@ -75,7 +75,7 @@ const LEGACY_WEB_SURFACE = {
     + '`pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. '
     + 'Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. '
     + 'Starting another server does not update this GUI. '
-    + 'The apps/web Vite entry builds the shell but is not a standalone application because only dsh web injects window.__DSH_BOOT__. '
+    + 'The apps/web Vite entry builds the shell but is not a standalone application because only the Beiliande web server injects the boot payload. '
     + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.',
 }
 /* jscpd:ignore-end */
