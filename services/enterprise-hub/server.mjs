@@ -28,6 +28,11 @@ import { handleLlmGatewayRoutes } from './llm-gateway.mjs'
 import { handleAdminAppUpdateRoutes, handlePublicAppUpdateRoutes } from './app-updates.mjs'
 
 function sendJson(res, status, payload) {
+  if (res.writableEnded) return
+  if (res.headersSent) {
+    try { res.end() } catch { /* response already closed */ }
+    return
+  }
   const body = JSON.stringify(payload)
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
