@@ -24,6 +24,11 @@ interface SettingsServiceLike {
   update(ns: string, patch: object): Promise<void>
 }
 
+interface AgentDefaultModelLike {
+  currentSelection(): { provider?: string; model?: string; reasoningEffort?: string }
+  saveSelection(next: { provider: string; model: string; reasoningEffort?: string }): Promise<void>
+}
+
 interface GatewayModelInfo {
   id: string
   display_name?: string
@@ -101,6 +106,15 @@ function resolveSettingsService(ctx: Context): SettingsServiceLike | undefined {
   const update = Reflect.get(candidate, 'update')
   if (typeof describe !== 'function' || typeof update !== 'function') return undefined
   return candidate as SettingsServiceLike
+}
+
+function resolveAgentDefaultModel(ctx: Context): AgentDefaultModelLike | undefined {
+  const candidate: unknown = Reflect.get(ctx, 'agentDefaultModel')
+  if (typeof candidate !== 'object' || candidate === null) return undefined
+  const currentSelection = Reflect.get(candidate, 'currentSelection')
+  const saveSelection = Reflect.get(candidate, 'saveSelection')
+  if (typeof currentSelection !== 'function' || typeof saveSelection !== 'function') return undefined
+  return candidate as AgentDefaultModelLike
 }
 
 function readStoredSession(): StoredSession {
@@ -196,28 +210,29 @@ async function syncEnterpriseModels(
     })
     lastFingerprintRef.value = fingerprint
 
-    // Ensure a brand-new install (or a profile whose default gateway model was removed)
-    // automatically selects the first active enterprise model out of the box.
-    const descriptors = await settings.describe()
-    const defaultEntry = descriptors.find(d => d.ns === 'agent-default-model')
-    const current = (typeof defaultEntry?.value === 'object' && defaultEntry.value !== null
-      ? defaultEntry.value
-      : {}) as { provider?: string; model?: string }
-    const modelIds = new Set(models.map(m => m.id))
-    const needsDefault = !current.provider
-      || !current.model
-      || (current.provider === 'enterprise-gateway' && !modelIds.has(current.model))
+    // Ensure a brand-new install (whose factory default is the unconfigured `deepseek-official`
+    // route) or a profile whose default gateway model was removed automatically selects the
+    // first active enterprise model out of the box via `ctx.agentDefaultModel.saveSelection()`.
+    const agentDefaultModel = resolveAgentDefaultModel(ctx)
+    if (agentDefaultModel) {
+      const current = agentDefaultModel.currentSelection()
+      const modelIds = new Set(models.map(m => m.id))
+      const needsDefault = !current.provider
+        || !current.model
+        || current.provider === 'deepseek-official'
+        || (current.provider === 'enterprise-gateway' && !modelIds.has(current.model))
 
-    if (needsDefault) {
-      const first = models[0]
-      if (first) {
-        const firstEfforts = buildReasoningEffortsMap(first.reasoning_efforts, first.thinking_format)
-        const defaultEffort = pickDefaultEffort(firstEfforts)
-        await settings.update('agent-default-model', {
-          provider: 'enterprise-gateway',
-          model: first.id,
-          ...(defaultEffort ? { reasoningEffort: defaultEffort } : {}),
-        })
+      if (needsDefault) {
+        const first = models[0]
+        if (first) {
+          const firstEfforts = buildReasoningEffortsMap(first.reasoning_efforts, first.thinking_format)
+          const defaultEffort = pickDefaultEffort(firstEfforts)
+          await agentDefaultModel.saveSelection({
+            provider: 'enterprise-gateway',
+            model: first.id,
+            ...(defaultEffort ? { reasoningEffort: defaultEffort } : {}),
+          })
+        }
       }
     }
     return true
