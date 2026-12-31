@@ -965,6 +965,93 @@ export async function createHubServer(options = {}) {
         return sendJson(res, 200, { ok: true, userId })
       }
 
+      // Authenticated user: latest active system announcement for top banner
+      if (req.method === 'GET' && pathname === '/api/announcements/active') {
+        const row = db.prepare(`
+          SELECT a.id, a.title, a.content, a.level, a.created_at,
+                 COALESCE(u.display_name, u.username, '系统管理员') AS author_name
+          FROM announcements a
+          LEFT JOIN users u ON u.id = a.created_by
+          WHERE a.status = 'active'
+          ORDER BY a.created_at DESC, a.rowid DESC
+          LIMIT 1
+        `).get()
+        return sendJson(res, 200, {
+          announcement: row ? {
+            id: row.id,
+            title: row.title,
+            content: row.content,
+            level: row.level,
+            authorName: row.author_name,
+            createdAt: row.created_at,
+          } : null,
+        })
+      }
+
+      // Super admin: list recent announcements
+      if (req.method === 'GET' && pathname === '/api/admin/announcements') {
+        if (user.role !== 'super_admin') return sendJson(res, 403, { code: 'auth/forbidden', message: '需要超级管理员权限' })
+        const rows = db.prepare(`
+          SELECT a.id, a.title, a.content, a.level, a.status, a.created_at,
+                 COALESCE(u.display_name, u.username, '系统管理员') AS author_name
+          FROM announcements a
+          LEFT JOIN users u ON u.id = a.created_by
+          ORDER BY a.created_at DESC, a.rowid DESC
+          LIMIT 20
+        `).all()
+        return sendJson(res, 200, {
+          announcements: rows.map(r => ({
+            id: r.id,
+            title: r.title,
+            content: r.content,
+            level: r.level,
+            status: r.status,
+            authorName: r.author_name,
+            createdAt: r.created_at,
+          })),
+        })
+      }
+
+      // Super admin: publish a new global announcement
+      if (req.method === 'POST' && pathname === '/api/admin/announcements') {
+        if (user.role !== 'super_admin') return sendJson(res, 403, { code: 'auth/forbidden', message: '需要超级管理员权限' })
+        const body = await readJsonBody(req)
+        const title = String(body.title || '').trim()
+        const content = String(body.content || '').trim()
+        const level = ['update', 'info', 'warning'].includes(body.level) ? body.level : 'update'
+        if (!title) return sendJson(res, 400, { code: 'announcement/invalid', message: '通知标题不能为空' })
+        const id = `ann-${crypto.randomUUID().slice(0, 10)}`
+        db.prepare(`
+          INSERT INTO announcements (id, title, content, level, status, created_by)
+          VALUES (?, ?, ?, ?, 'active', ?)
+        `).run(id, title, content, level, user.id)
+        writeAudit(db, {
+          actorId: user.id,
+          action: 'announcement.publish',
+          targetType: 'announcement',
+          targetId: id,
+          result: 'ok',
+          meta: { title, level },
+        })
+        return sendJson(res, 200, { ok: true, id })
+      }
+
+      // Super admin: withdraw / archive an announcement
+      const delAnnMatch = pathname.match(/^\/api\/admin\/announcements\/([^/]+)$/)
+      if (req.method === 'DELETE' && delAnnMatch) {
+        if (user.role !== 'super_admin') return sendJson(res, 403, { code: 'auth/forbidden', message: '需要超级管理员权限' })
+        const id = decodeURIComponent(delAnnMatch[1])
+        db.prepare(`UPDATE announcements SET status = 'archived' WHERE id = ?`).run(id)
+        writeAudit(db, {
+          actorId: user.id,
+          action: 'announcement.withdraw',
+          targetType: 'announcement',
+          targetId: id,
+          result: 'ok',
+        })
+        return sendJson(res, 200, { ok: true })
+      }
+
       // Admin: audit logs
       if (req.method === 'GET' && pathname === '/api/admin/audit-logs') {
         if (!isAdmin) return sendJson(res, 403, { code: 'auth/forbidden', message: '需要管理员权限' })

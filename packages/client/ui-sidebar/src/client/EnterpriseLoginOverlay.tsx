@@ -10,6 +10,7 @@ import {
   updateEnterpriseHubUrl,
   useEnterpriseAuth,
 } from './enterprise-auth.ts'
+import { EnterpriseAnnouncementBanner } from './EnterpriseAnnouncementBanner.tsx'
 import css from './EnterpriseAccountFooter.module.css'
 
 /**
@@ -43,7 +44,7 @@ export function EnterpriseLoginOverlay({ t }: PropsLocale<'sidebar'>) {
   const isStartupGate = !auth.booted || !auth.user
   const showLoginOverlay = isStartupGate || auth.loginModalOpen
 
-  if (!showLoginOverlay) return null
+  if (!showLoginOverlay) return <EnterpriseAnnouncementBanner />
 
   const submitLogin = async (event: FormEvent): Promise<void> => {
     event.preventDefault()

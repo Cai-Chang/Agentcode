@@ -158,6 +158,18 @@ export function openHubDatabase(dbPath) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS announcements (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      content TEXT NOT NULL DEFAULT '',
+      level TEXT NOT NULL DEFAULT 'update',
+      status TEXT NOT NULL DEFAULT 'active',
+      created_by TEXT REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_announcements_status ON announcements(status, created_at DESC);
+
     CREATE TABLE IF NOT EXISTS llm_quotas (
       id TEXT PRIMARY KEY,
       scope_type TEXT NOT NULL,

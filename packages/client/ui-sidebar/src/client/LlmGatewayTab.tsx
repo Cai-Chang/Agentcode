@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react'
 import clsx from 'clsx'
 import { enterpriseApi, resyncEnterpriseGateway, useEnterpriseAuth } from './enterprise-auth.ts'
+import { ANNOUNCEMENT_UPDATED_EVENT } from './EnterpriseAnnouncementBanner.tsx'
 import { TokenUsageChart } from './TokenUsageChart.tsx'
 import css from './KnowledgeBasePanel.module.css'
 
@@ -86,6 +87,16 @@ interface ModelUsageRow {
   requests: number
   totalTokens: number
   costCny: number
+}
+
+interface AnnouncementRow {
+  id: string
+  title: string
+  content: string
+  level: 'update' | 'info' | 'warning'
+  status: 'active' | 'archived'
+  authorName: string
+  createdAt: string
 }
 
 type RangeKey = 'today' | '7d' | 'month' | 'all'
@@ -223,6 +234,13 @@ export function LlmGatewayTab({
   const [upFile, setUpFile] = useState<File | null>(null)
   const [uploadingRelease, setUploadingRelease] = useState(false)
 
+  // Global top-banner announcement publisher state
+  const [announcements, setAnnouncements] = useState<AnnouncementRow[]>([])
+  const [annLevel, setAnnLevel] = useState<'update' | 'info' | 'warning'>('update')
+  const [annTitle, setAnnTitle] = useState('')
+  const [annContent, setAnnContent] = useState('')
+  const [publishingAnn, setPublishingAnn] = useState(false)
+
   const gatewayBaseUrl = `${auth.hubUrl.replace(/\/+$/, '')}/v1`
 
   const loadAll = useCallback(async (): Promise<void> => {
@@ -233,7 +251,7 @@ export function LlmGatewayTab({
       if (filterDeptId) qs.set('departmentId', filterDeptId)
       if (filterModelId) qs.set('modelId', filterModelId)
 
-      const [modelsRes, quotasRes, usageRes, deptsRes, usersRes, latestRes] = await Promise.all([
+      const [modelsRes, quotasRes, usageRes, deptsRes, usersRes, latestRes, annRes] = await Promise.all([
         enterpriseApi<{ models: LlmModelRow[] }>('/api/admin/llm/models'),
         enterpriseApi<{ quotas: LlmQuotaRow[] }>('/api/admin/llm/quotas'),
         enterpriseApi<{
@@ -253,12 +271,14 @@ export function LlmGatewayTab({
           releaseNotes?: string
           publishedAt?: string
         }>('/api/app/latest').catch(() => ({ available: false })),
+        enterpriseApi<{ announcements: AnnouncementRow[] }>('/api/admin/announcements').catch(() => ({ announcements: [] })),
       ])
       setModels(modelsRes.models || [])
       setQuotas(quotasRes.quotas || [])
       setLocalDepts((deptsRes.departments || []).filter(d => d.status !== 'disabled'))
       setLocalUsers(usersRes.users || [])
       setHostedRelease(latestRes)
+      setAnnouncements(annRes.announcements || [])
       setSummary(usageRes.summary)
       setByDept(usageRes.byDepartment || [])
       setByUser(usageRes.byUser || [])
@@ -424,6 +444,47 @@ export function LlmGatewayTab({
   const handleCopyGateway = (): void => {
     void navigator.clipboard?.writeText(gatewayBaseUrl)
     setNotice(`已复制统一网关地址：${gatewayBaseUrl}`)
+  }
+
+  const handlePublishAnnouncement = async (): Promise<void> => {
+    if (!annTitle.trim()) {
+      setError('请填写全员通知标题')
+      return
+    }
+    setPublishingAnn(true)
+    setError('')
+    setNotice('')
+    try {
+      await enterpriseApi('/api/admin/announcements', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: annTitle.trim(),
+          content: annContent.trim(),
+          level: annLevel,
+        }),
+      })
+      setNotice('全员顶部通知已发布，所有在线员工将在 30 秒内收到提醒')
+      setAnnTitle('')
+      setAnnContent('')
+      window.dispatchEvent(new CustomEvent(ANNOUNCEMENT_UPDATED_EVENT))
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setPublishingAnn(false)
+    }
+  }
+
+  const handleWithdrawAnnouncement = async (id: string): Promise<void> => {
+    setError('')
+    try {
+      await enterpriseApi(`/api/admin/announcements/${encodeURIComponent(id)}`, { method: 'DELETE' })
+      setNotice('通知已撤回下线')
+      window.dispatchEvent(new CustomEvent(ANNOUNCEMENT_UPDATED_EVENT))
+      await loadAll()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
   }
 
   const handleUploadIntranetRelease = async (): Promise<void> => {
@@ -913,6 +974,91 @@ export function LlmGatewayTab({
             {uploadingRelease ? '正在上传至内网服务器...' : '上传并发布内网更新'}
           </button>
         </div>
+      </div>
+
+      {/* Card 5: Global Top-Banner Announcement Publisher */}
+      <div className={css.card}>
+        <h3 className={css.sectionTitle}>全员顶部弹窗通知（版本发布 / Bug 修复提醒）</h3>
+        <div className={css.formGrid}>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>通知类型</span>
+            <select
+              className={css.input}
+              value={annLevel}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setAnnLevel(e.target.value as 'update' | 'info' | 'warning') }}
+            >
+              <option value="update">版本更新（蓝青胶囊）</option>
+              <option value="info">普通通知（天蓝胶囊）</option>
+              <option value="warning">重要提醒（琥珀胶囊）</option>
+            </select>
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>通知标题</span>
+            <input
+              className={css.input}
+              placeholder="如：v1.5.9 已发布：修复新机默认模型预选"
+              value={annTitle}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => { setAnnTitle(e.target.value) }}
+            />
+          </label>
+          <label className={css.fieldGroup}>
+            <span className={css.fieldLabel}>补充说明（可选）</span>
+            <input
+              className={css.input}
+              placeholder="如：请点击顶部「应用 → 检查更新…」一键升级"
+              value={annContent}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => { setAnnContent(e.target.value) }}
+            />
+          </label>
+        </div>
+        <div className={css.row} style={{ marginBottom: 14 }}>
+          <button
+            type="button"
+            className={clsx(css.btn, css.btnPrimary)}
+            disabled={publishingAnn}
+            onClick={() => { void handlePublishAnnouncement() }}
+          >
+            {publishingAnn ? '正在发布...' : '发布全员通知'}
+          </button>
+        </div>
+
+        <table className={css.table}>
+          <thead>
+            <tr>
+              <th>类型</th>
+              <th>通知内容</th>
+              <th>发布时间</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {announcements.length === 0 ? (
+              <tr><td colSpan={5} className={css.muted}>暂无已发布的全员通知</td></tr>
+            ) : announcements.map(a => (
+              <tr key={a.id}>
+                <td>{a.level === 'warning' ? '重要提醒' : a.level === 'info' ? '系统通知' : '版本更新'}</td>
+                <td>
+                  <strong>{a.title}</strong>
+                  {a.content && <div className={css.muted}>{a.content}</div>}
+                </td>
+                <td className={css.muted}>{a.createdAt}</td>
+                <td><span className={css.badge}>{a.status === 'active' ? '生效中' : '已撤回'}</span></td>
+                <td>
+                  {a.status === 'active' && (
+                    <button
+                      type="button"
+                      className={clsx(css.btn, css.btnDanger)}
+                      onClick={() => { void handleWithdrawAnnouncement(a.id) }}
+                    >
+                      撤回
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </>
   )
