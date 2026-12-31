@@ -15,6 +15,8 @@ export const zh = {
   timeout: 'Office 转换超时，请重试。',
   busy: 'Office 预览任务较多，请稍后重试。',
   changed: '文件在读取时已更改，请重新打开预览。',
+  fastFallbackNotice: '当前采用纯前端快速预览（主机未启用 Office 渲染服务）',
+  emptyDocument: '文档内容为空',
 } satisfies Record<string, string>
 
 /** Office preview locale keys. */
@@ -37,6 +39,8 @@ export const en = {
   timeout: 'Office conversion timed out. Try again.',
   busy: 'Office preview is busy. Try again shortly.',
   changed: 'The file changed while being read. Reopen the preview.',
+  fastFallbackNotice: 'Showing fast client preview (host Office renderer unavailable)',
+  emptyDocument: 'Document is empty',
 } satisfies Record<OfficePreviewKey, string>
 
 /** Japanese copy, checked against the English keys. */
@@ -56,6 +60,8 @@ export const ja = {
   'timeout': 'Office の変換がタイムアウトしました。再試行してください。',
   'busy': 'Office プレビューは混雑しています。しばらくしてから再試行してください。',
   'changed': '読み込み中にファイルが変更されました。プレビューを開き直してください。',
+  'fastFallbackNotice': 'Showing fast client preview (host Office renderer unavailable)',
+  'emptyDocument': 'Document is empty',
 } satisfies Record<keyof typeof en, string>
 
 /** Spanish dictionary, checked against the English keys. */
@@ -75,6 +81,8 @@ export const es = {
   timeout: 'Se agotó el tiempo de espera para la conversión de Office. Intentar otra vez.',
   busy: 'La vista previa de Office está ocupada. Vuelve a intentarlo en breve.',
   changed: 'El archivo cambió mientras se leía. Vuelva a abrir la vista previa.',
+  fastFallbackNotice: 'Showing fast client preview (host Office renderer unavailable)',
+  emptyDocument: 'Document is empty',
 } satisfies Record<keyof typeof en, string>
 
 /** French dictionary, checked against the English keys. */
@@ -94,6 +102,8 @@ export const fr = {
   timeout: 'La conversion du bureau a expiré. Essayer à nouveau.',
   busy: 'L’aperçu Office est occupé. Réessayez sous peu.',
   changed: "Le fichier a changé lors de sa lecture. Rouvrez l'aperçu.",
+  fastFallbackNotice: 'Showing fast client preview (host Office renderer unavailable)',
+  emptyDocument: 'Document is empty',
 } satisfies Record<keyof typeof en, string>
 
 /** German dictionary, checked against the English keys. */
@@ -113,6 +123,8 @@ export const de = {
   timeout: 'Zeitüberschreitung bei der Office-Konvertierung. Versuchen Sie es erneut.',
   busy: 'Die Office-Vorschau ist beschäftigt. Versuchen Sie es in Kürze noch einmal.',
   changed: 'Die Datei wurde beim Lesen geändert. Öffnen Sie die Vorschau erneut.',
+  fastFallbackNotice: 'Showing fast client preview (host Office renderer unavailable)',
+  emptyDocument: 'Document is empty',
 } satisfies Record<keyof typeof en, string>
 
 /** Russian dictionary, checked against the English keys. */
@@ -132,6 +144,8 @@ export const ru = {
   timeout: 'Время преобразования файла Office истекло. Попробуйте еще раз.',
   busy: 'Предпросмотр Office занят. Повторите попытку через некоторое время.',
   changed: 'Файл изменился во время чтения. Снова откройте предпросмотр.',
+  fastFallbackNotice: 'Showing fast client preview (host Office renderer unavailable)',
+  emptyDocument: 'Document is empty',
 } satisfies Record<keyof typeof en, string>
 
 /** Portuguese dictionary, checked against the English keys. */
@@ -151,4 +165,6 @@ export const pt = {
   timeout: 'A conversão do Office expirou. Tente novamente.',
   busy: 'A visualização do Office está ocupada. Tente novamente em breve.',
   changed: 'O arquivo foi alterado durante a leitura. Reabra a visualização.',
+  fastFallbackNotice: 'Showing fast client preview (host Office renderer unavailable)',
+  emptyDocument: 'Document is empty',
 } satisfies Record<keyof typeof en, string>

@@ -34,6 +34,7 @@ import { apply as registerPdf } from './pdf/index.ts'
 import { apply as registerCode } from './code/index.ts'
 import { apply as registerOffice } from './office/index.ts'
 import { apply as registerExcel } from './excel/index.ts'
+import { apply as registerArchive } from './archive/index.ts'
 import type { SyncedConfig } from '@bld/bld-client-config/types'
 import type { DocumentPreviewConfig } from '../types.ts'
 import { EXCEL_DEFAULTS, OFFICE_DEFAULTS } from '../defaults.ts'
@@ -135,6 +136,7 @@ export function apply(ctx: ClientContext, config: SyncedConfig<DocumentPreviewCo
   registerPdf(ctx)
   registerOffice(ctx, config.office.get() ?? OFFICE_DEFAULTS)
   registerExcel(ctx, config.excel.get() ?? EXCEL_DEFAULTS)
+  registerArchive(ctx)
   registerCode(ctx)
   const summaryId = '@bld/bld-client-ui-sidebar-documentpreview/compaction'
   const t = ctx.locale.bind('documentMarkdown')

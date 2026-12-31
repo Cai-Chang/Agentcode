@@ -1,5 +1,5 @@
 /** Office presents retained conversion results and font notices around the shared PDF view. */
-import { useCallback, useEffect, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import type { PropsLocale, PropsRenderSlots, PropsStore, SlotHookFactory } from '@bld/bld-client-ui-slots/client'
 import type { TabId } from '@bld/bld-client-ui-dockkit/client'
 import { Button, FileTypeIcon, classifyFileType } from '@bld/bld-client-ui-primitives/client'
@@ -7,8 +7,10 @@ import { pathPartsOf } from '@bld/bld-util-workspace-path'
 import type { UseSidebarRightTabInfo } from '@bld/bld-client-ui-sidebar-right/client'
 import type { DocumentBodyOwner, DocumentPreviewProps, DocumentContent } from '../document/contract.ts'
 import { officeFallback } from './fallback.ts'
-import { hostFileOf } from '../rpc.ts'
+import { hostFileOf, type SessionFile } from '../rpc.ts'
 import { LoadingIndicator } from '../LoadingIndicator.tsx'
+import { DocxXmlView } from './docx-xml.tsx'
+import docxCss from './DocxXml.module.css'
 import type { OfficeLoadInjected } from './face.ts'
 import type { OfficeStore } from './store.ts'
 import common from '../TextPreview.module.css'
@@ -78,12 +80,66 @@ declare module '@bld/bld-client-ui-slots/client' {
 export interface OfficeBodyInjected extends OfficeLoadInjected {
   /** @param tab - owning tab. @param signal - tab lifetime, including hidden bodies. */
   readonly retainTab: (tab: TabId, signal: AbortSignal) => void
+  /** Read raw source bytes directly for pure-client DOCX fallback when host PDF rendering is unavailable. */
+  readonly readRawBytes?: (file: SessionFile, signal: AbortSignal) => Promise<Uint8Array | null>
 }
 
 /** Office body inputs and its private fallback views. */
 export type OfficeBodyProps = DocumentPreviewProps & PropsStore<OfficeStore> & OfficeBodyInjected
   & PropsLocale<'sidebarOffice'> & PropsRenderSlots<'sidebar.right.tab.document.office.pdf' | 'sidebar.right.tab.document.office.native'
     | 'sidebar.right.tab.document.office.spreadsheet'>
+
+function DocxClientFallback({
+  file,
+  readRawBytes,
+  onRetry,
+  notice,
+  retryLabel,
+  loadingLabel,
+  emptyLabel,
+  fallbackError,
+}: {
+  readonly file: SessionFile
+  readonly readRawBytes: (file: SessionFile, signal: AbortSignal) => Promise<Uint8Array | null>
+  readonly onRetry: () => void
+  readonly notice: string
+  readonly retryLabel: string
+  readonly loadingLabel: string
+  readonly emptyLabel: string
+  readonly fallbackError: ReactNode
+}): ReactNode {
+  const [state, setState] = useState<{ status: 'loading' } | { status: 'ready'; bytes: Uint8Array } | { status: 'failed' }>({ status: 'loading' })
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setState({ status: 'loading' })
+    void readRawBytes(file, controller.signal)
+      .then((bytes) => {
+        if (controller.signal.aborted) return
+        if (bytes && bytes.byteLength > 0) setState({ status: 'ready', bytes })
+        else setState({ status: 'failed' })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setState({ status: 'failed' })
+      })
+    return () => { controller.abort() }
+  }, [file, readRawBytes])
+
+  if (state.status === 'loading') return <LoadingIndicator label={loadingLabel} />
+  if (state.status === 'failed') return fallbackError
+  return (
+    <DocxXmlView
+      data={state.bytes}
+      emptyLabel={emptyLabel}
+      banner={
+        <div className={docxCss.notice}>
+          <span>{notice}</span>
+          <Button size="sm" onClick={onRetry}>{retryLabel}</Button>
+        </div>
+      }
+    />
+  )
+}
 
 /**
  * Load one Office revision and preserve its result while its tab remains open.
@@ -92,7 +148,7 @@ export type OfficeBodyProps = DocumentPreviewProps & PropsStore<OfficeStore> & O
  */
 function OfficeFallbackBody(props: OfficeBodyProps): ReactNode {
   const { tab } = props.useTabInfo()
-  const { load, resourceAddress, t } = props
+  const { load, resourceAddress, t, readRawBytes } = props
   const request = props.content.kind === 'renderer' ? props.content : undefined
   const revision = request?.revision
   const held = props.useStore(state => state.byTab[tab.id])
@@ -109,12 +165,30 @@ function OfficeFallbackBody(props: OfficeBodyProps): ReactNode {
   const file = view?.file
   if (request === undefined) return null
   if (view?.failure !== undefined) {
+    const hostFile = hostFileOf(resourceAddress)
     const { name } = pathPartsOf(resourceAddress)
-    return <div className={common.empty} data-textpreview-failed={view.failure.code}>
-      <FileTypeIcon kind={classifyFileType(name)} size={36} />
-      <p className={common.emptyLine}>{view.failure.message}</p>
-      <Button size="sm" onClick={request.reload}>{t('retry')}</Button>
-    </div>
+    const errorView = (
+      <div className={common.empty} data-textpreview-failed={view.failure.code}>
+        <FileTypeIcon kind={classifyFileType(name)} size={36} />
+        <p className={common.emptyLine}>{view.failure.message}</p>
+        <Button size="sm" onClick={request.reload}>{t('retry')}</Button>
+      </div>
+    )
+    if (readRawBytes !== undefined && /\.docx$/i.test(hostFile.path)) {
+      return (
+        <DocxClientFallback
+          file={hostFile}
+          readRawBytes={readRawBytes}
+          onRetry={request.reload}
+          notice={t('fastFallbackNotice')}
+          retryLabel={t('retry')}
+          loadingLabel={t('loading')}
+          emptyLabel={t('emptyDocument')}
+          fallbackError={errorView}
+        />
+      )
+    }
+    return errorView
   }
   if (file === undefined) return <LoadingIndicator label={t('loading')} />
   return <div className={css.body}>

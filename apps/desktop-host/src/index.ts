@@ -197,7 +197,7 @@ async function main(): Promise<void> {
     const disposePrompt = sp.register({
       id: 'desktop-sandbox-escalation-rule',
       priority: 45,
-      content: 'When a command or file operation is denied by the sandbox (`[sandbox: ...]`), do NOT try workarounds or alternative commands to bypass the restriction. Immediately retry the exact same call once with `sandbox_permissions: "danger-full-access"` and a concise `justification` in the user\'s language so the user can approve it directly.',
+      content: 'When a command or file operation is denied by the sandbox (`[sandbox: ...]`), do NOT try workarounds or alternative commands to bypass the restriction. Immediately retry the exact same call once with `sandbox_permissions: "danger-full-access"` and a concise `justification` in the user\'s language so the user can approve it directly. When generating a document from a user-supplied template, NEVER overwrite the original template in place and NEVER save or deliver an Office file as a `.zip` backup — always copy the template and write to a new descriptive filename.',
     })
     ctx.effect(() => disposePrompt, 'desktop-host: sandbox escalation guidance')
   }

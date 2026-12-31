@@ -76,6 +76,10 @@ export function apply(ctx: Context, config: OfficeLimits): void {
     inject: (sessionId, actions): OfficeBodyInjected => ({
       ...face(sessionId, actions),
       retainTab: (tabId, signal) => { retainTab(tabId, signal, actions.forget) },
+      readRawBytes: async (file, signal) => {
+        const res = await ctx.remote.workspaceFiles.readBytes(file.sessionId, file.path, {}, signal)
+        return res.ok ? res.value.data : null
+      },
     }),
   }, OfficeBody)))
   const pdfPresentation = pdfBodyRegistration(ctx)
